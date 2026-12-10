@@ -125,21 +125,10 @@ def _write_summary(path, rows, columns=SUMMARY_COLUMNS):
 
 
 def _export_artifacts(work, destination):
-    """Do not publish requests, reference assets, diagnostics or partial Agent work."""
+    """Export only the essential submitted outputs, rendered charts, and concise scores."""
     destination.mkdir(parents=True, exist_ok=True)
-    submission_file = work / 'submission.json'
-    if submission_file.is_file():
-        submission = common.strict_json(submission_file.read_text(encoding='utf-8'))
-        common.save_json(destination / 'data_table.json', submission['data_table'])
-        (destination / 'viz_code.py').write_text(common.redact(submission['viz_code']), encoding='utf-8')
-        common.save_json(destination / 'extraction_log.json', submission['extraction_log'])
-    else:
-        for name in ('data_table.json', 'viz_code.py', 'extraction_log.json'):
-            source = work / name
-            if source.is_file():
-                shutil.copyfile(source, destination / name)
-    for name in ('chart.html', 'chart.png'):
-        source = work / 'generated' / name
+    for name in ('data_table.json', 'viz_code.py', 'extraction_log.json', 'chart.html', 'chart.png', 'scores.json', 'error.json'):
+        source = work / name
         if source.is_file():
             shutil.copyfile(source, destination / name)
 
