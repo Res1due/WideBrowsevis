@@ -1,0 +1,921 @@
+test_all_configured_models_use_the_same_factory_and_function_tools (test_agent.AgentContract.test_all_configured_models_use_the_same_factory_and_function_tools) ... 12:20:41 - LiteLLM:WARNING: get_model_cost_map.py:318 - LiteLLM: model cost map fetch attempt 1/3 failed (ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno 8] nodename nor servname provided, or not known); retrying in 2.7s
+12:20:41 - LiteLLM:WARNING: get_model_cost_map.py:675 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno 8] nodename nor servname provided, or not known. Falling back to local backup.
+ok
+test_budget_guard_blocks_extra_fallback_request (test_agent.AgentContract.test_budget_guard_blocks_extra_fallback_request) ... ok
+test_cli_defaults_and_provider_validation (test_agent.AgentContract.test_cli_defaults_and_provider_validation) ... ok
+test_config_rejects_credential_tool_and_supervision_overrides (test_agent.AgentContract.test_config_rejects_credential_tool_and_supervision_overrides) ... ok
+test_configured_model_timeout_and_retry_count_reach_transport (test_agent.AgentContract.test_configured_model_timeout_and_retry_count_reach_transport) ... ok
+test_configured_tool_http_timeout_and_search_retries (test_agent.AgentContract.test_configured_tool_http_timeout_and_search_retries) ... ok
+test_custom_provider_config_controls_routing_key_and_parameters (test_agent.AgentContract.test_custom_provider_config_controls_routing_key_and_parameters) ... ok
+test_deepseek_uses_own_key_base_and_default_thinking_function_tools (test_agent.AgentContract.test_deepseek_uses_own_key_base_and_default_thinking_function_tools) ... ok
+test_fake_ip_requires_independent_public_dns_verification (test_agent.AgentContract.test_fake_ip_requires_independent_public_dns_verification) ... ok
+test_fetch_persistence_dedup_and_search_has_no_answer (test_agent.AgentContract.test_fetch_persistence_dedup_and_search_has_no_answer) ... ok
+test_final_validates_same_bytes_without_reference (test_agent.AgentContract.test_final_validates_same_bytes_without_reference) ... ok
+test_history_limit_keeps_only_configured_recent_steps (test_agent.AgentContract.test_history_limit_keeps_only_configured_recent_steps) ... ok
+test_limit_overrides_and_validation (test_agent.AgentContract.test_limit_overrides_and_validation) ... ok
+test_missing_key_fails_before_model_or_docker (test_agent.AgentContract.test_missing_key_fails_before_model_or_docker) ... ok
+test_path_escape_symlink_and_nonfinite_json_rejected (test_agent.AgentContract.test_path_escape_symlink_and_nonfinite_json_rejected) ... ok
+test_public_http_rejects_private_and_dns_rebinding (test_agent.AgentContract.test_public_http_rejects_private_and_dns_rebinding) ... ok
+test_real_serialized_payload_has_function_tools_only (test_agent.AgentContract.test_real_serialized_payload_has_function_tools_only) ... ok
+test_search_service_outage_is_not_a_model_zero (test_agent.AgentContract.test_search_service_outage_is_not_a_model_zero) ... ok
+test_shared_prompt_edits_reach_agent_and_keep_the_same_submission (test_agent.AgentContract.test_shared_prompt_edits_reach_agent_and_keep_the_same_submission) ... ok
+test_tools_are_only_custom_functions (test_agent.AgentContract.test_tools_are_only_custom_functions) ... ok
+test_file_parsers (test_agent.AgentDocker.test_file_parsers) ... skipped 'Set BV_DOCKER_TESTS=1 for actual Docker checks'
+test_outer_supervisor_enforces_wall_clock (test_agent.AgentDocker.test_outer_supervisor_enforces_wall_clock) ... skipped 'Set BV_DOCKER_TESTS=1 for actual Docker checks'
+test_persistence_network_hidden_files_and_timeout_cleanup (test_agent.AgentDocker.test_persistence_network_hidden_files_and_timeout_cleanup) ... skipped 'Set BV_DOCKER_TESTS=1 for actual Docker checks'
+test_reader_and_real_smolagents_repair_loop (test_agent.AgentDocker.test_reader_and_real_smolagents_repair_loop) ... skipped 'Set BV_DOCKER_TESTS=1 for actual Docker checks'
+test_agent_child_records_permanent_stop_for_parent (test_billing.BillingFailures.test_agent_child_records_permanent_stop_for_parent) ... Agent started: openai/test-model, Tavily only, 5 steps / 30s
+ok
+test_agent_model_quota_escapes_repair_and_request_retries (test_billing.BillingFailures.test_agent_model_quota_escapes_repair_and_request_retries) ... ok
+test_billing_stops_whole_run_and_preserves_existing_artifacts (test_billing.BillingFailures.test_billing_stops_whole_run_and_preserves_existing_artifacts) ... ok
+test_classifies_structured_and_wrapped_errors_without_confusing_rate_limits (test_billing.BillingFailures.test_classifies_structured_and_wrapped_errors_without_confusing_rate_limits) ... ok
+test_failed_response_envelope_preserves_billing_classification (test_billing.BillingFailures.test_failed_response_envelope_preserves_billing_classification) ... ok
+test_judge_billing_does_not_restart_generation (test_billing.BillingFailures.test_judge_billing_does_not_restart_generation) ... ok
+test_judge_http_quota_stops_without_retry (test_billing.BillingFailures.test_judge_http_quota_stops_without_retry) ... ok
+test_search_and_no_browse_stop_after_first_quota_response (test_billing.BillingFailures.test_search_and_no_browse_stop_after_first_quota_response) ... Generating with openai/test-model (search; up to 15 minutes per request)...
+Generating with openai/test-model (no_browse; up to 15 minutes per request)...
+ok
+test_shared_fallback_instructions_reach_direct_and_agent (test_billing.BillingFailures.test_shared_fallback_instructions_reach_direct_and_agent) ... ok
+test_tavily_credit_failure_stops_before_retry (test_billing.BillingFailures.test_tavily_credit_failure_stops_before_retry) ... ok
+test_configured_zero_or_one_retry_controls_api_failure_attempt_count (test_bv.AgentRunRetries.test_configured_zero_or_one_retry_controls_api_failure_attempt_count) ... ok
+test_exhaustion_returns_error_after_first_attempt_plus_three_retries (test_bv.AgentRunRetries.test_exhaustion_returns_error_after_first_attempt_plus_three_retries) ... ok
+test_judge_failure_retries_whole_pipeline_and_keeps_final_scores (test_bv.AgentRunRetries.test_judge_failure_retries_whole_pipeline_and_keeps_final_scores) ... ok
+test_retry_success_reuses_id_and_removes_every_stale_artifact (test_bv.AgentRunRetries.test_retry_success_reuses_id_and_removes_every_stale_artifact) ... ok
+test_setup_failure_and_native_mode_are_not_retried (test_bv.AgentRunRetries.test_setup_failure_and_native_mode_are_not_retried) ... ok
+test_reference_and_sandbox (test_bv.DockerChecks.test_reference_and_sandbox) ... skipped 'Set BV_DOCKER_TESTS=1 to run real isolated render checks'
+test_timeout_and_invalid_chart (test_bv.DockerChecks.test_timeout_and_invalid_chart) ... skipped 'Set BV_DOCKER_TESTS=1 to run real isolated render checks'
+test_agent_custom_provider_runs_from_config_and_keeps_judge_fixed (test_bv.Scores.test_agent_custom_provider_runs_from_config_and_keeps_judge_fixed) ... Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp17pp_mv5/runs/20261105T042042Z-b4d09a
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp17pp_mv5/runs/20261105T042042Z-b4d09a"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp17pp_mv5/runs/20261105T042042Z-4e062b
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp17pp_mv5/runs/20261105T042042Z-4e062b"}
+ok
+test_agent_rejects_unconfigured_provider_without_calls (test_bv.Scores.test_agent_rejects_unconfigured_provider_without_calls) ... ok
+test_all_cases_use_shared_layout_and_resolvable_evidence (test_bv.Scores.test_all_cases_use_shared_layout_and_resolvable_evidence) ... ok
+test_all_five_cases_reference_and_mutations (test_bv.Scores.test_all_five_cases_reference_and_mutations) ... 12:20:44 - LiteLLM:WARNING: get_model_cost_map.py:318 - LiteLLM: model cost map fetch attempt 2/3 failed (ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno 8] nodename nor servname provided, or not known); retrying in 4.5s
+ok
+test_api_addresses_are_read_from_config_and_recorded (test_bv.Scores.test_api_addresses_are_read_from_config_and_recorded) ... ok
+test_api_retry_policy (test_bv.Scores.test_api_retry_policy) ... ok
+test_bad_and_equivalent_evidence (test_bv.Scores.test_bad_and_equivalent_evidence) ... ok
+test_bad_case_or_policy_blocks_before_api (test_bv.Scores.test_bad_case_or_policy_blocks_before_api) ... Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpbautyhq_/runs/20261105T042044Z-aeade7
+Expecting value: line 1 column 1 (char 0)
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpbautyhq_/runs/20261105T042044Z-aeade7"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpbautyhq_/runs/20261105T042044Z-102a60
+[Errno 2] No such file or directory: '/private/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpbautyhq_/example/gold/policy.json'
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpbautyhq_/runs/20261105T042044Z-102a60"}
+ok
+test_case_path_outside_repository_generation_and_submission (test_bv.Scores.test_case_path_outside_repository_generation_and_submission) ... Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-9a1066
+Generating with deepseek/deepseek-v4-pro (search; up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-9a1066"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-34ae31
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-34ae31"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-1223d7
+Generating with deepseek/deepseek-flash (no_browse; up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-1223d7"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-445a03
+Generating with openai/gpt-6.1-sol (no_browse; up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-445a03"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-bedd14
+Generating with gemini/gemini-3.5-flash (no_browse; up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-bedd14"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-4bea13
+Generating with claude/claude-sonnet-4-6 (search; up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-4bea13"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-e05803
+Generating with kimi/kimi-k3.1-pro (search; up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-e05803"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-33e071
+Generating with qwen/qwen-plus (search; up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-33e071"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-f38645
+Generating with glm/glm-5.3 (search; up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-f38645"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-80812b
+Generating with claude/claude-sonnet-4-6 (no_browse; up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-80812b"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-e1048c
+Generating with kimi/kimi-k3.1-pro (no_browse; up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-e1048c"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-a8f992
+Generating with qwen/qwen-plus (no_browse; up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-a8f992"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-f1eddd
+Generating with glm/glm-5.3 (no_browse; up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp19ly5l5q/runs/20261105T042044Z-f1eddd"}
+ok
+test_discovery_sources_do_not_count_as_answer_evidence (test_bv.Scores.test_discovery_sources_do_not_count_as_answer_evidence) ... ok
+test_duplicate_entity_never_gets_numeric_credit (test_bv.Scores.test_duplicate_entity_never_gets_numeric_credit) ... ok
+test_explicit_whitelist_is_the_only_source_authority (test_bv.Scores.test_explicit_whitelist_is_the_only_source_authority) ... Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpicq507cl/runs/20261105T042044Z-1b0bc0
+[Errno 2] No such file or directory: '/private/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpicq507cl/case/gold/accepted_sources.json'
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpicq507cl/runs/20261105T042044Z-1b0bc0"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpicq507cl/runs/20261105T042044Z-04af41
+gold/accepted_sources.json must be a nonempty array of URL strings
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpicq507cl/runs/20261105T042044Z-04af41"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpicq507cl/runs/20261105T042044Z-59bc6a
+gold/accepted_sources.json must be a nonempty array of URL strings
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpicq507cl/runs/20261105T042044Z-59bc6a"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpicq507cl/runs/20261105T042044Z-a0de4f
+gold/accepted_sources.json contains an invalid HTTP(S) URL
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpicq507cl/runs/20261105T042044Z-a0de4f"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpicq507cl/runs/20261105T042044Z-59a20b
+gold/accepted_sources.json must be a nonempty array of URL strings
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpicq507cl/runs/20261105T042044Z-59a20b"}
+ok
+test_external_url_rejected (test_bv.Scores.test_external_url_rejected) ... ok
+test_gemini_auth_and_usage_metadata (test_bv.Scores.test_gemini_auth_and_usage_metadata) ... ok
+test_gemini_final_text_truncation_and_grounding_records (test_bv.Scores.test_gemini_final_text_truncation_and_grounding_records) ... ok
+test_generation_provider_and_model_selection_keeps_judge_fixed (test_bv.Scores.test_generation_provider_and_model_selection_keeps_judge_fixed) ... ok
+test_global_config_reads_custom_image_and_rejects_generation_settings (test_bv.Scores.test_global_config_reads_custom_image_and_rejects_generation_settings) ... ok
+test_invalid_json_and_contract (test_bv.Scores.test_invalid_json_and_contract) ... ok
+test_judge_range_and_sum (test_bv.Scores.test_judge_range_and_sum) ... ok
+test_l2_wrong_mark_transform_and_interaction (test_bv.Scores.test_l2_wrong_mark_transform_and_interaction) ... ok
+test_launcher_works_from_another_directory (test_bv.Scores.test_launcher_works_from_another_directory) ... ok
+test_missing_column (test_bv.Scores.test_missing_column) ... ok
+test_missing_entity (test_bv.Scores.test_missing_entity) ... ok
+test_model_failure_vs_judge_failure (test_bv.Scores.test_model_failure_vs_judge_failure) ... Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpb2dh_d7u/runs/20261105T042045Z-b3da56
+Generating with deepseek/deepseek-v4-pro (search; up to 15 minutes per request)...
+Response has no assistant output text
+{"status": "completion_failed", "overall": 0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpb2dh_d7u/runs/20261105T042045Z-b3da56"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpb2dh_d7u/runs/20261105T042045Z-814a04
+Generating with openai/gpt-6.1-sol (search; up to 15 minutes per request)...
+Response has no assistant output text
+{"status": "completion_failed", "overall": 0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpb2dh_d7u/runs/20261105T042045Z-814a04"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpb2dh_d7u/runs/20261105T042045Z-12deca
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+test outage
+{"status": "evaluation_incomplete", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpb2dh_d7u/runs/20261105T042045Z-12deca"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpb2dh_d7u/runs/20261105T042045Z-cc44c1
+Generating with deepseek/deepseek-v4-pro (no_browse; up to 15 minutes per request)...
+NoBrowse response unexpectedly contains search/grounding records; refusing a contaminated baseline
+{"status": "evaluation_incomplete", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpb2dh_d7u/runs/20261105T042045Z-cc44c1"}
+ok
+test_na_is_separate_diagnostic (test_bv.Scores.test_na_is_separate_diagnostic) ... ok
+test_names_only_format_normalized (test_bv.Scores.test_names_only_format_normalized) ... ok
+test_no_browse_preserves_prompts_and_omits_all_tools (test_bv.Scores.test_no_browse_preserves_prompts_and_omits_all_tools) ... ok
+test_prompt_contains_no_hidden_anchors (test_bv.Scores.test_prompt_contains_no_hidden_anchors) ... ok
+test_provider_requests_share_prompt_and_enable_native_search (test_bv.Scores.test_provider_requests_share_prompt_and_enable_native_search) ... ok
+test_public_attributes_reject_ambiguous_or_mismatched_schema (test_bv.Scores.test_public_attributes_reject_ambiguous_or_mismatched_schema) ... Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp427ndgdw/runs/20261105T042045Z-83dab9
+case.json attributes must match the business columns in gold/policy.json
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp427ndgdw/runs/20261105T042045Z-83dab9"}
+ok
+test_reference_l1_and_l2 (test_bv.Scores.test_reference_l1_and_l2) ... ok
+test_secret_redaction (test_bv.Scores.test_secret_redaction) ... ok
+test_template_edits_loaded_without_restart (test_bv.Scores.test_template_edits_loaded_without_restart) ... ok
+test_truncated_and_empty_responses (test_bv.Scores.test_truncated_and_empty_responses) ... ok
+test_wrong_value_and_half_up (test_bv.Scores.test_wrong_value_and_half_up) ... ok
+test_chat_completions_parse_only_complete_final_content (test_bv_providers.ProviderProtocols.test_chat_completions_parse_only_complete_final_content) ... ok
+test_claude_extracts_final_text_and_preserves_search_trace (test_bv_providers.ProviderProtocols.test_claude_extracts_final_text_and_preserves_search_trace) ... ok
+test_judge_transport_uses_shared_connection_and_its_own_parameters (test_bv_providers.ProviderProtocols.test_judge_transport_uses_shared_connection_and_its_own_parameters) ... ok
+test_kimi_responses_parser_and_transport_errors (test_bv_providers.ProviderProtocols.test_kimi_responses_parser_and_transport_errors) ... ok
+test_no_browse_rejects_and_saves_provider_search_records (test_bv_providers.ProviderProtocols.test_no_browse_rejects_and_saves_provider_search_records) ... Generating with claude/claude-sonnet-4-6 (no_browse; up to 15 minutes per request)...
+Generating with kimi/kimi-k3.1-pro (no_browse; up to 15 minutes per request)...
+Generating with qwen/qwen-plus (no_browse; up to 15 minutes per request)...
+Generating with glm/glm-5.3 (no_browse; up to 15 minutes per request)...
+ok
+test_shared_public_prompts_and_explicit_no_browse (test_bv_providers.ProviderProtocols.test_shared_public_prompts_and_explicit_no_browse) ... ok
+test_configured_retry_count_reaches_http_without_hidden_sdk_429_retries (test_config_application.ConfigApplication.test_configured_retry_count_reaches_http_without_hidden_sdk_429_retries) ... ok
+test_edits_to_routing_key_effort_tool_choice_and_timeout_reach_http (test_config_application.ConfigApplication.test_edits_to_routing_key_effort_tool_choice_and_timeout_reach_http) ... ok
+test_every_profile_defaults_reach_final_http (test_config_application.ConfigApplication.test_every_profile_defaults_reach_final_http) ... ok
+test_exact_model_override_wins_at_http_boundary (test_config_application.ConfigApplication.test_exact_model_override_wins_at_http_boundary) ... ok
+test_native_api_urls_are_used_and_change_when_edited (test_config_application.ConfigApplication.test_native_api_urls_are_used_and_change_when_edited) ... ok
+test_qwen_thinking_switch_is_transmitted_when_changed (test_config_application.ConfigApplication.test_qwen_thinking_switch_is_transmitted_when_changed) ... ok
+test_declared_fields_checked_but_reference_coverage_is_not_invented (test_file_submission.FileSubmission.test_declared_fields_checked_but_reference_coverage_is_not_invented) ... ok
+test_inline_submission_remains_compatible_and_is_not_mutated (test_file_submission.FileSubmission.test_inline_submission_remains_compatible_and_is_not_mutated) ... ok
+test_large_table_is_frozen_and_rendered_without_repeating_rows (test_file_submission.FileSubmission.test_large_table_is_frozen_and_rendered_without_repeating_rows) ... ok
+test_missing_malformed_and_unsafe_files_fail_without_rendering (test_file_submission.FileSubmission.test_missing_malformed_and_unsafe_files_fail_without_rendering) ... ok
+test_real_agent_retries_rendering_with_short_feedback_and_same_full_table (test_file_submission.FileSubmission.test_real_agent_retries_rendering_with_short_feedback_and_same_full_table) ... 
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Benchmark item id: file-transport                                            │
+│ Natural language query (NLQ): Collect all x values and plot them.            │
+│ Required attributes (exact field name -> brief description):                 │
+│ {                                                                            │
+│   "x": "value"                                                               │
+│ }                                                                            │
+│ Task:                                                                        │
+│ 1. Use available search tools to collect the data and fill the declared      │
+│ attributes. If reliable online information cannot be obtained, rely on your  │
+│ own knowledge and submit the fullest table you can, not an empty table. Mark │
+│ knowledge-based, unverified content in extraction_log; use null for          │
+│ genuinely unknown values. Use the exact attribute keys; do not translate,    │
+│ abbreviate, or rename them.                                                  │
+│ 2. Return ONE JSON object with top-level keys viz_code, data_table,          │
+│ extraction_log only:                                                         │
+│ - viz_code: Python using pandas + Altair (assign `chart`; use injected `df`) │
+│ - data_table: WIDE table as a list of row dicts, each containing every       │
+│ declared attribute in the order above; follow the stated units, precision,   │
+│ types, and categorical labels; missing values must be JSON null              │
+│ - extraction_log: metadata including source_urls                             │
+│ Respond with that single JSON object only. No markdown explanation.          │
+│                                                                              │
+╰─ LoggedModel - openai/gpt-6-sol ─────────────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: {'answer': {'table_path':       │
+│ 'work/data_table.json', 'code_path': 'work/chart.py', 'log_path':            │
+│ 'work/extraction_log.json'}}                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {"attempt": 1, "mode": "files", "rows": 511, "table_sha256": 
+"5fb0a548f0712408d9cebc42ad1a91a8770fd6ffac835381e8101ca293e57c67", "paths": 
+{"table_path": "work/data_table.json", "code_path": "work/chart.py", "log_path":
+"work/extraction_log.json"}, "file_sha256": {"table_path": 
+"425e7e779d2efc59a5e596c67aaad94f152cbaab4bdc5530317e33348a2bd27d", "code_path":
+"ded93ee2c5a800519c2104d1d7c90038d09183211ea5eeac0258d76944bddd36", "log_path": 
+"20f09dfdaa8965d4ed373a9ba35f064c420b776c14d3cc66ff107af3256629fe"}, "snapshot":
+"submissions/0001.json", "checked_fields": |"x"], "missing_attributes": {}, 
+"null_counts": {"x": 0}, "previous_rows": null, "row_count_decreased": false, 
+"row_reduction_reason": "", "coverage": "Not verified against query scope or 
+hidden reference data."}
+Final answer: {"attempt": 1, "mode": "files", "rows": 511, "table_sha256": 
+"5fb0a548f0712408d9cebc42ad1a91a8770fd6ffac835381e8101ca293e57c67", "paths": 
+{"table_path": "work/data_table.json", "code_path": "work/chart.py", "log_path":
+"work/extraction_log.json"}, "file_sha256": {"table_path": 
+"425e7e779d2efc59a5e596c67aaad94f152cbaab4bdc5530317e33348a2bd27d", "code_path":
+"ded93ee2c5a800519c2104d1d7c90038d09183211ea5eeac0258d76944bddd36", "log_path": 
+"20f09dfdaa8965d4ed373a9ba35f064c420b776c14d3cc66ff107af3256629fe"}, "snapshot":
+"submissions/0001.json", "checked_fields": ["x"], "missing_attributes": {}, 
+"null_counts": {"x": 0}, "previous_rows": null, "row_count_decreased": false, 
+"row_reduction_reason": "", "coverage": "Not verified against query scope or 
+hidden reference data."}
+Check validate_final failed with error: Fix chart code
+[Step 1: Duration 0.00 seconds| Input tokens: 1 | Output tokens: 1]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: {'answer': {'table_path':       │
+│ 'work/data_table.json', 'code_path': 'work/chart.py', 'log_path':            │
+│ 'work/extraction_log.json'}}                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {"attempt": 2, "mode": "files", "rows": 511, "table_sha256": 
+"5fb0a548f0712408d9cebc42ad1a91a8770fd6ffac835381e8101ca293e57c67", "paths": 
+{"table_path": "work/data_table.json", "code_path": "work/chart.py", "log_path":
+"work/extraction_log.json"}, "file_sha256": {"table_path": 
+"425e7e779d2efc59a5e596c67aaad94f152cbaab4bdc5530317e33348a2bd27d", "code_path":
+"ded93ee2c5a800519c2104d1d7c90038d09183211ea5eeac0258d76944bddd36", "log_path": 
+"20f09dfdaa8965d4ed373a9ba35f064c420b776c14d3cc66ff107af3256629fe"}, "snapshot":
+"submissions/0002.json", "checked_fields": |"x"], "missing_attributes": {}, 
+"null_counts": {"x": 0}, "previous_rows": 511, "row_count_decreased": false, 
+"row_reduction_reason": "", "coverage": "Not verified against query scope or 
+hidden reference data."}
+Final answer: {"attempt": 2, "mode": "files", "rows": 511, "table_sha256": 
+"5fb0a548f0712408d9cebc42ad1a91a8770fd6ffac835381e8101ca293e57c67", "paths": 
+{"table_path": "work/data_table.json", "code_path": "work/chart.py", "log_path":
+"work/extraction_log.json"}, "file_sha256": {"table_path": 
+"425e7e779d2efc59a5e596c67aaad94f152cbaab4bdc5530317e33348a2bd27d", "code_path":
+"ded93ee2c5a800519c2104d1d7c90038d09183211ea5eeac0258d76944bddd36", "log_path": 
+"20f09dfdaa8965d4ed373a9ba35f064c420b776c14d3cc66ff107af3256629fe"}, "snapshot":
+"submissions/0002.json", "checked_fields": ["x"], "missing_attributes": {}, 
+"null_counts": {"x": 0}, "previous_rows": 511, "row_count_decreased": false, 
+"row_reduction_reason": "", "coverage": "Not verified against query scope or 
+hidden reference data."}
+[Step 2: Duration 0.00 seconds| Input tokens: 2 | Output tokens: 2]
+ok
+test_row_reduction_requires_explanation_and_records_both_snapshots (test_file_submission.FileSubmission.test_row_reduction_requires_explanation_and_records_both_snapshots) ... ok
+test_large_table_survives_stdout_truncation_and_real_chart_repair (test_file_submission.FileSubmissionDocker.test_large_table_survives_stdout_truncation_and_real_chart_repair) ... skipped 'Set BV_DOCKER_TESTS=1 for actual Docker checks'
+test_defaults_reach_native_http_fields (test_reasoning.EffortWireRequests.test_defaults_reach_native_http_fields) ... ok
+test_editable_model_overrides_reach_native_http_fields (test_reasoning.EffortWireRequests.test_editable_model_overrides_reach_native_http_fields) ... ok
+test_all_provider_defaults_request_low_without_disabling_thinking (test_reasoning.ThinkingConfiguration.test_all_provider_defaults_request_low_without_disabling_thinking) ... ok
+test_protocol_validation_and_reserved_state_cannot_be_overridden (test_reasoning.ThinkingConfiguration.test_protocol_validation_and_reserved_state_cannot_be_overridden) ... ok
+test_each_parallel_result_and_failed_tool_keep_their_ids (test_reasoning.ThinkingConversation.test_each_parallel_result_and_failed_tool_keep_their_ids) ... ok
+test_responses_loop_keeps_encrypted_items_and_function_call_ids (test_reasoning.ThinkingConversation.test_responses_loop_keeps_encrypted_items_and_function_call_ids) ... ╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Benchmark item id: reasoning-check                                           │
+│ Natural language query (NLQ): Collect x and plot it.                         │
+│ Required attributes (exact field name -> brief description):                 │
+│ {                                                                            │
+│   "x": "value"                                                               │
+│ }                                                                            │
+│ Task:                                                                        │
+│ 1. Use available search tools to collect the data and fill the declared      │
+│ attributes. If reliable online information cannot be obtained, rely on your  │
+│ own knowledge and submit the fullest table you can, not an empty table. Mark │
+│ knowledge-based, unverified content in extraction_log; use null for          │
+│ genuinely unknown values. Use the exact attribute keys; do not translate,    │
+│ abbreviate, or rename them.                                                  │
+│ 2. Return ONE JSON object with top-level keys viz_code, data_table,          │
+│ extraction_log only:                                                         │
+│ - viz_code: Python using pandas + Altair (assign `chart`; use injected `df`) │
+│ - data_table: WIDE table as a list of row dicts, each containing every       │
+│ declared attribute in the order above; follow the stated units, precision,   │
+│ types, and categorical labels; missing values must be JSON null              │
+│ - extraction_log: metadata including source_urls                             │
+│ Respond with that single JSON object only. No markdown explanation.          │
+│                                                                              │
+╰─ LoggedModel - openai/gpt-6-sol ─────────────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'search' with arguments: {'query': 'x'}                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'results': |{'x': 1}]}
+[Step 1: Duration 0.00 seconds| Input tokens: 5 | Output tokens: 4]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: {'answer': {'viz_code': "chart  │
+│ = alt.Chart(df).mark_point().encode(x='x:Q')", 'data_table': [{'x': 1}],     │
+│ 'extraction_log': {'source_urls': ['https://example.org']}}}                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": |"x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+Final answer: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": ["x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+[Step 2: Duration 0.00 seconds| Input tokens: 10 | Output tokens: 8]
+ok
+test_snapshot_preserves_provider_fields_before_agent_parses_arguments (test_reasoning.ThinkingConversation.test_snapshot_preserves_provider_fields_before_agent_parses_arguments) ... ok
+test_unified_loop_replays_reasoning_and_tool_result (test_reasoning.ThinkingConversation.test_unified_loop_replays_reasoning_and_tool_result) ... ╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Benchmark item id: reasoning-check                                           │
+│ Natural language query (NLQ): Collect x and plot it.                         │
+│ Required attributes (exact field name -> brief description):                 │
+│ {                                                                            │
+│   "x": "value"                                                               │
+│ }                                                                            │
+│ Task:                                                                        │
+│ 1. Use available search tools to collect the data and fill the declared      │
+│ attributes. If reliable online information cannot be obtained, rely on your  │
+│ own knowledge and submit the fullest table you can, not an empty table. Mark │
+│ knowledge-based, unverified content in extraction_log; use null for          │
+│ genuinely unknown values. Use the exact attribute keys; do not translate,    │
+│ abbreviate, or rename them.                                                  │
+│ 2. Return ONE JSON object with top-level keys viz_code, data_table,          │
+│ extraction_log only:                                                         │
+│ - viz_code: Python using pandas + Altair (assign `chart`; use injected `df`) │
+│ - data_table: WIDE table as a list of row dicts, each containing every       │
+│ declared attribute in the order above; follow the stated units, precision,   │
+│ types, and categorical labels; missing values must be JSON null              │
+│ - extraction_log: metadata including source_urls                             │
+│ Respond with that single JSON object only. No markdown explanation.          │
+│                                                                              │
+╰─ LoggedModel - openai/deepseek-flash ────────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'search' with arguments: {'query': 'x'}                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'results': |{'x': 1}]}
+[Step 1: Duration 0.00 seconds| Input tokens: 5 | Output tokens: 4]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: {'answer': {'viz_code': "chart  │
+│ = alt.Chart(df).mark_point().encode(x='x:Q')", 'data_table': [{'x': 1}],     │
+│ 'extraction_log': {'source_urls': ['https://example.org']}}}                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": |"x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+Final answer: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": ["x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+[Step 2: Duration 0.00 seconds| Input tokens: 10 | Output tokens: 8]
+ok
+test_custom_provider_runs_all_modes_without_new_python_branch (test_shared_generation.SharedGeneration.test_custom_provider_runs_all_modes_without_new_python_branch) ... Generating with lab_alias/new-model (search; up to 15 minutes per request)...
+Generating with lab_alias/new-model (no_browse; up to 15 minutes per request)...
+ok
+test_direct_retries_only_transient_errors_and_preserves_truncation_failure (test_shared_generation.SharedGeneration.test_direct_retries_only_transient_errors_and_preserves_truncation_failure) ... Generating with openai/gpt-6-sol (no_browse; up to 15 minutes per request)...
+Generating with openai/gpt-6-sol (no_browse; up to 15 minutes per request)...
+ok
+test_failed_service_is_not_a_model_zero (test_shared_generation.SharedGeneration.test_failed_service_is_not_a_model_zero) ... ok
+test_invalid_search_configuration_fails_early (test_shared_generation.SharedGeneration.test_invalid_search_configuration_fails_early) ... ok
+test_missing_search_or_unsupported_model_fails_before_network (test_shared_generation.SharedGeneration.test_missing_search_or_unsupported_model_fails_before_network) ... ok
+test_no_browse_final_http_for_all_configured_protocols (test_shared_generation.SharedGeneration.test_no_browse_final_http_for_all_configured_protocols) ... Generating with openai/gpt-6-sol (no_browse; up to 15 minutes per request)...
+Generating with deepseek/deepseek-v4-pro (no_browse; up to 15 minutes per request)...
+Generating with claude/claude-sonnet-4-6 (no_browse; up to 15 minutes per request)...
+Generating with gemini/gemini-3.8-flash (no_browse; up to 15 minutes per request)...
+Generating with kimi/kimi-k3.1-pro (no_browse; up to 15 minutes per request)...
+Generating with qwen/qwen3.8-flash (no_browse; up to 15 minutes per request)...
+Generating with glm/glm-5.3 (no_browse; up to 15 minutes per request)...
+ok
+test_normalized_grounding_is_detected_in_no_browse_response (test_shared_generation.SharedGeneration.test_normalized_grounding_is_detected_in_no_browse_response) ... ok
+test_search_cannot_silently_become_no_browse (test_shared_generation.SharedGeneration.test_search_cannot_silently_become_no_browse) ... ok
+test_search_only_parameters_cannot_leak_into_other_modes (test_shared_generation.SharedGeneration.test_search_only_parameters_cannot_leak_into_other_modes) ... ok
+test_search_uses_same_address_key_overrides_and_separate_tools (test_shared_generation.SharedGeneration.test_search_uses_same_address_key_overrides_and_separate_tools) ... Generating with openai/gpt-6-sol (search; up to 15 minutes per request)...
+Generating with deepseek/deepseek-v4-pro (search; up to 15 minutes per request)...
+Generating with claude/claude-sonnet-4-6 (search; up to 15 minutes per request)...
+Generating with gemini/gemini-3.8-flash (search; up to 15 minutes per request)...
+Generating with kimi/kimi-k3.1-pro (search; up to 15 minutes per request)...
+Generating with qwen/qwen3.8-flash (search; up to 15 minutes per request)...
+Generating with glm/glm-5.3 (search; up to 15 minutes per request)...
+ok
+test_unresolved_direct_tool_call_or_search_outage_is_service_failure (test_shared_generation.SharedGeneration.test_unresolved_direct_tool_call_or_search_outage_is_service_failure) ... Generating with openai/gpt-6-sol (search; up to 15 minutes per request)...
+Generating with openai/gpt-6-sol (search; up to 15 minutes per request)...
+Generating with openai/gpt-6-sol (search; up to 15 minutes per request)...
+ok
+test_alias_cycles_unknown_targets_and_invalid_aliases_fail (test_structure.ModelOverrides.test_alias_cycles_unknown_targets_and_invalid_aliases_fail) ... ok
+test_effective_model_parameters_reach_sdk_and_request_log (test_structure.ModelOverrides.test_effective_model_parameters_reach_sdk_and_request_log) ... ok
+test_exact_model_override_preserves_other_models_and_legacy_alias (test_structure.ModelOverrides.test_exact_model_override_preserves_other_models_and_legacy_alias) ... ok
+test_invalid_or_unsafe_overrides_fail_before_model_creation (test_structure.ModelOverrides.test_invalid_or_unsafe_overrides_fail_before_model_creation) ... ok
+test_recursive_merge_replaces_lists_and_keeps_unmodified_nested_defaults (test_structure.ModelOverrides.test_recursive_merge_replaces_lists_and_keeps_unmodified_nested_defaults) ... ok
+test_container_arguments_keep_offline_boundaries_for_both_uses (test_structure.StructureAndSandbox.test_container_arguments_keep_offline_boundaries_for_both_uses) ... ok
+test_fingerprint_includes_nested_code_but_not_documents (test_structure.StructureAndSandbox.test_fingerprint_includes_nested_code_but_not_documents) ... ok
+test_sandbox_cleans_up_after_timeout_and_worker_failure (test_structure.StructureAndSandbox.test_sandbox_cleans_up_after_timeout_and_worker_failure) ... ok
+test_defaults_provider_and_exact_model_precedence_without_mutation (test_unified_api.UnifiedConfiguration.test_defaults_provider_and_exact_model_precedence_without_mutation) ... ok
+test_new_models_need_no_config_entries (test_unified_api.UnifiedConfiguration.test_new_models_need_no_config_entries) ... ok
+test_unknown_and_unsafe_overrides_fail_even_when_not_selected (test_unified_api.UnifiedConfiguration.test_unknown_and_unsafe_overrides_fail_even_when_not_selected) ... ok
+test_all_providers_keep_reasoning_signatures_ids_and_order (test_unified_api.UnifiedToolReplay.test_all_providers_keep_reasoning_signatures_ids_and_order) ... ╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Benchmark item id: public-only                                               │
+│ Natural language query (NLQ): Collect x and visualize it.                    │
+│ Required attributes (exact field name -> brief description):                 │
+│ {                                                                            │
+│   "x": "value"                                                               │
+│ }                                                                            │
+│ Task:                                                                        │
+│ 1. Use available search tools to collect the data and fill the declared      │
+│ attributes. If reliable online information cannot be obtained, rely on your  │
+│ own knowledge and submit the fullest table you can, not an empty table. Mark │
+│ knowledge-based, unverified content in extraction_log; use null for          │
+│ genuinely unknown values. Use the exact attribute keys; do not translate,    │
+│ abbreviate, or rename them.                                                  │
+│ 2. Return ONE JSON object with top-level keys viz_code, data_table,          │
+│ extraction_log only:                                                         │
+│ - viz_code: Python using pandas + Altair (assign `chart`; use injected `df`) │
+│ - data_table: WIDE table as a list of row dicts, each containing every       │
+│ declared attribute in the order above; follow the stated units, precision,   │
+│ types, and categorical labels; missing values must be JSON null              │
+│ - extraction_log: metadata including source_urls                             │
+│ Respond with that single JSON object only. No markdown explanation.          │
+│                                                                              │
+╰─ LoggedModel - openai/gpt-6-sol ─────────────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'search' with arguments: {'query': 'x'}                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'results': |{'url': 'https://example.org', 'value': 1}]}
+[Step 1: Duration 0.00 seconds| Input tokens: 5 | Output tokens: 4]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: {'answer': {'viz_code': "chart  │
+│ = alt.Chart(df).mark_point().encode(x='x:Q')", 'data_table': [{'x': 1}],     │
+│ 'extraction_log': {'source_urls': ['https://example.org']}}}                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": |"x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+Final answer: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": ["x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+[Step 2: Duration 0.01 seconds| Input tokens: 10 | Output tokens: 8]
+╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Benchmark item id: public-only                                               │
+│ Natural language query (NLQ): Collect x and visualize it.                    │
+│ Required attributes (exact field name -> brief description):                 │
+│ {                                                                            │
+│   "x": "value"                                                               │
+│ }                                                                            │
+│ Task:                                                                        │
+│ 1. Use available search tools to collect the data and fill the declared      │
+│ attributes. If reliable online information cannot be obtained, rely on your  │
+│ own knowledge and submit the fullest table you can, not an empty table. Mark │
+│ knowledge-based, unverified content in extraction_log; use null for          │
+│ genuinely unknown values. Use the exact attribute keys; do not translate,    │
+│ abbreviate, or rename them.                                                  │
+│ 2. Return ONE JSON object with top-level keys viz_code, data_table,          │
+│ extraction_log only:                                                         │
+│ - viz_code: Python using pandas + Altair (assign `chart`; use injected `df`) │
+│ - data_table: WIDE table as a list of row dicts, each containing every       │
+│ declared attribute in the order above; follow the stated units, precision,   │
+│ types, and categorical labels; missing values must be JSON null              │
+│ - extraction_log: metadata including source_urls                             │
+│ Respond with that single JSON object only. No markdown explanation.          │
+│                                                                              │
+╰─ LoggedModel - openai/deepseek-v4-pro ───────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'search' with arguments: {'query': 'x'}                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'results': |{'url': 'https://example.org', 'value': 1}]}
+[Step 1: Duration 0.00 seconds| Input tokens: 5 | Output tokens: 4]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: {'answer': {'viz_code': "chart  │
+│ = alt.Chart(df).mark_point().encode(x='x:Q')", 'data_table': [{'x': 1}],     │
+│ 'extraction_log': {'source_urls': ['https://example.org']}}}                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": |"x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+Final answer: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": ["x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+[Step 2: Duration 0.00 seconds| Input tokens: 10 | Output tokens: 8]
+╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Benchmark item id: public-only                                               │
+│ Natural language query (NLQ): Collect x and visualize it.                    │
+│ Required attributes (exact field name -> brief description):                 │
+│ {                                                                            │
+│   "x": "value"                                                               │
+│ }                                                                            │
+│ Task:                                                                        │
+│ 1. Use available search tools to collect the data and fill the declared      │
+│ attributes. If reliable online information cannot be obtained, rely on your  │
+│ own knowledge and submit the fullest table you can, not an empty table. Mark │
+│ knowledge-based, unverified content in extraction_log; use null for          │
+│ genuinely unknown values. Use the exact attribute keys; do not translate,    │
+│ abbreviate, or rename them.                                                  │
+│ 2. Return ONE JSON object with top-level keys viz_code, data_table,          │
+│ extraction_log only:                                                         │
+│ - viz_code: Python using pandas + Altair (assign `chart`; use injected `df`) │
+│ - data_table: WIDE table as a list of row dicts, each containing every       │
+│ declared attribute in the order above; follow the stated units, precision,   │
+│ types, and categorical labels; missing values must be JSON null              │
+│ - extraction_log: metadata including source_urls                             │
+│ Respond with that single JSON object only. No markdown explanation.          │
+│                                                                              │
+╰─ LoggedModel - anthropic/claude-sonnet-4-6 ──────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'search' with arguments: {'query': 'x'}                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'results': |{'url': 'https://example.org', 'value': 1}]}
+[Step 1: Duration 0.01 seconds| Input tokens: 5 | Output tokens: 4]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: {'answer': {'viz_code': "chart  │
+│ = alt.Chart(df).mark_point().encode(x='x:Q')", 'data_table': [{'x': 1}],     │
+│ 'extraction_log': {'source_urls': ['https://example.org']}}}                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": |"x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+Final answer: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": ["x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+[Step 2: Duration 0.01 seconds| Input tokens: 10 | Output tokens: 8]
+╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Benchmark item id: public-only                                               │
+│ Natural language query (NLQ): Collect x and visualize it.                    │
+│ Required attributes (exact field name -> brief description):                 │
+│ {                                                                            │
+│   "x": "value"                                                               │
+│ }                                                                            │
+│ Task:                                                                        │
+│ 1. Use available search tools to collect the data and fill the declared      │
+│ attributes. If reliable online information cannot be obtained, rely on your  │
+│ own knowledge and submit the fullest table you can, not an empty table. Mark │
+│ knowledge-based, unverified content in extraction_log; use null for          │
+│ genuinely unknown values. Use the exact attribute keys; do not translate,    │
+│ abbreviate, or rename them.                                                  │
+│ 2. Return ONE JSON object with top-level keys viz_code, data_table,          │
+│ extraction_log only:                                                         │
+│ - viz_code: Python using pandas + Altair (assign `chart`; use injected `df`) │
+│ - data_table: WIDE table as a list of row dicts, each containing every       │
+│ declared attribute in the order above; follow the stated units, precision,   │
+│ types, and categorical labels; missing values must be JSON null              │
+│ - extraction_log: metadata including source_urls                             │
+│ Respond with that single JSON object only. No markdown explanation.          │
+│                                                                              │
+╰─ LoggedModel - gemini/gemini-3.8-flash ──────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'search' with arguments: {'query': 'x'}                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'results': |{'url': 'https://example.org', 'value': 1}]}
+[Step 1: Duration 0.01 seconds| Input tokens: 5 | Output tokens: 4]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: {'answer': {'viz_code': "chart  │
+│ = alt.Chart(df).mark_point().encode(x='x:Q')", 'data_table': [{'x': 1}],     │
+│ 'extraction_log': {'source_urls': ['https://example.org']}}}                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": |"x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+Final answer: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": ["x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+[Step 2: Duration 0.01 seconds| Input tokens: 10 | Output tokens: 8]
+╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Benchmark item id: public-only                                               │
+│ Natural language query (NLQ): Collect x and visualize it.                    │
+│ Required attributes (exact field name -> brief description):                 │
+│ {                                                                            │
+│   "x": "value"                                                               │
+│ }                                                                            │
+│ Task:                                                                        │
+│ 1. Use available search tools to collect the data and fill the declared      │
+│ attributes. If reliable online information cannot be obtained, rely on your  │
+│ own knowledge and submit the fullest table you can, not an empty table. Mark │
+│ knowledge-based, unverified content in extraction_log; use null for          │
+│ genuinely unknown values. Use the exact attribute keys; do not translate,    │
+│ abbreviate, or rename them.                                                  │
+│ 2. Return ONE JSON object with top-level keys viz_code, data_table,          │
+│ extraction_log only:                                                         │
+│ - viz_code: Python using pandas + Altair (assign `chart`; use injected `df`) │
+│ - data_table: WIDE table as a list of row dicts, each containing every       │
+│ declared attribute in the order above; follow the stated units, precision,   │
+│ types, and categorical labels; missing values must be JSON null              │
+│ - extraction_log: metadata including source_urls                             │
+│ Respond with that single JSON object only. No markdown explanation.          │
+│                                                                              │
+╰─ LoggedModel - openai/kimi-k3.1-pro ─────────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'search' with arguments: {'query': 'x'}                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'results': |{'url': 'https://example.org', 'value': 1}]}
+[Step 1: Duration 0.00 seconds| Input tokens: 5 | Output tokens: 4]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: {'answer': {'viz_code': "chart  │
+│ = alt.Chart(df).mark_point().encode(x='x:Q')", 'data_table': [{'x': 1}],     │
+│ 'extraction_log': {'source_urls': ['https://example.org']}}}                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": |"x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+Final answer: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": ["x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+[Step 2: Duration 0.00 seconds| Input tokens: 10 | Output tokens: 8]
+╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Benchmark item id: public-only                                               │
+│ Natural language query (NLQ): Collect x and visualize it.                    │
+│ Required attributes (exact field name -> brief description):                 │
+│ {                                                                            │
+│   "x": "value"                                                               │
+│ }                                                                            │
+│ Task:                                                                        │
+│ 1. Use available search tools to collect the data and fill the declared      │
+│ attributes. If reliable online information cannot be obtained, rely on your  │
+│ own knowledge and submit the fullest table you can, not an empty table. Mark │
+│ knowledge-based, unverified content in extraction_log; use null for          │
+│ genuinely unknown values. Use the exact attribute keys; do not translate,    │
+│ abbreviate, or rename them.                                                  │
+│ 2. Return ONE JSON object with top-level keys viz_code, data_table,          │
+│ extraction_log only:                                                         │
+│ - viz_code: Python using pandas + Altair (assign `chart`; use injected `df`) │
+│ - data_table: WIDE table as a list of row dicts, each containing every       │
+│ declared attribute in the order above; follow the stated units, precision,   │
+│ types, and categorical labels; missing values must be JSON null              │
+│ - extraction_log: metadata including source_urls                             │
+│ Respond with that single JSON object only. No markdown explanation.          │
+│                                                                              │
+╰─ LoggedModel - dashscope/qwen3.8-flash ──────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'search' with arguments: {'query': 'x'}                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'results': |{'url': 'https://example.org', 'value': 1}]}
+[Step 1: Duration 0.00 seconds| Input tokens: 5 | Output tokens: 4]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: {'answer': {'viz_code': "chart  │
+│ = alt.Chart(df).mark_point().encode(x='x:Q')", 'data_table': [{'x': 1}],     │
+│ 'extraction_log': {'source_urls': ['https://example.org']}}}                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": |"x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+Final answer: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": ["x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+[Step 2: Duration 0.01 seconds| Input tokens: 10 | Output tokens: 8]
+╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Benchmark item id: public-only                                               │
+│ Natural language query (NLQ): Collect x and visualize it.                    │
+│ Required attributes (exact field name -> brief description):                 │
+│ {                                                                            │
+│   "x": "value"                                                               │
+│ }                                                                            │
+│ Task:                                                                        │
+│ 1. Use available search tools to collect the data and fill the declared      │
+│ attributes. If reliable online information cannot be obtained, rely on your  │
+│ own knowledge and submit the fullest table you can, not an empty table. Mark │
+│ knowledge-based, unverified content in extraction_log; use null for          │
+│ genuinely unknown values. Use the exact attribute keys; do not translate,    │
+│ abbreviate, or rename them.                                                  │
+│ 2. Return ONE JSON object with top-level keys viz_code, data_table,          │
+│ extraction_log only:                                                         │
+│ - viz_code: Python using pandas + Altair (assign `chart`; use injected `df`) │
+│ - data_table: WIDE table as a list of row dicts, each containing every       │
+│ declared attribute in the order above; follow the stated units, precision,   │
+│ types, and categorical labels; missing values must be JSON null              │
+│ - extraction_log: metadata including source_urls                             │
+│ Respond with that single JSON object only. No markdown explanation.          │
+│                                                                              │
+╰─ LoggedModel - zai/glm-5.3 ──────────────────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'search' with arguments: {'query': 'x'}                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'results': |{'url': 'https://example.org', 'value': 1}]}
+[Step 1: Duration 0.00 seconds| Input tokens: 5 | Output tokens: 4]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: {'answer': {'viz_code': "chart  │
+│ = alt.Chart(df).mark_point().encode(x='x:Q')", 'data_table': [{'x': 1}],     │
+│ 'extraction_log': {'source_urls': ['https://example.org']}}}                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": |"x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+Final answer: {"attempt": 1, "mode": "inline", "rows": 1, "table_sha256": 
+"45fa679977289675167a1e277c1febba4c59b00c64853a8462116f46f1a5f4f7", "paths": {},
+"file_sha256": {}, "snapshot": "submissions/0001.json", "checked_fields": ["x"],
+"missing_attributes": {}, "null_counts": {"x": 0}, "previous_rows": null, 
+"row_count_decreased": false, "row_reduction_reason": "", "coverage": "Not 
+verified against query scope or hidden reference data."}
+[Step 2: Duration 0.01 seconds| Input tokens: 10 | Output tokens: 8]
+ok
+
+----------------------------------------------------------------------
+Ran 126 tests in 4.789s
+
+OK (skipped=7)

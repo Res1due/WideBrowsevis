@@ -1,0 +1,1890 @@
+{
+  "checked_at": "2026-12-02T11:22:32.603077+00:00",
+  "scope": "One minimal function-call request per configured exact model; no search, Docker, dataset generation or paid judges. Not an end-to-end Agent acceptance.",
+  "settings": {
+    "generation_defaults": {
+      "tool_choice": "auto"
+    },
+    "provider_overrides": {
+      "claude": {
+        "thinking": {
+          "type": "adaptive"
+        },
+        "allowed_openai_params": [
+          "thinking"
+        ]
+      },
+      "qwen": {
+        "extra_body": {
+          "enable_thinking": true
+        }
+      },
+      "glm": {
+        "allowed_openai_params": [
+          "reasoning_effort"
+        ]
+      }
+    },
+    "model_overrides": {}
+  },
+  "probe_output_limit": 2048,
+  "framework_retries": 0,
+  "results": [
+    {
+      "provider": "claude",
+      "model": "claude-sonnet-4-6",
+      "status": "not_tested_missing_key",
+      "key_environment": "ANTHROPIC_API_KEY"
+    },
+    {
+      "provider": "claude",
+      "model": "claude-opus-4-6",
+      "status": "not_tested_missing_key",
+      "key_environment": "ANTHROPIC_API_KEY"
+    },
+    {
+      "provider": "claude",
+      "model": "claude-opus-4-7",
+      "status": "not_tested_missing_key",
+      "key_environment": "ANTHROPIC_API_KEY"
+    },
+    {
+      "provider": "claude",
+      "model": "claude-opus-4-8",
+      "status": "not_tested_missing_key",
+      "key_environment": "ANTHROPIC_API_KEY"
+    },
+    {
+      "provider": "qwen",
+      "model": "qwen3.8-flash",
+      "status": "not_tested_missing_key",
+      "key_environment": "DASHSCOPE_API_KEY"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "api_base": "https://api.openai.com/v1",
+        "num_retries": 0,
+        "max_retries": 0,
+        "timeout": 90,
+        "tool_choice": "auto",
+        "input": [
+          {
+            "role": "user",
+            "content": "Compute 987 multiplied by 983, then call availability_check once with the integer product. Do not output prose."
+          }
+        ],
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "availability_check",
+            "description": "Report the exact integer product requested by the user.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "additionalProperties": false
+            },
+            "strict": false
+          }
+        ],
+        "max_output_tokens": 2048
+      },
+      "requested_effort": null,
+      "key_environment": "OPENAI_API_KEY",
+      "response": {
+        "id": "resp_bGl0ZWxsbTpjdXN0b21fbGxtX3Byb3ZpZGVyOm9wZW5haTttb2RlbF9pZDpOb25lO3Jlc3BvbnNlX2lkOnJlc3BfMDUwYjZhOTA2YzUwZmI1NzAxNmIwZmZmN2JiMTk0ODdkMDg5MWNjNzA5ODRiYmU1Nzg=",
+        "created_at": 1796210556,
+        "metadata": {},
+        "model": "gpt-6-luna",
+        "object": "response",
+        "output": [
+          {
+            "arguments": "{\"product\":970221}",
+            "call_id": "call_f6c1d04b8a1c40bcbb842bc5f393de91",
+            "name": "availability_check",
+            "type": "function_call",
+            "id": "fc_050b6a906c50fb57016b0fff7c766087d08dcdf49590e081ac",
+            "status": "completed"
+          }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1.0,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "name": "availability_check",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "type": "object"
+            },
+            "strict": false,
+            "type": "function",
+            "description": "Report the exact integer product requested by the user."
+          }
+        ],
+        "top_p": 0.98,
+        "max_output_tokens": 2048,
+        "reasoning": {
+          "context": "all_turns",
+          "effort": "medium",
+          "mode": "standard",
+          "summary": null
+        },
+        "status": "completed",
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "truncation": "disabled",
+        "usage": {
+          "input_tokens": 69,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 20,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 89
+        },
+        "store": false,
+        "background": false,
+        "billing": {
+          "payer": "developer"
+        },
+        "completed_at": 1796210556,
+        "frequency_penalty": 0.0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "input_transformations": [],
+        "presence_penalty": 0.0,
+        "prompt_cache_retention": "24h",
+        "service_tier": "default",
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        },
+        "top_logprobs": 0
+      },
+      "actual_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 69,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 20,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 89
+      },
+      "response_status": "completed",
+      "function_call_valid": true,
+      "status": "available",
+      "elapsed_seconds": 3.98
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.5",
+      "request": {
+        "model": "openai/gpt-5.5",
+        "api_base": "https://api.openai.com/v1",
+        "num_retries": 0,
+        "max_retries": 0,
+        "timeout": 90,
+        "tool_choice": "auto",
+        "input": [
+          {
+            "role": "user",
+            "content": "Compute 987 multiplied by 983, then call availability_check once with the integer product. Do not output prose."
+          }
+        ],
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "availability_check",
+            "description": "Report the exact integer product requested by the user.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "additionalProperties": false
+            },
+            "strict": false
+          }
+        ],
+        "max_output_tokens": 2048
+      },
+      "requested_effort": null,
+      "key_environment": "OPENAI_API_KEY",
+      "response": {
+        "id": "resp_bGl0ZWxsbTpjdXN0b21fbGxtX3Byb3ZpZGVyOm9wZW5haTttb2RlbF9pZDpOb25lO3Jlc3BvbnNlX2lkOnJlc3BfMDk0MDM3MzAzNTZmYWRmMTAxNmIwZmZmN2Q3NTBjODdkMDk2OTk2N2JhNzBiODJkM2E=",
+        "created_at": 1796210558,
+        "metadata": {},
+        "model": "gpt-5.5-2026-04-23",
+        "object": "response",
+        "output": [
+          {
+            "id": "rs_09403730356fadf1016b0fff7ed6bc87d0b33e98ed9088b606",
+            "summary": [],
+            "type": "reasoning",
+            "content": [],
+            "encrypted_content": "gAAAAABrD_9-GEDHTFGjWjaliQ4B5TU0g6Y8JRU4rWMEMiTKkz5EsDAhI9QsGRuGhPCN-n15G1sIe9ry_VAyKvgaqgrkaAvo5eOuyrF3F-vwV5Lz_HRB626kEFuMsfoEWcdcyFF4yFqP7ilHFV_Eip4G4cjRjQZQNDeJ3PuryUIrdPdKwhy0M8geR8HthH6kKlNWI00a3pzNp4CCyNAeHW-x0IHkj9daM7kl9CrnAk64dvvtlCeuvmehZauirV0MfqDSQwGLYOVOj85XEEpITc5yXDVwANRJATiMvE_R42scKwri8nCOUekfRZgKEUu7dFRZSssB5lZvBkeKOnoGcxKjayFdAq2orPJOGU5hTXbLlfuLtPTqx2lG3vNnfxMsmdJNq9QTXj6BjNw4Bg26j4NCMDl7sk9HclcpwmOxAxJJ5strRobHM8y6Pyfhmaqf3LHHAH2v7U4d4-rTDe2yBKlrUZ8cj-bJwee4U6dAfL262ijFLpIFF72uHjgFiByMvvL6wIDv446g16iFkv5p5uz3ARtevmuVciqmFkAUHzowpCMnnnOthEoS8GFXUP2zqQL3iGyl-wEhD8HFM7cL0AAt3vXsh33CRQd17frYpUcHND85lrtGTcAYBEZW23As5-wl8bqacR2ecB39e0LOgjc_n5V0tZft3DSIMqiF2I017Q9Ch3_BpzfL05dNgw1QBOi5XCba5g7YONgbZQSnl07_uYx7xqeyAVRvBEsspXRZUc1p8PVKPA5NSa5JffnUvqWGjtCqmbDune6NjnZZr8cG83gi1OgguCRxrbf1lJXIao3rkaST4eh2fFxxJexPM_JU6TLTm3WuWW5X8Muf0dkIttN1n1smARB6whjxF-O6PVx95VQ4qJaZsAUAm0qsOrQsYiVJapLOtHBoMf-4ZgRtA_gtNZ_FtRCg8vIY2VhNVlpq1Bg3I2jv5rRAiqX0E9vaPuE54opJFyFx5SqhSeXvOuNZt2i5SaJAJJbILosQ2yPSlCmeApU6lSOWkWKRTfkPmjWox4Q0O0Era6cdUdedrwN7ZbkiDHSbFHb6FNyGRykGX5CkoJWjc4NUXc7sq7BDGI_6aZHa0d3w9MhLk-KgnxtMepyWSEPC7IZbYh4rbT4luYi6EyFgqyCU6eEx3-d2B-7NC9C5h66hUWnDTaOqZm4QzgzVcHWMJBa9zYuS0U0_ajOwRq9dSMBXrihR_S0qFmvtK0uLhhk_jH-kGqmzloI_xOhAq41E6rDp15ErfLhurnyveabPTRpd_dJNmC0Lzp5fp8BjtNZeqUa408QNAd6iROqLTMk9Cu26GDDPLow49yl4jxT-QdwBmJHFn73hmKZcfwVCq9W33RoWchQS2xAfrGqPHzM38hRtjcYAb_7-ZPkIj6Idc5QasvuETA8NVgdsQJW9lDOKMrLSIPuFCAmbIfa-54q5OltlCoQfJMcL55YBSp62EpVkY39Q3a-_CujTTHCP7eWaPNtd7-RqB525gzwHfRHh_t1K3Vz0b2tFBqirWysArGy3m_RS11pX7aMf2bTlA3QO_nn1nldUoGyVvhwecU6IX2R2KhU-zEvs_6cNN00yYQxfo7TcmQxsuRPxDSI628szX5BW-t9lDS-U1P48HYXL9MpGZkwyKhaC0OJ2NAfgefLzA6L8O9crjqDy-3zyU9VfqyN-g5aSO-svbfHN1SvF1ylpOn8wNVWEzWvMl-bgtZZeP-O0Mvqed5g2sDkmHSuqq16XHOP_o5Y_yo5_onZcQ1Diti-IgmIPFYQsbtH8JKhGRGSEg8VPyyYAAiHVda1FT5t3EuU0kzUa_xsmxKoq1WuXGaSEaFv7sza6Ob7XTjqswbixFCjyucDGaoSVOu4TVqmShc8htonMfmd608AxHUEItbxT2ZY8dv5irbxHPHS2qrjJqwE0_GA-1d9IJ4-GbyNjGnWsxBgOevNry8bjE0tS-qJtEWb8_qYbyWw4FJW3I28xAuTRWmnXFsnOVw_D0yOa0pVFPSeGQZuW55JTaLWdJMqznRrUCW7UrbUZYSsexaedcLSqUilHupF3u3fmDFhgnlD4YvYyPFw6F4EKXDs09BdZBMjxMXafesq3jaG9SUttRWjtbJD9d_Qoubjph_q6E0fV_tdac-gP0MnyuX_u8hSnAfhWNAjel97S-r3Y5ok3xyWpIWNdX7xbr7phH4LBQBHVUwVVMnnu9jigNNKb-SuZpCv_3JdwxiP0PdYDGxygwPhfnWm1wbjmd1tODiHyGo0rsnvsJpBSYnTom7SCmM5Ay5eC676p-HQ2LKFZFei56FMjInEPm6RRAJSCPY4nerQUtf_Upol3bs4knQIQAXzE_wBeo0C-6X9lf95wgj-81ZkrIMfb_-YHsb2yK5rFM4VDTBLWSUIo3pxXCivLnmbMTXT_3TKc4kFaGTMFzQcLZrpy7l7MoIfkaxr58r3N4b3D-guhFzIIk-st0mZ8cV287RPAsHoayglYFIjEvMumJVfiShzQlUvB64VAFTnJBDWUA-5TqczRFhlu1EVl2K03rd7zKEUPDi589eHHL6twLjXF9_yGcx_QjaIiA34hzQJ-ZUNBUyud05u-bBEY4NlFssBhNy0zykpEWchOuXjfOecCutHZhQptVLDBOpz-UZ5T4wesR1METGSU57EGvqShnkhhHWdgTy4d6h4WHnWyTFxJ_UPipCcWULwDMg_stRvarYz9MYiCBHznuDceU9tHcyb8SYOm30ZmaXzsyf_u6FUeSeukieWvo498XVj74ihIEC-xhcCHXnt7fjMgKXHov-WjWm-hBtUkZLzIexgmC14B31txfpF7g1ixqrBDA4Ctuvgdf8aAULaifjebOFRplbnE6lCLmy_EByr1ZX2Amwg8UZfLIwt3yBu_E5WptFR55PbujAOzGP6mxNrCkPDAtyq4gOvFIpA3mWTOLPOf0mmUE-5NcNWx5CJFU0U1Q-wzdiufy-r_qe6U2ftCjRApxqqj2ubr_NdS4RACB6970-6Gn009iFwr"
+          },
+          {
+            "arguments": "{\"product\":970221}",
+            "call_id": "call_56a2fadebf894a389cde5c31e5201695",
+            "name": "availability_check",
+            "type": "function_call",
+            "id": "fc_09403730356fadf1016b0fff7efe1087d099867c11e0c6a5b1",
+            "status": "completed"
+          }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1.0,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "name": "availability_check",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "type": "object"
+            },
+            "strict": false,
+            "type": "function",
+            "description": "Report the exact integer product requested by the user."
+          }
+        ],
+        "top_p": 0.98,
+        "max_output_tokens": 2048,
+        "reasoning": {
+          "context": "current_turn",
+          "effort": "medium",
+          "mode": "standard",
+          "summary": null
+        },
+        "status": "completed",
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "truncation": "disabled",
+        "usage": {
+          "input_tokens": 69,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 76,
+          "output_tokens_details": {
+            "reasoning_tokens": 54
+          },
+          "total_tokens": 145
+        },
+        "store": false,
+        "background": false,
+        "billing": {
+          "payer": "developer"
+        },
+        "completed_at": 1796210559,
+        "frequency_penalty": 0.0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "input_transformations": [],
+        "presence_penalty": 0.0,
+        "prompt_cache_retention": "24h",
+        "service_tier": "default",
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        },
+        "top_logprobs": 0
+      },
+      "actual_model": "gpt-5.5-2026-04-23",
+      "usage": {
+        "input_tokens": 69,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 76,
+        "output_tokens_details": {
+          "reasoning_tokens": 54
+        },
+        "total_tokens": 145
+      },
+      "response_status": "completed",
+      "function_call_valid": true,
+      "status": "available",
+      "elapsed_seconds": 1.94
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5",
+      "request": {
+        "model": "openai/gpt-5",
+        "api_base": "https://api.openai.com/v1",
+        "num_retries": 0,
+        "max_retries": 0,
+        "timeout": 90,
+        "tool_choice": "auto",
+        "input": [
+          {
+            "role": "user",
+            "content": "Compute 987 multiplied by 983, then call availability_check once with the integer product. Do not output prose."
+          }
+        ],
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "availability_check",
+            "description": "Report the exact integer product requested by the user.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "additionalProperties": false
+            },
+            "strict": false
+          }
+        ],
+        "max_output_tokens": 2048
+      },
+      "requested_effort": null,
+      "key_environment": "OPENAI_API_KEY",
+      "response": {
+        "id": "resp_bGl0ZWxsbTpjdXN0b21fbGxtX3Byb3ZpZGVyOm9wZW5haTttb2RlbF9pZDpOb25lO3Jlc3BvbnNlX2lkOnJlc3BfMDcyOTViM2Y3Y2JkNjI3NjAxNmIwZmZmN2Y2OTgwODdkMGE3NDNjYTEwZjM1YzY2ZjE=",
+        "created_at": 1796210559,
+        "metadata": {},
+        "model": "gpt-5-2025-08-07",
+        "object": "response",
+        "output": [
+          {
+            "id": "rs_07295b3f7cbd6276016b0fff80945c87d0a3cc8498bc871278",
+            "summary": [],
+            "type": "reasoning",
+            "content": [],
+            "encrypted_content": "gAAAAABrD_-IyX9qA9gDM63vJkjAYbrtMTNhuacnT67wzUqBDlczGDVlO7oj2EVMO7JGUgUcK9KSBbC2avVwhwv1uzkPhrr4lmFkEvsaBcnyVFV23BMZV0ijiLr8Hm3VAAirNwnqQg0iFFzjoeqI6COwvPXJEhtOSJSTjl5kmvLRCddFtW6fFtj2Dic8hAokC_hpIFYcNbB3r3zGSGDRLamr7IuS9XLCjOJFcGuxe_kPe37Iwa9kaNcDurGH3ZbB0kdiXmlCNTkCRwISYuHVnXe_RYGjLBm5HBR2_QNeUoxOlJJehEyAZw2kv0os5TO09B0S-Go6J6DsPxZqSHW5uhXUKIu0HPtOftm5Kcs7VO-PubDHT4d3KtyG3xnW-aJs2qE1sDsMJb54Tolr-azlLx39Oo5yO_gUTSEC49XkNHMKwMTRzF3MfhEOYpnHDUw6Z61UkxHYrHP92sff6kOuXlPPvJ63LjgqWGKfoLLokcitbaLo11dVFz51_Cl-02BSCNU-SHmNvt0BCwmhFxA76LtTSNYBApQC6EHlrgnfb7xmcmrvieoo9U4rZkG5Lu3UE_O8lLfOv8T6ig2sNtXGlB_YXLC-eqSf5EJxNEqiKxpy4M28Xl8f0UYgp6ERaL47kDWZ6ffQMH23aGU-CKhsON6Lr4MyDJH36R3z9QrAplvcdsEl195M1Gm-AUOh1aAxiX8hsSXayEX6Pj37Vjb3ACrncVOYO3BIiPhh-NLEC22uXCM6w643_43xDPgefUTgEaawdDBMpKuDCnG5oq9yMK-XLaT7GQXNjrsUSbe7nGYPvFyiWmUdzYPE-rNsFQhLzuyUAs01p6T3bpDi67RA6I9PtGkLw87DtEtuRKJ83vzM4AOp8P8KR0smbLUU0ZnqhdEbaIoCiv-guf15ve_Fu5JaVEEHu0IZanPXBsuq_rqRG4PJ-B2WCpvfN2zNr2ADep3DS13-093eueKE1J1g0d1kiXDj-mIu2rDZCPXgwshC0B5b-e7iiSm4LOrZ-0d8tXGiV-SCkbLkfsVSP697Q5OiXdaavivMcLwhwvgLlkzMvFYxwIU5arhzg8cSbeLrrjSe7wI58Pb8xA_Hqm2tig_fjEw2rtlhrRLqQAf3vHDdo9KAfqG6Ifg43-J5F23pI_z31IKXJcUFHwhfVL4NiwzDe1CREGbR_m0qwx-7MPyRXK8FZb06jtGoXjK1zXQj7wHAjUCkVxYBUsDSo1kgCQkMlPxr-4tSUS3aIdib8TnFq-O8KsMxMin5eooci_ukWcEziUYqZ6CEln4Yc2wX7p7u26bg6RVTebu0CkquoFFxWmW1px_AffpG03uvAvcqdSMrbqu9mXmE6jixT4l8ZUkSwVKLdLme8oGCk5-ZGD2xbSo55F4IJnF-14seQgqE4BKkmE8PNKD-ROnJasHH39xR6RymYjWVFFPlktdYheU17FTw7VXpkPkr-EfwKJyOORrfem-Cda9CDGcMigLKMJLdkWOfnywul4mHFpiBRyV8nXBaVdCEVa1lM8we03wpkfqaFcKglq-_tvy3ojJxMrLpjHsDjfv1uSqYukAwbP7glXvf9zIaCMK_cKV9MUj1mx0D1BjBGIDU1MqeXqPIrWNeZNLoBLShS8yIsMPb9zxzxAgwBs6-Rxdo9WDO1ikWTu3KxZNam6gRbSijmSmHHu--KJweK02OBV5ehe7oMMM4NG7JEsS1ItNg31LgB3I5Q29LEpEijkXN4SsPHWUOvTV9h-9k5KHTiXhTc61AuMlusg6pyQhROKXbXq22L38ArLwKI8o16xXcZfKol1IzLpVSWVRcgiYI0Y5tQwbof33l3EJQhjSmguBMTAea4Ms5o3vMld9HEJELl1bDSlZ4DAgLksmrSsidTOnYQxbC31PS1Wk2ZCOPW0IikpcjYlNM_JZVUb-1CISkF11sFMuNJIoFrkBIRNCV6xTEI4RbnYCJIS_A1WLWuvArtHmrK_pvbJGl98c98xm3-oOW9ccUGtDn_jBdFNrj6GIRkidVxgiVAquJ-1LWJ8pOsQP1wF-gErjG-bFqQtbNMkfZMIai6ljZnuRNgwrNhWKEZirXMha1jM5BTXNZWDEETSLphRIJ8PfRhoiCBSXKDWyiWdweKfE9H4OGUnd5We4OpNFlFhB5tK3g59jfj9JGlhbT-lYIhvzEDnkemGeXNK_SjrcJqR4quFwRopmBhxGMdRAJy58E6FTQC5Kbah_Jkkl_r3DPppxrH0QwyTlc4UVlfkN7mKmrVPPJUn2sjlbroYBd-HQVDjGLVkzxvDh2EIpl7hPpMA0kEyX8vGyK61MGTOWwQBr25p_W0g1pop8F74QKm1kK45dqorkamtaG4m4uwJ1Zsw9WbwM130MzvNafr0Q-D9yTgrqp2OGC8_M_5ss0QJGSrbK6kNkdDq4DnDiCUfnFXgJ_-DGqSoetDD6QtCxtcHqRvK984NtLixmTheRiZ2aRMLsGi4Z0DoJPYyvBaQde0DyRXQxMg2UxLSH4_ZlKa5II_9qHgnL4UJUzBwckSs2rWHhoImzE5CZxfy7bRX6uqlGvkNIiYcslXNCK0ZPsoyade4ztonEAsP6P-UoK5VYwI7GGUHKHgBGSRRqHBMBPKUHJGFFOhaIuTRy1aw9VJ3oWy_s0LcQitpIQt2voHgp4gPLbxWVc02cQEUD0ReWdQWTD93CyH_kK93t0FLPSMWGtTkcIrAynZMFYnasvushPgwsZpaAlWxOQIDLZ2Bai5mrk4E1F9eKRDBVbGX5ZgqzyRmuVIC0xWyG1qe3lad4MA1kt0cgTRvaOCHk6OdX6i0L6rQvDuawkpNNwQusJ3qWD5SsBwR5dpr__6abRHjtA7tSokPqJ5o1EJHjFyxbA7dKziTwJnUSlfqINh6cRoj7babsXkvOuzSBMKPjeHeJbWCnmI4FuVl9_vTEiBMqCnvnWLarwC818IbyZI2Gk44CL2CjEdm0ce8Wm_JHWNvDdXALoqemMnkeOqbf4gXBTx5o5uHWYt4MoQ_2-MCf-yLzm8Fy1cjGDhRJPuE7g4RjpXpGFB2IEsBSERVn4RvQ-ObCAm1y5tU2PobIhUf_-0x9SE4T3Ciyv3ACUhuGrx8RHxDiwFO-DBySMj9pNs53VRwWWHdmKWpnFFUi8d4na8L-OZmrEm5WQ7MeJXniiBZTkMJgWrjpesa23BbDI3nrajN4AHC_8jNhyWeBz7uLYZLR5KsDpdlClTS20ed2B2yOoPvpuNznNt8JYs01bgFdSj-oiJNnK16U4WezG4acIJFZ-vMNpTQ0PrAbJzid4HKsVEWtLG1MoJYcid3IaBMoi9tmqeLeTpvMDdcu7i32JNVbOquQqeXrhBcPXEm6aL4AiJyz26sfnZdIYz23A6401sZoXgIqa6hpyqPysfROgQtjzpB5STJEtU1_ukbpkh7mDDqFnXDGw_aEjY4yMBzE0Q7CmTcpk2M6eMgNbyxRMOfz5-0bYxvpiHkcg8qzoSZ0KsvQ_Kwl_p4ZY46zVWxkweVNAkoObLSRLBmcw0zBf2pzy0wRlurmdqGl-NR5FzhYSLmOeIYAvuj_h6n3n8WiVgJxHW8G5X_cVHEsTFwew9J20vaH8hjfJumEuFnO8kgWWboFEMzzkaa4KH5yKfLgMxFBAgw_72pa2BgSQxTjYsdiwgHLLfdXsKHgDIR2JazKDEn-QSDLylrWydFnmriQqGvvg0sA1HGqDlI-HpUZyNNhKPu4vU0Fd92LfMJizIDsF7V53ZmZeEk3Okdm2mm2pc3GjenR12wgc44c0If3h833KwH1y03gm7G3Bqr83ep0lxq5KOpJa1yakIbK2qTI76eSEdxhBeZO-DxEHWifzzgU_Gz7--SVb3smBENeIQ93S4XUjSxmFMA1-vhIJVVDJS-U4TpRQp0DOrsbNecv0mSBhKf12Ry2Ek5_bHVc64NxlZG5hPMHHb4WQvvfuJPjr8FF9Nmy2FKLLqAf8g10oGDwLMbtsORi5bTJASeV-wfCT8ZeQt_mfSArGnakfGjmbjyzwebC668DKaT2NpvtOA3ctS7WFZF0Bd_BfyfZn61XxhGp33k2UoEt4l-hNxPrgX536QACMpkZ3KjiaBW1tSmCT7Y1tolFLQAp3cXHbdqg40LdyVb8LQxXnFnvkVwiKHzFMeh7gr4Rin9YjI3UXaoCVxn1EjSkfwMp3HACMNGeb9nn6Jlybhe-1RJniOB6OPaCuEyTgqnvxQjEC-F7sVBBPejBPWIDvUOGbgplMMvYE6CC6lkBw6Z8nAcHZmaheIWEE7WIy4UUYjt_zgvqaia0_0aegBCBOV41LoYg7Bz7xCZxSP0KmT1acGVriUdJOgIvXdXVBp2v0Q21WbiDNZdwC_GewltBH661t3DNjcWqTcDvIKGxuvuMUhDGhobd5xU5vcRSnGh6vZRfg5cVii_mfFdHxapV-7Cctuq307LDRjntkFrr1Rv74umv2rq2LSm_VOXi0RyX15HIB_obVNMVlPPInRCAyzudT6us-RGExPQj6v53f3-VVgIRfc2mRHxoyckUE1Bqaqv0SacDTY2Wd-GRVsCC0JsOlagn96CopcuuZu7n_72-ZwBd1D6ocAG1x6gEXXx4FLGcoujn_Gw09Ni8KoUPz4Ctb2H7cK3EHqHaa1kATexMFFxpL01lmsJvgCpxgZBOgl1ITu6DZijvlSR5foT8f0QyqLdmJLv7St5TC03dJhu6gq87TPqOtnf06ulpF44_bwxGl72J4c27-TJJFzMDX7Uzqyb7Psf3S102pJk4oSa2go6eQr3EAbwuK9heWzhvJY1iQ5qSJTvsIgAFZG4iLWcakF7G689nRVZFQRP39lT8Fs8_1IRySDzpZ4tcaz4Rx9K09ns1xz4ING5CFgvi95E0wPtetlQme3B7rZSsIm8Rg4y4ubvY04p8hXqAVPGfv2_dXMO_2b5ShyocFxRIQWKh2PXBj3Y_IS_9KGCume6vr2gRBs11aril0s6eIi1EfVFTYZA2FgiM9yHamBHETSHJoQ8QgOVi9V5vzA3yGKwB1XmKLd7lqEelkU6VnuIWNLrjno8Ak6FbXmDyoJe03Xc8vtZ8NBBca6x2FsuaFFtGIBY90H9IEZsMSl8B4MOBaFFxOZcAKzV0dNZmK2zYGHUMB5B34Ov6W2gfQ7dm6f49b0hATaCSCMOS9qjCHXms_TrrftjeBNbYmxFxCWfHereLqDF3jFoHdoShqW1A39hld1gf4CWtmRb6v6JqiTic3HC1lp-R-XWMDVkTS3RczI_6chzFodRX3pCYEF2ueABJVYnPHK0fCkRhNU0QtLTLE4KhdoWzJxff7NIaUSrmzJWtICfK03spY2rWEPw93aoqYjT38efblQ_JD8wKMBnnprrH4_x83SFpITP5WE6TvWVCv0MMve9njQNqvjlxs3a540oFw5wStHaHp9xiiJHBkNHXzxRb-gf6pHqCoIKGYlpvsU6QLSBWJaSuDkKpFwW-99sn7Hpee7B7u_-ofL6NZMe3EZTavyPZiuko_aF_f8tv5b2--lMbNtkxaChQoSGwygbAbtV3hwvhrXQSUwHeEEy5rmGG_OQZ1EuSkm6ctLfyI9H8NrjU375OL0EpCel7xYMc-a38KYLrQM6lxz1oF9hdrbsyhqKTanaOgD9hGaiVM15huppOJgls8O1WRHoerFf3Ewfmg7V8_E8bKB7sNnEWyEbdR1P1gNPpT4dYaxZlKGGAiwBpL9StQ63gYBvuZ7WV9SaDlFa3Fycs54QxSxlTxeQ9AY4hKgbyBlXgIVUdWpwN1YW9CTWyk6LMzG00-CXSkQ8m9odIXg_pkxJ8yjnyAI6f8cnRXFOZOHPsQCgHYb1-xE3wtNlZ4dVUkNJ4Ha3ggkYXNxZ3CCee8ytux-4mHcpiHQi_fnxbNzdV73fCwkmoT8BgPb5QQcj7Z9V5-zTgpJDXFTcxLpvNmGQIp43A6JHJNMLbkuq2jj2QxyRlM_8D0zwIYDUUROmc3ywoVyDAoOjIEE879RZP4yamsa4mfBNeDsdJ103ovu82oX6cMkPBjqMrlje8IORMkFC3JRr8wrlMyPbRgyI9Swhj4JVHqQFaSmrTjlCmwMKqlE2sP9_qpo48tWgarwgeNwRr8re1fXs9tZ2k3l2TBYrC3E2AmeeTe2zmUuh_fDssDCHoj_eVSJ30JxdyhryZ3YLiqKQYDZy9ngQT7FaU1IbVzAJJMiK-aP6IwKnhK4sGEQjsRIStYh4qvcEkwXMVLmrSElGwE1eqFe-qbHSv0bbyP-dvKgZiKgVLuOdT7j86DKB5xJkEzgnp2vyIG__xOQnihQlWVdprRhSjp8nhZxA048tJQInMLPsBeWYgx6fvsZOQa6OnH3oJICWbZ90apHgQSKce1yo_JYpavAF6oBqBpSCl4p-pgzEY2-MksvQNqXt8bHW4eEQcqIqrEiypfZEwSBRpRCT5y-66XwHDFKQjCf2NQ30e-7yt00x7WYTlP8ULzCy-ubsY3dBvE0jMmTc6kq3kssT8mdbYoWNCZZlCjG1LvYSyUz6Cpg-jMxeEfo-Cq71g4Wm5y-16zBtkm24xaQLibTbbC-7uwgyFrxi-eizhZGjlvNrNCM_zil8QJFJ1CNML4CFELNWAlqoM6NO5BI50giEHCU74yiZ59zgGkXBkb6ZlW9lLfB7LqYCCGAmnbJOf48AA3Gpz3M8_mbjbWpXvltmMIzfweluOLZvGe-ET7GgSPWcLtU7Rhxk7r8F1a_c3722Kjp2ZyUpJH-50zTNjiuMZxDwBIwi_ullkNSPcOCZMqRN-YzLyypt_uvABJnhXVen5lgwefFVzKPw4sggIliIb78SHo676n554ghc3MM5bueUstT96P3Gre_-sBv2AAiWIgZYsvUlsLLPN-p5yyLRB7W8D7-_lu2mcPre-DNdnH2iJSHMOE5emsgE-KPaeyDqtMgmdrBccYeXxvmKXfz4mTSmdQs7xZovFaTry2lnzNHJ6advKHVaj_6YB0Iftdct5pdTV1tka9JIJB_M7oghbn5LaqpdkIVQlGf8j9_18i7VshRrCFb_Qu4jsZXErL2E2WBsexXjxvvUSyOrUuv_yd1huWTvx3PQ7hMzYmrJmi5_pkIlRwWP3Y-ATI4aIHJd19lvm9eRZeIyDdSrq_5330Q44chDI8ZnEa7Rribbce9LH9npgE-15Y-wc8eNA18Tk1WdsmgI5iamtejUJbbpE8GRpKQfOTnSFPHGQWzQQodIxxoklqS0E1HRjw-M0W6LiRyr45HGYtlQ3NvxvL8T4bhnIV8JL0Z7CvLO2cZ02zU6JJhtRLdyxweHW0G6_kL6V74ynU-17bLUe8qnhxe9uYVU2qP_UIma7L2moJ-HsMza90A-O6oZS40o3rfuWN7SDwCmyF2Oi_tksnjIHzas7ltkYuipqEmlMil47S4NUF-ykjjJJsa5GNlOGXBs14TIaeSFHaOmByo_b8Nh_oXzoc47ojjV7xfLbmwjtvV71jrqrAPqfz7aKFuOBBf3qUF3xkuuFKDIa3oVjmQrqKtF9w9SAkwkXmTe_82fFICUH3sl2GFZ1UKyWDh1H8ll_niEaM8LPbozg1oC5i33JGnUOgG2jKw6aL2UOcdMuyy4-2n10XrfoG6m4rAMLVqPZDm67Z_88pdxOOsAddaF3lymfRWrRUcGp4GkaJSNCr4k7DhFzgtI9feU_xUt_pWyVj31JG07wv35YOR104KS2lkSE7HZtvCX9uetyR3141_V32jnNKB8t7KtKn1x-bZDmbT4D8pjhWBPIQmGCPgv06pDPqPijjIAdFmVTjccqwzVbwMxSRbb_qq70ZG0yx__O6YYvQegAO5jOB32pQnbQqS_7V8h8yF6lQwIF8BTT8fmPOqh5tRM3_bDnWBeIiVQgqkpIZwUcoWp16mfMPE2eYNrK1L8U1SO4T1_AfGXIi0VqQuqTOjCYHllwTS8Z40dRBAOL2jyMcg74QBZl3_1RsW0m0t2ndHelOO2UtqsTjMJl0-QqurHoy0japY5HOca6W0cBXVdW_CHDUVWAXwseLMN9kCQpFpcOmu6Vo_xDS2WghomOVQr9Wu7mNxqF0GFITjbdmoKJPPsyFTxifZ9DQOLRpuEydcGbtRS3zYqVjeQYaKRDteR9i5_emA2fw7y1e9Gn1sjaPu90eGP785VMA7CUVQF2z1uQSBijpM6VwsgveUavJE5DdT8NzNWRv2OukTynNUL5MU87pIfVNUzERRDLHz4seEC_fG3f0sGgbDgg951YB8cCCoGKQtRhw7rTJy5UeaXD6zzITA9yeF3IkAA8OxynS_yzkHbvNjDyFGoWPUEdQjbxh9aSarurB-QQuYQp4L5zipI8qcfOFBl0aSE9NePrdGC9jSHYhHrWbCTVyvqYUZncO_VxSG6W_2sbUnUnJUtXnqIdzkobXgkGCLSD6BrEzZLnig8pGk9p5x3iLDgxFfMNCsCCGP_d0dppWzaGfnTrzcz5uLuhw4LfkxtmxkGzwzqftILxh4qkooYUhUi8BFpnZTyqpQcm4Rkf32ME7l8dQNmjld9mdyg2VBCmshNr_xvUWpBB3ni6uRjbqN5M8M7k_8ARXPoRL57oghF8HYlAWtgm_3Bil_UbPFBVNx6LCzffx-UOOQ6PSB8ePWCHJB8wDrfDbqqxUi9jqWvfsGDFFii0JCPor59i3xNiyPA1LQNnDCwazx4lDAWZh7PHjYMehkIlw3Jrn0AxteLq8N1ZB2AtF_cUj8VexzwiAz2WBhFybDtuck7fs_QQxTz6jzHwc35XnuGQ1irHBWShu-9ObW5B28LJFmIpVlCqGkcmRDTMTawfuNY27Fd_-n4UJTYzwNVrVawnWogZFzUpKLcVE0W6N24Tg-bzD-fhaFsWwZ3JuuVFsjPyyr87SI_Ix3_ZA_BElJ7cZtX8eW5FiQVIeaMCcfT-h9LWMcDy42o-66Fp7je6D_v1zPD3taUd3EHaqtGZ7iH1BsFpfKSPfsEaMdTn68fyCepbeSXT70eQjR1MLulYobDhvHdfzK7xZVPbd9FIMfIqItdt7AjuXo7JdTi97aqwtoe30FrnRs4H1_ssJLTUHzxSN3c0aNQHmHGMUGbfFBO3ceeaZTox9T7gjiafjtpSqjbs13HjjB16Uatbvp4ayXKiHXwaCD8zhqB1JvM13Qkh_4qCV7WuBKVyUkLqZxWYWp2LoMJ3oScwC7anpF5PQT34m_Xb3YvSmdSPd1hq3Kfr0B1T8rzO_-gD5zbQx1vJ9fX46g8W8hWb4SDTyvOnEYpBWSFcgivEcJS8zKYODplqELN_apFIv-tAqhycE6oK23YjulpNwMst9l2d-fbh_xHg7kCg4xstO_ij42o6Wmr75UwpzTFDCf2ZsIsME6b1w-YCPjkqDVlsTCHNwOFadfLxtCcN9_y-z_bGQbGdVIre8O9z0jhclzZJrJQ3ZuYaiDb71lLMe9RKJ1BGy6aVmxV7cN2Y2SLD-V91cmvAlaGies9PrBwFTC3ZzW4IRVt8q2qMfaXQ3wi7LUTxtPV80zm0UVUacIFLA2lKkNOwsyucdbTubIKHLc_u6IFnsK95n1tbZtZe2ibOlTedmZMGeb-xAfCrktrHQX_5VgTPIcRccxVA1aZdbR8x9QmySqoIdYPx1Tq7s2gcHd2PB2A3f1iY4ZlSONGuQH7Jr8kgE4j-apKHK1J6Goev1S99sAy5q0Ibld2odCVdZo0Rjb9ZoJHiK5nfubT7dOMTtDyvOWk601oj3NVjocJfJa8YQME6FKuhLeQdJlyVRPUcjBQObjILN82GlRQ031Hl6SUQWw9AFLPoWSTrSh3lbdgH4q4dSOABBQmKPYQKDCBokO7n_uhAx9Kkn8e9GWkt-3FR76LD01yzPIj-s2jvjUAwJMyFs5z3nlxzvNjyqf9kRMa8gRtiASp0VEd_k48KOf9vUI62D1Rvj5rEUEjPxqosDb7ZvlRuTgOey_308xKLlbfiY2s5ve4RpWj5ztVi0KdXVPUL2V0SvWMunI4xjP2sjQ1iJTBSO2c8qMnLFZeeosPMgb0-Z11HJwoI1H8UGct8a91i1DoG4FPY2zBIyEmKBmba2wV8foVt-PSqW1Zlm6D1hJdIBle3Hx-PKUHkImKd8zr_1a8IcXKjpOtKiqVfxMgCNE0BOnlGElY_jKtc9x-laIkJL_XtparjSduFlnlmzpCEAwAQX1jJdF8NYjZGRyO4JjOEAbl_iYZdE9fQo9aTPB025aoMSblFf8UIOPr_TD58milPvfo6JNfyrhhclZxS0tjgamgI7sXEgDA6ZPCQZKuMlp-KShpmNTKt_8fIGOiQUe0bQpxhqNrDVZ-o2oe27L5glHBK6YPpWLdTS0_c2LOroqs2pIWdXgZdZjNo7glSLCPkFGBLz1xfhWPTuJfvonsLB24R0PqwfU-zC1F3Z_oFV2Y6mN0gDc8-xtbdT8m49Xh8uqIGfH-s5cozV3Wo7KPfqpdzRq5FjCWbhPtIoxhX7vBQKWC5QbVcwuRfLlQuN_sDs-7IQ7nVsi0aId97fE3ugq8hByR9raE3Ndtm6ElYYUnABD9UNpSQ1VXRQlu2QoY_vwezNoXR5ehMJkz5XDosdKaQBPHB57GMrmy8VOERlCXW4KGOAyzhSzY_3hGtQkDJl8QQOq2_P8lwac6AxtJ_OLQqZfoLQdO7QQbthUoqSLsw1zcMCgoHTgsB5cV099eF0AMbvylUcRqD0fF-FZULVgHJ2K9mmTOdUS49Q1YGmNNUmY3AoQLVaAgCS0OpxFJPN309_aof9AcTa4fCHWUoL6IdO35USOyowcF1V8dhynO-ANWRH1zvyQ6FtlbxhhlRJ72IEU2hhzPva4-DV-Vg7gUXCSHTlVcSIJekMaaqjuiKVR04apsbpHOmChRzE5Bqmyh9RI5Qz4mxlMvRNOl9Xzaw8nlCrkpvf_CdmKNM_JIukfSRVwlaOhWdcdXy-rainObWedxcLY_CbxNT0o1K0eVCh0tD6sFPUDHzNY6PkuOOtgRcFw3STAgICPNGLTMFklSYFln9svfupD_JP4eSCBE0SW0Jj5snSNZmTI6C_SdtFiNbsV1uTrBAKCCkbFjzvEWgi3SG5ZFsTAXPysRENA82LurOmX9zJE2B4q2kX-XwnY08FEi8CgiSl2CCY1xdsszodB0dOyRra_Kt5FQBcJLds7Ngescqqdk_yINAe5AAkZalZ1tsqFPqgTdEBrtJ9hMV-5vNRO1CN4h5NZh87g2B3WnjuTF3Ti89Xq4pPPtTr8D8rk7YySkd80F1A_NxRM7T7uG4FSoFwBiV5ySsIyJ98asPeastqof6oHhR9sVE4DXUM_Ep2M0WDDJ1sJwfBD_W5ORlANCV2ilxTDMstYCLT6MC7PjARSQ40z7PpGmP9AaOmCUERQ1GO-zkvjd22dUTAGoqJcjMJZ2rwsuCuXXfyfWvXe8fEKUISRK2kSJEmiKa6NOcUzBbsu5S8s0ae7OB1eL_7Xz9N2koW_gFJtqp93H7KZdC2mkUMiEsyEk660ktUGg-usgUyYRjSV_O59W8MA55FEiNzKtSWQPLFqiAMsTvSi5HPx3jJyrh8sy1BKV1p98S2KzjbNiwPxzcX6k13gMdJNFqzzvUXUmAKrl4tcOqD65_cqHhwC9KwzOHRFTA9FYBQb_weqeJsf-nRKCx-JSNxmnHncRoQVuY3vpQXDv4ytkk7y8MM8ZEVKRRZao2evVfroNuRWAgZ4sWiVNWUyP6gymG8-JlgVymDBP-syPL614eA20wPQRPmDtmpkPSY095VXqFKJSFZV6StODaW6swvV-wAFEdAcq_LMvlUUTodk2encwNFwku1sWtgnK7vk3UbDaBrIQb7xXv3gSkCRolSNRK_c0C3yJFUJNI9vLF_G_aBLcXEDyOMEEatdBl9EyxOvTzxBRF82xKTvkhMz8phpMFXXIoPGSRz-yNkeCjZBzB91ZSxS4AzsGr_4PGVg5hmvhAazD6zsaWiBig4EYbl39uAUIHlJwH2nWV3r5xDWZp49ldgZra5vakCtEYwrb4FueoQkrmModm4DxlOdcXiWYb4ExgyQCUg9WQUliHbldyjrttXAKOTqYmubbD4YeWPm8M-R19q25D9OoL7ygIgXY2Pj0ivrjpXwBWYDNloPoARaKOuBsy2FF0pFJT-UslOkDyzqTFyWW4eQeQP9Nufcp4o_igQg7UXW1IpBCUy-Aqkb37wotkZv67ZK_wCj_1XzjBZpaanY_zxnitz4Zgoie_a6ygTCPqdi-omiXPSzUGA4Pwq9uSWJIBsWoQba_Xij2pVW0Vm-VwoaeWKNxCAeaeW5JybvNY8qZ4uvhd5aDjjlnU9akBpjqfoIWtsdf28_hiTDRoGkkNyMaKbwciS068xMqC5y1CYhF9CZSVji6ou6aAIALtC9LjN1khJOeG2dVTgUoV2Il3SXHaNpEIQH0CUBVrpcfiUXCPCBzdD-AKBcRmu_BrGoZfXwcFv4sh_ac0Qp026zFX3U35WGKlLFf1ceOFldFKKdrxEq7xQqqkBxIROoMUPwQE9-IilsLZd_x3zxGr_OgldlgL6kZPMTiA_64LFq6jBVIZfnu1BnpcLsaPFKkAAVyuXnSsUPz8IS5PZvYDVgWCW_Bws_bkEofNBEc19Q3dIt3Rj0r5aABv0e1uqCnQ6UQUZ54_vhKGOLpStLlm15zESjHwNoexN70--OPprXhNW9kWgPRyI_f3I5cwAcpm2rDKnpFMfcWunL9doX84F_sqYEKsHEpp77PjPkMJPNku0HpFp2f8ffN13Gb0deR8uYOkWA--4Xh-DFyzoBoFgBx0cXPfJDlwbVYPX1ykQl5oR2ptMJTNsp5ieZIyOgxoQ5m-deZjfyHFlwFsczBYnxY7xra5k9eC6_hDajxIr3TZTpehffMw4WdQ80TaR5PDAcizUgSCRndp7UHEafuQjDokW9-Gifklgk9cJVQYgBs8e414tuKFKAMRMlYbt9uq7Awt3h_DI6hmap6wKxUSjn11cWj6pBdD1E1_5vJorfpTLgckfOF-2tNvjWki2pAAjXoUgp7TiYusdvWrCAdBBIhRIxfCyzmsvJEiGu5zsocD1ixRT0bWWR61LE_Go3EIOvc6Ki3rrH255-gRLx2nL0f4AM7098so8jseOxGTr3CqBwP_SAhHOLtdHkWDEJYLb4X5nbO17ys2BnRmA6ndBzb_0oGrpEqrB_E4yclHvcJf4Oo1G8DWUiW1jghsu_XbD5aF7Mgnf1f7PGtP9v4d2sh6Kd23ygQNO0LY6ftqvTjYRRLZV71dsMTE6xBQOzguDyEIDJomuXKODfGilyjJ5Wxbw8BUVftT0WGkXLNQ-dAsxi7eBLI-4fpcwmLE7gjgKV4VM-Q0cmhUK3g-f4DrQGc9oAFqEW6wTWaQb7qH5pexh39PIpNpmpvHxrG7CUowUQyYpvkhNNYPn5wOgIPjrv-EGGftVDtA2UhOyBwWdiCulUzoTkMZcTzHbUYYkeDGTLXYokT_dyXSpX0f5eZayjTh4wAvDeRessfYyhEejW2SXYlx9ykTf7gc_JZmrz3WnFY9gpPvNV3IcYjwHVaNyIvdu1vt16cDejlcgFHzXKi1AlUXTFY4yeEZx6CBhNwJ6RwEPalE6n7j_Hecun3Qz6hN0h4IknBIJDqWDtifn6n_KlLJfmV35Oax8y9F7T-hzIU8KGDnCBqXFNZd9ZMLRihHcR_GAXBnBcifB96sSyLklRyJNZb9FnQuodkELMCk45bKbBvxTfB_FDVuAdumrMs1ep56Lj7_PFLpkYkwp4Cazars_u9d5sYn2tyjMZL9xkjtmeMHi7ojsOVrC7F4OJugB8BtmlNihx-BEbSKIDdgIdaJQCP_FwJOhLhYYpuUjm6HX6luHt8DvHP-hgKOD8LGTyDs9A8O3bJWj3oWMgk6TrCC3OgN8CUEkPG20hQqsloueI2gbozngtaZu-YOrcmRAgQN9VUfml1M4zVaS6M-xLj5Qem_lswidso3-H3kqEF6_VAvB8TfbwvcjZBcuRlApdQCch4c74Upwfb-GTnhkRL6lMdBNYKMs81ygFYJvD2hvN3gpGMGZbmpoK4Zy8Z7gRS_NHWxJHg_20D64rMnwEBWOaYwm9GuHQcmdKlicH9r7dz08juw_UvT9rPOyi7-zzGDNkjXIQrpbD9Xr36zVez3j5Y_TcgLZaZBjx5tx4dhRR1PCAFMQ1I-sWScohCVG6PfnjEjl8s0RLk8ZjZAY5BRWDAG8U-_5qgmo_GRLfQNybwSwLyPLZLTi1okPF2lnVs-nxQTRi5So_D4DBYqbZebvHn-SXnRFhKpry_uKsOKRTUsAbufwrveNvl8h1rqbA3NAqfWuEOw_8y7xmLTUeZ-chVbTmrdYyJrBTgfUYAwN0mytNoftUqtm0MrIsdMChZ7m2gvJuSjUkf55lRZYLTgDIYLUwFFL_97wme9ThsyihT-AV6eo_wwncH5jBz0bmOWhBbJc8CSGF9nJnozNVqg3sWIZjxH5ZcfXk6oNRzJM5uXnPTM9ytgWcyClhg50ufveKsqtNBzCnJ7-QsvrPn-htQXplW099Fke2pPaSfjJu_28qdM9xDCeLPEXJJgXhYifHkSLNmCRPiMAPcdvtuR5CI5gAj5udh2dLI3k9iCgg1NqubJAiAb-18tiN5nAMTqHGNplxFGPQ4atHjrH-XTY6ETFnAnAVVEtH_NFv_NDjv0N-dt7q8jFdrc9inMI4FHBBNt0q5HiHmsWz2sVvuuCs0Yvbum8YaoOJzPv6WIJGWRtpFV8ncEWZ5g3Bt8hMTXBGAdC4hINHC--A4AIowsrvYni7-0bSOTnJV5AN-Aqv69zVJLiR3a-U7n5EvJC7eei2rL1B2uMOD40EY2mvwkQOF4wDnDkkdnBEeDk0XedLAyK4rrwYeAVeOosxGE1Nc_Qz1nhmr_gvMZbrNLyBT7Tg7Jf7B7-xg6EvGqwatZq-fWdndQwaakJQVkbk_9eNBlTPNgmTjnzSFYLsQ_RDmA8E8nfI05V7__YMktlpfeZ8pk45GpFltPzbN5V6yuLBEqhjLoCBuitQRr5U_CQbl7lHvfJUB-29cF9MsrNzRGoMAR1-IuuDJ12PGhbk2LO5htkuxkWJsrNsgdvF3-ccj1kypVoosk1O3jgCEnpDtnf71dnng6kUG3BpaACEH0GpWbC3UL-1BXU4DvKzdHuprNau6-BPrJtskBh4lJbeVASXUwuDbJbcQggETt-G62mPhwaAdkPJdOkeMD1NS68wTjyu1s3K-9aThwLnRoj0rtiH_fYNL0IAjiL_XE71-Pn9zpYoaivh6FJcq24yLjsuMKBE48jsHQ5_210ATN8qO2pOjcnFwjqYdYqu4aOH18bxK9S1dsYUNGoQrRrBFcDu1GWYTTWIiphW2TJqlx5esYZLoIAtxHzNjvRUDhUKzxUXNnPWtqmljxS_IsD7q95bxpOutR0bAjDJUwrymXVnOW-F9KVmdyXb7bYBoqzTbT8JyudKBXIn32XstNyIMmujMO2FM0Ma-bP9vAa6Gd85fXYmIC41X-wmRVI7cwSSANUqOI8X4hj2_xeel_67g0vxLckTq6lXCIVp18CFFGZzuzPqTTQezUc9-_K1HG2FZk6CQuc5ke2r6pbt8YY3zPyXKV9ddhUpGcjd_SGFbSiksj-dFkQk4vPuAxjU1P4sgxk7U_aF1GFkTFMCoecbm8Sy25x7zawJHG-M9zu4mix_Wn27qQcJOt7nFiBy1aN-eHiVe4kq7pTx55_wyWNz2q6LI3WLSgJiSCpNPQ4sQfegfwY83EnZ0tY9iA1_nwcvjHloY1zywm50RouaoMnsoWujo99gZiXLgVhkvyVt1aW7ET6kfniT2tgYgpj7DENggXsutiGkzBcTTbFjBasOo2QeKKCLkdOTKGneOjsiOv_afGbAdSVV5NHyB5XbJKwTZayg2N7RQWLss6sQq6mTtnbyDth7QE5mzNQuk55dK_MY7iY8si9W6Fq7usqyE6QICwUW4ymf0e1Trme19ZCkXpIbRSoErr_0MQiAtgncaC5OOE52mNlMpncPOLzNJusv7WElCyYlKORwP7bN3FrTW2uTSWMQaXnivQyBA3p0myNxbLgMnECPUBBcwtp_2rfGnaFvIzAcP8g7-gngrF1157jFAwIJvYAzylnfLGPY8E5EB0cQivWZBGC4XUT4uCn3I4Rt23AGJvDelbsX4QjufFyKUXYFpIth8TnIKwLT4DeOqmO3fiwB1cZKb3BHxRM-M2IDkpPLG2TJwhsyhc3B2F8QAHSmZh5vmdrUsFk1E5fnu0xN4kxneyOLQISz4VHqOIKQId6I4B2TfJdR1QVgLkxRKgSi9GWsz20qXg6JTMphAnb5Sz9AisfJJFapCoTzHNGWvjtF9597v_9HJFLtWy3y-kIqJsqMJjeEIti9MiDbsuorrXrLk4dI5LkB4Hz7cxbIuL_idhGDfRYfgw="
+          },
+          {
+            "arguments": "{\"product\":970221}",
+            "call_id": "call_oIIIg5P1Yo7CCVx01lwiN2Me",
+            "name": "availability_check",
+            "type": "function_call",
+            "id": "fc_07295b3f7cbd6276016b0fff8834b087d0a9725865749cf770",
+            "status": "completed"
+          }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1.0,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "name": "availability_check",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "additionalProperties": false
+            },
+            "strict": false,
+            "type": "function",
+            "description": "Report the exact integer product requested by the user."
+          }
+        ],
+        "top_p": 1.0,
+        "max_output_tokens": 2048,
+        "reasoning": {
+          "context": "current_turn",
+          "effort": "medium",
+          "mode": "standard",
+          "summary": null
+        },
+        "status": "completed",
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "truncation": "disabled",
+        "usage": {
+          "input_tokens": 69,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 1262,
+          "output_tokens_details": {
+            "reasoning_tokens": 1216
+          },
+          "total_tokens": 1331
+        },
+        "store": false,
+        "background": false,
+        "billing": {
+          "payer": "developer"
+        },
+        "completed_at": 1796210568,
+        "frequency_penalty": 0.0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "input_transformations": [],
+        "presence_penalty": 0.0,
+        "prompt_cache_retention": "in_memory",
+        "service_tier": "default",
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        },
+        "top_logprobs": 0
+      },
+      "actual_model": "gpt-5-2025-08-07",
+      "usage": {
+        "input_tokens": 69,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 1262,
+        "output_tokens_details": {
+          "reasoning_tokens": 1216
+        },
+        "total_tokens": 1331
+      },
+      "response_status": "completed",
+      "function_call_valid": true,
+      "status": "available",
+      "elapsed_seconds": 9.4
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-6-sol",
+      "request": {
+        "model": "openai/gpt-6-sol",
+        "api_base": "https://api.openai.com/v1",
+        "num_retries": 0,
+        "max_retries": 0,
+        "timeout": 90,
+        "tool_choice": "auto",
+        "input": [
+          {
+            "role": "user",
+            "content": "Compute 987 multiplied by 983, then call availability_check once with the integer product. Do not output prose."
+          }
+        ],
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "availability_check",
+            "description": "Report the exact integer product requested by the user.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "additionalProperties": false
+            },
+            "strict": false
+          }
+        ],
+        "max_output_tokens": 2048
+      },
+      "requested_effort": null,
+      "key_environment": "OPENAI_API_KEY",
+      "response": {
+        "id": "resp_bGl0ZWxsbTpjdXN0b21fbGxtX3Byb3ZpZGVyOm9wZW5haTttb2RlbF9pZDpOb25lO3Jlc3BvbnNlX2lkOnJlc3BfMGU4YzQyMDQ4MTNmZWRhZTAxNmIwZmZmODhkMGZjODdkMGEyMTY4ZTI5NTUzNTc5ZGY=",
+        "created_at": 1796210569,
+        "metadata": {},
+        "model": "gpt-6-sol",
+        "object": "response",
+        "output": [
+          {
+            "id": "rs_0e8c4204813fedae016b0fff89b6b887d088a7eeb7958bba94",
+            "summary": [],
+            "type": "reasoning",
+            "content": [],
+            "encrypted_content": "gAAAAABrD_-JobS8F0xU5YlsOYhinREq1CpgqKF01qTc7yiu9sDY9BGbS_NQVESUklvympfdd2lySTZnXSwryHxA_OSOMOP6qs9l6KxyaSAZ9YqKz3jQFicFlsYVjNKXD6nVovd9XlafeJK-QIzlXUPZVfgrR8gASqrwWc75R6kG9CzxlxKtCXoUU326PetxCL0KRAPqnFG9uYHidKeyDkh9Wn7ydqgd_BU08lzipQcdRZQwfNjJ2cxWSUx6cB6HrvTWSfTslpwN3FtErt-Z0JbHzM7uZ6KWddWU5WpMuHdvO_aB-kTeMqWdK0aax-cklp2N5qEn1mAp78JiKF_Hm14IaBKKa5Xo64mTfr7aeiLcLDoBiOeDwum-nWY2wz5NBF_CZ5SWeAirDs_hVarv-AqBhReFpqshFaeyAKSAGXtqLkAtt-UAQ2nYkvWvSKGVmQq2ODhm5xrdSjyhm0bzjh2aY-3iOUlFy58M8_7OFIy-McOvkiu58NAJTxJo4N33R9-tF7-vGzCQE38JUlwI2UwMENiLk09C_9iTqSlNi2xaAjCvB3Y3GAf-pV5OMAwjxJGi_-8_tDszVqXXPBo2UPloTenUDLa6fdADS2mPfDu59vwd-t18i-TNJRHyZCAyXi-zU1Vy2QNb6c332dsZffAXj8Se9XngTLWaLj8zgShiZwfnOfjkD9rigqmKxI019qMnzaA4bR1_POU_XcBvu7p-uL46o0aZ4XIege4Kn4kI17KX7jHlQqD0k4xiWBCPEA-VJy31VUxTjiVCQjYCcU9oOQVbgt6RkDtufIUjc2CMrp99yG5MKqrtUNPx1AGKPWZuL2ZGIWnft34V0GyswD4nesVtp67C9A8XEjFXjMircc60szNg3ooG1ZsT2CvyijwUmaELvzabhnkWYGIRsZ-lT5gKcPlobb0BXudroTBGswH9QSymnThZhS1zT-H7_7r4xXnmOQLKCxZcLmC-Otsl-coGSfbaITpsPUG2dLMD-CZkRhMKtQDb3nQ5P9S0Gkvon9wlAaiSIy7CQOeRQcpNzQRDUHkPNoDURh2cNNcsDGM0CjtR5lBrdIUH4h17u2bsvIZGswiqP6Upjz1fVqqhHUMIkAlp3lNsxb9CFe-BgrFpoSVBphxFCXhvP3XJOzBzH_tcV8s_bfWJr9Q7w-uL-yyJ9rQhGCM04B8t7MXmohZxITdcRxe9VJJzjmjpwJLuXFZrGHTddb1Z_dbK6yzT0lUur5Rd72juH6ggkMfV3BUxQMZ1ebL3B1khEfaWh1jjjNDF7g_6vCNHVtNiQRJxCIZ4iKb93TDtHOob7XNGvJfnJxF7xysFRxxhJyBH263_kwGAjt4m0c4hij-esis-Rf_20MbimOUgsZvYl1QlsWA9bP2LjXIiUnrsf1B2GRZv3-gSyUMBNhNovYF57UCyBInw4C0kMkTV2dPDKulaQ18iLkIGca-6lIg7Lm38-YwuSxoVYSkKl7kg_EX-JQ-0jJ9eAOc82SWdo8JVNlsyPHmCsyOs2IOxnI6IKF--jOSViPUxgQXF_ZJ74hn4aGP4GZ8WXWlNpztVA3t4qbNEXwpzK4REu7tOWx9ap7_hEtlS4WlaQrRkJ7z9spLaiaWaukuCcFl4b7yp2QrSSC6vSLHZPexAOhhcR5pvu_bD9hFM7wKSziKckBBMjifNO_vKJRGjVvqQiEEWoqT3HWh4wNXl1Tbe4WSXb-mX8nIiBNC6iNd8gn7jePQXbj73JIGBCDis0c8REiJmljDfq610pSK5afyJdTWfudz50Vt7SxXSX4yjHU2xZlX_AdQM8YRmwyXKAW6q4xCmNiE0kirN-6ETmg_Zz1mpeDVSzZNFOvD4SRmTiw6ACv1L8SN-z1mOn5DPKMZIOcVlmjtAH-SRng5Qhc4YELpmGW35U2TTEFgoST5O9aEXa9B1NAxkMqbD95wMzTxZskiftYp_58zQH-chta0Gle-9UODiXiBa9i9Ck7lBm4ejWn52KsiwgP5Sv3ZsHlWrPOubaabiFXrtuDAn2jXa9RXP4bxt8Ywy5Lhqo497ecOU_aBIPWfLaPjUq_po13B_wCNeutktjZr_02tdprUtiVxCSpzVLkxjiHNIVePQ21WbLplPv38gxi0ZU72aaLkQwd-fY3LaXfhs2z-yzjbeOd5UMUowxaUh1PSiTLad0_S2aqQvoCQw5q1BIkWHz9sbvktHw4l6_UBdEEhAMx_9NgCbsmpRvarm0T1XR9XC1_lFarEGe46WiLps6fB2gYKTa93YY5jNx2vDqBYlZJvp6vEyWZQKYuezfnBlQe2tkmlB2J4R2VZfowXUCZmdEoiQy9Bs2APxXGxye_0XeUmMrhLZCWAjdC5YAjJecugkbRFqmAZnJABvYV15Ei9HKy0SzI0gc-CRx9QuXNxeWH9-g98eHBL6A732BSZ5Cyitd1gEEUJgK1GBGVYwh9Wh8yl1bs7pdkt4Q_KR-BzVqC1qiW9vkr1FMxsl2IhZMgTLjBct1uD1-AHhWjm0_RBstMdfQPQf8J7zLC0SxaMfMWqrK8gbUWqJo7YT36Qny9TXmRlSfZEg3tFX0OuXHqrpwNGgwXE3GzQ_pMh21caOG-OiAzdbFRBotYd4rxc1v3wJDQZ7EcdApdHdPdTufrLPd_ymhxfgtPIX3Cmp1eLq7czvpPju5jKpY3E8NbpbeLBfN3iGiqfriHu6ksbkRwJkWgnkEBQVaMPc8V86x4N-SC0MOWtLEXtnr-c0bzT24ni6EPxwdeTysIZanwiP2A2O_T_mGoHyG6JGpoGeDqnv7rbFNJ2bCZzRynXJyyr2KYiD9ACxN_Ic2xbL89XRz4gIjbQg4MHG-akYhRRRj_JBxWJXXyA="
+          },
+          {
+            "arguments": "{\"product\":970221}",
+            "call_id": "call_973d4038fe9a4158a37a8e89d8b43e88",
+            "name": "availability_check",
+            "type": "function_call",
+            "id": "fc_0e8c4204813fedae016b0fff89eae487d09f641fbca782ba43",
+            "status": "completed"
+          }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1.0,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "name": "availability_check",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "type": "object"
+            },
+            "strict": false,
+            "type": "function",
+            "description": "Report the exact integer product requested by the user."
+          }
+        ],
+        "top_p": 0.98,
+        "max_output_tokens": 2048,
+        "reasoning": {
+          "context": "all_turns",
+          "effort": "medium",
+          "mode": "standard",
+          "summary": null
+        },
+        "status": "completed",
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "truncation": "disabled",
+        "usage": {
+          "input_tokens": 69,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 70,
+          "output_tokens_details": {
+            "reasoning_tokens": 48
+          },
+          "total_tokens": 139
+        },
+        "store": false,
+        "background": false,
+        "billing": {
+          "payer": "developer"
+        },
+        "completed_at": 1796210569,
+        "frequency_penalty": 0.0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "input_transformations": [],
+        "presence_penalty": 0.0,
+        "prompt_cache_retention": "24h",
+        "service_tier": "default",
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        },
+        "top_logprobs": 0
+      },
+      "actual_model": "gpt-6-sol",
+      "usage": {
+        "input_tokens": 69,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 70,
+        "output_tokens_details": {
+          "reasoning_tokens": 48
+        },
+        "total_tokens": 139
+      },
+      "response_status": "completed",
+      "function_call_valid": true,
+      "status": "available",
+      "elapsed_seconds": 1.41
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "request": {
+        "model": "openai/deepseek-flash",
+        "api_base": "https://api.deepseek.com",
+        "num_retries": 0,
+        "max_retries": 0,
+        "timeout": 90,
+        "tool_choice": "auto",
+        "input": [
+          {
+            "role": "user",
+            "content": "Compute 987 multiplied by 983, then call availability_check once with the integer product. Do not output prose."
+          }
+        ],
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "availability_check",
+            "description": "Report the exact integer product requested by the user.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "additionalProperties": false
+            },
+            "strict": false
+          }
+        ],
+        "max_output_tokens": 2048
+      },
+      "requested_effort": null,
+      "key_environment": "DEEPSEEK_API_KEY",
+      "response": {
+        "id": "resp_bGl0ZWxsbTpjdXN0b21fbGxtX3Byb3ZpZGVyOm9wZW5haTttb2RlbF9pZDpOb25lO3Jlc3BvbnNlX2lkOmI3ZmQxZjMzLTRmNGMtNDlmYy1hMjMyLTNkNjE2ZTNlYzI0Ng==",
+        "created_at": 1796210570,
+        "metadata": {},
+        "model": "deepseek-flash",
+        "object": "response",
+        "output": [
+          {
+            "id": "d609e0c5-7201-4d4d-a2d8-35e0e5429a02",
+            "summary": [],
+            "type": "reasoning",
+            "content": [
+              {
+                "text": "We need compute 987*983. Let's calculate: 987*983 = 987*(1000-17)=987000-16779=970221. Alternatively (985^2 - 4)=970225-4=970221. Call tool once with product. No prose.",
+                "type": "reasoning_text"
+              }
+            ],
+            "encrypted_content": "b7fd1f33-4f4c-49fc-a232-3d616e3ec246-0",
+            "status": "completed"
+          },
+          {
+            "arguments": "{\"product\": 970221}",
+            "call_id": "call_00_Vm973cxsxLfV6eQWjb3B1563",
+            "name": "availability_check",
+            "type": "function_call",
+            "id": "0ccd5148-9394-4912-8e79-d1f8d25ba623",
+            "status": "completed"
+          }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1.0,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "name": "availability_check",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "additionalProperties": false
+            },
+            "strict": false,
+            "type": "function",
+            "description": "Report the exact integer product requested by the user."
+          }
+        ],
+        "top_p": 1.0,
+        "max_output_tokens": 2048,
+        "reasoning": {
+          "effort": null,
+          "summary": null
+        },
+        "status": "completed",
+        "text": {
+          "format": {
+            "type": "text"
+          }
+        },
+        "truncation": "disabled",
+        "usage": {
+          "input_tokens": 319,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 99,
+          "output_tokens_details": {
+            "reasoning_tokens": 60
+          },
+          "total_tokens": 418
+        },
+        "store": false,
+        "background": false,
+        "completed_at": 1796210571,
+        "frequency_penalty": 0.0,
+        "presence_penalty": 0.0,
+        "service_tier": "default",
+        "top_logprobs": 0
+      },
+      "actual_model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 319,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 99,
+        "output_tokens_details": {
+          "reasoning_tokens": 60
+        },
+        "total_tokens": 418
+      },
+      "response_status": "completed",
+      "function_call_valid": true,
+      "status": "available",
+      "elapsed_seconds": 1.02
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "request": {
+        "model": "openai/deepseek-v4-pro",
+        "api_base": "https://api.deepseek.com",
+        "num_retries": 0,
+        "max_retries": 0,
+        "timeout": 90,
+        "tool_choice": "auto",
+        "input": [
+          {
+            "role": "user",
+            "content": "Compute 987 multiplied by 983, then call availability_check once with the integer product. Do not output prose."
+          }
+        ],
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "availability_check",
+            "description": "Report the exact integer product requested by the user.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "additionalProperties": false
+            },
+            "strict": false
+          }
+        ],
+        "max_output_tokens": 2048
+      },
+      "requested_effort": null,
+      "key_environment": "DEEPSEEK_API_KEY",
+      "response": {
+        "id": "resp_bGl0ZWxsbTpjdXN0b21fbGxtX3Byb3ZpZGVyOm9wZW5haTttb2RlbF9pZDpOb25lO3Jlc3BvbnNlX2lkOjUxMjU2ODUwLTcyZGUtNDJkMC05OGQ4LWE5OWRhODE4ZDMwOA==",
+        "created_at": 1796210571,
+        "metadata": {},
+        "model": "deepseek-v4-pro",
+        "object": "response",
+        "output": [
+          {
+            "id": "14e4ed19-8509-42d2-8991-ccbaa07841e2",
+            "summary": [],
+            "type": "reasoning",
+            "content": [
+              {
+                "text": "We need compute 987 * 983. Need call availability_check once with integer product. No prose. We can compute mentally or via reasoning. 987*983 = 987*(1000-17)=987000 - 16779 = 970221. Alternatively 983*(987) yes. Let's verify: 987*983 = (985+2)(985-2)=985^2 -4. 985^2 = (1000-15)^2=1,000,000 -30,000+225=970,225. minus 4 = 970,221. Good. Call tool.",
+                "type": "reasoning_text"
+              }
+            ],
+            "encrypted_content": "51256850-72de-42d0-98d8-a99da818d308-0",
+            "status": "completed"
+          },
+          {
+            "arguments": "{\"product\": 970221}",
+            "call_id": "call_00_wOHCRIeKhuYDeQO5NA0r9164",
+            "name": "availability_check",
+            "type": "function_call",
+            "id": "59967d17-ce89-44ff-9a47-ef9ebc54a4d8",
+            "status": "completed"
+          }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1.0,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "name": "availability_check",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "additionalProperties": false
+            },
+            "strict": false,
+            "type": "function",
+            "description": "Report the exact integer product requested by the user."
+          }
+        ],
+        "top_p": 1.0,
+        "max_output_tokens": 2048,
+        "reasoning": {
+          "effort": null,
+          "summary": null
+        },
+        "status": "completed",
+        "text": {
+          "format": {
+            "type": "text"
+          }
+        },
+        "truncation": "disabled",
+        "usage": {
+          "input_tokens": 382,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 173,
+          "output_tokens_details": {
+            "reasoning_tokens": 128
+          },
+          "total_tokens": 555
+        },
+        "store": false,
+        "background": false,
+        "completed_at": 1796210574,
+        "frequency_penalty": 0.0,
+        "presence_penalty": 0.0,
+        "service_tier": "default",
+        "top_logprobs": 0
+      },
+      "actual_model": "deepseek-v4-pro",
+      "usage": {
+        "input_tokens": 382,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 173,
+        "output_tokens_details": {
+          "reasoning_tokens": 128
+        },
+        "total_tokens": 555
+      },
+      "response_status": "completed",
+      "function_call_valid": true,
+      "status": "available",
+      "elapsed_seconds": 2.99
+    },
+    {
+      "provider": "glm",
+      "model": "glm-5.3",
+      "request": {
+        "model": "zai/glm-5.3",
+        "api_base": "https://open.bigmodel.cn/api/paas/v4",
+        "num_retries": 0,
+        "max_retries": 0,
+        "timeout": 90,
+        "tool_choice": "auto",
+        "allowed_openai_params": [
+          "reasoning_effort"
+        ],
+        "input": [
+          {
+            "role": "user",
+            "content": "Compute 987 multiplied by 983, then call availability_check once with the integer product. Do not output prose."
+          }
+        ],
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "availability_check",
+            "description": "Report the exact integer product requested by the user.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "additionalProperties": false
+            },
+            "strict": false
+          }
+        ],
+        "max_output_tokens": 2048
+      },
+      "requested_effort": null,
+      "key_environment": "ZHIPU_API_KEY",
+      "response": {
+        "id": "20261202192254af12ff40ec114bc1",
+        "created_at": 1796210577,
+        "metadata": {},
+        "model": "glm-5.3",
+        "object": "response",
+        "output": [
+          {
+            "type": "reasoning",
+            "id": "rs_4933d4ae-56c8-410c-a016-abfeeee3f2b3",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "The user wants me to compute 987 × 983, then call availability_check with the integer product, without outputting prose.\n\n987 × 983:\n987 × 983 = 987 × (1000 - 17) = 987000 - 987×17 = 987000 - 16779 = 970221.\n\nCheck: 987 × 17 = 987 × 10 + 987 × 7 = 9870 + 6909 = 16779. 987000 - 16779 = 970221.\n\nAlternative: (985 - 2)(985 + 3)... actually (a+b)(a-b) = a² - b² with a = 985, b = 2: 985² - 4 = 970225 - 4 = 970221. Yes, 985² = 970225. So product = 970221.\n\nNow call availability_check with product=970221, no prose.",
+                "annotations": []
+              }
+            ]
+          },
+          {
+            "type": "message",
+            "id": "msg_77fd0c74-9d83-463d-95ba-e8730b96997c",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "",
+                "annotations": []
+              }
+            ]
+          },
+          {
+            "arguments": "{\"product\": 970221}",
+            "call_id": "call_-7023744943260690001",
+            "name": "availability_check",
+            "type": "function_call",
+            "id": "fc_call_-7023744943260690001",
+            "status": "completed"
+          }
+        ],
+        "parallel_tool_calls": false,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "name": "availability_check",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "additionalProperties": false
+            },
+            "strict": false,
+            "type": "function",
+            "description": "Report the exact integer product requested by the user."
+          }
+        ],
+        "max_output_tokens": 2048,
+        "status": "completed",
+        "text": {},
+        "usage": {
+          "input_tokens": 188,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 240,
+          "output_tokens_details": {
+            "reasoning_tokens": 226
+          },
+          "total_tokens": 428
+        },
+        "store": false,
+        "provider_responses": [
+          {
+            "choices": [
+              {
+                "finish_reason": "tool_calls",
+                "index": 0,
+                "message": {
+                  "content": "",
+                  "reasoning_content": "The user wants me to compute 987 × 983, then call availability_check with the integer product, without outputting prose.\n\n987 × 983:\n987 × 983 = 987 × (1000 - 17) = 987000 - 987×17 = 987000 - 16779 = 970221.\n\nCheck: 987 × 17 = 987 × 10 + 987 × 7 = 9870 + 6909 = 16779. 987000 - 16779 = 970221.\n\nAlternative: (985 - 2)(985 + 3)... actually (a+b)(a-b) = a² - b² with a = 985, b = 2: 985² - 4 = 970225 - 4 = 970221. Yes, 985² = 970225. So product = 970221.\n\nNow call availability_check with product=970221, no prose.",
+                  "role": "assistant",
+                  "tool_calls": [
+                    {
+                      "function": {
+                        "arguments": "{\"product\": 970221}",
+                        "name": "availability_check"
+                      },
+                      "id": "call_-7023744943260690001",
+                      "index": 0,
+                      "type": "function"
+                    }
+                  ]
+                }
+              }
+            ],
+            "created": 1796210577,
+            "id": "20261202192254af12ff40ec114bc1",
+            "model": "glm-5.3",
+            "object": "chat.completion",
+            "request_id": "20261202192254af12ff40ec114bc1",
+            "usage": {
+              "completion_tokens": 240,
+              "completion_tokens_details": {
+                "reasoning_tokens": 226
+              },
+              "prompt_tokens": 188,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "total_tokens": 428
+            }
+          }
+        ]
+      },
+      "actual_model": "glm-5.3",
+      "usage": {
+        "input_tokens": 188,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 240,
+        "output_tokens_details": {
+          "reasoning_tokens": 226
+        },
+        "total_tokens": 428
+      },
+      "response_status": "completed",
+      "function_call_valid": true,
+      "status": "available",
+      "elapsed_seconds": 3.16
+    },
+    {
+      "provider": "kimi",
+      "model": "kimi-k3.1-pro",
+      "request": {
+        "model": "openai/kimi-k3.1-pro",
+        "api_base": "https://api.moonshot.cn/v1",
+        "num_retries": 0,
+        "max_retries": 0,
+        "timeout": 90,
+        "tool_choice": "auto",
+        "input": [
+          {
+            "role": "user",
+            "content": "Compute 987 multiplied by 983, then call availability_check once with the integer product. Do not output prose."
+          }
+        ],
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "availability_check",
+            "description": "Report the exact integer product requested by the user.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "additionalProperties": false
+            },
+            "strict": false
+          }
+        ],
+        "max_output_tokens": 2048
+      },
+      "requested_effort": null,
+      "key_environment": "MOONSHOT_API_KEY",
+      "response": {
+        "id": "resp_bGl0ZWxsbTpjdXN0b21fbGxtX3Byb3ZpZGVyOm9wZW5haTttb2RlbF9pZDpOb25lO3Jlc3BvbnNlX2lkOnJlc3BfMDFhMjM2N2U1M2QzNzM5YzhhZDQwN2Vi",
+        "created_at": 1796210578,
+        "model": "kimi-k3.1-pro",
+        "object": "response",
+        "output": [
+          {
+            "id": "rs_O7QhDNSSYsYWDDWq3NUnaBXb",
+            "summary": [
+              {
+                "text": "I need respond compute 987*983 then call tool once integer product no prose. Should calculate carefully. 987*(1000-17)=987000-16779=970221? 987*17 = 987*10 9870 +*7 6909 =16779. subtract 987000-16779=970221. Alternative (985+2)(985-2)=985^2-4 =970225-4=970221 yes. I'll call availability_check product 970221. No prose likely only tool call, perhaps respond with nothing? Tool response perhaps then no prose. Kimi must call the tool.",
+                "type": "summary_text"
+              }
+            ],
+            "type": "reasoning",
+            "status": "completed"
+          },
+          {
+            "arguments": "{\"product\":970221}",
+            "call_id": "availability_check_0_58dd7caf",
+            "name": "availability_check",
+            "type": "function_call",
+            "id": "fc_Z4X61Uy58nSFzevs5Pp48fhU",
+            "status": "completed"
+          }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1.0,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "name": "availability_check",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "type": "object"
+            },
+            "strict": false,
+            "type": "function",
+            "description": "Report the exact integer product requested by the user."
+          }
+        ],
+        "top_p": 0.95,
+        "status": "completed",
+        "text": {
+          "format": {
+            "type": "text"
+          }
+        },
+        "truncation": "disabled",
+        "usage": {
+          "input_tokens": 194,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 181,
+          "output_tokens_details": {
+            "reasoning_tokens": 131
+          },
+          "total_tokens": 375
+        },
+        "store": false,
+        "completed_at": 1796210583,
+        "background": false,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "top_logprobs": 0,
+        "service_tier": "default"
+      },
+      "actual_model": "kimi-k3.1-pro",
+      "usage": {
+        "input_tokens": 194,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 181,
+        "output_tokens_details": {
+          "reasoning_tokens": 131
+        },
+        "total_tokens": 375
+      },
+      "response_status": "completed",
+      "function_call_valid": true,
+      "status": "available",
+      "elapsed_seconds": 6.72
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.2",
+      "request": {
+        "model": "openai/gpt-5.2",
+        "api_base": "https://api.openai.com/v1",
+        "num_retries": 0,
+        "max_retries": 0,
+        "timeout": 90,
+        "tool_choice": "auto",
+        "input": [
+          {
+            "role": "user",
+            "content": "Compute 987 multiplied by 983, then call availability_check once with the integer product. Do not output prose."
+          }
+        ],
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "availability_check",
+            "description": "Report the exact integer product requested by the user.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "additionalProperties": false
+            },
+            "strict": false
+          }
+        ],
+        "max_output_tokens": 2048
+      },
+      "requested_effort": null,
+      "key_environment": "OPENAI_API_KEY",
+      "response": {
+        "id": "resp_bGl0ZWxsbTpjdXN0b21fbGxtX3Byb3ZpZGVyOm9wZW5haTttb2RlbF9pZDpOb25lO3Jlc3BvbnNlX2lkOnJlc3BfMDI0ODlkNjEyNTE3YzUyMTAxNmIwZmZmOWI4Y2IwODdkMGI1MmE0ZjY5YzQ4YmE2MDU=",
+        "created_at": 1796210587,
+        "metadata": {},
+        "model": "gpt-5.2-2025-12-11",
+        "object": "response",
+        "output": [
+          {
+            "arguments": "{\"product\":970221}",
+            "call_id": "call_ad23a1a963e14924a1a7ec2be1554bd1",
+            "name": "availability_check",
+            "type": "function_call",
+            "id": "fc_02489d612517c521016b0fff9c0bd087d0a66e912a32f02c33",
+            "status": "completed"
+          }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1.0,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "name": "availability_check",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "type": "object"
+            },
+            "strict": false,
+            "type": "function",
+            "description": "Report the exact integer product requested by the user."
+          }
+        ],
+        "top_p": 0.98,
+        "max_output_tokens": 2048,
+        "reasoning": {
+          "context": "current_turn",
+          "effort": "none",
+          "mode": "standard",
+          "summary": null
+        },
+        "status": "completed",
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "truncation": "disabled",
+        "usage": {
+          "input_tokens": 69,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 20,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 89
+        },
+        "store": false,
+        "background": false,
+        "billing": {
+          "payer": "developer"
+        },
+        "completed_at": 1796210588,
+        "frequency_penalty": 0.0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "input_transformations": [],
+        "presence_penalty": 0.0,
+        "prompt_cache_retention": "24h",
+        "service_tier": "default",
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        },
+        "top_logprobs": 0
+      },
+      "actual_model": "gpt-5.2-2025-12-11",
+      "usage": {
+        "input_tokens": 69,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 20,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 89
+      },
+      "response_status": "completed",
+      "function_call_valid": true,
+      "status": "available",
+      "elapsed_seconds": 4.5
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "request": {
+        "model": "gemini/gemini-3.8-flash",
+        "api_base": "https://generativelanguage.googleapis.com/v1beta",
+        "num_retries": 0,
+        "max_retries": 0,
+        "timeout": 90,
+        "tool_choice": "auto",
+        "input": [
+          {
+            "role": "user",
+            "content": "Compute 987 multiplied by 983, then call availability_check once with the integer product. Do not output prose."
+          }
+        ],
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "availability_check",
+            "description": "Report the exact integer product requested by the user.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "product": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "product"
+              ],
+              "additionalProperties": false
+            },
+            "strict": false
+          }
+        ],
+        "max_output_tokens": 2048
+      },
+      "requested_effort": null,
+      "key_environment": "GEMINI_API_KEY",
+      "status": "billing_exhausted",
+      "error_type": "PaymentRequiredError",
+      "http_status": 402,
+      "error": "litellm.PaymentRequiredError: GeminiException - {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n",
+      "elapsed_seconds": 1.07,
+      "classification_note": "Actual Gemini402 wording confirmed as depleted prepayment credits; no retry or subsequent live request."
+    }
+  ],
+  "finished_at": "2026-12-02T11:23:08.820455+00:00",
+  "stopped_on_billing_error": true,
+  "local_transport_checks": {
+    "network": "mocked at final HTTP boundary; actual LiteLLM adapters",
+    "checks": [
+      {
+        "provider": "openai",
+        "model": "gpt-6-sol",
+        "mode": "agent",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "openai",
+        "model": "gpt-5",
+        "mode": "agent",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "openai",
+        "model": "gpt-5.2",
+        "mode": "agent",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "openai_gpt6",
+        "model": "gpt-6-sol",
+        "mode": "agent",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "mode": "agent",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "mode": "agent",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "mode": "agent",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": 1.0
+      },
+      {
+        "provider": "kimi",
+        "model": "kimi-k3.1-pro",
+        "mode": "agent",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "qwen",
+        "model": "qwen3.8-flash",
+        "mode": "agent",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": true,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "glm",
+        "model": "glm-5.3",
+        "mode": "agent",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "claude",
+        "model": "claude-sonnet-4-6",
+        "mode": "agent",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "claude",
+        "model": "claude-opus-4-6",
+        "mode": "agent",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "claude",
+        "model": "claude-opus-4-7",
+        "mode": "agent",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "claude",
+        "model": "claude-opus-4-8",
+        "mode": "agent",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "openai",
+        "model": "gpt-6-sol",
+        "mode": "no_browse",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "openai",
+        "model": "gpt-6-sol",
+        "mode": "search",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "mode": "no_browse",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "mode": "search",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "claude",
+        "model": "claude-sonnet-4-6",
+        "mode": "no_browse",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "claude",
+        "model": "claude-sonnet-4-6",
+        "mode": "search",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "mode": "no_browse",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": 1.0
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "mode": "search",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": 1.0
+      },
+      {
+        "provider": "kimi",
+        "model": "kimi-k3.1-pro",
+        "mode": "no_browse",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "kimi",
+        "model": "kimi-k3.1-pro",
+        "mode": "search",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "qwen",
+        "model": "qwen3.8-flash",
+        "mode": "no_browse",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": true,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "qwen",
+        "model": "qwen3.8-flash",
+        "mode": "search",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": true,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "glm",
+        "model": "glm-5.3",
+        "mode": "no_browse",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      },
+      {
+        "provider": "glm",
+        "model": "glm-5.3",
+        "mode": "search",
+        "effort_omitted": true,
+        "fixed_thinking_budget_omitted": true,
+        "thinking": null,
+        "enable_thinking": null,
+        "temperature_sent_by_adapter": null
+      }
+    ],
+    "passed": 28
+  },
+  "gpt_5_2_exception": "User confirmed: retain model default without setting reasoning effort. GPT-5.2 actual response reports effort=none; explicitly label it as a default-non-thinking exception rather than forcing medium.",
+  "regression_tests": {
+    "command": "python -m unittest discover -s tests",
+    "tests_run": 155,
+    "skipped": 10,
+    "result": "passed",
+    "external_network": "mocked in unit suite; live calls are separately recorded in results"
+  },
+  "billing_detection_fix": "Gemini402 uses prepayment credits are depleted: added this actual wording to the shared permanent-billing classifier and offline regression; corrected audit classification without another live request.",
+  "scope_limitations": [
+    "One function-call request is not a full Agent/tool-result replay, native-search or dataset evaluation.",
+    "No claim of thinking-enabled GPT-5.2: actual response effort is none unless the user chooses an explicit exception.",
+    "Claude and Qwen lack keys; final HTTP adaptation verified locally, server acceptance not tested."
+  ]
+}

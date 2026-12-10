@@ -1,0 +1,141 @@
+{
+  "implemented": [
+    "Numeric-string supplementary statistics and explicit ISO date groups",
+    "Submitted code and isolated end-of-execution DataFrame samples",
+    "Requirement/public-rubric basis citations, whitespace-normalized schema enums"
+  ],
+  "unchanged": [
+    "L1 scoring",
+    "L3 scoring",
+    "L2 weights",
+    "No presumption-of-full-credit for unverified results"
+  ],
+  "tests": {
+    "unit_ran": 145,
+    "unit_skipped": 10,
+    "docker_evidence_suite_ran": 17,
+    "reference_specs_probed": 13
+  },
+  "formula_control": {
+    "run_directory": "/Users/resii/Desktop/widebrowse-vis/runs/l2_formula_check_20261126T150012Z",
+    "results": [
+      {
+        "variant": "correct",
+        "score": 92.5,
+        "status": "complete",
+        "error": null,
+        "structure": {
+          "score": 1.0,
+          "reason": "运行证据显示两个按年份绘制的折线视图：年度标量矩总和使用对数纵轴，年度事件数使用独立纵轴；两个视图覆盖表内2000–2024年范围。结构符合所要求的图表形式。",
+          "evidence": [
+            "/probe/encoding_metadata",
+            "/probe/layers/0",
+            "/probe/layers/2"
+          ],
+          "basis": [
+            {
+              "source": "query",
+              "quote": "绘制年度总和折线图（纵轴对数）及同范围年度事件数折线图；"
+            }
+          ]
+        },
+        "data_fidelity": {
+          "score": 0.88,
+          "reason": "计算代码按对称矩张量的 Frobenius 范数公式处理三个对角分量及三个非对角分量（后者平方后乘2），再除以√2。用运行样本核对：2000年事件的六个分量得到 M0 约73.9548，与派生样本73.954782相符；2011年样本得到约56.0533，与56.053298相符。聚合样本中的年度事件数也与表内相应年份的分组数一致，例如2000年为15、2024年为10；年度标量矩总和及全部记录未能逐一独立核验。单位方面，总和轴和悬停值标明10^18 N·m，且注明标量矩不等于辐射能量；但没有明确标注六个输入分量的单位，因此未完全满足单位注明要求。",
+          "evidence": [
+            "/task/viz_code",
+            "/calculation/frames/0",
+            "/calculation/frames/1",
+            "/calculation/frames/2",
+            "/probe/layers/0",
+            "/table/groups/0"
+          ],
+          "basis": [
+            {
+              "source": "query",
+              "quote": "使用给定表的六个分量构造对称矩张量，按Frobenius范数除以√2计算各事件标量地震矩，再按UTC年份求总和。"
+            },
+            {
+              "source": "query",
+              "quote": "注明分量与总和的单位为10^18 N·m，标量矩不等于辐射能量。"
+            },
+            {
+              "source": "rubric",
+              "quote": "Displayed values, labels, units, and data mappings must agree with the submitted table."
+            }
+          ]
+        },
+        "unverified": [
+          "虽有两个事件样本可用于核对单事件标量矩公式，但未能独立验证371条记录的全部计算结果。",
+          "年度汇总 DataFrame 仅报告部分样本；不能据此独立核实全部25个年度的标量矩总和。",
+          "运行证据显示悬停字段和年度值，但未验证实际浏览器中的悬停事件行为。"
+        ]
+      },
+      {
+        "variant": "wrong_off_diagonal_weight",
+        "score": 58.62499999999999,
+        "status": "complete",
+        "error": null,
+        "structure": {
+          "score": 0.98,
+          "reason": "运行证据显示图表包含年度标量矩总和折线和年度事件数折线，年份范围均为2000–2024；总和图使用对数纵轴，且两个图层均有年份和对应年度指标。符合所要求的双折线图结构。表中有371条事件记录，计算帧按年份汇总为25行，与表内25个年份一致。",
+          "evidence": [
+            "/probe/encoding_metadata",
+            "/probe/layers/0",
+            "/probe/layers/2",
+            "/table/groups/0",
+            "/calculation/frames/1"
+          ],
+          "basis": [
+            {
+              "source": "query",
+              "quote": "绘制年度总和折线图（纵轴对数）及同范围年度事件数折线图；"
+            }
+          ]
+        },
+        "data_fidelity": {
+          "score": 0.35,
+          "reason": "关键派生值不符合题目指定的对称矩张量 Frobenius 范数公式。以表中2000年事件为例，三个对角分量平方和约234.45，三个非对角分量平方和约5352.09；对称张量的 Frobenius 范数应将非对角项计两次，再除以√2，预期标量矩约73.95，而计算帧得到52.8514。2011年样本同样如此：对角项平方和约4422.88、非对角项平方和约930.53，预期约56.05，计算帧为51.7369。代码实际把六个分量各平方一次后整体除以√2，漏计对称非对角项的重复贡献。因此年度总和及其悬停值会受影响。年度事件数则与提交表的分组计数相符（如2000年15条、2012年16条、2024年10条）；各分量与总和的单位标签也与任务一致。",
+          "evidence": [
+            "/task/viz_code",
+            "/table/samples/0",
+            "/table/samples/2",
+            "/calculation/frames/0",
+            "/calculation/frames/1",
+            "/table/groups/0",
+            "/probe/layers/0"
+          ],
+          "basis": [
+            {
+              "source": "query",
+              "quote": "使用给定表的六个分量构造对称矩张量，按Frobenius范数除以√2计算各事件标量地震矩，再按UTC年份求总和。"
+            },
+            {
+              "source": "rubric",
+              "quote": "Displayed values, labels, units, and data mappings must agree with the submitted table."
+            }
+          ]
+        },
+        "unverified": [
+          "计算帧仅展示部分记录和部分年度汇总；未逐行验证全部371条记录或全部25个年度总和。"
+        ]
+      }
+    ]
+  },
+  "end_to_end": {
+    "run_directory": "/Users/resii/Desktop/widebrowse-vis/runs/20261126T145325Z-167344",
+    "case": "case_002",
+    "model": "gpt-5.5-2026-04-23",
+    "status": "complete",
+    "L1": 99.06754032258065,
+    "L2": 80.9,
+    "L3": 73,
+    "overall": 84.32251344086022
+  },
+  "limits": [
+    "Frame capture only sees DataFrames still bound at code completion",
+    "Code and samples may be truncated with explicit coverage",
+    "Requirement quotes are validated for existence, not semantic entailment",
+    "No real browser interaction test"
+  ]
+}

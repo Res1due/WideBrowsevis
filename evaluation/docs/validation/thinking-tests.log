@@ -1,0 +1,378 @@
+test_all_configured_models_use_the_same_factory_and_function_tools (test_agent.AgentContract.test_all_configured_models_use_the_same_factory_and_function_tools) ... ok
+test_budget_guard_blocks_extra_fallback_request (test_agent.AgentContract.test_budget_guard_blocks_extra_fallback_request) ... ok
+test_cli_defaults_and_provider_validation (test_agent.AgentContract.test_cli_defaults_and_provider_validation) ... ok
+test_config_rejects_credential_tool_and_supervision_overrides (test_agent.AgentContract.test_config_rejects_credential_tool_and_supervision_overrides) ... ok
+test_configured_model_timeout_and_retry_count_reach_transport (test_agent.AgentContract.test_configured_model_timeout_and_retry_count_reach_transport) ... ok
+test_configured_tool_http_timeout_and_search_retries (test_agent.AgentContract.test_configured_tool_http_timeout_and_search_retries) ... ok
+test_custom_provider_config_controls_routing_key_and_parameters (test_agent.AgentContract.test_custom_provider_config_controls_routing_key_and_parameters) ... ok
+test_deepseek_uses_own_key_base_and_default_thinking_function_tools (test_agent.AgentContract.test_deepseek_uses_own_key_base_and_default_thinking_function_tools) ... ok
+test_fake_ip_requires_independent_public_dns_verification (test_agent.AgentContract.test_fake_ip_requires_independent_public_dns_verification) ... ok
+test_fetch_persistence_dedup_and_search_has_no_answer (test_agent.AgentContract.test_fetch_persistence_dedup_and_search_has_no_answer) ... ok
+test_final_validates_same_bytes_without_reference (test_agent.AgentContract.test_final_validates_same_bytes_without_reference) ... ok
+test_history_limit_keeps_only_configured_recent_steps (test_agent.AgentContract.test_history_limit_keeps_only_configured_recent_steps) ... ok
+test_limit_overrides_and_validation (test_agent.AgentContract.test_limit_overrides_and_validation) ... ok
+test_missing_key_fails_before_model_or_docker (test_agent.AgentContract.test_missing_key_fails_before_model_or_docker) ... ok
+test_path_escape_symlink_and_nonfinite_json_rejected (test_agent.AgentContract.test_path_escape_symlink_and_nonfinite_json_rejected) ... ok
+test_public_http_rejects_private_and_dns_rebinding (test_agent.AgentContract.test_public_http_rejects_private_and_dns_rebinding) ... ok
+test_real_serialized_payload_has_function_tools_only (test_agent.AgentContract.test_real_serialized_payload_has_function_tools_only) ... ok
+test_search_service_outage_is_not_a_model_zero (test_agent.AgentContract.test_search_service_outage_is_not_a_model_zero) ... ok
+test_shared_prompt_edits_reach_agent_and_keep_the_same_submission (test_agent.AgentContract.test_shared_prompt_edits_reach_agent_and_keep_the_same_submission) ... ok
+test_tools_are_only_custom_functions (test_agent.AgentContract.test_tools_are_only_custom_functions) ... ok
+test_file_parsers (test_agent.AgentDocker.test_file_parsers) ... ok
+test_outer_supervisor_enforces_wall_clock (test_agent.AgentDocker.test_outer_supervisor_enforces_wall_clock) ... ok
+test_persistence_network_hidden_files_and_timeout_cleanup (test_agent.AgentDocker.test_persistence_network_hidden_files_and_timeout_cleanup) ... ok
+test_reader_and_real_smolagents_repair_loop (test_agent.AgentDocker.test_reader_and_real_smolagents_repair_loop) ... ╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Benchmark item id: public-only                                               │
+│ Natural language query (NLQ): Compare x values                               │
+│ Required attributes (exact field name -> brief description):                 │
+│ {                                                                            │
+│   "x": "value"                                                               │
+│ }                                                                            │
+│ Task:                                                                        │
+│ 1. Search for the data needed to answer the NLQ and fill the declared        │
+│ attributes. Use the exact attribute keys; do not translate, abbreviate, or   │
+│ rename them.                                                                 │
+│ 2. Return ONE JSON object with top-level keys viz_code, data_table,          │
+│ extraction_log only:                                                         │
+│ - viz_code: Python using pandas + Altair (assign `chart`; use injected `df`) │
+│ - data_table: WIDE table as a list of row dicts, each containing every       │
+│ declared attribute in the order above; follow the stated units, precision,   │
+│ types, and categorical labels; missing values must be JSON null              │
+│ - extraction_log: metadata including source_urls                             │
+│ Respond with that single JSON object only. No markdown explanation.          │
+│                                                                              │
+╰─ LoggedModel - openai/gpt-5 ─────────────────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'run_python' with arguments: {'code': 'from pathlib import     │
+│ Path\nimport                                                                 │
+│ json\nPath("data_table.json").write_text(json.dumps([{"x":1},{"x":2}]))\nPat │
+│ h("chart.py").write_text("import altair as                                   │
+│ alt\\nchart=alt.Chart(df).mark_bar().encode(x=\'x:Q\',y=alt.Y(\'x:O\',sort=a │
+│ lt.SortField(field=\'x\',op=\'sum\')))")\nPath("extraction_log.json").write_ │
+│ text(json.dumps({"source_urls":["https://example.org"]}))'}                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'ok': True, 'stdout': '', 'log_file': 'worker_c4a93666c1.log', 
+'workspace': {'downloaded_resources': 1, 'files': |'work/extraction_log.json', 
+'work/chart.py', 'work/data_table.json'], 'self_reported_progress_excerpt': ''}}
+[Step 1: Duration 0.15 seconds]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'render_chart' with arguments: {'table_path':                  │
+│ 'work/data_table.json', 'code_path': 'work/chart.py'}                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'ok': False, 'error_type': 'SubmissionError', 'error': 'Chart 
+execution/render failed: Traceback (most recent call last):\n  File 
+"/app/run_bv.py", line 14, in <module>\n    worker()\n  File 
+"/app/evaluation/execution/rendering.py", line 22, in worker\n    
+exec(compile(code, \'/input/code.py\', \'exec\'), scope)\n  File 
+"/input/code.py", line 2, in <module>\n    
+chart=alt.Chart(df).mark_bar().encode(x=\'x:Q\',y=alt.Y(\'x:O\',sort=alt.SortFie
+ld(field=\'x\',op=\'sum\')))\n                                                  
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File 
+"/usr/local/lib/python3.11/site-packages/altair/vegalite/v6/schema/core.py", 
+line 21153, in __init__\n    super().__init__(field=field, order=order, 
+**kwds)\n  File 
+"/usr/local/lib/python3.11/site-packages/altair/utils/schemapi.py", line 1093, 
+in __init__\n    self.to_dict(validate=True)\n  File 
+"/usr/local/lib/python3.11/site-packages/altair/utils/schemapi.py", line 1219, 
+in to_dict\n    raise SchemaValidationError(self, err) from 
+None\naltair.utils.schemapi.SchemaValidationError: `SortField` has no parameter 
+named \'op\'\n\nExisting parameter names are:\nfield   order   \n\nSee the help 
+for `SortField` to read the full description of these parameters\n'}
+[Step 2: Duration 0.50 seconds]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 3 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'run_python' with arguments: {'code': 'from pathlib import     │
+│ Path\np=Path("chart.py");p.write_text(p.read_text().replace("alt.SortField", │
+│ "alt.EncodingSortField"))'}                                                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'ok': True, 'stdout': '', 'log_file': 'worker_c20d38e44d.log', 
+'workspace': {'downloaded_resources': 1, 'files': |'work/extraction_log.json', 
+'work/chart.py', 'work/data_table.json'], 'self_reported_progress_excerpt': ''}}
+[Step 3: Duration 0.16 seconds]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 4 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: {'answer': {'data_table':       │
+│ [{'x': 1}, {'x': 2}], 'viz_code': "import altair as                          │
+│ alt\nchart=alt.Chart(df).mark_bar().encode(x='x:Q',y=alt.Y('x:O',sort=alt.En │
+│ codingSortField(field='x',op='sum')))", 'extraction_log': {'source_urls':    │
+│ ['https://example.org']}}}                                                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'data_table': |{'x': 1}, {'x': 2}], 'viz_code': "import altair as
+alt\nchart=alt.Chart(df).mark_bar().encode(x='x:Q',y=alt.Y('x:O',sort=alt.Encodi
+ngSortField(field='x',op='sum')))", 'extraction_log': {'source_urls': 
+|'https://example.org']}}
+Final answer: {'data_table': [{'x': 1}, {'x': 2}], 'viz_code': "import altair as
+alt\nchart=alt.Chart(df).mark_bar().encode(x='x:Q',y=alt.Y('x:O',sort=alt.Encodi
+ngSortField(field='x',op='sum')))", 'extraction_log': {'source_urls': 
+['https://example.org']}}
+[Step 4: Duration 1.15 seconds]
+ok
+test_configured_zero_or_one_retry_controls_api_failure_attempt_count (test_bv.AgentRunRetries.test_configured_zero_or_one_retry_controls_api_failure_attempt_count) ... ok
+test_exhaustion_returns_error_after_first_attempt_plus_three_retries (test_bv.AgentRunRetries.test_exhaustion_returns_error_after_first_attempt_plus_three_retries) ... ok
+test_judge_failure_retries_whole_pipeline_and_keeps_final_scores (test_bv.AgentRunRetries.test_judge_failure_retries_whole_pipeline_and_keeps_final_scores) ... ok
+test_retry_success_reuses_id_and_removes_every_stale_artifact (test_bv.AgentRunRetries.test_retry_success_reuses_id_and_removes_every_stale_artifact) ... ok
+test_setup_failure_and_native_mode_are_not_retried (test_bv.AgentRunRetries.test_setup_failure_and_native_mode_are_not_retried) ... ok
+test_reference_and_sandbox (test_bv.DockerChecks.test_reference_and_sandbox) ... ok
+test_timeout_and_invalid_chart (test_bv.DockerChecks.test_timeout_and_invalid_chart) ... ok
+test_agent_custom_provider_runs_from_config_and_keeps_judge_fixed (test_bv.Scores.test_agent_custom_provider_runs_from_config_and_keeps_judge_fixed) ... Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpl75mgdu9/runs/20261103T043848Z-8418fc
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpl75mgdu9/runs/20261103T043848Z-8418fc"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpl75mgdu9/runs/20261103T043848Z-7f8644
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpl75mgdu9/runs/20261103T043848Z-7f8644"}
+ok
+test_agent_rejects_unconfigured_provider_without_calls (test_bv.Scores.test_agent_rejects_unconfigured_provider_without_calls) ... ok
+test_all_cases_use_shared_layout_and_resolvable_evidence (test_bv.Scores.test_all_cases_use_shared_layout_and_resolvable_evidence) ... ok
+test_all_five_cases_reference_and_mutations (test_bv.Scores.test_all_five_cases_reference_and_mutations) ... ok
+test_api_addresses_are_read_from_config_and_recorded (test_bv.Scores.test_api_addresses_are_read_from_config_and_recorded) ... ok
+test_api_retry_policy (test_bv.Scores.test_api_retry_policy) ... ok
+test_bad_and_equivalent_evidence (test_bv.Scores.test_bad_and_equivalent_evidence) ... ok
+test_bad_case_or_policy_blocks_before_api (test_bv.Scores.test_bad_case_or_policy_blocks_before_api) ... Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp7sc6yixv/runs/20261103T043850Z-0a9d53
+Expecting value: line 1 column 1 (char 0)
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp7sc6yixv/runs/20261103T043850Z-0a9d53"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp7sc6yixv/runs/20261103T043850Z-5bc8b0
+[Errno 2] No such file or directory: '/private/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp7sc6yixv/example/gold/policy.json'
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp7sc6yixv/runs/20261103T043850Z-5bc8b0"}
+ok
+test_case_path_outside_repository_generation_and_submission (test_bv.Scores.test_case_path_outside_repository_generation_and_submission) ... Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-3c8c06
+Generating with deepseek/deepseek-v4-pro and native web search (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-3c8c06"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-1d8d20
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-1d8d20"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-815774
+Generating with deepseek/deepseek-flash and no browsing tools (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-815774"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-8f6182
+Generating with openai/gpt-6.1-sol and no browsing tools (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-8f6182"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-fbf8fa
+Generating with gemini/gemini-3.5-flash and no browsing tools (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-fbf8fa"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-c43789
+Generating with claude/claude-sonnet-4-6 and native web search (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-c43789"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-ce26e4
+Generating with kimi/kimi-k3.1-pro and native web search (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-ce26e4"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-6caa89
+Generating with qwen/qwen-plus and native web search (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-6caa89"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-5b23dc
+Generating with glm/glm-5.3 and native web search (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-5b23dc"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-c37e28
+Generating with claude/claude-sonnet-4-6 and no browsing tools (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-c37e28"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-692dcc
+Generating with kimi/kimi-k3.1-pro and no browsing tools (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-692dcc"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-14989a
+Generating with qwen/qwen-plus and no browsing tools (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-14989a"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-f449af
+Generating with glm/glm-5.3 and no browsing tools (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp2_tqhfei/runs/20261103T043850Z-f449af"}
+ok
+test_discovery_sources_do_not_count_as_answer_evidence (test_bv.Scores.test_discovery_sources_do_not_count_as_answer_evidence) ... ok
+test_duplicate_entity_never_gets_numeric_credit (test_bv.Scores.test_duplicate_entity_never_gets_numeric_credit) ... ok
+test_explicit_whitelist_is_the_only_source_authority (test_bv.Scores.test_explicit_whitelist_is_the_only_source_authority) ... Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpn9uv__6x/runs/20261103T043850Z-f118c6
+[Errno 2] No such file or directory: '/private/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpn9uv__6x/case/gold/accepted_sources.json'
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpn9uv__6x/runs/20261103T043850Z-f118c6"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpn9uv__6x/runs/20261103T043850Z-f02179
+gold/accepted_sources.json must be a nonempty array of URL strings
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpn9uv__6x/runs/20261103T043850Z-f02179"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpn9uv__6x/runs/20261103T043850Z-9134c1
+gold/accepted_sources.json must be a nonempty array of URL strings
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpn9uv__6x/runs/20261103T043850Z-9134c1"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpn9uv__6x/runs/20261103T043850Z-7178b8
+gold/accepted_sources.json contains an invalid HTTP(S) URL
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpn9uv__6x/runs/20261103T043850Z-7178b8"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpn9uv__6x/runs/20261103T043850Z-55752d
+gold/accepted_sources.json must be a nonempty array of URL strings
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpn9uv__6x/runs/20261103T043850Z-55752d"}
+ok
+test_external_url_rejected (test_bv.Scores.test_external_url_rejected) ... ok
+test_gemini_auth_and_usage_metadata (test_bv.Scores.test_gemini_auth_and_usage_metadata) ... ok
+test_gemini_final_text_truncation_and_grounding_records (test_bv.Scores.test_gemini_final_text_truncation_and_grounding_records) ... ok
+test_generation_provider_and_model_selection_keeps_judge_fixed (test_bv.Scores.test_generation_provider_and_model_selection_keeps_judge_fixed) ... ok
+test_global_config_reads_custom_image_and_rejects_generation_settings (test_bv.Scores.test_global_config_reads_custom_image_and_rejects_generation_settings) ... ok
+test_invalid_json_and_contract (test_bv.Scores.test_invalid_json_and_contract) ... ok
+test_judge_range_and_sum (test_bv.Scores.test_judge_range_and_sum) ... ok
+test_l2_wrong_mark_transform_and_interaction (test_bv.Scores.test_l2_wrong_mark_transform_and_interaction) ... ok
+test_launcher_works_from_another_directory (test_bv.Scores.test_launcher_works_from_another_directory) ... ok
+test_missing_column (test_bv.Scores.test_missing_column) ... ok
+test_missing_entity (test_bv.Scores.test_missing_entity) ... ok
+test_model_failure_vs_judge_failure (test_bv.Scores.test_model_failure_vs_judge_failure) ... Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp33xj815r/runs/20261103T043850Z-cdcf90
+Generating with deepseek/deepseek-v4-pro and native web search (up to 15 minutes per request)...
+Response has no assistant output text
+{"status": "completion_failed", "overall": 0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp33xj815r/runs/20261103T043850Z-cdcf90"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp33xj815r/runs/20261103T043850Z-c0a51c
+Generating with openai/gpt-6.1-sol and native web search (up to 15 minutes per request)...
+Response has no assistant output text
+{"status": "completion_failed", "overall": 0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp33xj815r/runs/20261103T043850Z-c0a51c"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp33xj815r/runs/20261103T043850Z-f2de97
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+test outage
+{"status": "evaluation_incomplete", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp33xj815r/runs/20261103T043850Z-f2de97"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp33xj815r/runs/20261103T043850Z-df1263
+Generating with deepseek/deepseek-v4-pro and no browsing tools (up to 15 minutes per request)...
+NoBrowse response unexpectedly contains search/grounding records; refusing a contaminated baseline
+{"status": "evaluation_incomplete", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp33xj815r/runs/20261103T043850Z-df1263"}
+ok
+test_na_is_separate_diagnostic (test_bv.Scores.test_na_is_separate_diagnostic) ... ok
+test_names_only_format_normalized (test_bv.Scores.test_names_only_format_normalized) ... ok
+test_no_browse_preserves_prompts_and_omits_all_tools (test_bv.Scores.test_no_browse_preserves_prompts_and_omits_all_tools) ... ok
+test_prompt_contains_no_hidden_anchors (test_bv.Scores.test_prompt_contains_no_hidden_anchors) ... ok
+test_provider_requests_share_prompt_and_enable_native_search (test_bv.Scores.test_provider_requests_share_prompt_and_enable_native_search) ... ok
+test_public_attributes_reject_ambiguous_or_mismatched_schema (test_bv.Scores.test_public_attributes_reject_ambiguous_or_mismatched_schema) ... Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpsi3o9062/runs/20261103T043850Z-5592cc
+case.json attributes must match the business columns in gold/policy.json
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpsi3o9062/runs/20261103T043850Z-5592cc"}
+ok
+test_reference_l1_and_l2 (test_bv.Scores.test_reference_l1_and_l2) ... ok
+test_secret_redaction (test_bv.Scores.test_secret_redaction) ... ok
+test_template_edits_loaded_without_restart (test_bv.Scores.test_template_edits_loaded_without_restart) ... ok
+test_truncated_and_empty_responses (test_bv.Scores.test_truncated_and_empty_responses) ... ok
+test_wrong_value_and_half_up (test_bv.Scores.test_wrong_value_and_half_up) ... ok
+test_chat_completions_parse_only_complete_final_content (test_bv_providers.ProviderProtocols.test_chat_completions_parse_only_complete_final_content) ... ok
+test_claude_extracts_final_text_and_preserves_search_trace (test_bv_providers.ProviderProtocols.test_claude_extracts_final_text_and_preserves_search_trace) ... ok
+test_kimi_responses_parser_and_transport_errors (test_bv_providers.ProviderProtocols.test_kimi_responses_parser_and_transport_errors) ... ok
+test_native_auth_and_usage_metadata_for_new_providers (test_bv_providers.ProviderProtocols.test_native_auth_and_usage_metadata_for_new_providers) ... ok
+test_no_browse_rejects_and_saves_provider_search_records (test_bv_providers.ProviderProtocols.test_no_browse_rejects_and_saves_provider_search_records) ... Generating with claude/claude-sonnet-4-6 and no browsing tools (up to 15 minutes per request)...
+Generating with kimi/kimi-k3.1-pro and no browsing tools (up to 15 minutes per request)...
+Generating with qwen/qwen-plus and no browsing tools (up to 15 minutes per request)...
+Generating with glm/glm-5.3 and no browsing tools (up to 15 minutes per request)...
+ok
+test_shared_public_prompts_and_explicit_no_browse (test_bv_providers.ProviderProtocols.test_shared_public_prompts_and_explicit_no_browse) ... ok
+test_defaults_are_enabled_without_forcing_a_common_effort (test_reasoning.ThinkingConfiguration.test_defaults_are_enabled_without_forcing_a_common_effort) ... ok
+test_protocol_validation_and_reserved_state_cannot_be_overridden (test_reasoning.ThinkingConfiguration.test_protocol_validation_and_reserved_state_cannot_be_overridden) ... ok
+test_chat_loop_replays_reasoning_signature_and_tool_result (test_reasoning.ThinkingConversation.test_chat_loop_replays_reasoning_signature_and_tool_result) ... ╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Benchmark item id: reasoning-check                                           │
+│ Natural language query (NLQ): Collect x and plot it.                         │
+│ Required attributes (exact field name -> brief description):                 │
+│ {                                                                            │
+│   "x": "value"                                                               │
+│ }                                                                            │
+│ Task:                                                                        │
+│ 1. Search for the data needed to answer the NLQ and fill the declared        │
+│ attributes. Use the exact attribute keys; do not translate, abbreviate, or   │
+│ rename them.                                                                 │
+│ 2. Return ONE JSON object with top-level keys viz_code, data_table,          │
+│ extraction_log only:                                                         │
+│ - viz_code: Python using pandas + Altair (assign `chart`; use injected `df`) │
+│ - data_table: WIDE table as a list of row dicts, each containing every       │
+│ declared attribute in the order above; follow the stated units, precision,   │
+│ types, and categorical labels; missing values must be JSON null              │
+│ - extraction_log: metadata including source_urls                             │
+│ Respond with that single JSON object only. No markdown explanation.          │
+│                                                                              │
+╰─ LoggedModel - openai/deepseek-flash ────────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'search' with arguments: {'query': 'x'}                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'results': |{'x': 1}]}
+[Step 1: Duration 0.00 seconds| Input tokens: 5 | Output tokens: 4]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: {'answer': {'viz_code': "chart  │
+│ = alt.Chart(df).mark_point().encode(x='x:Q')", 'data_table': [{'x': 1}],     │
+│ 'extraction_log': {'source_urls': ['https://example.org']}}}                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'viz_code': "chart = alt.Chart(df).mark_point().encode(x='x:Q')",
+'data_table': |{'x': 1}], 'extraction_log': {'source_urls': 
+|'https://example.org']}}
+Final answer: {'viz_code': "chart = alt.Chart(df).mark_point().encode(x='x:Q')",
+'data_table': [{'x': 1}], 'extraction_log': {'source_urls': 
+['https://example.org']}}
+[Step 2: Duration 0.00 seconds| Input tokens: 10 | Output tokens: 8]
+ok
+test_each_parallel_result_and_failed_tool_keep_their_ids (test_reasoning.ThinkingConversation.test_each_parallel_result_and_failed_tool_keep_their_ids) ... ok
+test_responses_loop_keeps_encrypted_items_and_function_call_ids (test_reasoning.ThinkingConversation.test_responses_loop_keeps_encrypted_items_and_function_call_ids) ... ╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Benchmark item id: reasoning-check                                           │
+│ Natural language query (NLQ): Collect x and plot it.                         │
+│ Required attributes (exact field name -> brief description):                 │
+│ {                                                                            │
+│   "x": "value"                                                               │
+│ }                                                                            │
+│ Task:                                                                        │
+│ 1. Search for the data needed to answer the NLQ and fill the declared        │
+│ attributes. Use the exact attribute keys; do not translate, abbreviate, or   │
+│ rename them.                                                                 │
+│ 2. Return ONE JSON object with top-level keys viz_code, data_table,          │
+│ extraction_log only:                                                         │
+│ - viz_code: Python using pandas + Altair (assign `chart`; use injected `df`) │
+│ - data_table: WIDE table as a list of row dicts, each containing every       │
+│ declared attribute in the order above; follow the stated units, precision,   │
+│ types, and categorical labels; missing values must be JSON null              │
+│ - extraction_log: metadata including source_urls                             │
+│ Respond with that single JSON object only. No markdown explanation.          │
+│                                                                              │
+╰─ LoggedModel - openai/gpt-6-sol ─────────────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'search' with arguments: {'query': 'x'}                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'results': |{'x': 1}]}
+[Step 1: Duration 0.00 seconds| Input tokens: 5 | Output tokens: 4]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: {'answer': {'viz_code': "chart  │
+│ = alt.Chart(df).mark_point().encode(x='x:Q')", 'data_table': [{'x': 1}],     │
+│ 'extraction_log': {'source_urls': ['https://example.org']}}}                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'viz_code': "chart = alt.Chart(df).mark_point().encode(x='x:Q')",
+'data_table': |{'x': 1}], 'extraction_log': {'source_urls': 
+|'https://example.org']}}
+Final answer: {'viz_code': "chart = alt.Chart(df).mark_point().encode(x='x:Q')",
+'data_table': [{'x': 1}], 'extraction_log': {'source_urls': 
+['https://example.org']}}
+[Step 2: Duration 0.00 seconds| Input tokens: 10 | Output tokens: 8]
+ok
+test_snapshot_preserves_provider_fields_before_agent_parses_arguments (test_reasoning.ThinkingConversation.test_snapshot_preserves_provider_fields_before_agent_parses_arguments) ... ok
+test_alias_cycles_unknown_targets_and_invalid_aliases_fail (test_structure.ModelOverrides.test_alias_cycles_unknown_targets_and_invalid_aliases_fail) ... ok
+test_effective_model_parameters_reach_sdk_and_request_log (test_structure.ModelOverrides.test_effective_model_parameters_reach_sdk_and_request_log) ... ok
+test_exact_model_override_preserves_other_models_and_legacy_alias (test_structure.ModelOverrides.test_exact_model_override_preserves_other_models_and_legacy_alias) ... ok
+test_invalid_or_unsafe_overrides_fail_before_model_creation (test_structure.ModelOverrides.test_invalid_or_unsafe_overrides_fail_before_model_creation) ... ok
+test_recursive_merge_replaces_lists_and_keeps_unmodified_nested_defaults (test_structure.ModelOverrides.test_recursive_merge_replaces_lists_and_keeps_unmodified_nested_defaults) ... ok
+test_container_arguments_keep_offline_boundaries_for_both_uses (test_structure.StructureAndSandbox.test_container_arguments_keep_offline_boundaries_for_both_uses) ... ok
+test_fingerprint_includes_nested_code_but_not_documents (test_structure.StructureAndSandbox.test_fingerprint_includes_nested_code_but_not_documents) ... ok
+test_sandbox_cleans_up_after_timeout_and_worker_failure (test_structure.StructureAndSandbox.test_sandbox_cleans_up_after_timeout_and_worker_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 86 tests in 28.550s
+
+OK

@@ -1,0 +1,3944 @@
+{
+  "checked_at": "2026-11-03T06:19:19.622021+00:00",
+  "scope": "Real factory and installed LiteLLM adapters, mocked only at httpx.Client.send; no model API calls in these records.",
+  "config_sha256": "7faa06f2e6005037620cd84756cbff7896d693e9b95d3d9dc4d9a6e9a3c3f269",
+  "versions": {
+    "smolagents": "1.26.0",
+    "litellm": "1.80.0",
+    "openai": "2.54.0",
+    "httpx": "0.28.1"
+  },
+  "tests": {
+    "run": 6,
+    "failures": 0,
+    "errors": 0
+  },
+  "agent_scenarios": 57,
+  "agent_http_requests": 71,
+  "agent_records": [
+    {
+      "scenario": "retry-429",
+      "provider": "openai",
+      "model": "gpt-6-sol",
+      "resolved": {
+        "api_base": "https://api.openai.com/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "reasoning": {
+            "effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "OPENAI_API_KEY",
+        "api_mode": "responses"
+      },
+      "requests": [
+        {
+          "url": "https://api.openai.com/v1/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120,
+            "read": 120,
+            "write": 120,
+            "pool": 120
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-6-sol",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "low"
+            },
+            "store": false,
+            "tool_choice": "auto"
+          },
+          "input_present": true
+        },
+        {
+          "url": "https://api.openai.com/v1/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120,
+            "read": 120,
+            "write": 120,
+            "pool": 120
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-6-sol",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "low"
+            },
+            "store": false,
+            "tool_choice": "auto"
+          },
+          "input_present": true
+        }
+      ],
+      "error": "ServiceFailure"
+    },
+    {
+      "scenario": "retry-429",
+      "provider": "openai",
+      "model": "gpt-5",
+      "resolved": {
+        "api_base": "https://api.openai.com/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "reasoning": {
+            "effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "OPENAI_API_KEY",
+        "api_mode": "responses"
+      },
+      "requests": [
+        {
+          "url": "https://api.openai.com/v1/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120,
+            "read": 120,
+            "write": 120,
+            "pool": 120
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-5",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "low"
+            },
+            "store": false,
+            "tool_choice": "auto"
+          },
+          "input_present": true
+        },
+        {
+          "url": "https://api.openai.com/v1/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120,
+            "read": 120,
+            "write": 120,
+            "pool": 120
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-5",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "low"
+            },
+            "store": false,
+            "tool_choice": "auto"
+          },
+          "input_present": true
+        }
+      ],
+      "error": "ServiceFailure"
+    },
+    {
+      "scenario": "retry-429",
+      "provider": "openai",
+      "model": "gpt-5.2",
+      "resolved": {
+        "api_base": "https://api.openai.com/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "reasoning": {
+            "effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "OPENAI_API_KEY",
+        "api_mode": "responses"
+      },
+      "requests": [
+        {
+          "url": "https://api.openai.com/v1/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120,
+            "read": 120,
+            "write": 120,
+            "pool": 120
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-5.2",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "low"
+            },
+            "store": false,
+            "tool_choice": "auto"
+          },
+          "input_present": true
+        },
+        {
+          "url": "https://api.openai.com/v1/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120,
+            "read": 120,
+            "write": 120,
+            "pool": 120
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-5.2",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "low"
+            },
+            "store": false,
+            "tool_choice": "auto"
+          },
+          "input_present": true
+        }
+      ],
+      "error": "ServiceFailure"
+    },
+    {
+      "scenario": "retry-429",
+      "provider": "openai_gpt6",
+      "model": "gpt-6-sol",
+      "resolved": {
+        "api_base": "https://api.openai.com/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "reasoning": {
+            "effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "OPENAI_API_KEY",
+        "api_mode": "responses"
+      },
+      "requests": [
+        {
+          "url": "https://api.openai.com/v1/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120,
+            "read": 120,
+            "write": 120,
+            "pool": 120
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-6-sol",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "low"
+            },
+            "store": false,
+            "tool_choice": "auto"
+          },
+          "input_present": true
+        },
+        {
+          "url": "https://api.openai.com/v1/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120,
+            "read": 120,
+            "write": 120,
+            "pool": 120
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-6-sol",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "low"
+            },
+            "store": false,
+            "tool_choice": "auto"
+          },
+          "input_present": true
+        }
+      ],
+      "error": "ServiceFailure"
+    },
+    {
+      "scenario": "retry-429",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "resolved": {
+        "api_base": "https://api.deepseek.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "reasoning_effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.deepseek.com/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "deepseek-flash",
+            "tool_choice": "auto",
+            "reasoning_effort": "low"
+          },
+          "input_present": true
+        },
+        {
+          "url": "https://api.deepseek.com/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "deepseek-flash",
+            "tool_choice": "auto",
+            "reasoning_effort": "low"
+          },
+          "input_present": true
+        }
+      ],
+      "error": "ServiceFailure"
+    },
+    {
+      "scenario": "retry-429",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "resolved": {
+        "api_base": "https://api.deepseek.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "reasoning_effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.deepseek.com/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "deepseek-v4-pro",
+            "tool_choice": "auto",
+            "reasoning_effort": "low"
+          },
+          "input_present": true
+        },
+        {
+          "url": "https://api.deepseek.com/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "deepseek-v4-pro",
+            "tool_choice": "auto",
+            "reasoning_effort": "low"
+          },
+          "input_present": true
+        }
+      ],
+      "error": "ServiceFailure"
+    },
+    {
+      "scenario": "retry-429",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "resolved": {
+        "api_base": "https://generativelanguage.googleapis.com/v1beta",
+        "model_params": {
+          "tool_choice": "auto",
+          "thinkingConfig": {
+            "thinkingLevel": "low"
+          }
+        },
+        "litellm_prefix": "gemini",
+        "api_key_env": "GEMINI_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-goog-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "toolConfig": {
+              "functionCallingConfig": {
+                "mode": "AUTO"
+              }
+            },
+            "generationConfig": {
+              "thinkingConfig": {
+                "thinkingLevel": "low"
+              }
+            }
+          },
+          "input_present": true
+        },
+        {
+          "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-goog-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "toolConfig": {
+              "functionCallingConfig": {
+                "mode": "AUTO"
+              }
+            },
+            "generationConfig": {
+              "thinkingConfig": {
+                "thinkingLevel": "low"
+              }
+            }
+          },
+          "input_present": true
+        }
+      ],
+      "error": "ServiceFailure"
+    },
+    {
+      "scenario": "retry-429",
+      "provider": "kimi",
+      "model": "kimi-k3.1-pro",
+      "resolved": {
+        "api_base": "https://api.moonshot.cn/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "reasoning_effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "MOONSHOT_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.moonshot.cn/v1/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "kimi-k3.1-pro",
+            "tool_choice": "auto",
+            "reasoning_effort": "low"
+          },
+          "input_present": true
+        },
+        {
+          "url": "https://api.moonshot.cn/v1/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "kimi-k3.1-pro",
+            "tool_choice": "auto",
+            "reasoning_effort": "low"
+          },
+          "input_present": true
+        }
+      ],
+      "error": "ServiceFailure"
+    },
+    {
+      "scenario": "retry-429",
+      "provider": "qwen",
+      "model": "qwen3.8-flash",
+      "resolved": {
+        "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "enable_thinking": true,
+            "reasoning_effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "DASHSCOPE_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "qwen3.8-flash",
+            "tool_choice": "auto",
+            "enable_thinking": true,
+            "reasoning_effort": "low"
+          },
+          "input_present": true
+        },
+        {
+          "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "qwen3.8-flash",
+            "tool_choice": "auto",
+            "enable_thinking": true,
+            "reasoning_effort": "low"
+          },
+          "input_present": true
+        }
+      ],
+      "error": "ServiceFailure"
+    },
+    {
+      "scenario": "retry-429",
+      "provider": "glm",
+      "model": "glm-5.3",
+      "resolved": {
+        "api_base": "https://open.bigmodel.cn/api/paas/v4",
+        "model_params": {
+          "tool_choice": "auto",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "reasoning_effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "ZHIPU_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "glm-5.3",
+            "tool_choice": "auto",
+            "reasoning_effort": "low"
+          },
+          "input_present": true
+        },
+        {
+          "url": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "glm-5.3",
+            "tool_choice": "auto",
+            "reasoning_effort": "low"
+          },
+          "input_present": true
+        }
+      ],
+      "error": "ServiceFailure"
+    },
+    {
+      "scenario": "retry-429",
+      "provider": "claude",
+      "model": "claude-sonnet-4-6",
+      "resolved": {
+        "api_base": "https://api.anthropic.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "output_config": {
+            "effort": "low"
+          },
+          "thinking": {
+            "type": "adaptive"
+          },
+          "allowed_openai_params": [
+            "thinking"
+          ]
+        },
+        "litellm_prefix": "anthropic",
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.anthropic.com/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-sonnet-4-6",
+            "tool_choice": {
+              "type": "auto"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "low"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        },
+        {
+          "url": "https://api.anthropic.com/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-sonnet-4-6",
+            "tool_choice": {
+              "type": "auto"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "low"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        }
+      ],
+      "error": "ServiceFailure"
+    },
+    {
+      "scenario": "retry-429",
+      "provider": "claude",
+      "model": "claude-opus-4-6",
+      "resolved": {
+        "api_base": "https://api.anthropic.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "output_config": {
+            "effort": "low"
+          },
+          "thinking": {
+            "type": "adaptive"
+          },
+          "allowed_openai_params": [
+            "thinking"
+          ]
+        },
+        "litellm_prefix": "anthropic",
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.anthropic.com/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-opus-4-6",
+            "tool_choice": {
+              "type": "auto"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "low"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        },
+        {
+          "url": "https://api.anthropic.com/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-opus-4-6",
+            "tool_choice": {
+              "type": "auto"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "low"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        }
+      ],
+      "error": "ServiceFailure"
+    },
+    {
+      "scenario": "retry-429",
+      "provider": "claude",
+      "model": "claude-opus-4-7",
+      "resolved": {
+        "api_base": "https://api.anthropic.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "output_config": {
+            "effort": "low"
+          },
+          "thinking": {
+            "type": "adaptive"
+          },
+          "allowed_openai_params": [
+            "thinking"
+          ]
+        },
+        "litellm_prefix": "anthropic",
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.anthropic.com/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-opus-4-7",
+            "tool_choice": {
+              "type": "auto"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "low"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        },
+        {
+          "url": "https://api.anthropic.com/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-opus-4-7",
+            "tool_choice": {
+              "type": "auto"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "low"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        }
+      ],
+      "error": "ServiceFailure"
+    },
+    {
+      "scenario": "retry-429",
+      "provider": "claude",
+      "model": "claude-opus-4-8",
+      "resolved": {
+        "api_base": "https://api.anthropic.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "output_config": {
+            "effort": "low"
+          },
+          "thinking": {
+            "type": "adaptive"
+          },
+          "allowed_openai_params": [
+            "thinking"
+          ]
+        },
+        "litellm_prefix": "anthropic",
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.anthropic.com/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-opus-4-8",
+            "tool_choice": {
+              "type": "auto"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "low"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        },
+        {
+          "url": "https://api.anthropic.com/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-opus-4-8",
+            "tool_choice": {
+              "type": "auto"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "low"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        }
+      ],
+      "error": "ServiceFailure"
+    },
+    {
+      "scenario": "edited-config",
+      "provider": "openai",
+      "model": "gpt-6-sol",
+      "resolved": {
+        "api_base": "https://config-audit.example/openai",
+        "model_params": {
+          "tool_choice": "required",
+          "reasoning": {
+            "effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "CONFIG_AUDIT_ALTERNATE_KEY",
+        "api_mode": "responses"
+      },
+      "requests": [
+        {
+          "url": "https://config-audit.example/openai/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 7.5,
+            "read": 7.5,
+            "write": 7.5,
+            "pool": 7.5
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-6-sol",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "high"
+            },
+            "store": false,
+            "tool_choice": "required"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "edited-config",
+      "provider": "openai",
+      "model": "gpt-5",
+      "resolved": {
+        "api_base": "https://config-audit.example/openai",
+        "model_params": {
+          "tool_choice": "required",
+          "reasoning": {
+            "effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "CONFIG_AUDIT_ALTERNATE_KEY",
+        "api_mode": "responses"
+      },
+      "requests": [
+        {
+          "url": "https://config-audit.example/openai/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 7.5,
+            "read": 7.5,
+            "write": 7.5,
+            "pool": 7.5
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-5",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "high"
+            },
+            "store": false,
+            "tool_choice": "required"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "edited-config",
+      "provider": "openai",
+      "model": "gpt-5.2",
+      "resolved": {
+        "api_base": "https://config-audit.example/openai",
+        "model_params": {
+          "tool_choice": "required",
+          "reasoning": {
+            "effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "CONFIG_AUDIT_ALTERNATE_KEY",
+        "api_mode": "responses"
+      },
+      "requests": [
+        {
+          "url": "https://config-audit.example/openai/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 7.5,
+            "read": 7.5,
+            "write": 7.5,
+            "pool": 7.5
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-5.2",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "high"
+            },
+            "store": false,
+            "tool_choice": "required"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "edited-config",
+      "provider": "openai_gpt6",
+      "model": "gpt-6-sol",
+      "resolved": {
+        "api_base": "https://config-audit.example/openai_gpt6",
+        "model_params": {
+          "tool_choice": "required",
+          "reasoning": {
+            "effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "CONFIG_AUDIT_ALTERNATE_KEY",
+        "api_mode": "responses"
+      },
+      "requests": [
+        {
+          "url": "https://config-audit.example/openai_gpt6/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 7.5,
+            "read": 7.5,
+            "write": 7.5,
+            "pool": 7.5
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-6-sol",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "high"
+            },
+            "store": false,
+            "tool_choice": "required"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "edited-config",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "resolved": {
+        "api_base": "https://config-audit.example/deepseek",
+        "model_params": {
+          "tool_choice": "required",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "reasoning_effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "CONFIG_AUDIT_ALTERNATE_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://config-audit.example/deepseek/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 7.5,
+            "read": 7.5,
+            "write": 7.5,
+            "pool": 7.5
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "deepseek-flash",
+            "tool_choice": "required",
+            "reasoning_effort": "high"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "edited-config",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "resolved": {
+        "api_base": "https://config-audit.example/deepseek",
+        "model_params": {
+          "tool_choice": "required",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "reasoning_effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "CONFIG_AUDIT_ALTERNATE_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://config-audit.example/deepseek/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 7.5,
+            "read": 7.5,
+            "write": 7.5,
+            "pool": 7.5
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "deepseek-v4-pro",
+            "tool_choice": "required",
+            "reasoning_effort": "high"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "edited-config",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "resolved": {
+        "api_base": "https://config-audit.example/gemini",
+        "model_params": {
+          "tool_choice": "required",
+          "thinkingConfig": {
+            "thinkingLevel": "high"
+          }
+        },
+        "litellm_prefix": "gemini",
+        "api_key_env": "CONFIG_AUDIT_ALTERNATE_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://config-audit.example/gemini/models/gemini-3.8-flash:generateContent",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-goog-api-key"
+          ],
+          "timeout": {
+            "connect": 7.5,
+            "read": 7.5,
+            "write": 7.5,
+            "pool": 7.5
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "toolConfig": {
+              "functionCallingConfig": {
+                "mode": "ANY"
+              }
+            },
+            "generationConfig": {
+              "thinkingConfig": {
+                "thinkingLevel": "high"
+              }
+            }
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "edited-config",
+      "provider": "kimi",
+      "model": "kimi-k3.1-pro",
+      "resolved": {
+        "api_base": "https://config-audit.example/kimi",
+        "model_params": {
+          "tool_choice": "required",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "reasoning_effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "CONFIG_AUDIT_ALTERNATE_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://config-audit.example/kimi/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 7.5,
+            "read": 7.5,
+            "write": 7.5,
+            "pool": 7.5
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "kimi-k3.1-pro",
+            "tool_choice": "required",
+            "reasoning_effort": "high"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "edited-config",
+      "provider": "qwen",
+      "model": "qwen3.8-flash",
+      "resolved": {
+        "api_base": "https://config-audit.example/qwen",
+        "model_params": {
+          "tool_choice": "required",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "enable_thinking": true,
+            "reasoning_effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "CONFIG_AUDIT_ALTERNATE_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://config-audit.example/qwen/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 7.5,
+            "read": 7.5,
+            "write": 7.5,
+            "pool": 7.5
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "qwen3.8-flash",
+            "tool_choice": "required",
+            "enable_thinking": true,
+            "reasoning_effort": "high"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "edited-config",
+      "provider": "glm",
+      "model": "glm-5.3",
+      "resolved": {
+        "api_base": "https://config-audit.example/glm",
+        "model_params": {
+          "tool_choice": "required",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "reasoning_effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "CONFIG_AUDIT_ALTERNATE_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://config-audit.example/glm/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 7.5,
+            "read": 7.5,
+            "write": 7.5,
+            "pool": 7.5
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "glm-5.3",
+            "tool_choice": "required",
+            "reasoning_effort": "high"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "edited-config",
+      "provider": "claude",
+      "model": "claude-sonnet-4-6",
+      "resolved": {
+        "api_base": "https://config-audit.example/claude",
+        "model_params": {
+          "tool_choice": "required",
+          "output_config": {
+            "effort": "high"
+          },
+          "thinking": {
+            "type": "adaptive"
+          },
+          "allowed_openai_params": [
+            "thinking"
+          ]
+        },
+        "litellm_prefix": "anthropic",
+        "api_key_env": "CONFIG_AUDIT_ALTERNATE_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://config-audit.example/claude/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 7.5,
+            "read": 7.5,
+            "write": 7.5,
+            "pool": 7.5
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-sonnet-4-6",
+            "tool_choice": {
+              "type": "any"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "high"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "edited-config",
+      "provider": "claude",
+      "model": "claude-opus-4-6",
+      "resolved": {
+        "api_base": "https://config-audit.example/claude",
+        "model_params": {
+          "tool_choice": "required",
+          "output_config": {
+            "effort": "high"
+          },
+          "thinking": {
+            "type": "adaptive"
+          },
+          "allowed_openai_params": [
+            "thinking"
+          ]
+        },
+        "litellm_prefix": "anthropic",
+        "api_key_env": "CONFIG_AUDIT_ALTERNATE_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://config-audit.example/claude/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 7.5,
+            "read": 7.5,
+            "write": 7.5,
+            "pool": 7.5
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-opus-4-6",
+            "tool_choice": {
+              "type": "any"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "high"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "edited-config",
+      "provider": "claude",
+      "model": "claude-opus-4-7",
+      "resolved": {
+        "api_base": "https://config-audit.example/claude",
+        "model_params": {
+          "tool_choice": "required",
+          "output_config": {
+            "effort": "high"
+          },
+          "thinking": {
+            "type": "adaptive"
+          },
+          "allowed_openai_params": [
+            "thinking"
+          ]
+        },
+        "litellm_prefix": "anthropic",
+        "api_key_env": "CONFIG_AUDIT_ALTERNATE_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://config-audit.example/claude/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 7.5,
+            "read": 7.5,
+            "write": 7.5,
+            "pool": 7.5
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-opus-4-7",
+            "tool_choice": {
+              "type": "any"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "high"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "edited-config",
+      "provider": "claude",
+      "model": "claude-opus-4-8",
+      "resolved": {
+        "api_base": "https://config-audit.example/claude",
+        "model_params": {
+          "tool_choice": "required",
+          "output_config": {
+            "effort": "high"
+          },
+          "thinking": {
+            "type": "adaptive"
+          },
+          "allowed_openai_params": [
+            "thinking"
+          ]
+        },
+        "litellm_prefix": "anthropic",
+        "api_key_env": "CONFIG_AUDIT_ALTERNATE_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://config-audit.example/claude/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 7.5,
+            "read": 7.5,
+            "write": 7.5,
+            "pool": 7.5
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-opus-4-8",
+            "tool_choice": {
+              "type": "any"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "high"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "default",
+      "provider": "openai",
+      "model": "gpt-6-sol",
+      "resolved": {
+        "api_base": "https://api.openai.com/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "reasoning": {
+            "effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "OPENAI_API_KEY",
+        "api_mode": "responses"
+      },
+      "requests": [
+        {
+          "url": "https://api.openai.com/v1/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120,
+            "read": 120,
+            "write": 120,
+            "pool": 120
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-6-sol",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "low"
+            },
+            "store": false,
+            "tool_choice": "auto"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "default",
+      "provider": "openai",
+      "model": "gpt-5",
+      "resolved": {
+        "api_base": "https://api.openai.com/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "reasoning": {
+            "effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "OPENAI_API_KEY",
+        "api_mode": "responses"
+      },
+      "requests": [
+        {
+          "url": "https://api.openai.com/v1/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120,
+            "read": 120,
+            "write": 120,
+            "pool": 120
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-5",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "low"
+            },
+            "store": false,
+            "tool_choice": "auto"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "default",
+      "provider": "openai",
+      "model": "gpt-5.2",
+      "resolved": {
+        "api_base": "https://api.openai.com/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "reasoning": {
+            "effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "OPENAI_API_KEY",
+        "api_mode": "responses"
+      },
+      "requests": [
+        {
+          "url": "https://api.openai.com/v1/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120,
+            "read": 120,
+            "write": 120,
+            "pool": 120
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-5.2",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "low"
+            },
+            "store": false,
+            "tool_choice": "auto"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "default",
+      "provider": "openai_gpt6",
+      "model": "gpt-6-sol",
+      "resolved": {
+        "api_base": "https://api.openai.com/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "reasoning": {
+            "effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "OPENAI_API_KEY",
+        "api_mode": "responses"
+      },
+      "requests": [
+        {
+          "url": "https://api.openai.com/v1/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120,
+            "read": 120,
+            "write": 120,
+            "pool": 120
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-6-sol",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "low"
+            },
+            "store": false,
+            "tool_choice": "auto"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "default",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "resolved": {
+        "api_base": "https://api.deepseek.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "reasoning_effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.deepseek.com/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "deepseek-flash",
+            "tool_choice": "auto",
+            "reasoning_effort": "low"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "default",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "resolved": {
+        "api_base": "https://api.deepseek.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "reasoning_effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.deepseek.com/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "deepseek-v4-pro",
+            "tool_choice": "auto",
+            "reasoning_effort": "low"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "default",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "resolved": {
+        "api_base": "https://generativelanguage.googleapis.com/v1beta",
+        "model_params": {
+          "tool_choice": "auto",
+          "thinkingConfig": {
+            "thinkingLevel": "low"
+          }
+        },
+        "litellm_prefix": "gemini",
+        "api_key_env": "GEMINI_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-goog-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "toolConfig": {
+              "functionCallingConfig": {
+                "mode": "AUTO"
+              }
+            },
+            "generationConfig": {
+              "thinkingConfig": {
+                "thinkingLevel": "low"
+              }
+            }
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "default",
+      "provider": "kimi",
+      "model": "kimi-k3.1-pro",
+      "resolved": {
+        "api_base": "https://api.moonshot.cn/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "reasoning_effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "MOONSHOT_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.moonshot.cn/v1/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "kimi-k3.1-pro",
+            "tool_choice": "auto",
+            "reasoning_effort": "low"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "default",
+      "provider": "qwen",
+      "model": "qwen3.8-flash",
+      "resolved": {
+        "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "enable_thinking": true,
+            "reasoning_effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "DASHSCOPE_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "qwen3.8-flash",
+            "tool_choice": "auto",
+            "enable_thinking": true,
+            "reasoning_effort": "low"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "default",
+      "provider": "glm",
+      "model": "glm-5.3",
+      "resolved": {
+        "api_base": "https://open.bigmodel.cn/api/paas/v4",
+        "model_params": {
+          "tool_choice": "auto",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "reasoning_effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "ZHIPU_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "glm-5.3",
+            "tool_choice": "auto",
+            "reasoning_effort": "low"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "default",
+      "provider": "claude",
+      "model": "claude-sonnet-4-6",
+      "resolved": {
+        "api_base": "https://api.anthropic.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "output_config": {
+            "effort": "low"
+          },
+          "thinking": {
+            "type": "adaptive"
+          },
+          "allowed_openai_params": [
+            "thinking"
+          ]
+        },
+        "litellm_prefix": "anthropic",
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.anthropic.com/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-sonnet-4-6",
+            "tool_choice": {
+              "type": "auto"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "low"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "default",
+      "provider": "claude",
+      "model": "claude-opus-4-6",
+      "resolved": {
+        "api_base": "https://api.anthropic.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "output_config": {
+            "effort": "low"
+          },
+          "thinking": {
+            "type": "adaptive"
+          },
+          "allowed_openai_params": [
+            "thinking"
+          ]
+        },
+        "litellm_prefix": "anthropic",
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.anthropic.com/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-opus-4-6",
+            "tool_choice": {
+              "type": "auto"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "low"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "default",
+      "provider": "claude",
+      "model": "claude-opus-4-7",
+      "resolved": {
+        "api_base": "https://api.anthropic.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "output_config": {
+            "effort": "low"
+          },
+          "thinking": {
+            "type": "adaptive"
+          },
+          "allowed_openai_params": [
+            "thinking"
+          ]
+        },
+        "litellm_prefix": "anthropic",
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.anthropic.com/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-opus-4-7",
+            "tool_choice": {
+              "type": "auto"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "low"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "default",
+      "provider": "claude",
+      "model": "claude-opus-4-8",
+      "resolved": {
+        "api_base": "https://api.anthropic.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "output_config": {
+            "effort": "low"
+          },
+          "thinking": {
+            "type": "adaptive"
+          },
+          "allowed_openai_params": [
+            "thinking"
+          ]
+        },
+        "litellm_prefix": "anthropic",
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.anthropic.com/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-opus-4-8",
+            "tool_choice": {
+              "type": "auto"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "low"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "model-override",
+      "provider": "openai",
+      "model": "gpt-6-sol",
+      "resolved": {
+        "api_base": "https://api.openai.com/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "reasoning": {
+            "effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "OPENAI_API_KEY",
+        "api_mode": "responses"
+      },
+      "requests": [
+        {
+          "url": "https://api.openai.com/v1/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120,
+            "read": 120,
+            "write": 120,
+            "pool": 120
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-6-sol",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "high"
+            },
+            "store": false,
+            "tool_choice": "auto"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "model-override",
+      "provider": "openai",
+      "model": "gpt-5",
+      "resolved": {
+        "api_base": "https://api.openai.com/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "reasoning": {
+            "effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "OPENAI_API_KEY",
+        "api_mode": "responses"
+      },
+      "requests": [
+        {
+          "url": "https://api.openai.com/v1/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120,
+            "read": 120,
+            "write": 120,
+            "pool": 120
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-5",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "high"
+            },
+            "store": false,
+            "tool_choice": "auto"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "model-override",
+      "provider": "openai",
+      "model": "gpt-5.2",
+      "resolved": {
+        "api_base": "https://api.openai.com/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "reasoning": {
+            "effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "OPENAI_API_KEY",
+        "api_mode": "responses"
+      },
+      "requests": [
+        {
+          "url": "https://api.openai.com/v1/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120,
+            "read": 120,
+            "write": 120,
+            "pool": 120
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-5.2",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "high"
+            },
+            "store": false,
+            "tool_choice": "auto"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "model-override",
+      "provider": "openai_gpt6",
+      "model": "gpt-6-sol",
+      "resolved": {
+        "api_base": "https://api.openai.com/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "reasoning": {
+            "effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "OPENAI_API_KEY",
+        "api_mode": "responses"
+      },
+      "requests": [
+        {
+          "url": "https://api.openai.com/v1/responses",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120,
+            "read": 120,
+            "write": 120,
+            "pool": 120
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "gpt-6-sol",
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "reasoning": {
+              "effort": "high"
+            },
+            "store": false,
+            "tool_choice": "auto"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "model-override",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "resolved": {
+        "api_base": "https://api.deepseek.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "reasoning_effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.deepseek.com/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "deepseek-flash",
+            "tool_choice": "auto",
+            "reasoning_effort": "high"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "model-override",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "resolved": {
+        "api_base": "https://api.deepseek.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "reasoning_effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.deepseek.com/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "deepseek-v4-pro",
+            "tool_choice": "auto",
+            "reasoning_effort": "high"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "model-override",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "resolved": {
+        "api_base": "https://generativelanguage.googleapis.com/v1beta",
+        "model_params": {
+          "tool_choice": "auto",
+          "thinkingConfig": {
+            "thinkingLevel": "high"
+          }
+        },
+        "litellm_prefix": "gemini",
+        "api_key_env": "GEMINI_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-goog-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "toolConfig": {
+              "functionCallingConfig": {
+                "mode": "AUTO"
+              }
+            },
+            "generationConfig": {
+              "thinkingConfig": {
+                "thinkingLevel": "high"
+              }
+            }
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "model-override",
+      "provider": "kimi",
+      "model": "kimi-k3.1-pro",
+      "resolved": {
+        "api_base": "https://api.moonshot.cn/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "reasoning_effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "MOONSHOT_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.moonshot.cn/v1/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "kimi-k3.1-pro",
+            "tool_choice": "auto",
+            "reasoning_effort": "high"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "model-override",
+      "provider": "qwen",
+      "model": "qwen3.8-flash",
+      "resolved": {
+        "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "enable_thinking": true,
+            "reasoning_effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "DASHSCOPE_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "qwen3.8-flash",
+            "tool_choice": "auto",
+            "enable_thinking": true,
+            "reasoning_effort": "high"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "model-override",
+      "provider": "glm",
+      "model": "glm-5.3",
+      "resolved": {
+        "api_base": "https://open.bigmodel.cn/api/paas/v4",
+        "model_params": {
+          "tool_choice": "auto",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "reasoning_effort": "high"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "ZHIPU_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "glm-5.3",
+            "tool_choice": "auto",
+            "reasoning_effort": "high"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "model-override",
+      "provider": "claude",
+      "model": "claude-sonnet-4-6",
+      "resolved": {
+        "api_base": "https://api.anthropic.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "output_config": {
+            "effort": "high"
+          },
+          "thinking": {
+            "type": "adaptive"
+          },
+          "allowed_openai_params": [
+            "thinking"
+          ]
+        },
+        "litellm_prefix": "anthropic",
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.anthropic.com/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-sonnet-4-6",
+            "tool_choice": {
+              "type": "auto"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "high"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "model-override",
+      "provider": "claude",
+      "model": "claude-opus-4-6",
+      "resolved": {
+        "api_base": "https://api.anthropic.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "output_config": {
+            "effort": "high"
+          },
+          "thinking": {
+            "type": "adaptive"
+          },
+          "allowed_openai_params": [
+            "thinking"
+          ]
+        },
+        "litellm_prefix": "anthropic",
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.anthropic.com/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-opus-4-6",
+            "tool_choice": {
+              "type": "auto"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "high"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "model-override",
+      "provider": "claude",
+      "model": "claude-opus-4-7",
+      "resolved": {
+        "api_base": "https://api.anthropic.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "output_config": {
+            "effort": "high"
+          },
+          "thinking": {
+            "type": "adaptive"
+          },
+          "allowed_openai_params": [
+            "thinking"
+          ]
+        },
+        "litellm_prefix": "anthropic",
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.anthropic.com/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-opus-4-7",
+            "tool_choice": {
+              "type": "auto"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "high"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "model-override",
+      "provider": "claude",
+      "model": "claude-opus-4-8",
+      "resolved": {
+        "api_base": "https://api.anthropic.com",
+        "model_params": {
+          "tool_choice": "auto",
+          "output_config": {
+            "effort": "high"
+          },
+          "thinking": {
+            "type": "adaptive"
+          },
+          "allowed_openai_params": [
+            "thinking"
+          ]
+        },
+        "litellm_prefix": "anthropic",
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://api.anthropic.com/v1/messages",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "x-api-key"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "claude-opus-4-8",
+            "tool_choice": {
+              "type": "auto"
+            },
+            "thinking": {
+              "type": "adaptive"
+            },
+            "output_config": {
+              "effort": "high"
+            },
+            "max_tokens": 4096
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "qwen-thinking-switch",
+      "provider": "qwen",
+      "model": "qwen3.8-flash",
+      "resolved": {
+        "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "model_params": {
+          "tool_choice": "auto",
+          "allowed_openai_params": [
+            "tool_choice"
+          ],
+          "extra_body": {
+            "enable_thinking": false,
+            "reasoning_effort": "low"
+          }
+        },
+        "litellm_prefix": "openai",
+        "api_key_env": "DASHSCOPE_API_KEY",
+        "api_mode": "chat_completions"
+      },
+      "requests": [
+        {
+          "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+          "method": "POST",
+          "auth_selected_env": true,
+          "auth_header_names": [
+            "authorization"
+          ],
+          "timeout": {
+            "connect": 120.0,
+            "read": 120.0,
+            "write": 120.0,
+            "pool": 120.0
+          },
+          "tool_names": [
+            "search",
+            "fetch",
+            "read_resource",
+            "run_python",
+            "render_chart",
+            "final_answer"
+          ],
+          "body": {
+            "model": "qwen3.8-flash",
+            "tool_choice": "auto",
+            "enable_thinking": false,
+            "reasoning_effort": "low"
+          },
+          "input_present": true
+        }
+      ],
+      "error": null
+    }
+  ],
+  "native_records": [
+    {
+      "provider": "deepseek",
+      "scenario": "default-url",
+      "url": "https://api.deepseek.com/responses",
+      "timeout": 900
+    },
+    {
+      "provider": "openai",
+      "scenario": "default-url",
+      "url": "https://api.openai.com/v1/responses",
+      "timeout": 900
+    },
+    {
+      "provider": "gemini",
+      "scenario": "default-url",
+      "url": "https://generativelanguage.googleapis.com/v1beta/models/audit-model:generateContent",
+      "timeout": 900
+    },
+    {
+      "provider": "claude",
+      "scenario": "default-url",
+      "url": "https://api.anthropic.com/v1/messages",
+      "timeout": 900
+    },
+    {
+      "provider": "kimi",
+      "scenario": "default-url",
+      "url": "https://api.moonshot.cn/v1/responses",
+      "timeout": 900
+    },
+    {
+      "provider": "qwen",
+      "scenario": "default-url",
+      "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+      "timeout": 900
+    },
+    {
+      "provider": "glm",
+      "scenario": "default-url",
+      "url": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+      "timeout": 900
+    },
+    {
+      "provider": "deepseek",
+      "scenario": "edited-url",
+      "url": "https://native-audit.example/deepseek",
+      "timeout": 900
+    },
+    {
+      "provider": "openai",
+      "scenario": "edited-url",
+      "url": "https://native-audit.example/openai",
+      "timeout": 900
+    },
+    {
+      "provider": "gemini",
+      "scenario": "edited-url",
+      "url": "https://native-audit.example/gemini/audit-model",
+      "timeout": 900
+    },
+    {
+      "provider": "claude",
+      "scenario": "edited-url",
+      "url": "https://native-audit.example/claude",
+      "timeout": 900
+    },
+    {
+      "provider": "kimi",
+      "scenario": "edited-url",
+      "url": "https://native-audit.example/kimi",
+      "timeout": 900
+    },
+    {
+      "provider": "qwen",
+      "scenario": "edited-url",
+      "url": "https://native-audit.example/qwen",
+      "timeout": 900
+    },
+    {
+      "provider": "glm",
+      "scenario": "edited-url",
+      "url": "https://native-audit.example/glm",
+      "timeout": 900
+    }
+  ],
+  "key_presence": {
+    "openai": {
+      "api_key_env": "OPENAI_API_KEY",
+      "configured": true
+    },
+    "openai_gpt6": {
+      "api_key_env": "OPENAI_API_KEY",
+      "configured": true
+    },
+    "deepseek": {
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "configured": true
+    },
+    "claude": {
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "configured": false
+    },
+    "gemini": {
+      "api_key_env": "GEMINI_API_KEY",
+      "configured": true
+    },
+    "kimi": {
+      "api_key_env": "MOONSHOT_API_KEY",
+      "configured": false
+    },
+    "qwen": {
+      "api_key_env": "DASHSCOPE_API_KEY",
+      "configured": false
+    },
+    "glm": {
+      "api_key_env": "ZHIPU_API_KEY",
+      "configured": true
+    },
+    "tavily": {
+      "api_key_env": "TAVILY_API_KEY",
+      "configured": true
+    }
+  },
+  "live_report": "runs/config_audit_live_20261103T061917Z/report.json",
+  "live_results": [
+    {
+      "provider": "openai",
+      "model": "gpt-6-sol",
+      "scope": "one model decision, no search, no tool execution, no Docker or scoring",
+      "wall_clock_budget_seconds": 45,
+      "status": "accepted",
+      "tool_calls": [
+        {
+          "name": "audit_echo",
+          "arguments": "{\"value\":\"ok\"}"
+        }
+      ],
+      "usage": {
+        "decision_calls": 1,
+        "input_tokens": 77,
+        "output_tokens": 18,
+        "reasoning_tokens": 0,
+        "api_mode": "responses",
+        "actual_model": "gpt-6-sol"
+      },
+      "elapsed_seconds": 9.297
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5",
+      "scope": "one model decision, no search, no tool execution, no Docker or scoring",
+      "wall_clock_budget_seconds": 45,
+      "status": "accepted",
+      "tool_calls": [
+        {
+          "name": "audit_echo",
+          "arguments": "{\"value\":\"ok\"}"
+        }
+      ],
+      "usage": {
+        "decision_calls": 1,
+        "input_tokens": 77,
+        "output_tokens": 135,
+        "reasoning_tokens": 64,
+        "api_mode": "responses",
+        "actual_model": "gpt-5-2025-08-07"
+      },
+      "elapsed_seconds": 3.184
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.2",
+      "scope": "one model decision, no search, no tool execution, no Docker or scoring",
+      "wall_clock_budget_seconds": 45,
+      "status": "accepted",
+      "tool_calls": [
+        {
+          "name": "audit_echo",
+          "arguments": "{\"value\":\"ok\"}"
+        }
+      ],
+      "usage": {
+        "decision_calls": 1,
+        "input_tokens": 77,
+        "output_tokens": 37,
+        "reasoning_tokens": 17,
+        "api_mode": "responses",
+        "actual_model": "gpt-5.2-2025-12-11"
+      },
+      "elapsed_seconds": 1.901
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "scope": "one model decision, no search, no tool execution, no Docker or scoring",
+      "wall_clock_budget_seconds": 45,
+      "status": "accepted",
+      "tool_calls": [
+        {
+          "name": "audit_echo",
+          "arguments": "{\"value\": \"ok\"}"
+        }
+      ],
+      "usage": {
+        "decision_calls": 1,
+        "input_tokens": 329,
+        "output_tokens": 119,
+        "reasoning_tokens": 79,
+        "api_mode": "chat_completions",
+        "actual_model": "deepseek-flash"
+      },
+      "elapsed_seconds": 1.486
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "scope": "one model decision, no search, no tool execution, no Docker or scoring",
+      "wall_clock_budget_seconds": 45,
+      "status": "accepted",
+      "tool_calls": [
+        {
+          "name": "audit_echo",
+          "arguments": "{\"value\": \"ok\"}"
+        }
+      ],
+      "usage": {
+        "decision_calls": 1,
+        "input_tokens": 314,
+        "output_tokens": 46,
+        "reasoning_tokens": 0,
+        "api_mode": "chat_completions",
+        "actual_model": "deepseek-v4-pro"
+      },
+      "elapsed_seconds": 1.737
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "status": "blocked_billing",
+      "error_type": "ServiceFailure",
+      "scope": "minimal tool call; no search or execution",
+      "upstream_error_code": 402,
+      "sdk_status_codes": [
+        500,
+        500,
+        500
+      ],
+      "attempts": 3,
+      "error": "Prepayment credits depleted. LiteLLM 1.80.0 wraps the upstream 402 as APIConnectionError/status 500, triggering the configured two retries.",
+      "evidence": "gemini_gemini-3.8-flash/agent/model_0001_errors.json"
+    },
+    {
+      "provider": "glm",
+      "model": "glm-5.3",
+      "scope": "one model decision, no search, no tool execution, no Docker or scoring",
+      "wall_clock_budget_seconds": 45,
+      "status": "accepted",
+      "tool_calls": [
+        {
+          "name": "audit_echo",
+          "arguments": "{\"value\":\"ok\"}"
+        }
+      ],
+      "usage": {
+        "decision_calls": 1,
+        "input_tokens": 192,
+        "output_tokens": 12,
+        "reasoning_tokens": 0,
+        "api_mode": "chat_completions",
+        "actual_model": "glm-5.3"
+      },
+      "elapsed_seconds": 15.869
+    }
+  ],
+  "current_config_unchanged": true,
+  "full_regression": {
+    "run": 101,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "real_docker_checks": 7,
+    "log": "evaluation/docs/validation/config-application-regression.log"
+  },
+  "findings": [
+    {
+      "code": "CLAUDE_SDK_DEFAULT_CAP",
+      "detail": "Pinned LiteLLM injects max_tokens=4096 for Claude despite its absence in project model_params."
+    },
+    {
+      "code": "MODE_SCOPE",
+      "detail": "agent.providers parameters affect Agent only; native search/no_browse and fixed judge construct independent requests using api_urls."
+    },
+    {
+      "code": "MISSING_KEYS",
+      "providers": [
+        "claude",
+        "kimi",
+        "qwen"
+      ],
+      "detail": "Key variables not configured in the current interactive-shell/project environment; no live validation for these providers."
+    },
+    {
+      "code": "GEMINI_BILLING",
+      "detail": "Live Gemini request blocked by upstream 402 prepayment depletion; SDK maps it to APIConnectionError/status 500 and triggers the configured two retries."
+    },
+    {
+      "code": "SEMANTIC_LIMIT",
+      "detail": "A native HTTP field and accepted API request do not prove equal reasoning budgets or that every model honors the field."
+    }
+  ]
+}

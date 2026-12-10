@@ -1,0 +1,490 @@
+{
+  "completed_at": "2026-11-25T09:30:37.368203+00:00",
+  "scope": "Project workspace only",
+  "cutoff": "2026-11-10 00:00:00 Asia/Shanghai",
+  "deleted_run_entries": 18,
+  "deleted_cache_files": 69,
+  "removed_bytes": 64779717,
+  "removed_MiB": 61.78,
+  "deleted": [
+    {
+      "path": "runs/20261103T132456Z-732801",
+      "bytes": 30283078
+    },
+    {
+      "path": "runs/20261103T132934Z-e55c7f",
+      "bytes": 5922502
+    },
+    {
+      "path": "runs/20261103T133820Z-1ce310",
+      "bytes": 65054
+    },
+    {
+      "path": "runs/20261103T134220Z-78006d",
+      "bytes": 32028
+    },
+    {
+      "path": "runs/20261103T134338Z-7ed7d3",
+      "bytes": 30517
+    },
+    {
+      "path": "runs/20261105T032454Z-0f40db",
+      "bytes": 13110557
+    },
+    {
+      "path": "runs/20261105T040219Z-3972ff",
+      "bytes": 34429
+    },
+    {
+      "path": "runs/20261105T040249Z-0ce5e4",
+      "bytes": 28332
+    },
+    {
+      "path": "runs/20261105T040318Z-87e03c",
+      "bytes": 54844
+    },
+    {
+      "path": "runs/20261105T042453Z-7eaa4b",
+      "bytes": 86567
+    },
+    {
+      "path": "runs/deepseek_flash_case_010_20261105.log",
+      "bytes": 4830
+    },
+    {
+      "path": "runs/deepseek_flash_case_010_nobrowse_20261105.log",
+      "bytes": 361
+    },
+    {
+      "path": "runs/deepseek_flash_case_010_nobrowse_65536_20261105.log",
+      "bytes": 685
+    },
+    {
+      "path": "runs/glm_connectivity_20261103T040756Z",
+      "bytes": 17276
+    },
+    {
+      "path": "runs/gpt5_first_three_20261030T023807Z",
+      "bytes": 14191
+    },
+    {
+      "path": "runs/gpt6_luna_single_20261105",
+      "bytes": 60258
+    },
+    {
+      "path": "runs/thinking_smoke_20261103T043647Z",
+      "bytes": 4906669
+    },
+    {
+      "path": "runs/version_compatibility_20261030T031952Z",
+      "bytes": 9425609
+    },
+    {
+      "path": ".DS_Store",
+      "bytes": 14340
+    },
+    {
+      "path": "tests/__pycache__/test_shared_generation.cpython-311.pyc",
+      "bytes": 26667
+    },
+    {
+      "path": "tests/__pycache__/test_bv.cpython-311.pyc",
+      "bytes": 109106
+    },
+    {
+      "path": "tests/__pycache__/test_reasoning.cpython-311.pyc",
+      "bytes": 19026
+    },
+    {
+      "path": "tests/__pycache__/test_unified_api.cpython-311.pyc",
+      "bytes": 15638
+    },
+    {
+      "path": "tests/__pycache__/test_bv_providers.cpython-311.pyc",
+      "bytes": 20846
+    },
+    {
+      "path": "tests/__pycache__/sdk_fixtures.cpython-311.pyc",
+      "bytes": 4590
+    },
+    {
+      "path": "tests/__pycache__/test_file_submission.cpython-311.pyc",
+      "bytes": 25622
+    },
+    {
+      "path": "tests/__pycache__/test_config_application.cpython-311.pyc",
+      "bytes": 21472
+    },
+    {
+      "path": "cases/.DS_Store",
+      "bytes": 10244
+    },
+    {
+      "path": "cases/case_005/.DS_Store",
+      "bytes": 6148
+    },
+    {
+      "path": "cases/case_001/.DS_Store",
+      "bytes": 6148
+    },
+    {
+      "path": "cases/case_004/.DS_Store",
+      "bytes": 6148
+    },
+    {
+      "path": "cases/case_002/.DS_Store",
+      "bytes": 6148
+    },
+    {
+      "path": "cases/case_006/.DS_Store",
+      "bytes": 6148
+    },
+    {
+      "path": "cases/case_003/.DS_Store",
+      "bytes": 6148
+    },
+    {
+      "path": "cases/case_007/.DS_Store",
+      "bytes": 6148
+    },
+    {
+      "path": "cases/case_008/.DS_Store",
+      "bytes": 6148
+    },
+    {
+      "path": "__pycache__/run_bv.cpython-311.pyc",
+      "bytes": 813
+    },
+    {
+      "path": "evaluation/tools/__pycache__/workspace.cpython-311.pyc",
+      "bytes": 21739
+    },
+    {
+      "path": "evaluation/tools/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 240
+    },
+    {
+      "path": "evaluation/__pycache__/rendering.cpython-311.pyc",
+      "bytes": 580
+    },
+    {
+      "path": "evaluation/__pycache__/__init__.cpython-314.pyc",
+      "bytes": 245
+    },
+    {
+      "path": "evaluation/__pycache__/contracts.cpython-314.pyc",
+      "bytes": 9060
+    },
+    {
+      "path": "evaluation/__pycache__/contracts.cpython-311.pyc",
+      "bytes": 9195
+    },
+    {
+      "path": "evaluation/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 254
+    },
+    {
+      "path": "evaluation/execution/__pycache__/sandbox.cpython-311.pyc",
+      "bytes": 7275
+    },
+    {
+      "path": "evaluation/execution/__pycache__/worker.cpython-311.pyc",
+      "bytes": 7231
+    },
+    {
+      "path": "evaluation/execution/__pycache__/rendering.cpython-311.pyc",
+      "bytes": 6221
+    },
+    {
+      "path": "evaluation/execution/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 248
+    },
+    {
+      "path": "evaluation/scoring/__pycache__/l3.cpython-311.pyc",
+      "bytes": 4470
+    },
+    {
+      "path": "evaluation/scoring/__pycache__/_shared.cpython-311.pyc",
+      "bytes": 873
+    },
+    {
+      "path": "evaluation/scoring/__pycache__/l2.cpython-311.pyc",
+      "bytes": 8550
+    },
+    {
+      "path": "evaluation/scoring/__pycache__/l1.cpython-311.pyc",
+      "bytes": 18650
+    },
+    {
+      "path": "evaluation/scoring/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 683
+    },
+    {
+      "path": "evaluation/generation/__pycache__/search.cpython-311.pyc",
+      "bytes": 2474
+    },
+    {
+      "path": "evaluation/generation/__pycache__/search.cpython-314.pyc",
+      "bytes": 2372
+    },
+    {
+      "path": "evaluation/generation/__pycache__/client.cpython-314.pyc",
+      "bytes": 5302
+    },
+    {
+      "path": "evaluation/generation/__pycache__/client.cpython-311.pyc",
+      "bytes": 5733
+    },
+    {
+      "path": "evaluation/generation/__pycache__/conversation.cpython-311.pyc",
+      "bytes": 8562
+    },
+    {
+      "path": "evaluation/generation/__pycache__/native.cpython-314.pyc",
+      "bytes": 10433
+    },
+    {
+      "path": "evaluation/generation/__pycache__/models.cpython-311.pyc",
+      "bytes": 10721
+    },
+    {
+      "path": "evaluation/generation/__pycache__/native.cpython-311.pyc",
+      "bytes": 10984
+    },
+    {
+      "path": "evaluation/generation/__pycache__/__init__.cpython-314.pyc",
+      "bytes": 241
+    },
+    {
+      "path": "evaluation/generation/__pycache__/native_api.cpython-311.pyc",
+      "bytes": 19663
+    },
+    {
+      "path": "evaluation/generation/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 250
+    },
+    {
+      "path": "outputs/.DS_Store",
+      "bytes": 6148
+    },
+    {
+      "path": "runs/.DS_Store",
+      "bytes": 16388
+    },
+    {
+      "path": "runs/deepseek_v4_pro_all_modes_20261104T171153Z/.DS_Store",
+      "bytes": 6148
+    },
+    {
+      "path": "runs/deepseek_v4_pro_all_modes_20261104T171153Z/evaluation/__pycache__/config.cpython-311.pyc",
+      "bytes": 23557
+    },
+    {
+      "path": "runs/deepseek_v4_pro_all_modes_20261104T171153Z/evaluation/__pycache__/common.cpython-311.pyc",
+      "bytes": 6260
+    },
+    {
+      "path": "runs/deepseek_v4_pro_all_modes_20261104T171153Z/evaluation/__pycache__/contracts.cpython-311.pyc",
+      "bytes": 9243
+    },
+    {
+      "path": "runs/deepseek_v4_pro_all_modes_20261104T171153Z/evaluation/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 302
+    },
+    {
+      "path": "runs/deepseek_v4_pro_all_modes_20261104T171153Z/evaluation/execution/__pycache__/sandbox.cpython-311.pyc",
+      "bytes": 7323
+    },
+    {
+      "path": "runs/deepseek_v4_pro_all_modes_20261104T171153Z/evaluation/execution/__pycache__/rendering.cpython-311.pyc",
+      "bytes": 6269
+    },
+    {
+      "path": "runs/deepseek_v4_pro_all_modes_20261104T171153Z/evaluation/execution/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 296
+    },
+    {
+      "path": "runs/deepseek_v4_pro_all_modes_20261104T171153Z/evaluation/scoring/__pycache__/l3.cpython-311.pyc",
+      "bytes": 4554
+    },
+    {
+      "path": "runs/deepseek_v4_pro_all_modes_20261104T171153Z/evaluation/scoring/__pycache__/_shared.cpython-311.pyc",
+      "bytes": 921
+    },
+    {
+      "path": "runs/deepseek_v4_pro_all_modes_20261104T171153Z/evaluation/scoring/__pycache__/l2.cpython-311.pyc",
+      "bytes": 8598
+    },
+    {
+      "path": "runs/deepseek_v4_pro_all_modes_20261104T171153Z/evaluation/scoring/__pycache__/l1.cpython-311.pyc",
+      "bytes": 18698
+    },
+    {
+      "path": "runs/deepseek_v4_pro_all_modes_20261104T171153Z/evaluation/scoring/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 731
+    },
+    {
+      "path": "runs/deepseek_v4_pro_all_modes_20261104T171153Z/evaluation/generation/__pycache__/native_api.cpython-311.pyc",
+      "bytes": 18971
+    },
+    {
+      "path": "runs/deepseek_v4_pro_all_modes_20261104T171153Z/evaluation/generation/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 298
+    },
+    {
+      "path": "runs/20261105T042919Z-df66f7/.DS_Store",
+      "bytes": 6148
+    },
+    {
+      "path": "runs/20261103T062716Z-ba6b58/.DS_Store",
+      "bytes": 6148
+    },
+    {
+      "path": "runs/gpt55_30cases_20261103T131809Z/.DS_Store",
+      "bytes": 6148
+    },
+    {
+      "path": "runs/gpt55_30cases_20261103T131809Z/__pycache__/batch_run.cpython-311.pyc",
+      "bytes": 44640
+    },
+    {
+      "path": "runs/agent_live_smoke_20261101T131906Z/.DS_Store",
+      "bytes": 6148
+    },
+    {
+      "path": "runs/config_audit_live_20261103T061917Z/.DS_Store",
+      "bytes": 8196
+    }
+  ],
+  "preserved_named_entries": [
+    {
+      "path": "runs/20261103T062716Z-ba6b58",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/20261105T042113Z-1bc333",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/20261105T042919Z-df66f7",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/20261125T050902Z-682d3f",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/20261125T061018Z-4b61f9",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/agent_live_smoke_20261101T131906Z",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/agent_v1_validation_20261101T132525Z",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/config_audit_live_20261103T061917Z",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/deepseek_v4_pro_all_modes_20261104T171153Z",
+      "reason": "formal_batch"
+    },
+    {
+      "path": "runs/gpt55_30cases_20261103T131809Z",
+      "reason": "formal_batch"
+    },
+    {
+      "path": "runs/l2-20261125T051009Z-537147",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/l2-20261125T051012Z-b50b2b",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/l2-20261125T052039Z-4ec66d",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/l2-20261125T052040Z-34905c",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/l2-20261125T052040Z-b23e5b",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/l2-20261125T052041Z-de16bb",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/l2-20261125T055319Z-f08e41",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/l2-20261125T055321Z-0b60ae",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/l2-20261125T090106Z-27fc07",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/l2-controls-20261125T052216Z",
+      "reason": "referenced_by_current_docs_or_cases"
+    },
+    {
+      "path": "runs/l2-role-controls-20261125T085237Z",
+      "reason": "referenced_by_current_docs_or_cases"
+    }
+  ],
+  "today_run_entries_preserved": [
+    "20261125T050902Z-682d3f",
+    "20261125T060740Z-ace7b3",
+    "20261125T061018Z-4b61f9",
+    "deepseek_search_agent_smoke_20261125T092841Z",
+    "deepseek_search_smoke_20261125T092727Z",
+    "deepseek_search_smoke_20261125T092759Z",
+    "l2-20261125T050319Z-3ac1e0",
+    "l2-20261125T050333Z-6fac06",
+    "l2-20261125T050335Z-a0b9a4",
+    "l2-20261125T050638Z-d22eea",
+    "l2-20261125T050642Z-a5b8a4",
+    "l2-20261125T050958Z-11c79a",
+    "l2-20261125T051002Z-b50962",
+    "l2-20261125T051006Z-ddc612",
+    "l2-20261125T051009Z-537147",
+    "l2-20261125T051012Z-b50b2b",
+    "l2-20261125T051457Z-b27874",
+    "l2-20261125T051458Z-39c818",
+    "l2-20261125T051458Z-838df3",
+    "l2-20261125T051624Z-35f9de",
+    "l2-20261125T051626Z-72948e",
+    "l2-20261125T051813Z-03edb0",
+    "l2-20261125T051813Z-5fc4a8",
+    "l2-20261125T051814Z-6b959a",
+    "l2-20261125T051814Z-bfc231",
+    "l2-20261125T052039Z-4ec66d",
+    "l2-20261125T052040Z-34905c",
+    "l2-20261125T052040Z-b23e5b",
+    "l2-20261125T052041Z-de16bb",
+    "l2-20261125T052052Z-77ee7d",
+    "l2-20261125T054458Z-d73c14",
+    "l2-20261125T055054Z-2a0a19",
+    "l2-20261125T055319Z-f08e41",
+    "l2-20261125T055321Z-0b60ae",
+    "l2-20261125T063519Z-5b9fc4",
+    "l2-20261125T090106Z-27fc07",
+    "l2-controls-20261125T052216Z",
+    "l2-migration-20261125T092841Z",
+    "l2-role-controls-20261125T085237Z"
+  ],
+  "protected_file_hashes_unchanged": true,
+  "protected_files_checked": 3627,
+  "external_node_modules_symlink_untouched": true,
+  "formal_experiment_batches_and_xlsx_retained": true
+}

@@ -1,0 +1,64 @@
+{
+  "validated_at": "2026-11-01T13:24:17.420360+00:00",
+  "tests": {
+    "command": "BV_DOCKER_TESTS=1 python -m unittest discover -s tests -v",
+    "total": 57,
+    "passed": 57,
+    "failed": 0,
+    "skipped": 0,
+    "notes": "SDK transport mocked for regression; real Docker tests enabled. Separate live runs below.",
+    "log": "runs/agent_v1_validation_20261101T132525Z/tests.log"
+  },
+  "dependencies": {
+    "smolagents": "1.26.0",
+    "litellm": "1.80.0",
+    "httpx": "0.28.1",
+    "python-dotenv": "1.2.4"
+  },
+  "live_case_006": {
+    "run": "runs/20261101T125630Z-979182",
+    "status": "evaluation_incomplete",
+    "overall": null,
+    "successful_decision_calls": 12,
+    "failed_call_attempts": 3,
+    "tavily_searches": 14,
+    "downloaded_resources": 9,
+    "resource_reads": 5,
+    "reason": "Model API connection failure on decision 13 after three attempts; no final table/chart, no L3 call."
+  },
+  "live_smoke": {
+    "run": "runs/agent_live_smoke_20261101T131906Z",
+    "status": "complete",
+    "rows": 2,
+    "model_usage": {
+      "decision_calls": 7,
+      "input_tokens": 29452,
+      "output_tokens": 7766,
+      "actual_model": "gpt-5-2025-08-07"
+    },
+    "tavily_searches": 1,
+    "downloads": 1,
+    "python_calls": 1,
+    "trial_render_calls": 1,
+    "final_validation": "passed",
+    "raw_api_values_independently_matched": true,
+    "agent_tmp_removed": true,
+    "benchmark_score": null,
+    "notes": "Small real-API end-to-end pipeline validation, not a wide case or benchmark result. No image judge used."
+  },
+  "implementation_sha256": "2e20d127311da297c2c68c8bd1fd3c99f138aa3f218f25a15e32ad675ce26cfc",
+  "limitations": [
+    "Agent provider v1 is OpenAI only",
+    "No automatic resume, OCR or browser interaction",
+    "Full case 006 end-to-end score not obtained because of external API failure",
+    "Existing L2 and URL whitelist limitations unchanged"
+  ],
+  "code_hashes": {
+    "evaluation/agent.py": "2e20d127311da297c2c68c8bd1fd3c99f138aa3f218f25a15e32ad675ce26cfc",
+    "evaluation/agent_tools.py": "d6dec80bc18fddd4994db693d37a5d19fdd847c164c6cb3b1c33b492dc8c5448",
+    "evaluation/agent_worker.py": "803ee115dc1ce0f2fe0c8efa5dfd5171bcd5771714bc13792cba56381c8bb1ba",
+    "evaluation/runner.py": "026eacd8fc01a17d3fb0c07725f7fbaf601ba94e92fb224381653a4646b6fe3b",
+    "evaluation/rendering.py": "2a620cfc9e37594df358b515f47a2b37b8e178051e4472eecfb7e33fc3f63a0b",
+    "prompts/agent.md": "7c749627bb148b37f4394d7c5bdaf520a477297f8d08d703a95f4631c7ed85e1"
+  }
+}

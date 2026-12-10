@@ -1,0 +1,3 @@
+Evidence PASS: 233 rows, 1398 cell links, 251 unique sources, all source hashes and raw-field replays
+Chart PASS: standalone dataframe input, isolated CLI replay, offline HTML and 5 distinct selector-state renders
+Still pending: independent human source review, real browser control events, and agent difficulty/shortcut pilot. No case files were rewritten.

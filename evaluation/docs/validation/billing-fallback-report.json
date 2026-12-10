@@ -1,0 +1,30 @@
+{
+  "changes": [
+    "permanent billing/account quota failure stops request retries and whole-run retries",
+    "shared system/user prompts require knowledge fallback, nonempty best-effort table, null for unknown values, and unverified-content disclosure"
+  ],
+  "regression": {
+    "command": "python -m unittest discover -s tests -v",
+    "tests_run": 126,
+    "passed": 119,
+    "skipped": 7,
+    "failures": 0,
+    "log": "evaluation/docs/validation/billing-fallback-tests.log"
+  },
+  "live_test": {
+    "run_directory": "/Users/resii/Desktop/widebrowse-vis/runs/20261105T042113Z-1bc333",
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "case_id": "case_010",
+    "mode": "agent",
+    "status": "evaluation_incomplete",
+    "stop_reason": "billing_exhausted",
+    "whole_attempts": 1,
+    "model_request_attempts": 1,
+    "model_responses": 0,
+    "retryable": false,
+    "knowledge_fallback_in_sent_prompt": true,
+    "knowledge_fallback_generation_verified": false,
+    "explanation": "The first model request was rejected for insufficient balance; no generation, search or scoring could proceed."
+  }
+}

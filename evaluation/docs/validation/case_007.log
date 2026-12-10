@@ -1,0 +1,45 @@
+{
+  "case_id": "case_007",
+  "verified_at": "2026-11-02T13:19:51.256416+00:00",
+  "status": "automatic_checks_passed",
+  "rows": 150,
+  "business_columns": 13,
+  "fact_cells_checked": 1950,
+  "snapshots_hashed": 171,
+  "width": {
+    "r": 150,
+    "c": 13,
+    "table_volume": 1950,
+    "given_information": 0,
+    "W_info": 1950,
+    "unknown_slots_with_values": 1950,
+    "missing_unknown_slots": 0,
+    "S_answer": 150,
+    "S_collect": 166,
+    "S_collect_components": {
+      "answer_rollcall_xml": 150,
+      "exclusion_rollcall_xml": 16
+    },
+    "candidate_rolls_through_cutoff": 166,
+    "unused_prefetched_xml": 4,
+    "interpretation": "Table slot volume, not independent facts. Source count is the observed screening path; HTML/XML views, member rows and retry calls do not multiply it."
+  },
+  "source_checks": {
+    "scope": "first 150 independently re-screened from sequential XML",
+    "member_tally_cells_checked": 1200
+  },
+  "L1_self": 100.0,
+  "L2_rebuilt": 100.0,
+  "interaction_checks": {
+    "rendered_control_states": 12,
+    "all_records_reachable": true,
+    "sort_and_marks_checked": true,
+    "missing_and_input_perturbation_checked": true,
+    "method": "Vega scenegraph after changing control parameter values; not a browser input-event test."
+  },
+  "docker": null,
+  "independent_human_review": "pending",
+  "browser_input_event_test": "not performed",
+  "agent_pilot": "not performed",
+  "paid_api_calls": 0
+}

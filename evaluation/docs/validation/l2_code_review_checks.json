@@ -1,0 +1,161 @@
+{
+  "change": "Complete code supplied to L2; code-led computation support and derived-to-rendered presentation review",
+  "date": "2026-11-28",
+  "input_limit_tokens": 260000,
+  "tokenizer": "o200k_base",
+  "prompt_tokens": 1065,
+  "reference_code_tokens": [
+    {
+      "case_id": "case_001",
+      "code_chars": 11211,
+      "code_tokens": 2855,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "case_id": "case_002",
+      "code_chars": 10444,
+      "code_tokens": 2789,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "case_id": "case_003",
+      "code_chars": 4663,
+      "code_tokens": 1329,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "case_id": "case_004",
+      "code_chars": 4601,
+      "code_tokens": 1224,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "case_id": "case_005",
+      "code_chars": 4638,
+      "code_tokens": 1220,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "case_id": "case_006",
+      "code_chars": 7973,
+      "code_tokens": 2060,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "case_id": "case_007",
+      "code_chars": 5159,
+      "code_tokens": 1350,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "case_id": "case_008",
+      "code_chars": 5213,
+      "code_tokens": 1448,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "case_id": "case_009",
+      "code_chars": 3863,
+      "code_tokens": 1014,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "case_id": "case_010",
+      "code_chars": 4315,
+      "code_tokens": 1122,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "case_id": "case_011",
+      "code_chars": 1471,
+      "code_tokens": 410,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "case_id": "case_012",
+      "code_chars": 1877,
+      "code_tokens": 586,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "case_id": "case_013",
+      "code_chars": 5830,
+      "code_tokens": 1482,
+      "extra_tokens_over_previous_prefix": 0
+    }
+  ],
+  "recent_submission_code_tokens": [
+    {
+      "run_id": "20261128T032902Z-a4cb77",
+      "code_chars": 3066,
+      "code_tokens": 807,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "run_id": "20261128T032808Z-5e4efd",
+      "code_chars": 2559,
+      "code_tokens": 654,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "run_id": "20261127T125938Z-9b4a83",
+      "code_chars": 2952,
+      "code_tokens": 774,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "run_id": "20261127T124628Z-1647fc",
+      "code_chars": 3491,
+      "code_tokens": 1058,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "run_id": "20261127T124136Z-27ab94",
+      "code_chars": 3719,
+      "code_tokens": 1081,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "run_id": "20261127T123822Z-b6c816",
+      "code_chars": 4731,
+      "code_tokens": 1365,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "run_id": "20261127T085013Z-6e5e56",
+      "code_chars": 2660,
+      "code_tokens": 775,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "run_id": "20261127T084833Z-d66bb3",
+      "code_chars": 3782,
+      "code_tokens": 1102,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "run_id": "20261127T084131Z-8b2831",
+      "code_chars": 4958,
+      "code_tokens": 1326,
+      "extra_tokens_over_previous_prefix": 0
+    },
+    {
+      "run_id": "20261127T082316Z-3063b5",
+      "code_chars": 3577,
+      "code_tokens": 1069,
+      "extra_tokens_over_previous_prefix": 0
+    }
+  ],
+  "mean_reference_code_tokens": 1453.0,
+  "judge_api_calls_in_this_check": 0,
+  "historical_scores_modified": false,
+  "limitation": "Regression checks verify transport and budget behavior, not whether the new LLM grading policy is more accurate.",
+  "tests": {
+    "passed": 154,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 54.281,
+    "command": "BV_DOCKER_TESTS=1 LITELLM_LOCAL_MODEL_COST_MAP=True python -m unittest discover -s tests -v",
+    "log": "evaluation/docs/validation/l2_code_review_tests.log"
+  }
+}

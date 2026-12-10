@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-29",
+  "case_ids": [
+    "case_001",
+    "case_002",
+    "case_003",
+    "case_004",
+    "case_005",
+    "case_006",
+    "case_007",
+    "case_008",
+    "case_009",
+    "case_010",
+    "case_011",
+    "case_012",
+    "case_013"
+  ],
+  "text_files_updated": 2144,
+  "workbooks_updated": 2,
+  "workbook_cells_updated": 284,
+  "query_language_and_attributes_preserved": true,
+  "reference_tables_specs_and_whitelists_not_modified": true,
+  "obsolete_case_names_remaining_in_repository_text_and_output_workbooks": 0,
+  "historical_numeric_scores_not_recomputed": true,
+  "history_note": "Historical identifier/path text was normalized, including archived request records; these texts are no longer byte-identical to their pre-rename snapshots.",
+  "installed_personal_skill_updated": false,
+  "regression_tests": {
+    "passed": 154,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 54.8
+  },
+  "workbook_preservation": "Only sharedStrings.xml changed; other native package parts and all unrelated cell values, formulas, styles and layout are unchanged.",
+  "case_004_case_005_source_and_chart_verifiers": "passed",
+  "repository_creation_skill_naming": "case_NNN, three zero-padded digits; directory equals public id; no topic suffix"
+}

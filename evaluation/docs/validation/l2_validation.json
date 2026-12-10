@@ -1,0 +1,492 @@
+{
+  "run_directory": "/Users/resii/Desktop/widebrowse-vis/runs/l2_validation_20261126T130216Z",
+  "reference_cases": [
+    {
+      "id": "case_001",
+      "score": 84.8,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "The complete scatter aggregation and every group's winner/other counts have not been independently reconciled against the raw table.",
+        "The Silver Linings Playbook arithmetic check is visible in the rendered detail but cannot be aligned to a displayed raw-table row.",
+        "The full set of films meeting the annotation threshold, and whether annotations represent exactly the requested film-level set without omissions or duplication, is not verifiable from the displayed samples.",
+        "Actual browser click behavior and the resulting user-visible detail panel remain untested."
+      ],
+      "states": {
+        "candidate_states": 4,
+        "tested_states": 4,
+        "truncated": false
+      },
+      "probe_truncated": true,
+      "displayed_layers": 9,
+      "sampled_items": 9,
+      "total_items": 363,
+      "perturbation_statuses": [
+        "observed",
+        "observed"
+      ],
+      "table_chars": 5897,
+      "probe_chars": 23979,
+      "perturbation_chars": 5551
+    },
+    {
+      "id": "case_002",
+      "score": 71.39999999999999,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "Whether a second top-20 economy's GDP share matches its numerator and the 100-row GDP denominator.",
+        "Whether missing indicator values are visibly rendered as NA in tooltips or details.",
+        "Whether economies without scatter coordinates can still be selected and their indicator details viewed.",
+        "Whether actual hover and click events work in the rendered interface."
+      ],
+      "states": {
+        "candidate_states": 6,
+        "tested_states": 6,
+        "truncated": false
+      },
+      "probe_truncated": true,
+      "displayed_layers": 4,
+      "sampled_items": 4,
+      "total_items": 150,
+      "perturbation_statuses": [
+        "observed",
+        "inconclusive"
+      ],
+      "table_chars": 5911,
+      "probe_chars": 22989,
+      "perturbation_chars": 5564
+    },
+    {
+      "id": "case_003",
+      "score": 90.5,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "A second distinct row or institution could not be aligned across the table and plotted rate values from the displayed samples, so the arithmetic checks are limited to the Caltech 2010 record.",
+        "Complete per-record correctness, including all 150 points and their source values, is not established by the truncated samples."
+      ],
+      "states": {
+        "candidate_states": 1,
+        "tested_states": 1,
+        "truncated": false
+      },
+      "probe_truncated": true,
+      "displayed_layers": 12,
+      "sampled_items": 12,
+      "total_items": 1800,
+      "perturbation_statuses": [
+        "observed",
+        "observed"
+      ],
+      "table_chars": 5918,
+      "probe_chars": 23968,
+      "perturbation_chars": 5044
+    },
+    {
+      "id": "case_004",
+      "score": 81.19999999999999,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "Correct month assignment and count for every heatmap cell, including the missing-date bucket.",
+        "That each publisher bar's selected-year count is correct beyond the sampled evidence.",
+        "That the shuffle-related visual-encoding changes indicate a real data or rendering defect.",
+        "That the supplied offline HTML and Python/Altair code were independently exercised or checked for consistency with the runtime view."
+      ],
+      "states": {
+        "candidate_states": 5,
+        "tested_states": 5,
+        "truncated": false
+      },
+      "probe_truncated": true,
+      "displayed_layers": 7,
+      "sampled_items": 7,
+      "total_items": 206,
+      "perturbation_statuses": [
+        "observed",
+        "observed"
+      ],
+      "table_chars": 5940,
+      "probe_chars": 23841,
+      "perturbation_chars": 5426
+    },
+    {
+      "id": "case_005",
+      "score": 73.2,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "Actual DOM/user interaction for selecting a school and updating the histogram and player details.",
+        "Exact boxplot quartiles and full histogram bin counts against all underlying player heights.",
+        "Completeness and eligibility of every roster record, including whether each height is valid and each position is present, cannot be established from the limited row samples alone."
+      ],
+      "states": {
+        "candidate_states": 6,
+        "tested_states": 6,
+        "truncated": false
+      },
+      "probe_truncated": true,
+      "displayed_layers": 10,
+      "sampled_items": 7,
+      "total_items": 1389,
+      "perturbation_statuses": [
+        "observed",
+        "observed"
+      ],
+      "table_chars": 5904,
+      "probe_chars": 23434,
+      "perturbation_chars": 5671
+    },
+    {
+      "id": "case_006",
+      "score": 83.5,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "Whether all 140 table rows meet the requirement that all eight values are explicitly reported as integers and that women plus men do not exceed the corresponding total.",
+        "Whether excluded school-years are documented with their sources and reasons in the delivered materials.",
+        "Whether every displayed institution is ordered strictly by descending full-time total.",
+        "Whether the year selector works through ordinary browser interaction."
+      ],
+      "states": {
+        "candidate_states": 3,
+        "tested_states": 3,
+        "truncated": false
+      },
+      "probe_truncated": true,
+      "displayed_layers": 3,
+      "sampled_items": 3,
+      "total_items": 41,
+      "perturbation_statuses": [
+        "observed",
+        "observed"
+      ],
+      "table_chars": 5851,
+      "probe_chars": 23476,
+      "perturbation_chars": 4094
+    },
+    {
+      "id": "case_007",
+      "score": 92.30000000000001,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "Direct DOM operation of the range and sort controls.",
+        "Rendering and tooltip behavior for the no-party-denominator text layer; its specification is present, but runtime evidence does not demonstrate that case."
+      ],
+      "states": {
+        "candidate_states": 7,
+        "tested_states": 6,
+        "truncated": true
+      },
+      "probe_truncated": true,
+      "displayed_layers": 1,
+      "sampled_items": 1,
+      "total_items": 160,
+      "perturbation_statuses": [
+        "observed",
+        "observed"
+      ],
+      "table_chars": 5942,
+      "probe_chars": 23653,
+      "perturbation_chars": 3754
+    },
+    {
+      "id": "case_008",
+      "score": 89.50000000000001,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "The 155 kt Milton mark could not be matched to a displayed table row.",
+        "Cyclone-ID ascending order for equal-wind ties is not established by the available ordering evidence.",
+        "Actual browser/DOM operation of the season and peak-type controls remains untested."
+      ],
+      "states": {
+        "candidate_states": 5,
+        "tested_states": 5,
+        "truncated": false
+      },
+      "probe_truncated": true,
+      "displayed_layers": 4,
+      "sampled_items": 4,
+      "total_items": 55,
+      "perturbation_statuses": [
+        "observed",
+        "observed"
+      ],
+      "table_chars": 5914,
+      "probe_chars": 23334,
+      "perturbation_chars": 5360
+    },
+    {
+      "id": "case_009",
+      "score": 74.25,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "The annual scalar-moment totals cannot be independently recalculated from the displayed raw-table samples; the required tensor-component arithmetic and at least two annual groups therefore remain unverified.",
+        "The per-year event counts cannot be compared with year-grouped counts from the supplied table evidence, despite the matching overall total of 371.",
+        "The submitted table evidence does not show excluded events or their exclusion reasons, nor does it establish the preferred-tensor selection rules."
+      ],
+      "states": {
+        "candidate_states": 1,
+        "tested_states": 1,
+        "truncated": false
+      },
+      "probe_truncated": false,
+      "displayed_layers": 4,
+      "sampled_items": 16,
+      "total_items": 100,
+      "perturbation_statuses": [
+        "observed",
+        "observed"
+      ],
+      "table_chars": 5881,
+      "probe_chars": 13513,
+      "perturbation_chars": 5582
+    },
+    {
+      "id": "case_010",
+      "score": 96.125,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "The underlying source-data coverage of all played Finals games, and exclusion of unplayed or non-Finals games, cannot be independently established from the reported table samples and aggregates.",
+        "The delivered Python/Altair code is reported as present, but its contents and execution are not evidenced here."
+      ],
+      "states": {
+        "candidate_states": 1,
+        "tested_states": 1,
+        "truncated": false
+      },
+      "probe_truncated": false,
+      "displayed_layers": 1,
+      "sampled_items": 4,
+      "total_items": 60,
+      "perturbation_statuses": [
+        "observed",
+        "observed"
+      ],
+      "table_chars": 5930,
+      "probe_chars": 6049,
+      "perturbation_chars": 2269
+    },
+    {
+      "id": "case_011",
+      "score": 74.375,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "Whether the 250 table rows are exactly the first 250 Object IDs in numeric ascending order.",
+        "Whether two individual binned counts match their corresponding submitted table rows; no table-level bin aggregation or sufficiently aligned row examples are supplied.",
+        "Whether empty bins beginning at boundary 0 are retained, since the chart evidence starts at bin 1225 and shows an x-domain of 1200–2000.",
+        "Whether every tooltip contains the complete and correct title list for its bin."
+      ],
+      "states": {
+        "candidate_states": 1,
+        "tested_states": 1,
+        "truncated": false
+      },
+      "probe_truncated": false,
+      "displayed_layers": 1,
+      "sampled_items": 4,
+      "total_items": 435,
+      "perturbation_statuses": [
+        "observed",
+        "observed"
+      ],
+      "table_chars": 5895,
+      "probe_chars": 5122,
+      "perturbation_chars": 3360
+    },
+    {
+      "id": "case_012",
+      "score": 87.87499999999999,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "A second independently alignable source-record-to-bin arithmetic check is not possible from the displayed raw-row samples.",
+        "The exact counts and member lists for every year/bin cell are not independently verifiable from the truncated table evidence.",
+        "The displayed evidence does not independently establish source filtering, record-ID deduplication, or the requested rounding procedure for all submitted records."
+      ],
+      "states": {
+        "candidate_states": 1,
+        "tested_states": 1,
+        "truncated": false
+      },
+      "probe_truncated": false,
+      "displayed_layers": 2,
+      "sampled_items": 8,
+      "total_items": 92,
+      "perturbation_statuses": [
+        "observed",
+        "observed"
+      ],
+      "table_chars": 5947,
+      "probe_chars": 9616,
+      "perturbation_chars": 5373
+    },
+    {
+      "id": "case_013",
+      "score": 98.125,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "Actual DOM hover behavior and the full tooltip presentation in the offline browser are not verified."
+      ],
+      "states": {
+        "candidate_states": 1,
+        "tested_states": 1,
+        "truncated": false
+      },
+      "probe_truncated": true,
+      "displayed_layers": 8,
+      "sampled_items": 8,
+      "total_items": 276,
+      "perturbation_statuses": [
+        "observed",
+        "observed"
+      ],
+      "table_chars": 5941,
+      "probe_chars": 23891,
+      "perturbation_chars": 5044
+    }
+  ],
+  "examples": [
+    {
+      "example": "correct",
+      "score": 98.125,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "The individual rate calculations for the five other known-success departments were not each cross-checked against aligned runtime datum or tooltip samples."
+      ]
+    },
+    {
+      "example": "equivalent_swapped_axes",
+      "score": 100.0,
+      "status": "complete",
+      "error": null,
+      "unverified": []
+    },
+    {
+      "example": "wrong_denominator",
+      "score": 55.49999999999999,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "The arithmetic mismatch is verified for A and H; the exact expected-versus-observed rate was not individually checked for every plotted department."
+      ]
+    },
+    {
+      "example": "null_to_zero",
+      "score": 71.875,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "The exact datum and tooltip for department C are not shown; its inclusion as zero is suggested by the eight-item chart and rate statistics but is not directly confirmed by a sampled item."
+      ]
+    },
+    {
+      "example": "wrong_labels",
+      "score": 64.875,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "The rates for the three marks not present in the layer samples are unverified."
+      ]
+    },
+    {
+      "example": "working_control",
+      "score": 94.0,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "Actual operation of the slider through the rendered UI.",
+        "Exhaustive arithmetic verification of every department's rate beyond the sampled alignments."
+      ]
+    },
+    {
+      "example": "dead_control",
+      "score": 73.5,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "Whether the minimum-rate slider responds to user interaction and filters visible departments correctly."
+      ]
+    },
+    {
+      "example": "legitimate_top_k",
+      "score": 96.75,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "The runtime evidence does not show the exact calculation or selection logic that produces the rate field; the two observed rates nevertheless match the table arithmetic."
+      ]
+    },
+    {
+      "example": "missing_control",
+      "score": 76.4,
+      "status": "complete",
+      "error": null,
+      "unverified": [
+        "The minimum-rate slider and its behavior as the value changes are not evidenced.",
+        "Only two department rates were explicitly checked against source inputs; the remaining individual rate calculations were not independently sampled here."
+      ]
+    }
+  ],
+  "development_findings": {
+    "invalid_evidence_paths": "Observed in three reference judgments; constrained subsequent responses with a strict schema enumerating existing evidence sections/items.",
+    "arithmetic_false_negative": "A denominator error initially received full credit; added a generic requirement to explicitly calculate two aligned input/output examples before asserting consistency.",
+    "perturbation_record_retention": "Budget trimming could remove entire experiment entries. Protected experiment status/full-difference totals, added a regression test, and re-evaluated affected submissions."
+  },
+  "scope": "L1 regression, real offline render/probe/perturbations, one L2 judgment per submission; no generation or L3",
+  "completed_submissions": 22,
+  "incomplete_rate": 0.0,
+  "reevaluation_exit_code": 0,
+  "score_separation": {
+    "positive_mean": 97.21875,
+    "negative_mean": 68.43,
+    "mean_gap": 28.788749999999993,
+    "minimum_positive": 94.0,
+    "maximum_negative": 76.4,
+    "all_negatives_below_all_positives": true
+  },
+  "reference_mean": 84.39615384615385,
+  "probe_budget_truncation_rate": 0.6923076923076923,
+  "probe_sample_truncation_rate": 1.0,
+  "state_budget_truncation_rate": 0.07692307692307693,
+  "coverage_note": "Truncation describes displayed evidence, not correctness; raw statistics and state comparisons use full local inputs. Per-layer item totals must not be interpreted as a unique entity count.",
+  "pipeline_integration": {
+    "run_directory": "/Users/resii/Desktop/widebrowse-vis/runs/20261126T132901Z-675e48",
+    "submission_origin": "frozen reference table/code, not a new model generation",
+    "status": "complete",
+    "L1": 100.0,
+    "L2": 76.39999999999999,
+    "L3": 100,
+    "overall": 92.13333333333333,
+    "standalone_l2_reevaluation_preserved_L1_L3": true
+  },
+  "checks": {
+    "unit_tests_ran": 140,
+    "unit_tests_skipped": 9,
+    "docker_suite_tests_ran": 14,
+    "L1_implementation_unchanged": true,
+    "L3_implementation_unchanged": true,
+    "L3_prompt_unchanged": true
+  },
+  "cleanup": {
+    "removed_live_files": [
+      "evaluation/scoring/l2_planner.py",
+      "prompts/l2_task.md",
+      "prompts/l2_alignment.md",
+      "tests/test_task_l2.py",
+      "tests/test_l2_state_geometry.py"
+    ],
+    "removed_trial_directory": "outputs/l2_trial",
+    "removed_derived_run_files": 24,
+    "historical_scores_and_raw_submissions": "preserved; not silently re-scored",
+    "case_skill_synchronized": true
+  }
+}

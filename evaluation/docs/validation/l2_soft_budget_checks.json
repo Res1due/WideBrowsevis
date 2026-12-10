@@ -1,0 +1,58 @@
+{
+  "source_run": "/Users/resii/Desktop/widebrowse-vis/runs/20261127T124628Z-1647fc",
+  "verification_directory": "/Users/resii/Desktop/widebrowse-vis/runs/l2_budget_check_20261127T125720Z",
+  "case_id": "case_001",
+  "purpose": "Offline regression of previously failed evidence compression; no new model score",
+  "judge_api_requests_sent": 0,
+  "request_reached_api_boundary": true,
+  "input_budget": {
+    "limit_tokens": 260000,
+    "estimated_tokens": 48756,
+    "allowance_tokens": 1024,
+    "tokenizer": "o200k_base",
+    "within_budget": true
+  },
+  "local_evidence": {
+    "table": {
+      "target_chars": 6000,
+      "actual_chars": 5941,
+      "truncated": true
+    },
+    "calculation": {
+      "target_chars": 6000,
+      "actual_chars": 4239,
+      "truncated": false
+    },
+    "probe": {
+      "target_chars": 24000,
+      "actual_chars": 23704,
+      "truncated": true
+    },
+    "perturbations": {
+      "target_chars": 6000,
+      "actual_chars": 6334,
+      "truncated": true
+    }
+  },
+  "perturbation_experiments": [
+    {
+      "experiment": "drop_rows",
+      "status": "observed",
+      "retained_layers": 15
+    },
+    {
+      "experiment": "shuffle_rows",
+      "status": "observed",
+      "retained_layers": 9
+    }
+  ],
+  "original_run_unchanged": true,
+  "regression_tests": {
+    "passed": 153,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 54.427,
+    "command": "BV_DOCKER_TESTS=1 LITELLM_LOCAL_MODEL_COST_MAP=True python -m unittest discover -s tests -v",
+    "log": "evaluation/docs/validation/l2_soft_budget_tests.log"
+  }
+}

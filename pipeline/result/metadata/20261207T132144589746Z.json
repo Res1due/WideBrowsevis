@@ -1,0 +1,4700 @@
+{
+  "run_id": "20261207T132144589746Z",
+  "domains": {
+    "Transportation": {},
+    "Energy & Environment": {},
+    "Education": {},
+    "Economy & Development": {},
+    "Sports": {},
+    "Arts & Culture": {},
+    "Earth & Environment": {},
+    "Government & Public policy": {}
+  },
+  "sources": [
+    {
+      "id": "data.cambridgema.gov/36ip-326w",
+      "portal": "data.cambridgema.gov",
+      "title": "BEUDO Buildings 2016",
+      "data_url": "https://data.cambridgema.gov/resource/36ip-326w.json",
+      "columns": {},
+      "dimensions": {
+        "reporting_id": {
+          "type": "Text",
+          "label": "Reporting ID"
+        },
+        "bldgid": {
+          "type": "Text",
+          "label": "BldgID"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.cambridgema.gov/resource/36ip-326w.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.cambridgema.gov/4hqi-mnr3",
+      "portal": "data.cambridgema.gov",
+      "title": "BEUDO Buildings 2015",
+      "data_url": "https://data.cambridgema.gov/resource/4hqi-mnr3.json",
+      "columns": {},
+      "dimensions": {
+        "bldgid": {
+          "type": "Text",
+          "label": "BldgID"
+        },
+        "reporting_id": {
+          "type": "Text",
+          "label": "Reporting ID"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.cambridgema.gov/resource/4hqi-mnr3.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.cambridgema.gov/cpx7-2rgi",
+      "portal": "data.cambridgema.gov",
+      "title": "BEUDO Buildings 2023",
+      "data_url": "https://data.cambridgema.gov/resource/cpx7-2rgi.json",
+      "columns": {},
+      "dimensions": {
+        "bldgid": {
+          "type": "Text",
+          "label": "BldgID"
+        },
+        "reporting_id": {
+          "type": "Text",
+          "label": "Reporting ID"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.cambridgema.gov/resource/cpx7-2rgi.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.cambridgema.gov/en4v-rq8q",
+      "portal": "data.cambridgema.gov",
+      "title": "BEUDO Buildings 2022",
+      "data_url": "https://data.cambridgema.gov/resource/en4v-rq8q.json",
+      "columns": {},
+      "dimensions": {
+        "bldgid": {
+          "type": "Text",
+          "label": "BldgID"
+        },
+        "reporting_id": {
+          "type": "Text",
+          "label": "Reporting ID"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.cambridgema.gov/resource/en4v-rq8q.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.cambridgema.gov/fr2i-rdxb",
+      "portal": "data.cambridgema.gov",
+      "title": "BEUDO Buildings 2024",
+      "data_url": "https://data.cambridgema.gov/resource/fr2i-rdxb.json",
+      "columns": {},
+      "dimensions": {
+        "bldgid": {
+          "type": "Text",
+          "label": "BldgID"
+        },
+        "reporting_id": {
+          "type": "Text",
+          "label": "Reporting ID"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.cambridgema.gov/resource/fr2i-rdxb.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.cambridgema.gov/fugk-uqbz",
+      "portal": "data.cambridgema.gov",
+      "title": "BEUDO Buildings 2021",
+      "data_url": "https://data.cambridgema.gov/resource/fugk-uqbz.json",
+      "columns": {},
+      "dimensions": {
+        "reporting_id": {
+          "type": "Text",
+          "label": "Reporting ID"
+        },
+        "bldgid": {
+          "type": "Text",
+          "label": "BldgID"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.cambridgema.gov/resource/fugk-uqbz.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.cambridgema.gov/gh2d-pibw",
+      "portal": "data.cambridgema.gov",
+      "title": "BEUDO Buildings 2018",
+      "data_url": "https://data.cambridgema.gov/resource/gh2d-pibw.json",
+      "columns": {},
+      "dimensions": {
+        "reporting_id": {
+          "type": "Text",
+          "label": "Reporting ID"
+        },
+        "bldgid": {
+          "type": "Text",
+          "label": "BldgID"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.cambridgema.gov/resource/gh2d-pibw.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.cambridgema.gov/gw5f-78zh",
+      "portal": "data.cambridgema.gov",
+      "title": "BEUDO Buildings 2020",
+      "data_url": "https://data.cambridgema.gov/resource/gw5f-78zh.json",
+      "columns": {},
+      "dimensions": {
+        "reporting_id": {
+          "type": "Text",
+          "label": "Reporting ID"
+        },
+        "bldgid": {
+          "type": "Text",
+          "label": "BldgID"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.cambridgema.gov/resource/gw5f-78zh.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.cambridgema.gov/v648-bvf6",
+      "portal": "data.cambridgema.gov",
+      "title": "BEUDO Buildings 2017",
+      "data_url": "https://data.cambridgema.gov/resource/v648-bvf6.json",
+      "columns": {},
+      "dimensions": {
+        "bldgid": {
+          "type": "Text",
+          "label": "BldgID"
+        },
+        "reporting_id": {
+          "type": "Text",
+          "label": "Reporting ID"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.cambridgema.gov/resource/v648-bvf6.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.cambridgema.gov/vuix-ibnc",
+      "portal": "data.cambridgema.gov",
+      "title": "BEUDO Buildings 2019",
+      "data_url": "https://data.cambridgema.gov/resource/vuix-ibnc.json",
+      "columns": {},
+      "dimensions": {
+        "bldgid": {
+          "type": "Text",
+          "label": "BldgID"
+        },
+        "reporting_id": {
+          "type": "Text",
+          "label": "Reporting ID"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.cambridgema.gov/resource/vuix-ibnc.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.cityofchicago.org/uk68-3rjc",
+      "portal": "data.cityofchicago.org",
+      "title": "Public Passenger Vehicle Chauffeur Survey - 2021",
+      "data_url": "https://data.cityofchicago.org/resource/uk68-3rjc.json",
+      "columns": {
+        "respondent_id": {
+          "type": "Number",
+          "label": "Respondent ID"
+        },
+        "average_weekly_expenses_other": {
+          "type": "Number",
+          "label": "Other chauffeur expenses"
+        },
+        "average_weekly_expenses_fuel": {
+          "type": "Number",
+          "label": "Estimate your average weekly chauffeur expenses in 2019 (before COVID). Use whole numbers only. (example: for $50, enter 50) Fuel"
+        },
+        "average_weekly_expenses_maintainance": {
+          "type": "Number",
+          "label": "Estimate your average weekly chauffeur expenses in 2019 (before COVID). Use whole numbers only. (example: for $50, enter 50) Vehicle maintainance"
+        },
+        "average_weekly_expenses_insurance": {
+          "type": "Number",
+          "label": "Estimate your average weekly chauffeur expenses in 2019 (before COVID). Use whole numbers only. (example: for $50, enter 50) Vehicle insurance"
+        },
+        "average_weekly_expenses_loan_lease": {
+          "type": "Number",
+          "label": "Estimate your average weekly chauffeur expenses in 2019 (before COVID). Use whole numbers only. (example: for $50, enter 50) Vehicle loan or lease"
+        }
+      },
+      "dimensions": {
+        "what_else_described_you_in_2020_during_covid": {
+          "type": "Text",
+          "label": "What else described you in 2020 (during COVID)? (select all that apply)"
+        },
+        "how_long_have_you_been_a_chauffeur": {
+          "type": "Text",
+          "label": "How long have you been a taxicab, livery, or Lyft/Uber/Via chauffeur in Chicago?"
+        },
+        "when_do_you_usually_drive_as_a_chauffeur": {
+          "type": "Text",
+          "label": "When do you usually drive as a chauffeur?"
+        },
+        "livery_weekly_earnings_advertising": {
+          "type": "Text",
+          "label": "Livery weekly earnings - Advertising"
+        },
+        "which_tnp_services_did_you_provide_in_2019_before_covid": {
+          "type": "Text",
+          "label": "Which Lyft/Uber/Via services did you provide in 2019 (before COVID)? (select all that apply)"
+        },
+        "what_would_most_improve_chauffeur_conditions": {
+          "type": "Text",
+          "label": "What would most improve chauffeur conditions? (select 1 to 3)"
+        },
+        "race_or_ethnicity": {
+          "type": "Text",
+          "label": "What is your race or ethnicity?"
+        },
+        "main_concerns_about_continuing_after_pandemic_other": {
+          "type": "Text",
+          "label": "What is/are the main concerns about continuing to be a chauffeur after the pandemic? - Other"
+        },
+        "main_concerns_about_continuing_after_pandemic": {
+          "type": "Text",
+          "label": "What is/are the main concerns about continuing to be a chauffeur after the pandemic? (select all that apply)"
+        },
+        "livery_weekly_earnings_tips": {
+          "type": "Text",
+          "label": "Livery weekly earnings - Tips"
+        },
+        "livery_weekly_earnings_net_pay": {
+          "type": "Text",
+          "label": "Livery weekly earnings - Net pay"
+        },
+        "livery_hours_per_week_waiting_and_passengers": {
+          "type": "Text",
+          "label": "During weeks you were a livery driver, how many hours did you operate per week on average waiting for and driving passengers?"
+        },
+        "livery_hours_per_week_passengers": {
+          "type": "Text",
+          "label": "During weeks you were a livery driver, how many hours did you operate per week on average driving passengers?"
+        },
+        "tnp_weekly_earnings_advertising": {
+          "type": "Text",
+          "label": "TNP weekly earnings - Advertising"
+        },
+        "tnp_weekly_earnings_tips": {
+          "type": "Text",
+          "label": "TNP weekly earnings - Tips"
+        },
+        "tnp_weekly_earnings_net_pay": {
+          "type": "Text",
+          "label": "TNP weekly earnings - Net pay"
+        },
+        "tnp_hours_per_week_waiting_and_passengers": {
+          "type": "Text",
+          "label": "During weeks you used Lyft/Uber/Via, how many hours did you operate as a chauffeur per week on average waiting for and driving passengers?"
+        },
+        "tnp_hours_per_week_passengers": {
+          "type": "Text",
+          "label": "During weeks you used Lyft/Uber/Via, how many hours did you operate as a chauffeur per week on average driving passengers?"
+        },
+        "how_did_you_choose_which_apps_to_use_other": {
+          "type": "Text",
+          "label": "How did you choose which apps to use? - Other"
+        },
+        "how_did_you_choose_which_apps_to_use": {
+          "type": "Text",
+          "label": "How did you choose which apps to use?"
+        },
+        "which_apps_did_you_use_in_2019_before_covid": {
+          "type": "Text",
+          "label": "Which apps did you use in 2019 (before COVID)?"
+        },
+        "taxi_hourly_earnings_net_pay": {
+          "type": "Text",
+          "label": "Taxi hourly earnings - Net pay"
+        },
+        "taxi_weekly_earnings_advertising": {
+          "type": "Text",
+          "label": "Taxi weekly earnings - Advertising"
+        },
+        "home_zip_code": {
+          "type": "Text",
+          "label": "In what ZIP code is your home located?"
+        },
+        "i_usually_prefer_to_drive_as_a_chauffeur": {
+          "type": "Text",
+          "label": "I usually prefer to drive as a chauffeur:"
+        },
+        "how_do_you_decide_when_to_drive_as_a_chauffeur": {
+          "type": "Text",
+          "label": "How do you decide when to drive as a chauffeur?"
+        },
+        "in_2020_during_covid_what": {
+          "type": "Text",
+          "label": "In 2020 (during COVID), what best described your status as a chauffeur?"
+        },
+        "which_best_describes_the_vehicle_you_used_most_often": {
+          "type": "Text",
+          "label": "Which best describes the vehicle you use(d) most often as a chauffeur?"
+        },
+        "taxi_weekly_earnings_tips": {
+          "type": "Text",
+          "label": "Taxi weekly earnings - Tips"
+        },
+        "taxi_weekly_earnings_net_pay": {
+          "type": "Text",
+          "label": "Taxi weekly earnings - Net pay"
+        },
+        "taxi_hours_per_week_waiting_and_passengers": {
+          "type": "Text",
+          "label": "During weeks you drove a taxicab, how many hours did you operate per week on average waiting for and driving passengers?"
+        },
+        "taxi_hours_per_week_passengers": {
+          "type": "Text",
+          "label": "During weeks you drove a taxicab, how many hours did you operate per week on average driving passengers?"
+        },
+        "what_else_described_you_in_2019_before_covid_other": {
+          "type": "Text",
+          "label": "What else described you in 2019 (before COVID)? - Other"
+        },
+        "what_else_described_you_in_2019_before_covid": {
+          "type": "Text",
+          "label": "What else described you in 2019 (before COVID)?"
+        },
+        "in_2019_before_covid_how_much_of_total_earnings": {
+          "type": "Text",
+          "label": "In 2019 (before COVID), how much of your total earnings were from being a taxicab, livery, or Lyft/Uber/Via driver?"
+        },
+        "in_2019_before_covid_status_other": {
+          "type": "Text",
+          "label": "In 2019 (before COVID), what best described your status as a chauffeur? Other response"
+        },
+        "in_2019_before_covid_why_did_you_operate_as_a_chauffeur": {
+          "type": "Text",
+          "label": "In 2019 (before COVID), why did you operate as a chauffeur?"
+        },
+        "in_2019_before_covid_status": {
+          "type": "Text",
+          "label": "In 2019 (before COVID), what best described your status as a chauffeur?"
+        },
+        "insurance_increase": {
+          "type": "Text",
+          "label": "Insurance Increase?"
+        },
+        "vehicle_wav": {
+          "type": "Text",
+          "label": "Vehicle WAV?"
+        },
+        "which_best_describes_the_vehicle_you_used_most_often_other": {
+          "type": "Text",
+          "label": "Which best describes the vehicle you use(d) most often as a chauffeur? Other (please specify)"
+        },
+        "in_2020_during_covid_why_did_you_operate_as_a_chauffeur_other": {
+          "type": "Text",
+          "label": "In 2020 (during COVID), why did you operate as a chauffeur? - Other"
+        },
+        "in_2020_during_covid_why_did_you_operate_as_a_chauffeur": {
+          "type": "Text",
+          "label": "In 2020 (during COVID), why did you operate as a chauffeur? (select all that apply)"
+        },
+        "in_2020_during_covid_which_services_did_you_provide": {
+          "type": "Text",
+          "label": "In 2020 (during COVID), which services did you provide?"
+        },
+        "in_2020_during_covid_when_did_you_operate_as_a_chauffeur": {
+          "type": "Text",
+          "label": "In 2020 (during COVID), when did you operate as a taxicab, livery, or Lyft/Uber/Via chauffeur? (select all that apply)"
+        },
+        "in_2020_during_covid_how_much_of_total_earnings": {
+          "type": "Text",
+          "label": "In 2020 (during COVID), how much of your total earnings were from being a taxicab, livery, or Lyft/Uber/Via driver?"
+        },
+        "how_often_do_you_use_multiple_apps": {
+          "type": "Text",
+          "label": "How often do you use multiple gig-work apps at the same time? (Example: go online with Lyft/Uber and Instacart at the same time)"
+        },
+        "have_you_received_information_about_chauffeuring_during_the_pandemic": {
+          "type": "Text",
+          "label": "Have you received information/training about chauffeuring during the pandemic from the company(ies) you drive with/apps you use?"
+        },
+        "have_you_been_sick_from_covid_or_had_to_quarantine": {
+          "type": "Text",
+          "label": "Have you been sick from COVID-19 or had to quarantine because of COVID-19 exposure?"
+        },
+        "livery_hourly_earnings_net_pay": {
+          "type": "Text",
+          "label": "During weeks you were a livery driver, how much did you earn on average per hour (net pay after taxes; do not subtract expenses)?"
+        },
+        "tnp_hourly_earnings_net_pay": {
+          "type": "Text",
+          "label": "During weeks you used Lyft/Uber/Via, how much did you earn on average per hour (net pay after taxes; do not subtract expenses)?"
+        },
+        "after_the_covid_19_pandemic_how_likely_to_chauffeur": {
+          "type": "Text",
+          "label": "After the COVID-19 pandemic stabilizes or is under control, how likely are you to be a taxicab, livery, or Lyft/Uber/Via chauffeur?"
+        },
+        "how_many_dependent_children_do_you_have": {
+          "type": "Text",
+          "label": "How many dependent children under age 18 do you have?"
+        },
+        "do_you_have_health_insurance": {
+          "type": "Text",
+          "label": "Do you have health insurance?"
+        },
+        "highest_degree_of_education": {
+          "type": "Text",
+          "label": "What is the highest degree or level of education you have completed?"
+        },
+        "gender_identity": {
+          "type": "Text",
+          "label": "Gender identity"
+        },
+        "age": {
+          "type": "Text",
+          "label": "What is your age?"
+        },
+        "do_you_have_any_additional_comments": {
+          "type": "Text",
+          "label": "Do you have any additional comments?"
+        },
+        "what_would_most_improve_chauffeur_conditions_other": {
+          "type": "Text",
+          "label": "What would most improve chauffeur conditions? - Other"
+        },
+        "have_you_received_ppe": {
+          "type": "Text",
+          "label": "Have you received personal protective equipment (PPE), hand sanitizer, or cleaning supplies from the company you drive with/apps you use?"
+        },
+        "what_else_described_you_in_2020_during_covid_other": {
+          "type": "Text",
+          "label": "What else described you in 2020 (during COVID)? - Other"
+        }
+      },
+      "domains": [
+        "Transportation"
+      ],
+      "probe": {
+        "url": "https://data.cityofchicago.org/resource/uk68-3rjc.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.cityofnewyork.us/4pta-f4ca",
+      "portal": "data.cityofnewyork.us",
+      "title": "Summer Sports Experience and \"Kids in Motion\" Programming: 2022 to current",
+      "data_url": "https://data.cityofnewyork.us/resource/4pta-f4ca.json",
+      "columns": {
+        "attendance": {
+          "type": "Number",
+          "label": "Attendance"
+        }
+      },
+      "dimensions": {
+        "kimorsse": {
+          "type": "Text",
+          "label": "KIMorSSE"
+        },
+        "parkorplayground": {
+          "type": "Text",
+          "label": "ParkorPlayground"
+        },
+        "borough": {
+          "type": "Text",
+          "label": "Borough"
+        },
+        "sportsplayed": {
+          "type": "Text",
+          "label": "SportsPlayed"
+        },
+        "cancellation": {
+          "type": "Text",
+          "label": "Cancellation"
+        }
+      },
+      "domains": [
+        "Sports"
+      ],
+      "probe": {
+        "url": "https://data.cityofnewyork.us/resource/4pta-f4ca.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.cityofnewyork.us/hpid-63r5",
+      "portal": "data.cityofnewyork.us",
+      "title": "NYC Municipal Building Energy Benchmarking Results (2014)",
+      "data_url": "https://data.cityofnewyork.us/resource/hpid-63r5.json",
+      "columns": {
+        "block": {
+          "type": "Number",
+          "label": "Block"
+        },
+        "lot": {
+          "type": "Number",
+          "label": "Lot"
+        },
+        "borough": {
+          "type": "Number",
+          "label": "Borough"
+        },
+        "bin": {
+          "type": "Number",
+          "label": "BIN"
+        }
+      },
+      "dimensions": {
+        "agency": {
+          "type": "Text",
+          "label": "Agency"
+        },
+        "_2010source_eui_kbtu_ft": {
+          "type": "Text",
+          "label": "2010Source EUI (kBtu/ft²)*"
+        },
+        "_2010_score": {
+          "type": "Text",
+          "label": "2010 Score *"
+        },
+        "_2014_ghg_emissions_intensity_kgco2e_ft": {
+          "type": "Text",
+          "label": "2014 GHG Emissions Intensity (kgCO2e/ft²)*"
+        },
+        "_2010_ghg_emissions_intensity_kgco2e_ft": {
+          "type": "Text",
+          "label": "2010 GHG Emissions Intensity (kgCO2e/ft²)*"
+        },
+        "_2014_source_eui_kbtu_ft": {
+          "type": "Text",
+          "label": "2014 Source EUI (kBtu/ft²)*"
+        },
+        "_2014_score": {
+          "type": "Text",
+          "label": "2014 Score *"
+        },
+        "building": {
+          "type": "Text",
+          "label": " Building"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.cityofnewyork.us/resource/hpid-63r5.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.cityofnewyork.us/kiy2-qiem",
+      "portal": "data.cityofnewyork.us",
+      "title": "DOE Special Education City Council Report June 14, 2021",
+      "data_url": "https://data.cityofnewyork.us/resource/kiy2-qiem.json",
+      "columns": {
+        "not_receiving": {
+          "type": "Number",
+          "label": "Not Receiving"
+        },
+        "percent_fully_receiving": {
+          "type": "Number",
+          "label": "Percent Fully Receiving"
+        },
+        "partially_receiving": {
+          "type": "Number",
+          "label": "Partially Receiving"
+        },
+        "percent_not_receiving": {
+          "type": "Number",
+          "label": "Percent Not Receiving"
+        },
+        "fully_receiving": {
+          "type": "Number",
+          "label": "Fully Receiving"
+        },
+        "percent_partially_receiving": {
+          "type": "Number",
+          "label": "Percent Partially Receiving"
+        }
+      },
+      "dimensions": {
+        "primary_program_type": {
+          "type": "Text",
+          "label": "Primary Program Type"
+        }
+      },
+      "domains": [
+        "Education"
+      ],
+      "probe": {
+        "url": "https://data.cityofnewyork.us/resource/kiy2-qiem.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.cityofnewyork.us/yeu7-rqiu",
+      "portal": "data.cityofnewyork.us",
+      "title": "DOE Special Education City Council Report April 1, 2021",
+      "data_url": "https://data.cityofnewyork.us/resource/yeu7-rqiu.json",
+      "columns": {
+        "percent_fully_receiving": {
+          "type": "Number",
+          "label": "Percent Fully Receiving"
+        },
+        "partially_receiving": {
+          "type": "Number",
+          "label": "Partially Receiving"
+        },
+        "percent_partially_receiving": {
+          "type": "Number",
+          "label": "Percent Partially Receiving"
+        },
+        "not_receiving": {
+          "type": "Number",
+          "label": "Not Receiving"
+        },
+        "fully_receiving": {
+          "type": "Number",
+          "label": "Fully Receiving"
+        },
+        "percent_not_receiving": {
+          "type": "Number",
+          "label": "Percent Not Receiving"
+        }
+      },
+      "dimensions": {
+        "primary_program_type": {
+          "type": "Text",
+          "label": "Primary Program Type"
+        }
+      },
+      "domains": [
+        "Education"
+      ],
+      "probe": {
+        "url": "https://data.cityofnewyork.us/resource/yeu7-rqiu.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.edmonton.ca/8aai-4yk5",
+      "portal": "data.edmonton.ca",
+      "title": "July 2022 Mixed Topic  - Clean Energy - Edmonton Insight Community",
+      "data_url": "https://data.edmonton.ca/resource/8aai-4yk5.json",
+      "columns": {
+        "index": {
+          "type": "Number",
+          "label": "index"
+        }
+      },
+      "dimensions": {
+        "q5_clean_energy_none_of_the_above": {
+          "type": "Text",
+          "label": "Q5_Clean_Energy_None of the above"
+        },
+        "q7_children_study_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q7_Children (Study: Profiling Questionnaire 2014)"
+        },
+        "q8_born_canada_study_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q8_Born_Canada (Study: Profiling Questionnaire 2014)"
+        },
+        "q17_city_employee_study_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q17_City_Employee (Study: Profiling Questionnaire 2014)"
+        },
+        "q16_education_study_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q16_Education (Study: Profiling Questionnaire 2014)"
+        },
+        "q15_household_income_study_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q15_Household_Income (Study: Profiling Questionnaire 2014)"
+        },
+        "q14b_secondary_transportation_study_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q14b_Secondary_Transportation (Study: Profiling Questionnaire 2014)"
+        },
+        "q14a_primary_transportation_study_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q14a_Primary_Transportation (Study: Profiling Questionnaire 2014)"
+        },
+        "q12_employment_status_study_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q12_Employment_Status (Study: Profiling Questionnaire 2014)"
+        },
+        "q11_home_language_study_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q11_Home_Language (Study: Profiling Questionnaire 2014)"
+        },
+        "fsa_study_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "FSA (Study: Profiling Questionnaire 2014)"
+        },
+        "age_rollup_detailed_study_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Age_Rollup_Detailed (Study: Profiling Questionnaire 2014)"
+        },
+        "devicetype": {
+          "type": "Text",
+          "label": "DeviceType"
+        },
+        "q5_clean_energy_other_non_residential_property_e_g_industrial": {
+          "type": "Text",
+          "label": "Q5_Clean_Energy_Other non-residential property (e.g., industrial)"
+        },
+        "q1_clean_energy": {
+          "type": "Text",
+          "label": "Q1_Clean_Energy"
+        },
+        "q2a_clean_energy": {
+          "type": "Text",
+          "label": "Q2a_Clean_Energy"
+        },
+        "q4_clean_energy": {
+          "type": "Text",
+          "label": "Q4_Clean_Energy"
+        },
+        "q5_clean_energy_prefer_not_to_answer": {
+          "type": "Text",
+          "label": "Q5_Clean_Energy_Prefer not to answer"
+        },
+        "browsertype": {
+          "type": "Text",
+          "label": "BrowserType"
+        },
+        "gender_study_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "GENDER (Study: Profiling Questionnaire 2014)"
+        },
+        "q5_clean_energy_residential_property_to_rent_out": {
+          "type": "Text",
+          "label": "Q5_Clean_Energy_Residential property to rent out"
+        },
+        "q5_clean_energy_commercial_property": {
+          "type": "Text",
+          "label": "Q5_Clean_Energy_Commercial property"
+        },
+        "q3_clean_energy": {
+          "type": "Text",
+          "label": "Q3_Clean_Energy"
+        },
+        "q9a_edmonton_study_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q9a_Edmonton (Study: Profiling Questionnaire 2014)"
+        },
+        "q10_own_business_study_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q10_Own_Business (Study: Profiling Questionnaire 2014)"
+        },
+        "ostype": {
+          "type": "Text",
+          "label": "OSType"
+        },
+        "q13_volunteer_study_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q13_Volunteer (Study: Profiling Questionnaire 2014)"
+        },
+        "q3_own_rent_study_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q3_Own_Rent (Study: Profiling Questionnaire 2014)"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.edmonton.ca/resource/8aai-4yk5.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.edmonton.ca/bubm-z6xm",
+      "portal": "data.edmonton.ca",
+      "title": "BREATHE: Edmonton's Green Network Strategy - 2016 Survey Results",
+      "data_url": "https://data.edmonton.ca/resource/bubm-z6xm.json",
+      "columns": {
+        "q4_night_time_lighting": {
+          "type": "Number",
+          "label": "Q4_Night-time lighting"
+        },
+        "q1a_i_don_t_use_open_spaces": {
+          "type": "Number",
+          "label": "Q1a_I don't use open spaces."
+        },
+        "q6_comedy": {
+          "type": "Number",
+          "label": "Q6_Comedy"
+        },
+        "q4_drinking_fountains": {
+          "type": "Number",
+          "label": "Q4_Drinking Fountains"
+        },
+        "q1a_relaxation": {
+          "type": "Number",
+          "label": "Q1a_Relaxation."
+        },
+        "q4_picnic_shelters_outdoor_kitchens_or_bbqs": {
+          "type": "Number",
+          "label": "Q4_Picnic shelters / outdoor kitchens or BBQs"
+        },
+        "q13b_recreational_activities_such_as_field_sports_golfing_yoga_cycling_or_other_activities_you_might_enjoy_at_your_local_park_public_transit": {
+          "type": "Number",
+          "label": "Q13b_Recreational Activities: such as field sports, golfing, yoga, cycling (or other activities you might enjoy at your local park)_Public Transit"
+        },
+        "q6_farmers_craft_markets": {
+          "type": "Number",
+          "label": "Q6_Farmers’ / Craft Markets"
+        },
+        "q13b_recreational_activities_such_as_field_sports_golfing_yoga_cycling_or_other_activities_you_might_enjoy_at_your_local_park_by_foot_walk_run_jog": {
+          "type": "Number",
+          "label": "Q13b_Recreational Activities: such as field sports, golfing, yoga, cycling (or other activities you might enjoy at your local park)_By Foot (walk,run, jog)"
+        },
+        "q13b_enjoying_a_natural_setting_or_participate_in_activities_that_specifically_require_ecological_services_bird_watching_boating_fishing_etc_public_transit": {
+          "type": "Number",
+          "label": "Q13b_Enjoying a natural setting, or participate in activities that specifically require ecological services (bird watching, boating, fishing, etc.)_Public Transit"
+        },
+        "q6_community_events_garage_sales_bbqs": {
+          "type": "Number",
+          "label": "Q6_Community Events (garage sales, BBQs)"
+        },
+        "q6_debate_politics": {
+          "type": "Number",
+          "label": "Q6_Debate/ Politics"
+        },
+        "q6_summer_festivals_edmonton_pride_edmonton_fringe_festival_edmonton_folks_music_festival": {
+          "type": "Number",
+          "label": "Q6_Summer Festivals  (Edmonton Pride, Edmonton Fringe Festival,  Edmonton Folks Music Festival)"
+        },
+        "q6_winter_festivals_festival_of_lights_festival_of_trees_ice_on_whyte": {
+          "type": "Number",
+          "label": "Q6_Winter Festivals (Festival of Lights, Festival of Trees, Ice on Whyte)"
+        },
+        "q4_none_of_these_nothing": {
+          "type": "Number",
+          "label": "Q4_None of these / Nothing"
+        },
+        "q4_other": {
+          "type": "Number",
+          "label": "Q4_Other"
+        },
+        "q4_community_gardens": {
+          "type": "Number",
+          "label": "Q4_Community Gardens"
+        },
+        "q4_trees": {
+          "type": "Number",
+          "label": "Q4_Trees"
+        },
+        "q4_bus_stops": {
+          "type": "Number",
+          "label": "Q4_Bus Stops"
+        },
+        "q4_winter_warm_up_shelters": {
+          "type": "Number",
+          "label": "Q4_Winter Warm-Up Shelters"
+        },
+        "q4_water_features": {
+          "type": "Number",
+          "label": "Q4_Water Features"
+        },
+        "q4_sitting_areas_benches_and_plaza": {
+          "type": "Number",
+          "label": "Q4_Sitting areas (Benches and Plaza)"
+        },
+        "q13b_events_such_as_festivals_concerts_and_other_gatherings_vehicle_for_hire_taxi_tappcar": {
+          "type": "Number",
+          "label": "Q13b_events such as festivals, concerts, and other gatherings._Vehicle for hire (taxi, tappcar)"
+        },
+        "q13b_events_such_as_festivals_concerts_and_other_gatherings_by_foot_walk_run_jog": {
+          "type": "Number",
+          "label": "Q13b_events such as festivals, concerts, and other gatherings._By Foot (walk,run, jog)"
+        },
+        "q13b_events_such_as_festivals_concerts_and_other_gatherings_private_vehicle": {
+          "type": "Number",
+          "label": "Q13b_events such as festivals, concerts, and other gatherings._Private vehicle"
+        },
+        "q13b_enjoying_a_natural_setting_or_participate_in_activities_that_specifically_require_ecological_services_bird_watching_boating_fishing_etc_don_t_particpate_in_this": {
+          "type": "Number",
+          "label": "Q13b_Enjoying a natural setting, or participate in activities that specifically require ecological services (bird watching, boating, fishing, etc.)_Don't particpate in this"
+        },
+        "q13b_enjoying_a_natural_setting_or_participate_in_activities_that_specifically_require_ecological_services_bird_watching_boating_fishing_etc_vehicle_for_hire_taxi_tappcar": {
+          "type": "Number",
+          "label": "Q13b_Enjoying a natural setting, or participate in activities that specifically require ecological services (bird watching, boating, fishing, etc.)_Vehicle for hire (taxi, tappcar)"
+        },
+        "q13b_enjoying_a_natural_setting_or_participate_in_activities_that_specifically_require_ecological_services_bird_watching_boating_fishing_etc_by_foot_walk_run_jog": {
+          "type": "Number",
+          "label": "Q13b_Enjoying a natural setting, or participate in activities that specifically require ecological services (bird watching, boating, fishing, etc.)_By Foot (walk,run, jog)"
+        },
+        "q13b_enjoying_a_natural_setting_or_participate_in_activities_that_specifically_require_ecological_services_bird_watching_boating_fishing_etc_cycling": {
+          "type": "Number",
+          "label": "Q13b_Enjoying a natural setting, or participate in activities that specifically require ecological services (bird watching, boating, fishing, etc.)_Cycling"
+        },
+        "q13b_enjoying_a_natural_setting_or_participate_in_activities_that_specifically_require_ecological_services_bird_watching_boating_fishing_etc_private_vehicle": {
+          "type": "Number",
+          "label": "Q13b_Enjoying a natural setting, or participate in activities that specifically require ecological services (bird watching, boating, fishing, etc.)_Private vehicle"
+        },
+        "q13b_recreational_activities_such_as_field_sports_golfing_yoga_cycling_or_other_activities_you_might_enjoy_at_your_local_park_cycling": {
+          "type": "Number",
+          "label": "Q13b_Recreational Activities: such as field sports, golfing, yoga, cycling (or other activities you might enjoy at your local park)_Cycling"
+        },
+        "q13b_recreational_activities_such_as_field_sports_golfing_yoga_cycling_or_other_activities_you_might_enjoy_at_your_local_park_private_vehicle": {
+          "type": "Number",
+          "label": "Q13b_Recreational Activities: such as field sports, golfing, yoga, cycling (or other activities you might enjoy at your local park)_Private vehicle"
+        },
+        "q6_other": {
+          "type": "Number",
+          "label": "Q6_Other:"
+        },
+        "q6_theatre_performance": {
+          "type": "Number",
+          "label": "Q6_Theatre/ Performance"
+        },
+        "q6_live_music": {
+          "type": "Number",
+          "label": "Q6_Live Music"
+        },
+        "q6_dance": {
+          "type": "Number",
+          "label": "Q6_Dance"
+        },
+        "q4_trails_pathways": {
+          "type": "Number",
+          "label": "Q4_Trails & Pathways"
+        },
+        "q4_turf_grassed_area": {
+          "type": "Number",
+          "label": "Q4_Turf / Grassed Area"
+        },
+        "q4_washrooms": {
+          "type": "Number",
+          "label": "Q4_Washrooms"
+        },
+        "q4_manicured_gardens": {
+          "type": "Number",
+          "label": "Q4_Manicured Gardens"
+        },
+        "q4_shade_structures": {
+          "type": "Number",
+          "label": "Q4_Shade Structures"
+        },
+        "q4_off_leash_dog_facilities": {
+          "type": "Number",
+          "label": "Q4_Off-leash Dog Facilities"
+        },
+        "q1a_attending_events": {
+          "type": "Number",
+          "label": "Q1a_Attending events."
+        },
+        "q1a_improving_fitness": {
+          "type": "Number",
+          "label": "Q1a_Improving fitness."
+        },
+        "q1a_enjoying_nature": {
+          "type": "Number",
+          "label": "Q1a_Enjoying nature."
+        },
+        "q13b_events_such_as_festivals_concerts_and_other_gatherings_don_t_particpate_in_this": {
+          "type": "Number",
+          "label": "Q13b_events such as festivals, concerts, and other gatherings._Don't particpate in this"
+        },
+        "q13b_events_such_as_festivals_concerts_and_other_gatherings_cycling": {
+          "type": "Number",
+          "label": "Q13b_events such as festivals, concerts, and other gatherings._Cycling"
+        },
+        "q6_not_interested_in_any_events": {
+          "type": "Number",
+          "label": "Q6_Not interested in any events"
+        },
+        "q13b_recreational_activities_such_as_field_sports_golfing_yoga_cycling_or_other_activities_you_might_enjoy_at_your_local_park_don_t_particpate_in_this": {
+          "type": "Number",
+          "label": "Q13b_Recreational Activities: such as field sports, golfing, yoga, cycling (or other activities you might enjoy at your local park)_Don't particpate in this"
+        },
+        "q13b_recreational_activities_such_as_field_sports_golfing_yoga_cycling_or_other_activities_you_might_enjoy_at_your_local_park_vehicle_for_hire_taxi_tappcar": {
+          "type": "Number",
+          "label": "Q13b_Recreational Activities: such as field sports, golfing, yoga, cycling (or other activities you might enjoy at your local park)_Vehicle for hire (taxi, tappcar)"
+        },
+        "q13b_events_such_as_festivals_concerts_and_other_gatherings_public_transit": {
+          "type": "Number",
+          "label": "Q13b_events such as festivals, concerts, and other gatherings._Public Transit"
+        },
+        "q4_bike_racks": {
+          "type": "Number",
+          "label": "Q4_Bike Racks"
+        },
+        "q4_wheelchair_access": {
+          "type": "Number",
+          "label": "Q4_Wheelchair Access"
+        },
+        "q4_wi_fi": {
+          "type": "Number",
+          "label": "Q4_Wi-Fi"
+        },
+        "q4_waterfront_activities_access": {
+          "type": "Number",
+          "label": "Q4_Waterfront Activities/Access"
+        },
+        "q4_availability_of_food_beverage_for_purchase": {
+          "type": "Number",
+          "label": "Q4_Availability of food/beverage for purchase"
+        }
+      },
+      "dimensions": {
+        "q1b_boating_or_water_sports_rafting_sailing_kayaking_or_other": {
+          "type": "Text",
+          "label": "Q1b_Boating or Water Sports (rafting, sailing, kayaking, or other)"
+        },
+        "q1b_active_fitness_yoga_pilates_or_karate_in_the_park": {
+          "type": "Text",
+          "label": "Q1b_Active Fitness (yoga, pilates, or karate in the park)"
+        },
+        "q1b_winter_sports_skiing_snowshoeing_tobogganing_skating": {
+          "type": "Text",
+          "label": "Q1b_Winter Sports (skiing, snowshoeing, tobogganing, skating)"
+        },
+        "q1b_field_sports_baseball_football_soccer_cricket": {
+          "type": "Text",
+          "label": "Q1b_Field Sports (baseball, football, soccer, cricket)"
+        },
+        "q1b_cycling_or_mountain_biking": {
+          "type": "Text",
+          "label": "Q1b_Cycling or Mountain Biking"
+        },
+        "q1b_walking_or_running": {
+          "type": "Text",
+          "label": "Q1b_Walking or Running"
+        },
+        "q5_i_find_that_the_water_quality_in_ponds_and_reservoirs_to_be_good": {
+          "type": "Text",
+          "label": "Q5_I find that the water quality in ponds and reservoirs to be good."
+        },
+        "q1c_mental_health_activities_picnicking_reading_a_book_playing_chess_outside": {
+          "type": "Text",
+          "label": "Q1c_Mental Health Activities (picnicking, reading a book, playing chess outside)"
+        },
+        "q5_i_find_that_the_water_quality_in_the_north_saskatchewan_river_to_be_good": {
+          "type": "Text",
+          "label": "Q5_I find that the water quality in the North Saskatchewan River to be good."
+        },
+        "q9a_edmonton_source_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q9a_Edmonton (Source: Profiling Questionnaire 2014)"
+        },
+        "q13a_recreational_activities_such_as_field_sports_golfing_yoga_cycling_or_other_activities_you_might_enjoy_at_your_local_park": {
+          "type": "Text",
+          "label": "Q13a_Recreational Activities: such as field sports, golfing, yoga, cycling (or other activities you might enjoy at your local park)"
+        },
+        "fsa_source_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "FSA (Source: Profiling Questionnaire 2014)"
+        },
+        "age_rollup_detailed_source_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Age_Rollup_Detailed (Source: Profiling Questionnaire 2014)"
+        },
+        "q15_household_income_source_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q15_Household_Income (Source: Profiling Questionnaire 2014)"
+        },
+        "q14b_secondary_transportation_source_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q14b_Secondary_Transportation (Source: Profiling Questionnaire 2014)"
+        },
+        "q11_home_language_source_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q11_Home_Language (Source: Profiling Questionnaire 2014)"
+        },
+        "gender_source_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "GENDER (Source: Profiling Questionnaire 2014)"
+        },
+        "browsertype": {
+          "type": "Text",
+          "label": "BrowserType"
+        },
+        "ostype": {
+          "type": "Text",
+          "label": "OSType"
+        },
+        "q13a_enjoying_a_natural_setting_or_participate_in_activities_that_specifically_require_ecological_services_bird_watching_boating_fishing_etc": {
+          "type": "Text",
+          "label": "Q13a_Enjoying a natural setting, or participate in activities that specifically require ecological services (bird watching, boating, fishing, etc.)"
+        },
+        "q8_i_feel_safe_when_using_open_spaces_during_the_day": {
+          "type": "Text",
+          "label": "Q8_I feel safe when using open spaces during the day."
+        },
+        "q5_i_find_the_air_quality_in_the_edmonton_downtown_core_to_be_good": {
+          "type": "Text",
+          "label": "Q5_I find the air quality in the Edmonton downtown core to be good."
+        },
+        "q1c_ceremonies_commemorations_observances": {
+          "type": "Text",
+          "label": "Q1c_Ceremonies, commemorations, observances"
+        },
+        "q1c_touring_heritage_locations_e_g_fort_edmonton_park": {
+          "type": "Text",
+          "label": "Q1c_Touring Heritage Locations (e.g. Fort Edmonton Park)"
+        },
+        "q17_city_employee_source_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q17_City_Employee (Source: Profiling Questionnaire 2014)"
+        },
+        "q14a_primary_transportation_source_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q14a_Primary_Transportation (Source: Profiling Questionnaire 2014)"
+        },
+        "q13_volunteer_source_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q13_Volunteer (Source: Profiling Questionnaire 2014)"
+        },
+        "q10_own_business_source_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q10_Own_Business (Source: Profiling Questionnaire 2014)"
+        },
+        "q8_born_canada_source_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q8_Born_Canada (Source: Profiling Questionnaire 2014)"
+        },
+        "q3_own_rent_source_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q3_Own_Rent (Source: Profiling Questionnaire 2014)"
+        },
+        "devicetype": {
+          "type": "Text",
+          "label": "DeviceType"
+        },
+        "mapquestion": {
+          "type": "Text",
+          "label": "MapQuestion"
+        },
+        "q8_i_feel_safe_when_using_open_spaces_at_night": {
+          "type": "Text",
+          "label": "Q8_I feel safe when using open spaces at night."
+        },
+        "q5_i_find_the_quality_of_edmonton_s_natural_areas_to_be_good": {
+          "type": "Text",
+          "label": "Q5_I find the quality of Edmonton’s natural areas to be good."
+        },
+        "q5_i_find_the_air_quality_for_the_rest_of_edmonton_outside_the_downtown_core_to_be_good": {
+          "type": "Text",
+          "label": "Q5_I find the air quality for the rest of Edmonton (outside the downtown core) to be good."
+        },
+        "q1c_birding_nature_watching": {
+          "type": "Text",
+          "label": "Q1c_Birding / Nature Watching"
+        },
+        "q1c_playgrounds": {
+          "type": "Text",
+          "label": "Q1c_Playgrounds"
+        },
+        "q1b_other_outdoor_recreation_horseback_riding_rock_climbing_paintball": {
+          "type": "Text",
+          "label": "Q1b_Other Outdoor Recreation (horseback riding, rock climbing, paintball)"
+        },
+        "q1b_other_active_transportation_skateboarding_rollerblading_scooters": {
+          "type": "Text",
+          "label": "Q1b_Other Active Transportation  (skateboarding / rollerblading / scooters)"
+        },
+        "q9a": {
+          "type": "Text",
+          "label": "Q9a"
+        },
+        "q7_children_source_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q7_Children (Source: Profiling Questionnaire 2014)"
+        },
+        "q16_education_source_profiling_questionnaire_2014": {
+          "type": "Text",
+          "label": "Q16_Education (Source: Profiling Questionnaire 2014)"
+        },
+        "q13a_events_such_as_festivals_concerts_and_other_gatherings": {
+          "type": "Text",
+          "label": "Q13a_events such as festivals, concerts, and other gatherings."
+        },
+        "q1c_public_art_viewing_visiting": {
+          "type": "Text",
+          "label": "Q1c_Public Art Viewing / Visiting"
+        },
+        "q1c_painting_or_photography_outdoors": {
+          "type": "Text",
+          "label": "Q1c_Painting or Photography Outdoors"
+        },
+        "q1c_outdoor_school_programs": {
+          "type": "Text",
+          "label": "Q1c_Outdoor School Programs"
+        },
+        "q1c_working_or_take_a_break_outside_e_g_with_a_laptop_or_other_electronic_device": {
+          "type": "Text",
+          "label": "Q1c_Working or Take a Break Outside (e.g. with a laptop or other electronic device)"
+        },
+        "q1c_community_gardening": {
+          "type": "Text",
+          "label": "Q1c_Community Gardening"
+        },
+        "q1b_park_or_lawn_sports_frisbee_golf_lawn_bowling_bocce_ball": {
+          "type": "Text",
+          "label": "Q1b_Park or Lawn Sports (frisbee, golf, lawn bowling, bocce ball)"
+        },
+        "q1b_swimming": {
+          "type": "Text",
+          "label": "Q1b_Swimming"
+        },
+        "q1c_water_parks_splash_parks_outdoor_pools": {
+          "type": "Text",
+          "label": "Q1c_Water Parks (splash parks, outdoor pools)"
+        }
+      },
+      "domains": [
+        "Sports"
+      ],
+      "probe": {
+        "url": "https://data.edmonton.ca/resource/bubm-z6xm.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.montgomerycountymd.gov/a2za-msqw",
+      "portal": "data.montgomerycountymd.gov",
+      "title": "2022 Energy Benchmarking All Sites",
+      "data_url": "https://data.montgomerycountymd.gov/resource/a2za-msqw.json",
+      "columns": {
+        "direct_ghg_emissions_intensity": {
+          "type": "Number",
+          "label": "Direct GHG Emissions Intensity (kgCO2e/ft²)"
+        },
+        "ghg_emissions_intensity_kgco2e": {
+          "type": "Number",
+          "label": "GHG Emissions Intensity (kgCO2e/ft²)"
+        },
+        "weather_normalized_source": {
+          "type": "Number",
+          "label": "Weather-Normalized Source EUI"
+        },
+        "source_eui": {
+          "type": "Number",
+          "label": "Source EUI"
+        },
+        "weather_normalized_site_eui": {
+          "type": "Number",
+          "label": "Weather-Normalized Site EUI"
+        },
+        "site_eui": {
+          "type": "Number",
+          "label": "Site EUI"
+        },
+        "natural_gas_therms": {
+          "type": "Number",
+          "label": "Natural Gas (therms)"
+        },
+        "electricity_kwh": {
+          "type": "Number",
+          "label": "Electricity (kWh)"
+        },
+        "energy_star_score": {
+          "type": "Number",
+          "label": "ENERGY STAR Score"
+        },
+        "reported_property_gross_floor": {
+          "type": "Number",
+          "label": "Reported Property Gross Floor Area"
+        },
+        "number_of_buildings": {
+          "type": "Number",
+          "label": "Number of Buildings"
+        },
+        "zip": {
+          "type": "Number",
+          "label": "Zip"
+        },
+        "year_ending": {
+          "type": "Number",
+          "label": "Year Ending"
+        },
+        "direct_ghg_emissions_metric": {
+          "type": "Number",
+          "label": "Direct GHG Emissions (Metric Tons CO2e)"
+        },
+        "total_ghg_emissions_metric": {
+          "type": "Number",
+          "label": "Total GHG Emissions (Metric Tons CO2e)"
+        },
+        "electricity_use_onsite": {
+          "type": "Number",
+          "label": "Electricity Use Onsite Renewable (kWh)"
+        },
+        "year_built": {
+          "type": "Number",
+          "label": "Year Built"
+        }
+      },
+      "dimensions": {
+        "primary_property_type_epa": {
+          "type": "Text",
+          "label": "Primary Property Type - EPA Calculated"
+        },
+        "city": {
+          "type": "Text",
+          "label": "City"
+        },
+        "address": {
+          "type": "Text",
+          "label": "Address"
+        },
+        "benchmarking_report_status": {
+          "type": "Text",
+          "label": "Benchmarking Report Status"
+        },
+        "building_name": {
+          "type": "Text",
+          "label": "Building Name"
+        },
+        "primary_property_type_self": {
+          "type": "Text",
+          "label": "Primary Property Type - Self Selected"
+        },
+        "montgomery_county_building": {
+          "type": "Text",
+          "label": "Montgomery County Building ID"
+        },
+        "espm_property_id": {
+          "type": "Text",
+          "label": "ESPM Property ID"
+        },
+        "benchmarking_group": {
+          "type": "Text",
+          "label": "Benchmarking Group"
+        },
+        "state": {
+          "type": "Text",
+          "label": "State"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.montgomerycountymd.gov/resource/a2za-msqw.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.montgomerycountymd.gov/awze-8dwk",
+      "portal": "data.montgomerycountymd.gov",
+      "title": "2021 energy benchmarking all sites",
+      "data_url": "https://data.montgomerycountymd.gov/resource/awze-8dwk.json",
+      "columns": {
+        "submissions_fuel_oil_1_use": {
+          "type": "Number",
+          "label": "Submissions - Fuel_oil_1_use"
+        },
+        "parcel_sq_ft": {
+          "type": "Number",
+          "label": "Parcel Sq Ft"
+        },
+        "submissions_proprty_floor": {
+          "type": "Number",
+          "label": "Submissions - Proprty_floor_area_buildings"
+        },
+        "reported_gfa": {
+          "type": "Number",
+          "label": "Reported GFA"
+        },
+        "submissions_electricity_use_1": {
+          "type": "Number",
+          "label": "Submissions - Electricity_use_grid_purchase_kbtu"
+        },
+        "building_sq_ft": {
+          "type": "Number",
+          "label": "Building Sq Ft"
+        },
+        "submissions_weather_normalized": {
+          "type": "Number",
+          "label": "Submissions - Weather_normalized_site_energy_use"
+        },
+        "submissions_total_ghg": {
+          "type": "Number",
+          "label": "Submissions - Total_ghg_emissions"
+        },
+        "submissions_year_built": {
+          "type": "Number",
+          "label": "Submissions - Year_built"
+        },
+        "submissions_site_energy_use": {
+          "type": "Number",
+          "label": "Submissions - Site_energy_use"
+        },
+        "submissions_energy_star_score": {
+          "type": "Number",
+          "label": "Submissions - Energy_star_score"
+        },
+        "submissions_green_power_onsite": {
+          "type": "Number",
+          "label": "Submissions - Green_power_onsite"
+        },
+        "submissions_natural_gas_use": {
+          "type": "Number",
+          "label": "Submissions - Natural_gas_use_kbtu"
+        },
+        "submissions_electricity_use": {
+          "type": "Number",
+          "label": "Submissions - Electricity_use_grid_purchase_kwh"
+        },
+        "weather_normalized_site_eui": {
+          "type": "Number",
+          "label": "Weather normalized site EUI"
+        },
+        "submissions_diesel_2_use": {
+          "type": "Number",
+          "label": "Submissions - Diesel_2_use"
+        }
+      },
+      "dimensions": {
+        "montgomery_county_building": {
+          "type": "Text",
+          "label": "Montgomery County Building ID"
+        },
+        "benchmarking_group": {
+          "type": "Text",
+          "label": "benchmarking group"
+        },
+        "submissions_district_steam": {
+          "type": "Text",
+          "label": "Submissions - District_steam_use"
+        },
+        "submissions_second_largest": {
+          "type": "Text",
+          "label": "Submissions - Second_largest_property_use_type"
+        },
+        "street": {
+          "type": "Text",
+          "label": "Street"
+        },
+        "city": {
+          "type": "Text",
+          "label": "City"
+        },
+        "postal_code": {
+          "type": "Text",
+          "label": "Postal Code"
+        },
+        "lu_category": {
+          "type": "Text",
+          "label": "LU_CATEGORY"
+        },
+        "tax_lu_majdesc": {
+          "type": "Text",
+          "label": "Tax_LU_MajDesc"
+        },
+        "building_name": {
+          "type": "Text",
+          "label": "Building Name"
+        },
+        "submissions_fuel_oil_2_use": {
+          "type": "Text",
+          "label": "Submissions - Fuel_oil_2_use"
+        },
+        "submissions_primary_property": {
+          "type": "Text",
+          "label": "Submissions - Primary_property_type_epa_calculated"
+        },
+        "submissions_largest_property": {
+          "type": "Text",
+          "label": "Submissions - Largest_property_use_type"
+        },
+        "submissions_district_hot": {
+          "type": "Text",
+          "label": "Submissions - District_hot_water_use"
+        },
+        "jurisdiction": {
+          "type": "Text",
+          "label": "jurisdiction"
+        },
+        "exemption_reason": {
+          "type": "Text",
+          "label": "Exemption Reason"
+        },
+        "status": {
+          "type": "Text",
+          "label": "Status"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.montgomerycountymd.gov/resource/awze-8dwk.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.montgomerycountymd.gov/ensr-8pr2",
+      "portal": "data.montgomerycountymd.gov",
+      "title": "2023 Energy Benchmarking All Sites",
+      "data_url": "https://data.montgomerycountymd.gov/resource/ensr-8pr2.json",
+      "columns": {
+        "reporting_year_start_date": {
+          "type": "Number",
+          "label": "Reporting Year Start Date"
+        },
+        "direct_ghg_emissions_intensity": {
+          "type": "Number",
+          "label": "Direct GHG Emissions Intensity (kgCO2e/ft²)"
+        },
+        "direct_ghg_emissions_metric": {
+          "type": "Number",
+          "label": "Direct GHG Emissions (Metric Tons CO2e)"
+        },
+        "total_ghg_emissions_metric": {
+          "type": "Number",
+          "label": "Total GHG Emissions (Metric Tons CO2e)"
+        },
+        "weather_normalized_source": {
+          "type": "Number",
+          "label": "Weather-Normalized Source EUI"
+        },
+        "source_eui": {
+          "type": "Number",
+          "label": "Source EUI"
+        },
+        "site_eui": {
+          "type": "Number",
+          "label": "Site EUI"
+        },
+        "natural_gas_therms": {
+          "type": "Number",
+          "label": "Natural Gas (therms)"
+        },
+        "electricity_use_onsite": {
+          "type": "Number",
+          "label": "Electricity Use Onsite Renewable (kWh)"
+        },
+        "ghg_emissions_intensity_kgco2e": {
+          "type": "Number",
+          "label": "GHG Emissions Intensity (kgCO2e/ft²)"
+        },
+        "weather_normalized_site_eui": {
+          "type": "Number",
+          "label": "Weather-Normalized Site EUI"
+        },
+        "energy_star_score": {
+          "type": "Number",
+          "label": "ENERGY STAR Score"
+        },
+        "electricity_kwh": {
+          "type": "Number",
+          "label": "Electricity (kWh)"
+        },
+        "reported_property_gross_floor": {
+          "type": "Number",
+          "label": "Reported Property Gross Floor Area"
+        },
+        "number_of_buildings": {
+          "type": "Number",
+          "label": "Number of Buildings"
+        },
+        "year_built": {
+          "type": "Number",
+          "label": "Year Built"
+        },
+        "espm_property_id": {
+          "type": "Number",
+          "label": "ESPM Property ID"
+        }
+      },
+      "dimensions": {
+        "primary_property_type_epa": {
+          "type": "Text",
+          "label": "Primary Property Type EPA Calculated"
+        },
+        "primary_property_type_self": {
+          "type": "Text",
+          "label": "Primary Property Type Self Selected"
+        },
+        "state": {
+          "type": "Text",
+          "label": "State"
+        },
+        "zip": {
+          "type": "Text",
+          "label": "Zip"
+        },
+        "city": {
+          "type": "Text",
+          "label": "City"
+        },
+        "address": {
+          "type": "Text",
+          "label": "Address"
+        },
+        "benchmarking_report_status": {
+          "type": "Text",
+          "label": "Benchmarking Report Status"
+        },
+        "montgomery_county_building": {
+          "type": "Text",
+          "label": "Montgomery County Building ID"
+        },
+        "building_name": {
+          "type": "Text",
+          "label": "Building Name"
+        },
+        "benchmarking_group": {
+          "type": "Text",
+          "label": "Benchmarking Group"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.montgomerycountymd.gov/resource/ensr-8pr2.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.montgomerycountymd.gov/g6nn-rgwc",
+      "portal": "data.montgomerycountymd.gov",
+      "title": "2024 Energy Benchmarking All Sites",
+      "data_url": "https://data.montgomerycountymd.gov/resource/g6nn-rgwc.json",
+      "columns": {
+        "source_eui": {
+          "type": "Number",
+          "label": "Source EUI"
+        },
+        "ghg_emissions_intensity_kgco2e": {
+          "type": "Number",
+          "label": "GHG Emissions Intensity (kgCO2e/ft²)"
+        },
+        "energy_star_score": {
+          "type": "Number",
+          "label": "ENERGY STAR Score"
+        },
+        "reported_property_gross_floor": {
+          "type": "Number",
+          "label": "Reported Property Gross Floor Area"
+        },
+        "number_of_buildings": {
+          "type": "Number",
+          "label": "Number of Buildings"
+        },
+        "espm_property_id": {
+          "type": "Number",
+          "label": "ESPM Property ID"
+        },
+        "site_eui": {
+          "type": "Number",
+          "label": "Site EUI"
+        },
+        "electricity_use_onsite": {
+          "type": "Number",
+          "label": "Electricity Use Onsite Renewable (kWh)"
+        },
+        "year_built": {
+          "type": "Number",
+          "label": "Year Built"
+        },
+        "electricity_kwh": {
+          "type": "Number",
+          "label": "Electricity (kWh)"
+        },
+        "weather_normalized_site_eui": {
+          "type": "Number",
+          "label": "Weather-Normalized Site EUI"
+        },
+        "direct_ghg_emissions_intensity": {
+          "type": "Number",
+          "label": "Direct GHG Emissions Intensity (kgCO2e/ft²)"
+        },
+        "direct_ghg_emissions_metric": {
+          "type": "Number",
+          "label": "Direct GHG Emissions (Metric Tons CO2e)"
+        },
+        "weather_normalized_source": {
+          "type": "Number",
+          "label": "Weather-Normalized Source EUI"
+        },
+        "total_ghg_emissions_metric": {
+          "type": "Number",
+          "label": "Total GHG Emissions (Metric Tons CO2e)"
+        },
+        "reporting_year_start_date": {
+          "type": "Number",
+          "label": "Reporting Year Start Date"
+        },
+        "natural_gas_therms": {
+          "type": "Number",
+          "label": "Natural Gas (therms)"
+        }
+      },
+      "dimensions": {
+        "benchmarking_group": {
+          "type": "Text",
+          "label": "Benchmarking Group"
+        },
+        "primary_property_type_epa": {
+          "type": "Text",
+          "label": "Primary Property Type EPA Calculated"
+        },
+        "primary_property_type_self": {
+          "type": "Text",
+          "label": "Primary Property Type Self Selected"
+        },
+        "city": {
+          "type": "Text",
+          "label": "City"
+        },
+        "state": {
+          "type": "Text",
+          "label": "State"
+        },
+        "zip": {
+          "type": "Text",
+          "label": "Zip"
+        },
+        "address": {
+          "type": "Text",
+          "label": "Address"
+        },
+        "benchmarking_report_status": {
+          "type": "Text",
+          "label": "Benchmarking Report Status"
+        },
+        "montgomery_county_building": {
+          "type": "Text",
+          "label": "Montgomery County Building ID"
+        },
+        "building_name": {
+          "type": "Text",
+          "label": "Building Name"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.montgomerycountymd.gov/resource/g6nn-rgwc.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.montgomerycountymd.gov/pu32-b96f",
+      "portal": "data.montgomerycountymd.gov",
+      "title": "FIN - Economic Development Fund Grant and Loan Program 2024",
+      "data_url": "https://data.montgomerycountymd.gov/resource/pu32-b96f.json",
+      "columns": {
+        "amount": {
+          "type": "Number",
+          "label": "Amount"
+        },
+        "year": {
+          "type": "Number",
+          "label": "Year"
+        },
+        "quantity": {
+          "type": "Number",
+          "label": "Quantity"
+        }
+      },
+      "dimensions": {
+        "year_type": {
+          "type": "Text",
+          "label": "Year Type"
+        },
+        "category": {
+          "type": "Text",
+          "label": "Category"
+        },
+        "sub_category": {
+          "type": "Text",
+          "label": "Sub Category"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.montgomerycountymd.gov/resource/pu32-b96f.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.montgomeryschoolsmd.org/qfi7-ssj8",
+      "portal": "data.montgomeryschoolsmd.org",
+      "title": "FY2013 Official Enrollment",
+      "data_url": "https://data.montgomeryschoolsmd.org/resource/qfi7-ssj8.json",
+      "columns": {
+        "farms": {
+          "type": "Number",
+          "label": "FARMS"
+        },
+        "esol": {
+          "type": "Number",
+          "label": "ESOL"
+        },
+        "american_indian": {
+          "type": "Number",
+          "label": "American Indian"
+        },
+        "white": {
+          "type": "Number",
+          "label": "White"
+        },
+        "hispanic": {
+          "type": "Number",
+          "label": "Hispanic"
+        },
+        "black": {
+          "type": "Number",
+          "label": "Black"
+        },
+        "asian": {
+          "type": "Number",
+          "label": "Asian"
+        },
+        "female": {
+          "type": "Number",
+          "label": "Female"
+        },
+        "male": {
+          "type": "Number",
+          "label": "Male"
+        },
+        "all_students": {
+          "type": "Number",
+          "label": "All Students"
+        },
+        "special_education": {
+          "type": "Number",
+          "label": "Special Education"
+        },
+        "pacific_islander": {
+          "type": "Number",
+          "label": "Pacific Islander"
+        },
+        "multiple_races": {
+          "type": "Number",
+          "label": "Multiple Races"
+        }
+      },
+      "dimensions": {
+        "location_city": {
+          "type": "Text",
+          "label": "Location (city)"
+        },
+        "location_address": {
+          "type": "Text",
+          "label": "Location (address)"
+        },
+        "location_zip": {
+          "type": "Text",
+          "label": "Location (zip)"
+        },
+        "location_state": {
+          "type": "Text",
+          "label": "Location (state)"
+        },
+        "grade": {
+          "type": "Text",
+          "label": "Grade"
+        },
+        "school_type": {
+          "type": "Text",
+          "label": "School Type"
+        },
+        "school": {
+          "type": "Text",
+          "label": "School"
+        },
+        "school_name": {
+          "type": "Text",
+          "label": "School Name"
+        }
+      },
+      "domains": [
+        "Education"
+      ],
+      "probe": {
+        "url": "https://data.montgomeryschoolsmd.org/resource/qfi7-ssj8.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.ny.gov/3adt-u62m",
+      "portal": "data.ny.gov",
+      "title": "NYSERDA 2026 Soils Data for use in the Large-Scale Renewables and NY-Sun Programs",
+      "data_url": "https://data.ny.gov/resource/3adt-u62m.json",
+      "columns": {
+        "index_tdn": {
+          "type": "Number",
+          "label": "Index (TDN)"
+        },
+        "tdn_ton_acre": {
+          "type": "Number",
+          "label": "TDN (ton/acre)"
+        },
+        "hay_yield_ton_acre": {
+          "type": "Number",
+          "label": "Hay Yield (ton/acre)"
+        },
+        "corn_yield_ton_acre": {
+          "type": "Number",
+          "label": "Corn Yield (ton/acre)"
+        },
+        "rotation": {
+          "type": "Number",
+          "label": "Rotation"
+        },
+        "default_mineral_soil_group": {
+          "type": "Number",
+          "label": "Default Mineral Soil Group"
+        },
+        "flag_msg_values": {
+          "type": "Number",
+          "label": "Flag – MSG Values"
+        }
+      },
+      "dimensions": {
+        "change": {
+          "type": "Text",
+          "label": "Change"
+        },
+        "soil_modifier": {
+          "type": "Text",
+          "label": "Soil Modifier"
+        },
+        "lime": {
+          "type": "Text",
+          "label": "Lime"
+        },
+        "flooding": {
+          "type": "Text",
+          "label": "Flooding"
+        },
+        "texture": {
+          "type": "Text",
+          "label": "Texture"
+        },
+        "soil_temp_regime": {
+          "type": "Text",
+          "label": "Soil Temp. Regime"
+        },
+        "county": {
+          "type": "Text",
+          "label": "County"
+        },
+        "county_mapsym": {
+          "type": "Text",
+          "label": "County MAPSYM"
+        },
+        "mapsym": {
+          "type": "Text",
+          "label": "MAPSYM"
+        },
+        "mukey": {
+          "type": "Text",
+          "label": "MUKEY"
+        },
+        "multi_msg_flag": {
+          "type": "Text",
+          "label": "Multi MSG Flag"
+        },
+        "modifier": {
+          "type": "Text",
+          "label": "Modifier"
+        },
+        "drainage": {
+          "type": "Text",
+          "label": "Drainage"
+        },
+        "soil_name": {
+          "type": "Text",
+          "label": "Soil Name"
+        },
+        "soil_slope": {
+          "type": "Text",
+          "label": "Soil Slope"
+        },
+        "flag_fields": {
+          "type": "Text",
+          "label": "Flag - Fields"
+        },
+        "capability_class_fm5_cap": {
+          "type": "Text",
+          "label": "Capability Class (FM5 CAP)"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.ny.gov/resource/3adt-u62m.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.ny.gov/7xrz-ds9m",
+      "portal": "data.ny.gov",
+      "title": "NYSERDA 2024 Soils Data for use in the Large-Scale Renewables and NY-Sun Programs",
+      "data_url": "https://data.ny.gov/resource/7xrz-ds9m.json",
+      "columns": {
+        "flag_msg_values": {
+          "type": "Number",
+          "label": "Flag - MSG Values"
+        },
+        "default_mineral_soil_group": {
+          "type": "Number",
+          "label": "Default Mineral Soil Group"
+        },
+        "mukey": {
+          "type": "Number",
+          "label": "MUKEY"
+        },
+        "rotation": {
+          "type": "Number",
+          "label": "Rotation"
+        },
+        "corn_yield_ton_acre": {
+          "type": "Number",
+          "label": "Corn Yield (ton/acre)"
+        },
+        "hay_yield_ton_acre": {
+          "type": "Number",
+          "label": "Hay Yield (ton/acre)"
+        },
+        "tdn_ton_acre": {
+          "type": "Number",
+          "label": "TDN (ton/acre)"
+        },
+        "index_tdn": {
+          "type": "Number",
+          "label": "Index (TDN)"
+        }
+      },
+      "dimensions": {
+        "soil_slope": {
+          "type": "Text",
+          "label": "Soil Slope"
+        },
+        "soil_modifier": {
+          "type": "Text",
+          "label": "Soil Modifier"
+        },
+        "capability_class_fm5_cap": {
+          "type": "Text",
+          "label": "Capability Class (FM5 CAP)"
+        },
+        "flooding": {
+          "type": "Text",
+          "label": "Flooding"
+        },
+        "flag_fields": {
+          "type": "Text",
+          "label": "Flag - Fields"
+        },
+        "soil_temp_regime": {
+          "type": "Text",
+          "label": "Soil Temp. Regime"
+        },
+        "multiple_msg_flag": {
+          "type": "Text",
+          "label": "Multiple MSG Flag"
+        },
+        "county": {
+          "type": "Text",
+          "label": "County"
+        },
+        "county_mapsym": {
+          "type": "Text",
+          "label": "County MAPSYM"
+        },
+        "mapsym": {
+          "type": "Text",
+          "label": "MAPSYM"
+        },
+        "texture": {
+          "type": "Text",
+          "label": "Texture"
+        },
+        "lime": {
+          "type": "Text",
+          "label": "Lime"
+        },
+        "change": {
+          "type": "Text",
+          "label": "Change"
+        },
+        "modifier": {
+          "type": "Text",
+          "label": "Modifier"
+        },
+        "drainage": {
+          "type": "Text",
+          "label": "Drainage"
+        },
+        "soil_name": {
+          "type": "Text",
+          "label": "Soil Name"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.ny.gov/resource/7xrz-ds9m.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.ny.gov/cavi-ckxf",
+      "portal": "data.ny.gov",
+      "title": "NYSERDA 2025 Soils Data for use in the Large-Scale Renewables and NY-Sun Programs",
+      "data_url": "https://data.ny.gov/resource/cavi-ckxf.json",
+      "columns": {
+        "corn_yield_ton_acre": {
+          "type": "Number",
+          "label": "Corn Yield (ton/acre)"
+        },
+        "rotation": {
+          "type": "Number",
+          "label": "Rotation"
+        },
+        "index_tdn": {
+          "type": "Number",
+          "label": "Index (TDN)"
+        },
+        "tdn_ton_acre": {
+          "type": "Number",
+          "label": "TDN (ton/acre)"
+        },
+        "hay_yield_ton_acre": {
+          "type": "Number",
+          "label": "Hay Yield (ton/acre)"
+        }
+      },
+      "dimensions": {
+        "modifier": {
+          "type": "Text",
+          "label": "Modifier"
+        },
+        "soil_name": {
+          "type": "Text",
+          "label": "Soil Name"
+        },
+        "soil_slope": {
+          "type": "Text",
+          "label": "Soil Slope"
+        },
+        "capability_class_fm5_cap": {
+          "type": "Text",
+          "label": "Capability Class (FM5 CAP)"
+        },
+        "flag_fields": {
+          "type": "Text",
+          "label": "Flag - Fields"
+        },
+        "flag_msg_values": {
+          "type": "Text",
+          "label": "Flag – MSG Values"
+        },
+        "mukey": {
+          "type": "Text",
+          "label": "MUKEY"
+        },
+        "mapsym": {
+          "type": "Text",
+          "label": "MAPSYM"
+        },
+        "lime": {
+          "type": "Text",
+          "label": "Lime"
+        },
+        "drainage": {
+          "type": "Text",
+          "label": "Drainage"
+        },
+        "soil_modifier": {
+          "type": "Text",
+          "label": "Soil Modifier"
+        },
+        "multi_msg_flag": {
+          "type": "Text",
+          "label": "Multi MSG Flag"
+        },
+        "default_mineral_soil_group": {
+          "type": "Text",
+          "label": "Default Mineral Soil Group"
+        },
+        "county_mapsym": {
+          "type": "Text",
+          "label": "County MAPSYM"
+        },
+        "county": {
+          "type": "Text",
+          "label": "County"
+        },
+        "soil_temp_regime": {
+          "type": "Text",
+          "label": "Soil Temp. Regime"
+        },
+        "flooding": {
+          "type": "Text",
+          "label": "Flooding"
+        },
+        "change": {
+          "type": "Text",
+          "label": "Change"
+        },
+        "texture": {
+          "type": "Text",
+          "label": "Texture"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.ny.gov/resource/cavi-ckxf.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.ny.gov/dayw-t2bj",
+      "portal": "data.ny.gov",
+      "title": "NYSERDA 2023 Soils Data for use in the Large-Scale Renewables and NY-Sun Programs",
+      "data_url": "https://data.ny.gov/resource/dayw-t2bj.json",
+      "columns": {
+        "index_tdn": {
+          "type": "Number",
+          "label": "Index (TDN)"
+        },
+        "tdn_ton_acre": {
+          "type": "Number",
+          "label": "TDN (ton/acre)"
+        },
+        "hay_yield_ton_acre": {
+          "type": "Number",
+          "label": "Hay Yield (ton/acre)"
+        },
+        "corn_yield_ton_acre": {
+          "type": "Number",
+          "label": "Corn Yield (ton/acre)"
+        },
+        "rotation": {
+          "type": "Number",
+          "label": "Rotation"
+        },
+        "flag_msg_values": {
+          "type": "Number",
+          "label": "Flag - MSG Values"
+        },
+        "default_mineral_soil_group": {
+          "type": "Number",
+          "label": "Default Mineral Soil Group"
+        },
+        "mukey": {
+          "type": "Number",
+          "label": "MUKEY"
+        }
+      },
+      "dimensions": {
+        "capability_class_fm5_cap": {
+          "type": "Text",
+          "label": "Capability Class (FM5 CAP)"
+        },
+        "lime": {
+          "type": "Text",
+          "label": "Lime"
+        },
+        "texture": {
+          "type": "Text",
+          "label": "Texture"
+        },
+        "modifier": {
+          "type": "Text",
+          "label": "Modifier"
+        },
+        "drainage": {
+          "type": "Text",
+          "label": "Drainage"
+        },
+        "soil_name": {
+          "type": "Text",
+          "label": "Soil Name"
+        },
+        "soil_slope": {
+          "type": "Text",
+          "label": "Soil Slope"
+        },
+        "flag_fields": {
+          "type": "Text",
+          "label": "Flag - Fields"
+        },
+        "mapsym": {
+          "type": "Text",
+          "label": "MAPSYM"
+        },
+        "county_mapsym": {
+          "type": "Text",
+          "label": "County_MAPSYM"
+        },
+        "county": {
+          "type": "Text",
+          "label": "County"
+        },
+        "flooding": {
+          "type": "Text",
+          "label": "Flooding"
+        },
+        "soil_modifier": {
+          "type": "Text",
+          "label": "Soil Modifier"
+        },
+        "change": {
+          "type": "Text",
+          "label": "Change"
+        },
+        "multiple_msg_flag": {
+          "type": "Text",
+          "label": "Multiple MSG Flag"
+        },
+        "soil_temp_regime": {
+          "type": "Text",
+          "label": "Soil Temp. Regime"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.ny.gov/resource/dayw-t2bj.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.ny.gov/s9wp-hu53",
+      "portal": "data.ny.gov",
+      "title": "NYSERDA 2022 Soils Data for use in the Large-Scale Renewables and NY-Sun Programs",
+      "data_url": "https://data.ny.gov/resource/s9wp-hu53.json",
+      "columns": {
+        "mukey": {
+          "type": "Number",
+          "label": "MUKEY"
+        },
+        "default_mineral_soil_group": {
+          "type": "Number",
+          "label": "Default Mineral Soil Group"
+        },
+        "flag_msg_values": {
+          "type": "Number",
+          "label": "Flag - MSG Values"
+        },
+        "rotation": {
+          "type": "Number",
+          "label": "Rotation"
+        },
+        "corn_yield_ton_acre": {
+          "type": "Number",
+          "label": "Corn Yield (ton/acre)"
+        },
+        "hay_yield_ton_acre": {
+          "type": "Number",
+          "label": "Hay Yield (ton/acre)"
+        },
+        "tdn_ton_acre": {
+          "type": "Number",
+          "label": "TDN (ton/acre)"
+        },
+        "index_tdn": {
+          "type": "Number",
+          "label": "Index (TDN)"
+        }
+      },
+      "dimensions": {
+        "flag_fields": {
+          "type": "Text",
+          "label": "Flag - Fields"
+        },
+        "change": {
+          "type": "Text",
+          "label": "Change"
+        },
+        "county": {
+          "type": "Text",
+          "label": "County"
+        },
+        "county_mapsym": {
+          "type": "Text",
+          "label": "County MAPSYM"
+        },
+        "mapsym": {
+          "type": "Text",
+          "label": "MAPSYM"
+        },
+        "multiple_msg_flag": {
+          "type": "Text",
+          "label": "Multiple MSG Flag"
+        },
+        "capability_class_fm5_cap": {
+          "type": "Text",
+          "label": "Capability Class (FM5 CAP)"
+        },
+        "soil_temp_regime": {
+          "type": "Text",
+          "label": "Soil Temp. Regime"
+        },
+        "soil_modifier": {
+          "type": "Text",
+          "label": "Soil Modifier"
+        },
+        "soil_slope": {
+          "type": "Text",
+          "label": "Soil Slope"
+        },
+        "soil_name": {
+          "type": "Text",
+          "label": "Soil Name"
+        },
+        "drainage": {
+          "type": "Text",
+          "label": "Drainage"
+        },
+        "modifier": {
+          "type": "Text",
+          "label": "Modifier"
+        },
+        "texture": {
+          "type": "Text",
+          "label": "Texture"
+        },
+        "flooding": {
+          "type": "Text",
+          "label": "Flooding"
+        },
+        "lime": {
+          "type": "Text",
+          "label": "Lime"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://data.ny.gov/resource/s9wp-hu53.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.orcities.org/cnvs-rjyj",
+      "portal": "data.orcities.org",
+      "title": "Elected Officials Compensation & Benefits 2019",
+      "data_url": "https://data.orcities.org/resource/cnvs-rjyj.json",
+      "columns": {
+        "qcode": {
+          "type": "Number",
+          "label": "QCODE"
+        },
+        "population": {
+          "type": "Number",
+          "label": "Population"
+        },
+        "region": {
+          "type": "Number",
+          "label": "REGION"
+        }
+      },
+      "dimensions": {
+        "cell_phone_stipend": {
+          "type": "Text",
+          "label": "Cell Phone Stipend - Compensation Specifics"
+        },
+        "other_please_describe_text": {
+          "type": "Text",
+          "label": "Other (Please Describe) - Text"
+        },
+        "car_allotment_compensation": {
+          "type": "Text",
+          "label": "Car Allotment - Compensation Specifics"
+        },
+        "salary_compensation_specifics": {
+          "type": "Text",
+          "label": "Salary - Compensation Specifics"
+        },
+        "city": {
+          "type": "Text",
+          "label": "City"
+        },
+        "monthly_stipend_compensation": {
+          "type": "Text",
+          "label": "Monthly Stipend - Compensation Specifics"
+        },
+        "travel_reimbursement": {
+          "type": "Text",
+          "label": "Travel Reimbursement - Compensation Specifics"
+        },
+        "general_reimbursement": {
+          "type": "Text",
+          "label": "General Reimbursement - Compensation Specifics"
+        },
+        "technology_stipend_i_e_laptop": {
+          "type": "Text",
+          "label": "Technology Stipend (i.e. Laptop and/or other technology not including cell... - Technology Stipend (i.e. Laptop and/or other technology not including cell phone) - Compensation Specifics"
+        },
+        "health_insurance_compensation": {
+          "type": "Text",
+          "label": "Health Insurance - Compensation Specifics"
+        },
+        "continuing_education_i_e": {
+          "type": "Text",
+          "label": "Continuing Education (i.e conference attendance) - Compensation Specifics"
+        },
+        "other_please_describe": {
+          "type": "Text",
+          "label": "Other (Please Describe) - Compensation Specifics"
+        },
+        "this_concludes_the_survey": {
+          "type": "Text",
+          "label": "This concludes the survey. Do you have any additional comments?"
+        },
+        "please_describe_how_travel": {
+          "type": "Text",
+          "label": "Please describe how travel compensation is calculated in your city."
+        },
+        "is_your_city_planning_to": {
+          "type": "Text",
+          "label": "Is your city planning to start or increase compensation for elected officials? If yes, please describe."
+        },
+        "membership_dues_and_fees": {
+          "type": "Text",
+          "label": "Membership Dues and Fees - Compensation Specifics"
+        }
+      },
+      "domains": [
+        "Education"
+      ],
+      "probe": {
+        "url": "https://data.orcities.org/resource/cnvs-rjyj.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/58ek-3ea9",
+      "portal": "data.pa.gov",
+      "title": "STEM Degrees/Certificates Awarded by Race/Ethnicity By year (2019) Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/58ek-3ea9.json",
+      "columns": {
+        "value": {
+          "type": "Number",
+          "label": "% of Total Degrees/Certificates"
+        }
+      },
+      "dimensions": {
+        "completion_year_2": {
+          "type": "Text",
+          "label": "Completion Year"
+        },
+        "degree_certificate_by_category": {
+          "type": "Text",
+          "label": "Degree/Certificate by Category"
+        },
+        "race_ethnicity": {
+          "type": "Text",
+          "label": "Race/Ethnicity"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/58ek-3ea9.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/6a8w-u999",
+      "portal": "data.pa.gov",
+      "title": "Foreign-Born Population By Metro Area By Year (2019)  Department of Community & Economic Development",
+      "data_url": "https://data.pa.gov/resource/6a8w-u999.json",
+      "columns": {
+        "count_of_foreign_born_population": {
+          "type": "Number",
+          "label": "Count of Foreign-Born Population"
+        },
+        "percentage_of_foreign_born_population": {
+          "type": "Number",
+          "label": "% Foreign-Born Population"
+        },
+        "total": {
+          "type": "Number",
+          "label": "Total"
+        }
+      },
+      "dimensions": {
+        "year": {
+          "type": "Text",
+          "label": "Year"
+        },
+        "metro_area": {
+          "type": "Text",
+          "label": "Metro Area"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/6a8w-u999.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/6fdb-j3fk",
+      "portal": "data.pa.gov",
+      "title": "Estimated Municipal Liquid Fuels (MLF) Allocations Report 2018 Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/6fdb-j3fk.json",
+      "columns": {
+        "gross_allocation": {
+          "type": "Number",
+          "label": "Gross Allocation"
+        },
+        "twenty_percen_allocation": {
+          "type": "Number",
+          "label": "Twenty Percent Allocation"
+        },
+        "net_allocation": {
+          "type": "Number",
+          "label": "Net Allocation"
+        },
+        "population": {
+          "type": "Number",
+          "label": "Population"
+        },
+        "miles": {
+          "type": "Number",
+          "label": "Miles"
+        },
+        "bridge_inspection_cost": {
+          "type": "Number",
+          "label": "Bridge Inspection Cost"
+        }
+      },
+      "dimensions": {
+        "municipality_name": {
+          "type": "Text",
+          "label": "Municipality Name"
+        },
+        "municipality_code": {
+          "type": "Text",
+          "label": "Municipality Code"
+        },
+        "county_name": {
+          "type": "Text",
+          "label": "County Name"
+        },
+        "county_code": {
+          "type": "Text",
+          "label": "County Code"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/6fdb-j3fk.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/74mc-w993",
+      "portal": "data.pa.gov",
+      "title": "PA Venture Capital Firms Top Ten Firms by Number of Investments By Year (2021) Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/74mc-w993.json",
+      "columns": {
+        "number_of_investments": {
+          "type": "Number",
+          "label": "Number of \nInvestments"
+        }
+      },
+      "dimensions": {
+        "organization_person_name": {
+          "type": "Text",
+          "label": "Organization/Person Name"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/74mc-w993.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/8dv7-pepi",
+      "portal": "data.pa.gov",
+      "title": "Number of Companies on the Inc. 5000 List by Industry by Year (2020) Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/8dv7-pepi.json",
+      "columns": {
+        "count_of_companies": {
+          "type": "Number",
+          "label": "Count of Companies"
+        }
+      },
+      "dimensions": {
+        "industry_in_pa": {
+          "type": "Text",
+          "label": "Industry (in PA)"
+        },
+        "year": {
+          "type": "Text",
+          "label": "Year"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/8dv7-pepi.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/9ehm-dkmq",
+      "portal": "data.pa.gov",
+      "title": "Percent of Households with Broadband by PREP Region By Year (2019) Department of Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/9ehm-dkmq.json",
+      "columns": {
+        "broadband_subscription_rate": {
+          "type": "Number",
+          "label": "Broadband Subscription Rate"
+        }
+      },
+      "dimensions": {
+        "prep_regions": {
+          "type": "Text",
+          "label": "PREP Regions"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/9ehm-dkmq.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/acy5-pvpq",
+      "portal": "data.pa.gov",
+      "title": "Total Capital Expenditures by Municipality 2015 Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/acy5-pvpq.json",
+      "columns": {
+        "capital_expenditures": {
+          "type": "Number",
+          "label": "Capital Expenditures"
+        }
+      },
+      "dimensions": {
+        "status": {
+          "type": "Text",
+          "label": "Status"
+        },
+        "municipality_id": {
+          "type": "Text",
+          "label": "Municipality ID"
+        },
+        "municipality_name": {
+          "type": "Text",
+          "label": "Municipality Name"
+        },
+        "reporting_year": {
+          "type": "Text",
+          "label": "Reporting Year"
+        },
+        "county_name": {
+          "type": "Text",
+          "label": "County Name"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/acy5-pvpq.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/ax9m-t3h9",
+      "portal": "data.pa.gov",
+      "title": "Municipal Statement of Revenue and Expenditures 2015 Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/ax9m-t3h9.json",
+      "columns": {
+        "internal_service": {
+          "type": "Number",
+          "label": "Internal Service"
+        },
+        "enterprise": {
+          "type": "Number",
+          "label": "Enterprise"
+        },
+        "capital_projects": {
+          "type": "Number",
+          "label": "Capital Projects"
+        },
+        "special_revenue": {
+          "type": "Number",
+          "label": "Special Revenue"
+        },
+        "general_fund": {
+          "type": "Number",
+          "label": "General Fund"
+        },
+        "debt_service": {
+          "type": "Number",
+          "label": "Debt Service"
+        },
+        "trust_and_agency": {
+          "type": "Number",
+          "label": "Trust and Agency"
+        }
+      },
+      "dimensions": {
+        "status": {
+          "type": "Text",
+          "label": "Status"
+        },
+        "account_numbers": {
+          "type": "Text",
+          "label": "Account Numbers"
+        },
+        "municipality_name": {
+          "type": "Text",
+          "label": "Municipality Name"
+        },
+        "municipality_id": {
+          "type": "Text",
+          "label": "Municipality ID"
+        },
+        "county_name": {
+          "type": "Text",
+          "label": "County Name"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/ax9m-t3h9.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/bkfn-hqup",
+      "portal": "data.pa.gov",
+      "title": "General Fund Appropriations to the Department of Community & Economic Development By Fiscal Year (2002 to Current) DCED",
+      "data_url": "https://data.pa.gov/resource/bkfn-hqup.json",
+      "columns": {
+        "manufacturing_pa": {
+          "type": "Number",
+          "label": "Manufacturing PA"
+        },
+        "total_dced_state_funding": {
+          "type": "Number",
+          "label": "Total DCED State Funding"
+        },
+        "fiscal_year": {
+          "type": "Number",
+          "label": "Fiscal Year"
+        },
+        "ben_franklin_technology": {
+          "type": "Number",
+          "label": "Ben Franklin Technology Development"
+        },
+        "small_business_assistance": {
+          "type": "Number",
+          "label": "Small Business Assistance/PREP"
+        }
+      },
+      "dimensions": {},
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/bkfn-hqup.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/brvt-7azd",
+      "portal": "data.pa.gov",
+      "title": "Percentage of Access to Broadband for Different Types of Connections By Date (December 2019) Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/brvt-7azd.json",
+      "columns": {
+        "percentage_of_broadband_access": {
+          "type": "Number",
+          "label": "% Broadband Access"
+        }
+      },
+      "dimensions": {
+        "connection_type": {
+          "type": "Text",
+          "label": "Connection Type"
+        },
+        "area": {
+          "type": "Text",
+          "label": "Area"
+        },
+        "area_type": {
+          "type": "Text",
+          "label": "Area Type"
+        },
+        "connection_type_by_area": {
+          "type": "Text",
+          "label": "Connection Type By Area"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/brvt-7azd.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/brxn-pxy7",
+      "portal": "data.pa.gov",
+      "title": "Cost Burdened Households By PREP Region By Year (2019) Community & Economic Development",
+      "data_url": "https://data.pa.gov/resource/brxn-pxy7.json",
+      "columns": {
+        "percentage_of_cost_burdened_households": {
+          "type": "Number",
+          "label": "% Cost Burdened Households"
+        },
+        "occupied_housing": {
+          "type": "Number",
+          "label": "Occupied Housing Units"
+        },
+        "cost_burdened": {
+          "type": "Number",
+          "label": "Cost Burdened Households"
+        }
+      },
+      "dimensions": {
+        "prep_region": {
+          "type": "Text",
+          "label": "PREP Region"
+        },
+        "year": {
+          "type": "Text",
+          "label": "Year"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/brxn-pxy7.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/c8jn-vf6d",
+      "portal": "data.pa.gov",
+      "title": "Net Domestic Migration of Working Age Adults Age 18-65 By Year (2019) Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/c8jn-vf6d.json",
+      "columns": {
+        "total_net_migration": {
+          "type": "Number",
+          "label": "Total Net Migration"
+        }
+      },
+      "dimensions": {
+        "year": {
+          "type": "Text",
+          "label": "Year"
+        },
+        "prep_region": {
+          "type": "Text",
+          "label": "PREP Region"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/c8jn-vf6d.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/csp4-33hw",
+      "portal": "data.pa.gov",
+      "title": "Broadband Access to Cable/Fiber Internet by PREP Region By Date (December 2019) Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/csp4-33hw.json",
+      "columns": {
+        "percentage_of_broadband_access": {
+          "type": "Number",
+          "label": "% Broadband Access"
+        }
+      },
+      "dimensions": {
+        "area_type": {
+          "type": "Text",
+          "label": "Area Type"
+        },
+        "prep_region": {
+          "type": "Text",
+          "label": "PREP Region"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/csp4-33hw.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/m73g-vpqb",
+      "portal": "data.pa.gov",
+      "title": "Municipal Balance Sheets 2015 Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/m73g-vpqb.json",
+      "columns": {
+        "general_fixed_assets": {
+          "type": "Number",
+          "label": "General Fixed Assets"
+        },
+        "internal_service": {
+          "type": "Number",
+          "label": "Internal Service"
+        },
+        "enterprise": {
+          "type": "Number",
+          "label": "Enterprise"
+        },
+        "trust_and_agency": {
+          "type": "Number",
+          "label": "Trust and Agency"
+        },
+        "debt_service": {
+          "type": "Number",
+          "label": "Debt Service"
+        },
+        "general_long_term_debt": {
+          "type": "Number",
+          "label": "General Long Term Debt"
+        },
+        "general_fund": {
+          "type": "Number",
+          "label": "General Fund"
+        },
+        "special_revenue": {
+          "type": "Number",
+          "label": "Special Revenue"
+        },
+        "capital_projects": {
+          "type": "Number",
+          "label": "Capital Projects"
+        }
+      },
+      "dimensions": {
+        "account_numbers": {
+          "type": "Text",
+          "label": "Account Numbers"
+        },
+        "municipality_name": {
+          "type": "Text",
+          "label": "Municipality Name"
+        },
+        "status": {
+          "type": "Text",
+          "label": "Status"
+        },
+        "county_name": {
+          "type": "Text",
+          "label": "County Name"
+        },
+        "municipality_id": {
+          "type": "Text",
+          "label": "Municipality ID"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/m73g-vpqb.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/m99v-pbs5",
+      "portal": "data.pa.gov",
+      "title": "Milken Institute State Technology & Science Index Rankings 2010 to Current Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/m99v-pbs5.json",
+      "columns": {
+        "rank": {
+          "type": "Number",
+          "label": "Rank"
+        },
+        "year": {
+          "type": "Number",
+          "label": "Year"
+        }
+      },
+      "dimensions": {
+        "state": {
+          "type": "Text",
+          "label": "State"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/m99v-pbs5.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/miq6-hsyp",
+      "portal": "data.pa.gov",
+      "title": "School District Yearly Market Value Report Certified 2016 Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/miq6-hsyp.json",
+      "columns": {
+        "ratio": {
+          "type": "Number",
+          "label": "Ratio"
+        },
+        "assessed_value": {
+          "type": "Number",
+          "label": "Assessed Value"
+        },
+        "market_value": {
+          "type": "Number",
+          "label": "Market Value"
+        }
+      },
+      "dimensions": {
+        "school_district_number": {
+          "type": "Text",
+          "label": "School District Number"
+        },
+        "tax_county": {
+          "type": "Text",
+          "label": "Tax County"
+        },
+        "school_district": {
+          "type": "Text",
+          "label": "School District"
+        },
+        "administrative_unit_number_aun": {
+          "type": "Text",
+          "label": "Administrative Unit Number (AUN)"
+        },
+        "tax_county_number": {
+          "type": "Text",
+          "label": "Tax County Number"
+        },
+        "municipality_number": {
+          "type": "Text",
+          "label": "Municipality Number"
+        },
+        "municipality": {
+          "type": "Text",
+          "label": "Municipality"
+        },
+        "school_district_county": {
+          "type": "Text",
+          "label": "School District County"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/miq6-hsyp.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/nsek-9r5u",
+      "portal": "data.pa.gov",
+      "title": "Number of Companies on the Inc.5000 Fastest-Growing Private Companies by year (2020) Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/nsek-9r5u.json",
+      "columns": {
+        "of_companies": {
+          "type": "Number",
+          "label": "Number of Companies"
+        }
+      },
+      "dimensions": {
+        "state": {
+          "type": "Text",
+          "label": "State"
+        },
+        "year": {
+          "type": "Text",
+          "label": "Year"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/nsek-9r5u.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/pv8z-bqgu",
+      "portal": "data.pa.gov",
+      "title": "Municipal Employee Compensation 2015 Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/pv8z-bqgu.json",
+      "columns": {
+        "employee_compensation": {
+          "type": "Number",
+          "label": "Employee Compensation "
+        }
+      },
+      "dimensions": {
+        "municipality_id": {
+          "type": "Text",
+          "label": "Municipality ID"
+        },
+        "county_name": {
+          "type": "Text",
+          "label": "County Name"
+        },
+        "status": {
+          "type": "Text",
+          "label": "Status"
+        },
+        "reporting_year": {
+          "type": "Text",
+          "label": "Reporting Year"
+        },
+        "municipality_name": {
+          "type": "Text",
+          "label": "Municipality Name"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/pv8z-bqgu.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/rihr-yjcp",
+      "portal": "data.pa.gov",
+      "title": "Municipality Total Debt 2015 Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/rihr-yjcp.json",
+      "columns": {
+        "total_outstanding_debt": {
+          "type": "Number",
+          "label": "Total Outstanding Debt"
+        }
+      },
+      "dimensions": {
+        "municipality_id": {
+          "type": "Text",
+          "label": "Municipality ID"
+        },
+        "county_name": {
+          "type": "Text",
+          "label": "County Name"
+        },
+        "municipality_name": {
+          "type": "Text",
+          "label": "Municipality Name"
+        },
+        "status": {
+          "type": "Text",
+          "label": "Status"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/rihr-yjcp.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/rj54-eeen",
+      "portal": "data.pa.gov",
+      "title": "Venture Capital Firms - Top Ten States By Year (2021) Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/rj54-eeen.json",
+      "columns": {
+        "number_of_vc": {
+          "type": "Number",
+          "label": "Number of Venture Capital Firms"
+        }
+      },
+      "dimensions": {
+        "state": {
+          "type": "Text",
+          "label": "State"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/rj54-eeen.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.pa.gov/sw4q-ahf4",
+      "portal": "data.pa.gov",
+      "title": "Municipal Data American Community Survey 2015 Community and Economic Development",
+      "data_url": "https://data.pa.gov/resource/sw4q-ahf4.json",
+      "columns": {
+        "homeowners_owner_occupied_housing_units_2011_2015": {
+          "type": "Number",
+          "label": "% Homeowners (Owner-Occupied Housing Units), 2011-2015"
+        },
+        "poplation_2015": {
+          "type": "Number",
+          "label": "Poplation, 2015"
+        },
+        "unemployment_rate_2011_2015": {
+          "type": "Number",
+          "label": "Unemployment Rate, 2011-2015"
+        },
+        "population_65_years_old_2011_2015": {
+          "type": "Number",
+          "label": "% Population 65+ Years Old, 2011-2015"
+        },
+        "housing_units_vacant_2011_2015": {
+          "type": "Number",
+          "label": "% Housing Units Vacant, 2011-2015"
+        },
+        "median_housing_values_2011_2015": {
+          "type": "Number",
+          "label": "Median Housing Values, 2011-2015"
+        },
+        "persons_25_years_old_with_bachelor_s_degree_or_higher_2011_2015": {
+          "type": "Number",
+          "label": "% Persons 25+ Years Old with Bachelor's Degree or Higher. 2011-2015"
+        },
+        "median_household_income_2011_2015": {
+          "type": "Number",
+          "label": "Median Household Income, 2011-2015"
+        },
+        "families_below_poverty_level_2011_2015": {
+          "type": "Number",
+          "label": "% Families Below Poverty Level, 2011-2015"
+        }
+      },
+      "dimensions": {
+        "county_name": {
+          "type": "Text",
+          "label": "County Name"
+        },
+        "dced_code_2012": {
+          "type": "Text",
+          "label": "DCED Code 2012"
+        },
+        "census_code": {
+          "type": "Text",
+          "label": "Census Code"
+        },
+        "municipality_type": {
+          "type": "Text",
+          "label": "Municipality Type"
+        },
+        "municipal_name": {
+          "type": "Text",
+          "label": "Municipal Name"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://data.pa.gov/resource/sw4q-ahf4.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.texas.gov/4zvn-snz8",
+      "portal": "data.texas.gov",
+      "title": "Local Government Debt Report (HB 1378) FY 2016",
+      "data_url": "https://data.texas.gov/resource/4zvn-snz8.json",
+      "columns": {},
+      "dimensions": {
+        "physical_address": {
+          "type": "Text",
+          "label": "Physical Address"
+        },
+        "city2": {
+          "type": "Text",
+          "label": "City2"
+        },
+        "entity_type": {
+          "type": "Text",
+          "label": "Entity Type"
+        },
+        "end_of_fiscal_year": {
+          "type": "Text",
+          "label": "End of Fiscal Year"
+        },
+        "name_of_entity": {
+          "type": "Text",
+          "label": "Name of Entity"
+        },
+        "mailing_address": {
+          "type": "Text",
+          "label": "Mailing Address"
+        },
+        "zip": {
+          "type": "Text",
+          "label": "Zip"
+        },
+        "address_2": {
+          "type": "Text",
+          "label": "Address 2"
+        },
+        "physical_address_2": {
+          "type": "Text",
+          "label": "Physical Address 2"
+        },
+        "state2": {
+          "type": "Text",
+          "label": "State2"
+        },
+        "application_id": {
+          "type": "Text",
+          "label": "Application ID"
+        },
+        "fiscal_year": {
+          "type": "Text",
+          "label": "Fiscal Year"
+        },
+        "physical_zip": {
+          "type": "Text",
+          "label": "Physical Zip"
+        },
+        "fiscal_year_start": {
+          "type": "Text",
+          "label": "Fiscal Year Start"
+        },
+        "city": {
+          "type": "Text",
+          "label": "City"
+        },
+        "state": {
+          "type": "Text",
+          "label": "State"
+        }
+      },
+      "domains": [
+        "Government & Public policy"
+      ],
+      "probe": {
+        "url": "https://data.texas.gov/resource/4zvn-snz8.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.texas.gov/6h77-yxi3",
+      "portal": "data.texas.gov",
+      "title": "Local Government Debt Report (HB 1378) FY 2018",
+      "data_url": "https://data.texas.gov/resource/6h77-yxi3.json",
+      "columns": {},
+      "dimensions": {
+        "state2": {
+          "type": "Text",
+          "label": "State2"
+        },
+        "physical_address": {
+          "type": "Text",
+          "label": "Physical Address"
+        },
+        "zip": {
+          "type": "Text",
+          "label": "Zip"
+        },
+        "state": {
+          "type": "Text",
+          "label": "State"
+        },
+        "fiscal_year": {
+          "type": "Text",
+          "label": "Fiscal Year"
+        },
+        "city2": {
+          "type": "Text",
+          "label": "City2"
+        },
+        "application_id": {
+          "type": "Text",
+          "label": "Application ID"
+        },
+        "name_of_entity": {
+          "type": "Text",
+          "label": "Name of Entity"
+        },
+        "address_1": {
+          "type": "Text",
+          "label": "Address 1"
+        },
+        "address_2": {
+          "type": "Text",
+          "label": "Address 2"
+        },
+        "city": {
+          "type": "Text",
+          "label": "City"
+        },
+        "entity_type": {
+          "type": "Text",
+          "label": "Entity Type"
+        },
+        "end_of_fiscal_year": {
+          "type": "Text",
+          "label": "End of Fiscal Year"
+        },
+        "zip2": {
+          "type": "Text",
+          "label": "Zip2"
+        },
+        "physical_address_2": {
+          "type": "Text",
+          "label": "Physical Address 2"
+        }
+      },
+      "domains": [
+        "Government & Public policy"
+      ],
+      "probe": {
+        "url": "https://data.texas.gov/resource/6h77-yxi3.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.texas.gov/atyy-2rrv",
+      "portal": "data.texas.gov",
+      "title": "Local Government Debt Report (HB 1378) FY 2021",
+      "data_url": "https://data.texas.gov/resource/atyy-2rrv.json",
+      "columns": {},
+      "dimensions": {
+        "state": {
+          "type": "Text",
+          "label": "State"
+        },
+        "zip": {
+          "type": "Text",
+          "label": "Zip"
+        },
+        "physical_address": {
+          "type": "Text",
+          "label": "Physical Address"
+        },
+        "physical_address_2": {
+          "type": "Text",
+          "label": "Physical Address 2"
+        },
+        "entity_type": {
+          "type": "Text",
+          "label": "Entity Type"
+        },
+        "fiscal_year": {
+          "type": "Text",
+          "label": "Fiscal Year"
+        },
+        "entity_name": {
+          "type": "Text",
+          "label": "Entity Name"
+        },
+        "application_id": {
+          "type": "Text",
+          "label": "Application ID"
+        },
+        "address_1": {
+          "type": "Text",
+          "label": "Address 1"
+        },
+        "address_2": {
+          "type": "Text",
+          "label": "Address 2"
+        },
+        "entity_physical_state": {
+          "type": "Text",
+          "label": "Entity Physical State"
+        },
+        "physical_city": {
+          "type": "Text",
+          "label": "Physical City"
+        },
+        "physical_zip": {
+          "type": "Text",
+          "label": "Physical Zip"
+        },
+        "city": {
+          "type": "Text",
+          "label": "City"
+        }
+      },
+      "domains": [
+        "Government & Public policy"
+      ],
+      "probe": {
+        "url": "https://data.texas.gov/resource/atyy-2rrv.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.texas.gov/cdyv-s5d7",
+      "portal": "data.texas.gov",
+      "title": "Local Government Debt Report (HB 1378) FY 2019",
+      "data_url": "https://data.texas.gov/resource/cdyv-s5d7.json",
+      "columns": {},
+      "dimensions": {
+        "state": {
+          "type": "Text",
+          "label": "State"
+        },
+        "zipcode": {
+          "type": "Text",
+          "label": "Zipcode"
+        },
+        "physical_address": {
+          "type": "Text",
+          "label": "Physical Address"
+        },
+        "physical_city": {
+          "type": "Text",
+          "label": "Physical City"
+        },
+        "physical_state": {
+          "type": "Text",
+          "label": "Physical State"
+        },
+        "physical_zip": {
+          "type": "Text",
+          "label": "Physical Zip"
+        },
+        "fiscal_year_end": {
+          "type": "Text",
+          "label": "Fiscal Year End"
+        },
+        "physical_address_2": {
+          "type": "Text",
+          "label": "Physical Address 2"
+        },
+        "entity_name": {
+          "type": "Text",
+          "label": "Entity Name"
+        },
+        "address_2": {
+          "type": "Text",
+          "label": "Address 2"
+        },
+        "address_1": {
+          "type": "Text",
+          "label": "Address 1"
+        },
+        "fiscal_year": {
+          "type": "Text",
+          "label": "Fiscal Year"
+        },
+        "entity_type": {
+          "type": "Text",
+          "label": "Entity Type"
+        },
+        "application_id": {
+          "type": "Text",
+          "label": "Application ID"
+        },
+        "city": {
+          "type": "Text",
+          "label": "City"
+        }
+      },
+      "domains": [
+        "Government & Public policy"
+      ],
+      "probe": {
+        "url": "https://data.texas.gov/resource/cdyv-s5d7.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.texas.gov/s5fz-28rp",
+      "portal": "data.texas.gov",
+      "title": "Local Government Debt Report (HB 1378) FY 2020",
+      "data_url": "https://data.texas.gov/resource/s5fz-28rp.json",
+      "columns": {},
+      "dimensions": {
+        "fiscal_year": {
+          "type": "Text",
+          "label": "Fiscal Year"
+        },
+        "mailing_addres_2": {
+          "type": "Text",
+          "label": "Mailing Addres 2"
+        },
+        "physical_address_2": {
+          "type": "Text",
+          "label": "Physical Address 2"
+        },
+        "zip2": {
+          "type": "Text",
+          "label": "Zip2"
+        },
+        "mailing_address": {
+          "type": "Text",
+          "label": "Mailing Address"
+        },
+        "zip": {
+          "type": "Text",
+          "label": "Zip"
+        },
+        "physical_address_1": {
+          "type": "Text",
+          "label": "Physical Address 1"
+        },
+        "physical_city": {
+          "type": "Text",
+          "label": "Physical City"
+        },
+        "city": {
+          "type": "Text",
+          "label": "City"
+        },
+        "state": {
+          "type": "Text",
+          "label": "State"
+        },
+        "state2": {
+          "type": "Text",
+          "label": "State2"
+        },
+        "application_id": {
+          "type": "Text",
+          "label": "Application ID"
+        },
+        "entity_name": {
+          "type": "Text",
+          "label": "Entity Name"
+        },
+        "entity_type": {
+          "type": "Text",
+          "label": "Entity Type"
+        }
+      },
+      "domains": [
+        "Government & Public policy"
+      ],
+      "probe": {
+        "url": "https://data.texas.gov/resource/s5fz-28rp.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.texas.gov/u3nh-2phm",
+      "portal": "data.texas.gov",
+      "title": "Local Government Debt Report (HB 1378) FY 2023",
+      "data_url": "https://data.texas.gov/resource/u3nh-2phm.json",
+      "columns": {},
+      "dimensions": {
+        "physical_city": {
+          "type": "Text",
+          "label": "Physical City"
+        },
+        "zipcode": {
+          "type": "Text",
+          "label": "Zipcode"
+        },
+        "city": {
+          "type": "Text",
+          "label": "City"
+        },
+        "address_2": {
+          "type": "Text",
+          "label": "Address 2"
+        },
+        "address_1": {
+          "type": "Text",
+          "label": "Address 1"
+        },
+        "entity_name": {
+          "type": "Text",
+          "label": "Entity Name"
+        },
+        "entity_type": {
+          "type": "Text",
+          "label": "Entity Type"
+        },
+        "application_id": {
+          "type": "Text",
+          "label": "Application ID"
+        },
+        "physical_state": {
+          "type": "Text",
+          "label": "Physical State"
+        },
+        "physical_address_2": {
+          "type": "Text",
+          "label": "Physical Address 2"
+        },
+        "physical_address": {
+          "type": "Text",
+          "label": "Physical Address"
+        },
+        "state": {
+          "type": "Text",
+          "label": "State"
+        },
+        "fiscal_year": {
+          "type": "Text",
+          "label": "Fiscal Year"
+        },
+        "physical_zip": {
+          "type": "Text",
+          "label": "Physical Zip"
+        }
+      },
+      "domains": [
+        "Government & Public policy"
+      ],
+      "probe": {
+        "url": "https://data.texas.gov/resource/u3nh-2phm.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.texas.gov/urun-gd4c",
+      "portal": "data.texas.gov",
+      "title": "Required Reports Prepared by State Agencies and Institutions of Higher Education (Fiscal Year 2025)",
+      "data_url": "https://data.texas.gov/resource/urun-gd4c.json",
+      "columns": {
+        "recipientcode": {
+          "type": "Number",
+          "label": "RecipientCode"
+        },
+        "preparercode": {
+          "type": "Number",
+          "label": "PreparerCode"
+        },
+        "id": {
+          "type": "Number",
+          "label": "Report #"
+        }
+      },
+      "dimensions": {
+        "frequency": {
+          "type": "Text",
+          "label": "Frequency"
+        },
+        "statute": {
+          "type": "Text",
+          "label": "Statute"
+        },
+        "statute_chapter": {
+          "type": "Text",
+          "label": "Statute-Chapter"
+        },
+        "duedate": {
+          "type": "Text",
+          "label": "DueDate"
+        },
+        "recipname": {
+          "type": "Text",
+          "label": "RecipName"
+        },
+        "_88th_lege_bill": {
+          "type": "Text",
+          "label": "88th Lege Bill"
+        },
+        "expires": {
+          "type": "Text",
+          "label": "Expires"
+        },
+        "repeal": {
+          "type": "Text",
+          "label": "Repeal"
+        },
+        "duplicative": {
+          "type": "Text",
+          "label": "Duplicative"
+        },
+        "reporttitle": {
+          "type": "Text",
+          "label": "ReportTitle"
+        },
+        "prepname": {
+          "type": "Text",
+          "label": "PrepName"
+        },
+        "otherreason": {
+          "type": "Text",
+          "label": "OtherReason"
+        },
+        "cdnor": {
+          "type": "Text",
+          "label": "CDNOR"
+        },
+        "legalauthority": {
+          "type": "Text",
+          "label": "LegalAuthority"
+        }
+      },
+      "domains": [
+        "Education"
+      ],
+      "probe": {
+        "url": "https://data.texas.gov/resource/urun-gd4c.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "data.texas.gov/xbn6-ssme",
+      "portal": "data.texas.gov",
+      "title": "Local Government Debt Report (HB 1378) FY 2022",
+      "data_url": "https://data.texas.gov/resource/xbn6-ssme.json",
+      "columns": {},
+      "dimensions": {
+        "fiscalyear": {
+          "type": "Text",
+          "label": "Fiscal Year"
+        },
+        "entityname": {
+          "type": "Text",
+          "label": "Entity Name"
+        },
+        "mailingaddress1": {
+          "type": "Text",
+          "label": "Address 1"
+        },
+        "physicaladdress2": {
+          "type": "Text",
+          "label": "Physical Address 2"
+        },
+        "physicalcity": {
+          "type": "Text",
+          "label": "Physical City"
+        },
+        "mailingstate": {
+          "type": "Text",
+          "label": "State"
+        },
+        "entitytypeid": {
+          "type": "Text",
+          "label": "Entity Type"
+        },
+        "applicationid": {
+          "type": "Text",
+          "label": "Application ID"
+        },
+        "mailingaddress2": {
+          "type": "Text",
+          "label": "Address 2"
+        },
+        "mailingcity": {
+          "type": "Text",
+          "label": "City"
+        },
+        "mailingzip": {
+          "type": "Text",
+          "label": "Zip "
+        },
+        "physicaladdress1": {
+          "type": "Text",
+          "label": "Physical Address "
+        },
+        "physicalstate": {
+          "type": "Text",
+          "label": "Physical State"
+        },
+        "physicalzip": {
+          "type": "Text",
+          "label": "Physical Zip"
+        }
+      },
+      "domains": [
+        "Government & Public policy"
+      ],
+      "probe": {
+        "url": "https://data.texas.gov/resource/xbn6-ssme.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "datacatalog.cookcountyil.gov/e9sx-ehrn",
+      "portal": "datacatalog.cookcountyil.gov",
+      "title": "Economic Development - Affordable Homes in Cook County - January 7, 2013",
+      "data_url": "https://datacatalog.cookcountyil.gov/resource/e9sx-ehrn.json",
+      "columns": {
+        "price": {
+          "type": "Number",
+          "label": "Price"
+        }
+      },
+      "dimensions": {
+        "email": {
+          "type": "Text",
+          "label": "Email "
+        },
+        "listing_address": {
+          "type": "Text",
+          "label": "Listing Address"
+        },
+        "location_1_zip": {
+          "type": "Text",
+          "label": "Location 1 (zip)"
+        },
+        "location_1_address": {
+          "type": "Text",
+          "label": "Location 1 (address)"
+        },
+        "listing_city": {
+          "type": "Text",
+          "label": "Listing City"
+        },
+        "listing_agent": {
+          "type": "Text",
+          "label": "Listing Agent"
+        },
+        "notes": {
+          "type": "Text",
+          "label": "Notes"
+        },
+        "location_1_state": {
+          "type": "Text",
+          "label": "Location 1 (state)"
+        },
+        "phone": {
+          "type": "Text",
+          "label": "Phone"
+        },
+        "location_1_city": {
+          "type": "Text",
+          "label": "Location 1 (city)"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://datacatalog.cookcountyil.gov/resource/e9sx-ehrn.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "datahub.austintexas.gov/rn8n-zuca",
+      "portal": "datahub.austintexas.gov",
+      "title": "EMS Continuing Education Hours FY 2017",
+      "data_url": "https://datahub.austintexas.gov/resource/rn8n-zuca.json",
+      "columns": {
+        "hours": {
+          "type": "Number",
+          "label": "Hours"
+        }
+      },
+      "dimensions": {
+        "ce_by_topic": {
+          "type": "Text",
+          "label": "CE by Topic"
+        }
+      },
+      "domains": [
+        "Education"
+      ],
+      "probe": {
+        "url": "https://datahub.austintexas.gov/resource/rn8n-zuca.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "illinois-edp.data.socrata.com/59zh-3nhz",
+      "portal": "illinois-edp.data.socrata.com",
+      "title": "2026 Clean Energy Jobs Report - County-Census Ethnicity Comparison",
+      "data_url": "https://illinois-edp.data.socrata.com/resource/59zh-3nhz.json",
+      "columns": {
+        "workers": {
+          "type": "Number",
+          "label": "Workers"
+        },
+        "percent": {
+          "type": "Number",
+          "label": "Worker Percent"
+        },
+        "percent2": {
+          "type": "Number",
+          "label": "Census Percent"
+        }
+      },
+      "dimensions": {
+        "ethnicity": {
+          "type": "Text",
+          "label": "Ethnicity"
+        },
+        "project_county": {
+          "type": "Text",
+          "label": "Project County"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://illinois-edp.data.socrata.com/resource/59zh-3nhz.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "illinois-edp.data.socrata.com/7rd7-bp48",
+      "portal": "illinois-edp.data.socrata.com",
+      "title": "2026 Clean Energy Jobs Report - County-Census Gender Comparison",
+      "data_url": "https://illinois-edp.data.socrata.com/resource/7rd7-bp48.json",
+      "columns": {
+        "workers": {
+          "type": "Number",
+          "label": "Workers"
+        },
+        "census_percent": {
+          "type": "Number",
+          "label": "Census Percent"
+        },
+        "worker_percent": {
+          "type": "Number",
+          "label": "Worker Percent"
+        }
+      },
+      "dimensions": {
+        "project_county": {
+          "type": "Text",
+          "label": "Project County"
+        },
+        "gender": {
+          "type": "Text",
+          "label": "Gender"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://illinois-edp.data.socrata.com/resource/7rd7-bp48.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "illinois-edp.data.socrata.com/8ph6-ijrn",
+      "portal": "illinois-edp.data.socrata.com",
+      "title": "2026 Clean Energy Jobs Report - IL vs Non-IL",
+      "data_url": "https://illinois-edp.data.socrata.com/resource/8ph6-ijrn.json",
+      "columns": {
+        "percent": {
+          "type": "Number",
+          "label": "Percent"
+        },
+        "total": {
+          "type": "Number",
+          "label": "Count"
+        }
+      },
+      "dimensions": {
+        "gender": {
+          "type": "Text",
+          "label": "Gender"
+        },
+        "state_of_residence": {
+          "type": "Text",
+          "label": "State of Residence"
+        },
+        "race": {
+          "type": "Text",
+          "label": "Race"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://illinois-edp.data.socrata.com/resource/8ph6-ijrn.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "illinois-edp.data.socrata.com/9mtj-zybp",
+      "portal": "illinois-edp.data.socrata.com",
+      "title": "2026 Clean Energy Jobs Report - County Classifications",
+      "data_url": "https://illinois-edp.data.socrata.com/resource/9mtj-zybp.json",
+      "columns": {
+        "total": {
+          "type": "Number",
+          "label": "Count"
+        }
+      },
+      "dimensions": {
+        "project_county": {
+          "type": "Text",
+          "label": "Project County"
+        },
+        "state": {
+          "type": "Text",
+          "label": "State"
+        },
+        "trade": {
+          "type": "Text",
+          "label": "Trade"
+        },
+        "gender": {
+          "type": "Text",
+          "label": "Gender"
+        },
+        "race": {
+          "type": "Text",
+          "label": "Race"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://illinois-edp.data.socrata.com/resource/9mtj-zybp.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "illinois-edp.data.socrata.com/rw6v-ssj6",
+      "portal": "illinois-edp.data.socrata.com",
+      "title": "2026 Clean Energy Jobs Report - County-Census Race Comparison",
+      "data_url": "https://illinois-edp.data.socrata.com/resource/rw6v-ssj6.json",
+      "columns": {},
+      "dimensions": {
+        "project_county": {
+          "type": "Text",
+          "label": "Project County"
+        },
+        "census_percent": {
+          "type": "Text",
+          "label": "Census Percent"
+        },
+        "workers": {
+          "type": "Text",
+          "label": "Workers"
+        },
+        "race": {
+          "type": "Text",
+          "label": "Race"
+        },
+        "worker_percent": {
+          "type": "Text",
+          "label": "Worker Percent"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://illinois-edp.data.socrata.com/resource/rw6v-ssj6.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "illinois-edp.data.socrata.com/utgj-4xfy",
+      "portal": "illinois-edp.data.socrata.com",
+      "title": "2026 Clean Energy Jobs Report - County Demographics",
+      "data_url": "https://illinois-edp.data.socrata.com/resource/utgj-4xfy.json",
+      "columns": {
+        "total": {
+          "type": "Number",
+          "label": "Count"
+        }
+      },
+      "dimensions": {
+        "race": {
+          "type": "Text",
+          "label": "Race"
+        },
+        "gender": {
+          "type": "Text",
+          "label": "Gender"
+        },
+        "project_county": {
+          "type": "Text",
+          "label": "Project County"
+        },
+        "state": {
+          "type": "Text",
+          "label": "State"
+        }
+      },
+      "domains": [
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://illinois-edp.data.socrata.com/resource/utgj-4xfy.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "ontario.demo.socrata.com/fiu2-7xrh",
+      "portal": "ontario.demo.socrata.com",
+      "title": "Greenhouse Gas Emissions 2012",
+      "data_url": "https://ontario.demo.socrata.com/resource/fiu2-7xrh.json",
+      "columns": {
+        "facility_npri_id": {
+          "type": "Number",
+          "label": "Facility NPRI ID"
+        },
+        "facility_naics_code": {
+          "type": "Number",
+          "label": "Facility NAICS Code"
+        },
+        "methane_ch4_in_co2e_t": {
+          "type": "Number",
+          "label": "Methane (CH4) in CO2e (t)"
+        },
+        "nitrous_oxide_n2o_in_co2e_t": {
+          "type": "Number",
+          "label": "Nitrous oxide (N2O) in CO2e (t)"
+        },
+        "sulphur_hexafluoride_sf6_in_co2e_t": {
+          "type": "Number",
+          "label": "Sulphur hexafluoride (SF6) in CO2e (t)"
+        },
+        "hydrofluorocarbons_hfcs_in_co2e_t": {
+          "type": "Number",
+          "label": "Hydrofluorocarbons (HFCs) in CO2e (t)"
+        },
+        "perfluorocarbons_pfcs_in_co2e_t": {
+          "type": "Number",
+          "label": "Perfluorocarbons (PFCs) in CO2e (t)"
+        },
+        "total_co2e_from_all_sources_in_co2e_t": {
+          "type": "Number",
+          "label": "Total CO2e from all sources in CO2e (t)"
+        },
+        "carbon_dioxide_co2_from_non_biomass_in_co2e_t": {
+          "type": "Number",
+          "label": "Carbon dioxide (CO2) from non-biomass in CO2e (t)"
+        },
+        "carbon_dioxide_co2_from_biomass_in_co2e_t": {
+          "type": "Number",
+          "label": "Carbon dioxide (CO2) from biomass in CO2e (t)"
+        }
+      },
+      "dimensions": {
+        "location_1_state": {
+          "type": "Text",
+          "label": "Location 1 (state)"
+        },
+        "facility_owner": {
+          "type": "Text",
+          "label": "Facility Owner"
+        },
+        "environment_canada_ghg_unique_id_no_facility_id": {
+          "type": "Text",
+          "label": "Environment Canada GHG Unique ID No. (Facility ID)"
+        },
+        "location_1_zip": {
+          "type": "Text",
+          "label": "Location 1 (zip)"
+        },
+        "location_1_city": {
+          "type": "Text",
+          "label": "Location 1 (city)"
+        },
+        "location_1_address": {
+          "type": "Text",
+          "label": "Location 1 (address)"
+        },
+        "facility_name": {
+          "type": "Text",
+          "label": "Facility Name"
+        },
+        "facility_city": {
+          "type": "Text",
+          "label": "Facility City"
+        }
+      },
+      "domains": [
+        "Earth & Environment",
+        "Energy & Environment"
+      ],
+      "probe": {
+        "url": "https://ontario.demo.socrata.com/resource/fiu2-7xrh.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "opendata.maryland.gov/aid4-m6ib",
+      "portal": "opendata.maryland.gov",
+      "title": "Local Government Expenditures By Category – Fiscal Year 2010",
+      "data_url": "https://opendata.maryland.gov/resource/aid4-m6ib.json",
+      "columns": {
+        "county_expenditures": {
+          "type": "Number",
+          "label": "County Expenditures"
+        },
+        "percent_municipal": {
+          "type": "Number",
+          "label": "Percentage of Local Funding from Municipalities"
+        },
+        "total_local_expenditures": {
+          "type": "Number",
+          "label": "Total Local Expenditures (County+Municipality Expenditures)"
+        },
+        "percent_of_total": {
+          "type": "Number",
+          "label": "Category's Portion of Total Local Expenditures"
+        },
+        "municipal_expenditures": {
+          "type": "Number",
+          "label": "Municipal Expenditures"
+        },
+        "percent_county": {
+          "type": "Number",
+          "label": "Percentage of Local Funding from Counties"
+        }
+      },
+      "dimensions": {
+        "category": {
+          "type": "Text",
+          "label": "Category"
+        }
+      },
+      "domains": [
+        "Government & Public policy"
+      ],
+      "probe": {
+        "url": "https://opendata.maryland.gov/resource/aid4-m6ib.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "opendata.maryland.gov/sem9-aqf8",
+      "portal": "opendata.maryland.gov",
+      "title": "Local Government Expenditures - Fiscal Year 2010",
+      "data_url": "https://opendata.maryland.gov/resource/sem9-aqf8.json",
+      "columns": {
+        "percent_county": {
+          "type": "Number",
+          "label": "Percent County"
+        },
+        "percent_municipal": {
+          "type": "Number",
+          "label": "Percent Municipal"
+        },
+        "municipal_expenditures": {
+          "type": "Number",
+          "label": "Municipal Expenditures"
+        },
+        "county_expenditures": {
+          "type": "Number",
+          "label": "County Expenditures"
+        },
+        "total_expenditures": {
+          "type": "Number",
+          "label": "Total Expenditures"
+        }
+      },
+      "dimensions": {
+        "county": {
+          "type": "Text",
+          "label": "County"
+        }
+      },
+      "domains": [
+        "Government & Public policy"
+      ],
+      "probe": {
+        "url": "https://opendata.maryland.gov/resource/sem9-aqf8.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "www.dallasopendata.com/7ajb-6vrw",
+      "portal": "www.dallasopendata.com",
+      "title": "Wire Payments for Fiscal Year 2025",
+      "data_url": "https://www.dallasopendata.com/resource/7ajb-6vrw.json",
+      "columns": {
+        "fund": {
+          "type": "Number",
+          "label": "FUND"
+        },
+        "bsa": {
+          "type": "Number",
+          "label": "BSA"
+        },
+        "amt": {
+          "type": "Number",
+          "label": "AMT"
+        },
+        "fy": {
+          "type": "Number",
+          "label": "FY"
+        },
+        "rundt": {
+          "type": "Number",
+          "label": "RUNDT"
+        }
+      },
+      "dimensions": {
+        "descr": {
+          "type": "Text",
+          "label": "DESCR"
+        },
+        "ddpt": {
+          "type": "Text",
+          "label": "DDPT"
+        },
+        "dcd": {
+          "type": "Text",
+          "label": "DCD"
+        },
+        "dpt": {
+          "type": "Text",
+          "label": "DPT"
+        },
+        "lglnm": {
+          "type": "Text",
+          "label": "LGLNM"
+        },
+        "did": {
+          "type": "Text",
+          "label": "DID"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://www.dallasopendata.com/resource/7ajb-6vrw.json?%24limit=1",
+        "status": "readable"
+      }
+    },
+    {
+      "id": "www.dallasopendata.com/epv3-kxz7",
+      "portal": "www.dallasopendata.com",
+      "title": "Wire Payments for Fiscal Year 2024",
+      "data_url": "https://www.dallasopendata.com/resource/epv3-kxz7.json",
+      "columns": {
+        "amt": {
+          "type": "Number",
+          "label": "AMT"
+        },
+        "fy": {
+          "type": "Number",
+          "label": "FY"
+        },
+        "rundt": {
+          "type": "Number",
+          "label": "RUNDT"
+        },
+        "fund": {
+          "type": "Number",
+          "label": "FUND"
+        },
+        "bsa": {
+          "type": "Number",
+          "label": "BSA"
+        }
+      },
+      "dimensions": {
+        "dcd": {
+          "type": "Text",
+          "label": "DCD"
+        },
+        "lglnm": {
+          "type": "Text",
+          "label": "LGLNM"
+        },
+        "dpt": {
+          "type": "Text",
+          "label": "DPT"
+        },
+        "descr": {
+          "type": "Text",
+          "label": "DESCR"
+        },
+        "ddpt": {
+          "type": "Text",
+          "label": "DDPT"
+        },
+        "did": {
+          "type": "Text",
+          "label": "DID"
+        }
+      },
+      "domains": [
+        "Economy & Development"
+      ],
+      "probe": {
+        "url": "https://www.dallasopendata.com/resource/epv3-kxz7.json?%24limit=1",
+        "status": "readable"
+      }
+    }
+  ]
+}

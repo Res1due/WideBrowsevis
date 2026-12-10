@@ -1,0 +1,116 @@
+{
+  "verified_at": "2026-11-02T21:29:24.918145+08:00",
+  "scope": "Layered framework refactor; no paid model calls",
+  "unit_and_integration_tests": {
+    "total": 80,
+    "passed": 80,
+    "skipped": 0,
+    "docker_tests": 6,
+    "log": "validation/tests.log"
+  },
+  "scoring_functions_AST_unchanged": {
+    "validate_judgment": true,
+    "structure_features": true,
+    "score_l2": true,
+    "multiset_f1": true,
+    "normalized_row": true,
+    "missing": true,
+    "rounded": true,
+    "canonical_url": true,
+    "accepted_source_urls": true,
+    "l1_rules": true,
+    "score_l1": true
+  },
+  "historical_replay": [
+    {
+      "run": "20261102T060045Z-def5de",
+      "L1_exact_match": true,
+      "L2_exact_match": true,
+      "L1": 38.86850894203835,
+      "L2": 0.0
+    },
+    {
+      "run": "20261102T065116Z-8ef7a7",
+      "L1_exact_match": true,
+      "L2_exact_match": true,
+      "L1": 91.98323164882392,
+      "L2": 0.0
+    }
+  ],
+  "images": [
+    {
+      "image": "widevis-bv:local",
+      "image_id": "sha256:db51a5293faaf70cca7c9eb1d73b307bbc0aa2de8125a2494e1df1b6157b53ec",
+      "code_files": 25,
+      "private_or_reference_files_present": false,
+      "documentation_files_present": false,
+      "stale_bytecode_present": false
+    },
+    {
+      "image": "widevis-agent:local",
+      "image_id": "sha256:f78e625ed5d1e72fc22e6399f518c13b164cd7287b0bef077bde206610a32505",
+      "code_files": 25,
+      "private_or_reference_files_present": false,
+      "documentation_files_present": false,
+      "stale_bytecode_present": false
+    }
+  ],
+  "case_verification": [
+    {
+      "case_id": "case_007",
+      "status": "automatic_checks_passed",
+      "L1_self": 100.0,
+      "L2_rebuilt": 100.0
+    },
+    {
+      "case_id": "case_008",
+      "status": "automatic_checks_passed",
+      "L1_self": 100.0,
+      "L2_rebuilt": 100.0
+    }
+  ],
+  "implementation": {
+    "sha256": "3c8c9bea8186669bf23c70371ce2ac5612db0466d07a5ff94196cb3f109d4434",
+    "files": {
+      "run_bv.py": "090b1c3e86ed5bbb04b17b275369b5d2a3a098a3ab25718786010888ea6fe2db",
+      "evaluation/__init__.py": "d461e2512daa32cbfae232a2b80d79a9e616212b29f39e84e5e76bb4242bb7ee",
+      "evaluation/cli.py": "d8e5af7e3d070be45c1492e1111c335322ab4f5203d5e1ed07caedc77d928df0",
+      "evaluation/common.py": "2817a17a7575d51eff2b8392c191b99922b1793002106ff19c37d135efe446d6",
+      "evaluation/config.py": "c3adab6b69363536e611d81ec8b0b00471b53639993862c969c9730856b407bb",
+      "evaluation/contracts.py": "0f749beb18d8b088a9022228bbd387b235036876edc6ca1f99d42f0a95cff008",
+      "evaluation/execution/__init__.py": "d56fee06152c669c7376394ca04e9b483d982a130b935cb4d28edefc843ebb4c",
+      "evaluation/execution/rendering.py": "858733cb7a55d89f9dcdd2609558f2c61711831a3e73b6d392e2edee36d1ad3a",
+      "evaluation/execution/sandbox.py": "297903a944271b18a0e43821b4bcd5cd9fb6bec4a9c0e9f45ac580c7f82fb28b",
+      "evaluation/execution/worker.py": "803ee115dc1ce0f2fe0c8efa5dfd5171bcd5771714bc13792cba56381c8bb1ba",
+      "evaluation/generation/__init__.py": "5525e79fa51782c50d35a30ff7182f9dc36ac0d7f2487ddc779c401b3458880a",
+      "evaluation/generation/agent.py": "4d6ca6debf65d04534301beb13ec634bba3e22973c373e1d1f58233eecc18a43",
+      "evaluation/generation/models.py": "34d6a8aaffde32bc8948d4113b098f1eb8e2d2ea5966e25877471ef2b57e1f92",
+      "evaluation/generation/native.py": "85504e668b6d04445f6cb9d2521cf4bdf38b85ab713d6cf3964506d1e4e70ded",
+      "evaluation/generation/native_api.py": "14e05503b1d8c39a471c4a429da93ecdd3e6d4fefbdbe321f172e34da2313e19",
+      "evaluation/pipeline.py": "c1f9a61cd63b11738d1abe7b940676ba744fb6b85d02923e2376e5d6b5ee21e6",
+      "evaluation/rendering.py": "05f20f0fc54353a947bcc35fb9dcee98d94cd34139e69643891e299648271426",
+      "evaluation/scoring/__init__.py": "6e210b36160e047d9fc9da489b8fd84caac6e0a6ce0dbb86c86760fba20d630b",
+      "evaluation/scoring/_shared.py": "dacb2cdf2bd14c52bec03cab5dba9586e6b61a8573e34c640cd2d599acbde1bb",
+      "evaluation/scoring/l1.py": "c1038f60d5268ba53662396f7abf6ae8717a5e0e0794d19935fa56871915f5e9",
+      "evaluation/scoring/l2.py": "05eb04e57fd9f9cf68c8b7999463948b8fb5160516e947bd3106c38dd970d755",
+      "evaluation/scoring/l3.py": "9fceb8ab3b4e980bc1b68b1e7c6ff8e203e3d7c0ef86965cd021069e3304772b",
+      "evaluation/tools/__init__.py": "863ed2924a9928445d82f5f71607ef688644302f2cc74c6fb32471f4c467fcc8",
+      "evaluation/tools/registry.py": "2377138af31dda57ccc542d6aa0877ff5426b3436df37dc77748fd1b556dd52a",
+      "evaluation/tools/web.py": "f8266bf709b14e76d41f5061d78fe63e9d1ed1bd7e1bf71c0c54b3395d2e2f6e",
+      "evaluation/tools/workspace.py": "1c10f1838216e6ea9802cf8d5aba9d6e424d095ff7f81d72b8c7228494364115"
+    }
+  },
+  "paid_api_calls": 0,
+  "unchanged_behaviors": [
+    "Shared prompt text and three-field final submission",
+    "L1/L2/L3 scoring algorithms and overall formula",
+    "Whole-run retry counts, overwrite rules and service-failure classification",
+    "Reference isolation and offline/non-root/2CPU/2GB execution"
+  ],
+  "known_limits": [
+    "No intermediate-file/final-submission consistency guard",
+    "L2 remains syntactic and path-sensitive",
+    "L3 still compares default chart state only",
+    "No new Responses-based reasoning-tool adapter"
+  ]
+}

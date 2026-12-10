@@ -1,0 +1,577 @@
+{
+  "purpose": "Complete submitted Vega-Lite input, unchanged L2 dimensions/weights, shared request budget",
+  "checked_at_utc": "2026-11-27T12:34:11.915405+00:00",
+  "run_directory": "/Users/resii/Desktop/widebrowse-vis/runs/l2_full_chart_check_20261127T122538Z",
+  "tests": {
+    "full_suite_log": "evaluation/docs/validation/l2_full_chart_tests.log",
+    "focused_log": "evaluation/docs/validation/l2_full_chart_focused_tests.log",
+    "full_suite": {
+      "passed": 150,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_seconds": 52.384
+    },
+    "focused_suite": {
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_seconds": 15.351
+    },
+    "command": "BV_DOCKER_TESTS=1 LITELLM_LOCAL_MODEL_COST_MAP=True python -m unittest discover -s tests -v"
+  },
+  "budget": {
+    "input_limit_tokens": 260000,
+    "output_limit_tokens": 8192,
+    "largest_case": "case_007",
+    "largest_estimated_input": 222438,
+    "remaining_input_tokens": 37562,
+    "margin_over_largest_percent": 16.88650320538757,
+    "all_thirteen_within_budget": true,
+    "census_api_calls": 0,
+    "census": [
+      {
+        "case_id": "case_001",
+        "reference_used_as_diagnostic_submission": true,
+        "api_requests_sent": 0,
+        "input_budget": {
+          "limit_tokens": 260000,
+          "estimated_tokens": 106367,
+          "allowance_tokens": 1024,
+          "tokenizer": "o200k_base",
+          "within_budget": true
+        },
+        "spec_tokens": 85560,
+        "report_error": "APIError: Offline input-budget census: no API request sent",
+        "request_file": "/Users/resii/Desktop/widebrowse-vis/runs/l2_full_chart_check_20261127T122538Z/budget_census/case_001/l2_judge_request.json",
+        "request_reached_api_boundary": true
+      },
+      {
+        "case_id": "case_002",
+        "reference_used_as_diagnostic_submission": true,
+        "api_requests_sent": 0,
+        "input_budget": {
+          "limit_tokens": 260000,
+          "estimated_tokens": 98549,
+          "allowance_tokens": 1024,
+          "tokenizer": "o200k_base",
+          "within_budget": true
+        },
+        "spec_tokens": 76892,
+        "report_error": "APIError: Offline input-budget census: no API request sent",
+        "request_file": "/Users/resii/Desktop/widebrowse-vis/runs/l2_full_chart_check_20261127T122538Z/budget_census/case_002/l2_judge_request.json",
+        "request_reached_api_boundary": true
+      },
+      {
+        "case_id": "case_003",
+        "reference_used_as_diagnostic_submission": true,
+        "api_requests_sent": 0,
+        "input_budget": {
+          "limit_tokens": 260000,
+          "estimated_tokens": 43217,
+          "allowance_tokens": 1024,
+          "tokenizer": "o200k_base",
+          "within_budget": true
+        },
+        "spec_tokens": 25344,
+        "report_error": "APIError: Offline input-budget census: no API request sent",
+        "request_file": "/Users/resii/Desktop/widebrowse-vis/runs/l2_full_chart_check_20261127T122538Z/budget_census/case_003/l2_judge_request.json",
+        "request_reached_api_boundary": true
+      },
+      {
+        "case_id": "case_004",
+        "reference_used_as_diagnostic_submission": true,
+        "api_requests_sent": 0,
+        "input_budget": {
+          "limit_tokens": 260000,
+          "estimated_tokens": 41183,
+          "allowance_tokens": 1024,
+          "tokenizer": "o200k_base",
+          "within_budget": true
+        },
+        "spec_tokens": 24292,
+        "report_error": "APIError: Offline input-budget census: no API request sent",
+        "request_file": "/Users/resii/Desktop/widebrowse-vis/runs/l2_full_chart_check_20261127T122538Z/budget_census/case_004/l2_judge_request.json",
+        "request_reached_api_boundary": true
+      },
+      {
+        "case_id": "case_005",
+        "reference_used_as_diagnostic_submission": true,
+        "api_requests_sent": 0,
+        "input_budget": {
+          "limit_tokens": 260000,
+          "estimated_tokens": 73847,
+          "allowance_tokens": 1024,
+          "tokenizer": "o200k_base",
+          "within_budget": true
+        },
+        "spec_tokens": 56371,
+        "report_error": "APIError: Offline input-budget census: no API request sent",
+        "request_file": "/Users/resii/Desktop/widebrowse-vis/runs/l2_full_chart_check_20261127T122538Z/budget_census/case_005/l2_judge_request.json",
+        "request_reached_api_boundary": true
+      },
+      {
+        "case_id": "case_006",
+        "reference_used_as_diagnostic_submission": true,
+        "api_requests_sent": 0,
+        "input_budget": {
+          "limit_tokens": 260000,
+          "estimated_tokens": 200227,
+          "allowance_tokens": 1024,
+          "tokenizer": "o200k_base",
+          "within_budget": true
+        },
+        "spec_tokens": 178800,
+        "report_error": "APIError: Offline input-budget census: no API request sent",
+        "request_file": "/Users/resii/Desktop/widebrowse-vis/runs/l2_full_chart_check_20261127T122538Z/budget_census/case_006/l2_judge_request.json",
+        "request_reached_api_boundary": true
+      },
+      {
+        "case_id": "case_007",
+        "reference_used_as_diagnostic_submission": true,
+        "api_requests_sent": 0,
+        "input_budget": {
+          "limit_tokens": 260000,
+          "estimated_tokens": 222438,
+          "allowance_tokens": 1024,
+          "tokenizer": "o200k_base",
+          "within_budget": true
+        },
+        "spec_tokens": 202962,
+        "report_error": "APIError: Offline input-budget census: no API request sent",
+        "request_file": "/Users/resii/Desktop/widebrowse-vis/runs/l2_full_chart_check_20261127T122538Z/budget_census/case_007/l2_judge_request.json",
+        "request_reached_api_boundary": true
+      },
+      {
+        "case_id": "case_008",
+        "reference_used_as_diagnostic_submission": true,
+        "api_requests_sent": 0,
+        "input_budget": {
+          "limit_tokens": 260000,
+          "estimated_tokens": 46224,
+          "allowance_tokens": 1024,
+          "tokenizer": "o200k_base",
+          "within_budget": true
+        },
+        "spec_tokens": 28343,
+        "report_error": "APIError: Offline input-budget census: no API request sent",
+        "request_file": "/Users/resii/Desktop/widebrowse-vis/runs/l2_full_chart_check_20261127T122538Z/budget_census/case_008/l2_judge_request.json",
+        "request_reached_api_boundary": true
+      },
+      {
+        "case_id": "case_009",
+        "reference_used_as_diagnostic_submission": true,
+        "api_requests_sent": 0,
+        "input_budget": {
+          "limit_tokens": 260000,
+          "estimated_tokens": 16549,
+          "allowance_tokens": 1024,
+          "tokenizer": "o200k_base",
+          "within_budget": true
+        },
+        "spec_tokens": 1063,
+        "report_error": "APIError: Offline input-budget census: no API request sent",
+        "request_file": "/Users/resii/Desktop/widebrowse-vis/runs/l2_full_chart_check_20261127T122538Z/budget_census/case_009/l2_judge_request.json",
+        "request_reached_api_boundary": true
+      },
+      {
+        "case_id": "case_010",
+        "reference_used_as_diagnostic_submission": true,
+        "api_requests_sent": 0,
+        "input_budget": {
+          "limit_tokens": 260000,
+          "estimated_tokens": 14252,
+          "allowance_tokens": 1024,
+          "tokenizer": "o200k_base",
+          "within_budget": true
+        },
+        "spec_tokens": 3124,
+        "report_error": "APIError: Offline input-budget census: no API request sent",
+        "request_file": "/Users/resii/Desktop/widebrowse-vis/runs/l2_full_chart_check_20261127T122538Z/budget_census/case_010/l2_judge_request.json",
+        "request_reached_api_boundary": true
+      },
+      {
+        "case_id": "case_011",
+        "reference_used_as_diagnostic_submission": true,
+        "api_requests_sent": 0,
+        "input_budget": {
+          "limit_tokens": 260000,
+          "estimated_tokens": 24568,
+          "allowance_tokens": 1024,
+          "tokenizer": "o200k_base",
+          "within_budget": true
+        },
+        "spec_tokens": 14438,
+        "report_error": "APIError: Offline input-budget census: no API request sent",
+        "request_file": "/Users/resii/Desktop/widebrowse-vis/runs/l2_full_chart_check_20261127T122538Z/budget_census/case_011/l2_judge_request.json",
+        "request_reached_api_boundary": true
+      },
+      {
+        "case_id": "case_012",
+        "reference_used_as_diagnostic_submission": true,
+        "api_requests_sent": 0,
+        "input_budget": {
+          "limit_tokens": 260000,
+          "estimated_tokens": 18631,
+          "allowance_tokens": 1024,
+          "tokenizer": "o200k_base",
+          "within_budget": true
+        },
+        "spec_tokens": 4826,
+        "report_error": "APIError: Offline input-budget census: no API request sent",
+        "request_file": "/Users/resii/Desktop/widebrowse-vis/runs/l2_full_chart_check_20261127T122538Z/budget_census/case_012/l2_judge_request.json",
+        "request_reached_api_boundary": true
+      },
+      {
+        "case_id": "case_013",
+        "reference_used_as_diagnostic_submission": true,
+        "api_requests_sent": 0,
+        "input_budget": {
+          "limit_tokens": 260000,
+          "estimated_tokens": 38545,
+          "allowance_tokens": 1024,
+          "tokenizer": "o200k_base",
+          "within_budget": true
+        },
+        "spec_tokens": 19695,
+        "report_error": "APIError: Offline input-budget census: no API request sent",
+        "request_file": "/Users/resii/Desktop/widebrowse-vis/runs/l2_full_chart_check_20261127T122538Z/budget_census/case_013/l2_judge_request.json",
+        "request_reached_api_boundary": true
+      }
+    ]
+  },
+  "real_judge_checks": [
+    {
+      "case_id": "case_013",
+      "kind": "Saved actual GPT-5 Agent submission, unchanged",
+      "source_run": "runs/20261127T082316Z-3063b5",
+      "previous_l2": 77.75000000000001,
+      "score": 82.625,
+      "status": "complete",
+      "dimensions": {
+        "structure": {
+          "score": 0.82,
+          "reason": "运行时呈现按半球分面的年度区间柱与均值折线，共享纵轴，且纵轴域从0起，符合主要图形要求。但两个图层都过滤掉valid_count不等于12的年份，运行时横轴域因此缺少1987和1988；ordinal年份轴不能保留这两年的位置，故未完整满足固定展示全部年份并保留断点的要求。",
+          "evidence": [
+            "/probe/layers/0",
+            "/probe/layers/1",
+            "/probe/transforms",
+            "/chart/spec"
+          ],
+          "basis": [
+            {
+              "source": "query",
+              "quote": "基于该表按半球并排绘制年度区间带图：横轴为日历年，共享从0起的纵轴；"
+            },
+            {
+              "source": "query",
+              "quote": "固定展示全部年份，仅需悬停查看有效月份数、最小和最大值及其月份（并列全部列出）、均值、最大最小差和全部月度原始值，交付结构化数据表、离线交互图和基于该表的Python/Altair代码。"
+            }
+          ]
+        },
+        "data_fidelity": {
+          "score": 0.83,
+          "reason": "可对齐的输入与派生记录符合任务口径：1979年N半球的12个月值最小为7.05（9月）、最大为16.34（3月），范围差为9.29，等权均值为12.35；1979年S半球相应为3.14（2月）、18.20（9月）、15.06和11.66，均与派生表及渲染tooltip一致。运行时88个年度标记的tooltip覆盖所要求的统计值和全部月度值，图层也只绘制有效月份数为12的年度统计。但表中1987、1988年各半球有11个有效月且月度字符串保留NA；图层过滤后这些记录没有可悬停标记，因而图上没有标出缺失月份。完整年度的等权均值和缺失分支仅有样例可核对，不能据此确认所有记录与分支。",
+          "evidence": [
+            "/table/row_count",
+            "/table/samples",
+            "/calculation/frames/0",
+            "/chart/spec",
+            "/probe/layers/0",
+            "/probe/layers/1"
+          ],
+          "basis": [
+            {
+              "source": "rubric",
+              "quote": "Displayed values, labels, units, and data mappings must agree with the submitted table."
+            },
+            {
+              "source": "rubric",
+              "quote": "Aggregation and missing-value handling must follow the task."
+            },
+            {
+              "source": "query",
+              "quote": "仅在12个月都有有效值时计算年度统计，否则保留断点并标记缺失月份。"
+            }
+          ]
+        },
+        "interaction": null
+      },
+      "input_budget": {
+        "limit_tokens": 260000,
+        "estimated_tokens": 30602,
+        "allowance_tokens": 1024,
+        "tokenizer": "o200k_base",
+        "within_budget": true
+      },
+      "scoring_summary": "结构得分82/100：半球分面、年度区间与均值折线及共享零起点纵轴符合要求，但过滤不完整年份使横轴没有保留全部年份位置。数据忠实度得分83/100：已核对的1979年两个半球极值、极值月份、范围差和等权均值均与表格及tooltip一致，tooltip字段也覆盖要求内容；主要不足是缺失年份没有图上标记，且全量计算未逐行验证。交互不适用：查询只要求悬停查看，普通悬停tooltip不构成需要评分的动态筛选或联动交互。",
+      "error": null,
+      "directory": "/Users/resii/Desktop/widebrowse-vis/runs/l2_full_chart_check_20261127T122538Z/paid_rechecks/case_013",
+      "api": {
+        "provider": "openai",
+        "requested_model": "gpt-6-luna",
+        "request_url": "https://api.openai.com/v1/responses",
+        "protocol": "responses",
+        "actual_model": "gpt-6-luna",
+        "response_id": "resp_00e61786f15dacc1016b09775f15f087d0aa91de8814621c59",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 29641,
+          "input_tokens_details": {
+            "cache_write_tokens": 29638,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 29638
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 2410,
+          "output_tokens_details": {
+            "reasoning_tokens": 1393
+          },
+          "total_tokens": 32051
+        },
+        "elapsed_seconds": 25.62,
+        "attempts": [
+          {
+            "attempt": 1,
+            "http": 200
+          }
+        ]
+      },
+      "estimated_cost_usd": 0.00491005
+    },
+    {
+      "case_id": "case_007",
+      "kind": "Reference table and code used as diagnostic submission; NOT a generation-model test",
+      "source_run": null,
+      "previous_l2": null,
+      "score": 91.0,
+      "status": "complete",
+      "dimensions": {
+        "structure": {
+          "score": 0.97,
+          "reason": "图表按 party 分面，以 roll_label 区分表决、choice 颜色区分四种投票状态，并将 share 堆叠到 0–1 横轴上；这与用 100% 堆叠条形图比较两党构成的要求吻合。运行时默认显示两党共 160 个条形标记，与 20 次表决 × 两党 × 四类投票相符。没有发现图表结构与查询要求相冲突之处。",
+          "evidence": [
+            "/chart/spec",
+            "/probe/layers/0"
+          ],
+          "basis": [
+            {
+              "source": "query",
+              "quote": "整理数据表，用100%堆叠条形图比较两党投票构成，每党以自身四类人数之和为分母；"
+            }
+          ]
+        },
+        "data_fidelity": {
+          "score": 0.95,
+          "reason": "可对齐的记录显示 share 与四类人数之和相符：表决号 8 的民主党总数为 0+210+0+2=212，Nay 的份额应为 210/212=0.990566；内嵌图表数据给出 210 和 0.990566。表决号 92 的共和党总数为 0+219+0+6=225，Nay 份额应为 219/225=0.973333，内嵌数据相符；表决号 166 的民主党总数为 0+203+0+10=213，Nay 份额 203/213=0.953052，也与图表数据相符。运行时观察到的 tooltip 覆盖 160 个标记，含各党四类原始人数、分母及官方记录链接。未观察到缺失计数记录，故无法用运行数据验证 NA 分支。",
+          "evidence": [
+            "/table/columns",
+            "/calculation/frames/0",
+            "/chart/spec",
+            "/probe/layers/0"
+          ],
+          "basis": [
+            {
+              "source": "query",
+              "quote": "按表决当时记录的党籍统计，文字保留英文原文，缺失记NA，不把空白当零。"
+            },
+            {
+              "source": "rubric",
+              "quote": "Displayed values, labels, units, and data mappings must agree with the submitted table."
+            },
+            {
+              "source": "rubric",
+              "quote": "Aggregation and missing-value handling must follow the task."
+            }
+          ]
+        },
+        "interaction": {
+          "score": 0.72,
+          "reason": "查询明确要求表决号区间筛选和升降序排序。运行时信号测试显示区间变化会改变标记数：上界设为 8 后为 8 个标记（一次表决的两党 × 四类）；另一组端点反转后区间按较小、较大值解释，标记数也相应变为 416。排序信号测试改变了 sort_key，且规格将其用于 y 轴排序；但该状态比较中的 datum 身份也随 sort_key 变化，因此不能由几何差异统计确认实际排序结果。绑定与信号测试证明了信号驱动的变化，但不足以证明浏览器中控件的 DOM 事件可正常触发。",
+          "evidence": [
+            "/probe/bindings",
+            "/probe/states/0",
+            "/probe/states/1",
+            "/probe/states/2",
+            "/probe/ui_untested_notice"
+          ],
+          "basis": [
+            {
+              "source": "query",
+              "quote": "支持表决号区间筛选及升降序排序，悬停查看原始人数和来源。"
+            },
+            {
+              "source": "rubric",
+              "quote": "Dynamic interactions explicitly required by the task must work."
+            }
+          ]
+        }
+      },
+      "input_budget": {
+        "limit_tokens": 260000,
+        "estimated_tokens": 222438,
+        "allowance_tokens": 1024,
+        "tokenizer": "o200k_base",
+        "within_budget": true
+      },
+      "scoring_summary": "结构得分 97/100：运行时的 party 分面、四类 choice 堆叠和 share 轴与两党 100% 构成比较的要求一致。数据保真度得分 95/100：表决号 8、92 和 166 的可对齐样例均按四类人数之和计算分母，份额与内嵌数据相符，运行时 tooltip 也覆盖原始人数和来源；缺失值分支没有可观测样例，因此保留少量不确定性。交互得分 72/100：筛选信号变化对应标记数变化，排序信号和 sort_key 变换也有运行时证据，但排序结果的身份差异使顺序比较不充分，且尚未验证浏览器 DOM 控件事件。",
+      "error": null,
+      "directory": "/Users/resii/Desktop/widebrowse-vis/runs/l2_full_chart_check_20261127T122538Z/paid_rechecks/case_007",
+      "api": {
+        "provider": "openai",
+        "requested_model": "gpt-6-luna",
+        "request_url": "https://api.openai.com/v1/responses",
+        "protocol": "responses",
+        "actual_model": "gpt-6-luna",
+        "response_id": "resp_04f0899cb96fc598016b09782fb8e087d0a6f630f6ac37bf44",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 218691,
+          "input_tokens_details": {
+            "cache_write_tokens": 218688,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 218688
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 4088,
+          "output_tokens_details": {
+            "reasoning_tokens": 2779
+          },
+          "total_tokens": 222779
+        },
+        "elapsed_seconds": 31.77,
+        "attempts": [
+          {
+            "attempt": 1,
+            "http": 200
+          }
+        ]
+      },
+      "before_clarification": {
+        "score": 88.6,
+        "dimensions": {
+          "structure": {
+            "score": 0.98,
+            "reason": "图表用按表决号分组的横向条形，并按党派分面；颜色区分四种投票选择，横轴映射份额，符合以各党四类人数之和为分母的100%堆叠比较。数据字段及图表编码均可对应到表决号、日期和党派等要求。升降序控件的实际显示效果问题计入交互，而不作为图表结构问题。",
+            "evidence": [
+              "/chart/spec",
+              "/probe/layers/0",
+              "/table/column_count"
+            ],
+            "basis": [
+              {
+                "source": "query",
+                "quote": "整理数据表，用100%堆叠条形图比较两党投票构成，每党以自身四类人数之和为分母；"
+              }
+            ]
+          },
+          "data_fidelity": {
+            "score": 0.96,
+            "reason": "代码将每党四类计数求和作为党派分母，并以类别人数除以该总数得到份额；数据样例与嵌入图表值相符：roll 8 民主党 210/212=0.990566、共和党 216/222=0.972973；roll 92 民主党 207/215=0.962791、共和党 219/225=0.973333。运行时记录中的悬停项包含类别人数、党派分母、两党四类原始计数及官方记录 URL。评分保留少量余地，因为这些算术对齐是样例检查，并非对每一行穷尽验证。",
+            "evidence": [
+              "/task/viz_code",
+              "/calculation/frames/0",
+              "/table/samples",
+              "/chart/spec",
+              "/probe/layers/0"
+            ],
+            "basis": [
+              {
+                "source": "rubric",
+                "quote": "Displayed values, labels, units, and data mappings must agree with the submitted table."
+              },
+              {
+                "source": "rubric",
+                "quote": "Aggregation and missing-value handling must follow the task."
+              }
+            ]
+          },
+          "interaction": {
+            "score": 0.56,
+            "reason": "区间筛选控件已绑定；运行时信号注入后，roll_max=8 的结果为8个标记，表明筛选能改变显示。升降序控件虽绑定且计算出的 sort_key 会变，但 roll_order 改为 Descending 时，状态比较报告视觉编码差异为0、仅排序差异也为否；因此没有证据表明图中实际按降序重排。测试是信号注入而非真实 DOM 拖动/选择事件，故控件事件本身仍未得到验证。",
+            "evidence": [
+              "/probe/bindings",
+              "/probe/states/1",
+              "/probe/states/2",
+              "/probe/transforms"
+            ],
+            "basis": [
+              {
+                "source": "query",
+                "quote": "支持表决号区间筛选及升降序排序，悬停查看原始人数和来源。"
+              },
+              {
+                "source": "rubric",
+                "quote": "Dynamic interactions explicitly required by the task must work."
+              }
+            ]
+          }
+        },
+        "scoring_summary": "结构得分98/100：两党分面、四类选择的颜色区分以及份额堆叠映射与任务要求吻合。数据保真得分96/100：代码分母与份额计算符合定义，roll 8和92的输入、派生值及运行时悬停原始字段可对齐，但并未穷尽核验每行。交互得分56/100：区间信号注入会改变标记数；然而降序信号虽更新排序键，运行时未显示可观察的视觉重排，且未验证真实 DOM 控件事件。",
+        "api": {
+          "provider": "openai",
+          "requested_model": "gpt-6-luna",
+          "request_url": "https://api.openai.com/v1/responses",
+          "protocol": "responses",
+          "actual_model": "gpt-6-luna",
+          "response_id": "resp_05e97a6e3c49996e016b0977793f8487d0927e160e4bd41f5d",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 218754,
+            "input_tokens_details": {
+              "cache_write_tokens": 218751,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 218751
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 4320,
+            "output_tokens_details": {
+              "reasoning_tokens": 3260
+            },
+            "total_tokens": 223074
+          },
+          "elapsed_seconds": 32.5,
+          "attempts": [
+            {
+              "attempt": 1,
+              "http": 200
+            }
+          ]
+        },
+        "input_budget": {
+          "limit_tokens": 260000,
+          "estimated_tokens": 222489,
+          "allowance_tokens": 1024,
+          "tokenizer": "o200k_base",
+          "within_budget": true
+        },
+        "estimated_cost_usd": 0.029504175
+      },
+      "estimated_cost_usd": 0.029380299999999998
+    }
+  ],
+  "pricing": {
+    "source": "https://developers.openai.com/api/docs/pricing.md",
+    "checked_date": "2026-11-27",
+    "model": "gpt-6-luna",
+    "tier": "Standard short context",
+    "usd_per_million": {
+      "input": 0.1,
+      "cache_read": 0.01,
+      "cache_write_30m": 0.125,
+      "cache_write_12h": 0.25,
+      "output": 0.5
+    },
+    "boundary": "Estimate from response usage and published rates; not an account invoice. Reasoning is already included in output_tokens."
+  },
+  "previous_case_013_cost_usd": 0.0037989250000000003,
+  "paid_call_count": 3,
+  "total_estimated_cost_usd": 0.063794525,
+  "original_runs_modified": false,
+  "l1_l3_retested": false
+}

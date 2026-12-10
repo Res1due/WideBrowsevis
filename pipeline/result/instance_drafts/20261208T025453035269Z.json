@@ -1,0 +1,570 @@
+{
+  "run_id": "20261208T025453035269Z",
+  "specs_run_id": "20261207T141749780610Z",
+  "model": "deepseek-v4-flash",
+  "candidates": [
+    {
+      "id": "draft_001",
+      "spec_ids": [
+        "spec_005"
+      ],
+      "scope": {
+        "grain": "每条 Monthly Transportation Statistics 月度观测记录一行（按 date 和指标口径去重）",
+        "entities": "BTS Monthly Transportation Statistics 中 U.S.-Canada 跨境货运指标记录",
+        "period": "date 覆盖期（待核实）",
+        "selection": "保留 date 可解析且 Transborder - U.S. - Canada Freight 非空的记录；若同一 date 有多个指标行，仅保留该货运字段对应口径；统计单位需核实后统一。"
+      },
+      "attributes": {
+        "date": "观测日期（月度）",
+        "transborder_u_s_canada_freight": "Transborder - U.S. - Canada Freight 的货运量/指数值，单位待核实"
+      },
+      "query": "收集 BTS 月度运输统计中的观测日期与 U.S.-Canada 跨境货运指标，分析其月度中位数走势并识别异常月份，用折线图展示。",
+      "category": "trend",
+      "sources": [
+        {
+          "role": "主数据源，提供 date 和 U.S.-Canada 跨境货运指标",
+          "url": "https://data.bts.gov/resource/crem-w557.json"
+        }
+      ],
+      "verification_needed": [
+        "确认记录单位是否为每月一行，以及 date 的实际覆盖期",
+        "核对 U.S.-Canada Freight 的统计单位、季节调整口径和缺失规则"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Transportation"
+      ],
+      "width_estimate": {
+        "rows": 961,
+        "columns": 2,
+        "given": 0,
+        "slots": 1922,
+        "assumptions": "按 source_rows=961 作为过滤前上限；假设为按月一行的宽表，仅要求 date 与货运列非空后保守仍可保留 961 行。按 2 个原始业务列计，槽位=961×2−0=1922。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_002",
+      "spec_ids": [
+        "spec_006"
+      ],
+      "scope": {
+        "grain": "每个 ESPM 物业/站点一行（按 espm_property_id 去重）",
+        "entities": "2022 Energy Benchmarking All Sites 中的蒙哥马利县 benchmark 物业",
+        "period": "2022",
+        "selection": "保留 benchmarking_group 非空且 espm_property_id 可识别的记录；同一物业重复记录按最新版或完整度规则去重，具体规则待核实。"
+      },
+      "attributes": {
+        "espm_property_id": "ESPM Property ID",
+        "benchmarking_group": "Benchmarking Group"
+      },
+      "query": "按 Benchmarking Group 统计 2022 年蒙哥马利县能源基准站点记录数量与占比，比较不同基准组别的物业覆盖构成，用条形图展示。",
+      "category": "composition",
+      "sources": [
+        {
+          "role": "主数据源，提供 ESPM 物业键和 Benchmarking Group",
+          "url": "https://data.montgomerycountymd.gov/resource/a2za-msqw.json"
+        }
+      ],
+      "verification_needed": [
+        "确认 espm_property_id 是否唯一，以及同一物业跨记录去重规则",
+        "核对 Benchmarking Group 的编码含义和缺失值处理"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Energy & Environment"
+      ],
+      "width_estimate": {
+        "rows": 1385,
+        "columns": 2,
+        "given": 0,
+        "slots": 2770,
+        "assumptions": "沿用目录计数 1385 作为过滤前行数；假设 espm_property_id 和 Benchmarking Group 多数非空，保守按 1385 行计。按 2 个原始业务列计，槽位=1385×2−0=2770。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_003",
+      "spec_ids": [
+        "spec_007"
+      ],
+      "scope": {
+        "grain": "每条土壤数据记录一行，具体地块/采样单元单位待核实",
+        "entities": "NYSERDA 2026 Soils Data for use in the Large-Scale Renewables and NY-Sun Programs 中的土壤记录",
+        "period": "2026",
+        "selection": "保留 TDN (ton/acre) 非空的记录；若存在非适用项目类型或非纽约州记录，需按项目适用范围过滤，过滤规则待核实。"
+      },
+      "attributes": {
+        "tdn_ton_acre": "TDN (ton/acre)"
+      },
+      "query": "描述 NYSERDA 2026 适用项目土壤数据中 TDN (ton/acre) 的分布，识别离群地块和典型区间，用箱线图展示。",
+      "category": "distribution",
+      "sources": [
+        {
+          "role": "主数据源，提供 TDN (ton/acre)",
+          "url": "https://data.ny.gov/resource/3adt-u62m.json"
+        }
+      ],
+      "verification_needed": [
+        "确认记录单位是地块、采样点还是行政单元",
+        "核对 TDN 的单位、计算口径和缺失值比例"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Energy & Environment"
+      ],
+      "width_estimate": {
+        "rows": 8394,
+        "columns": 1,
+        "given": 0,
+        "slots": 8394,
+        "assumptions": "沿用目录计数 8394 作为过滤前行数；假设 TDN 字段非空比例足够高，即使过滤后仍可保留 8394 行用于分布估算。按 1 个原始业务列计，槽位=8394×1−0=8394。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_004",
+      "spec_ids": [
+        "spec_013"
+      ],
+      "scope": {
+        "grain": "每所学校一行（或来源中的学校-年级/项目记录一行，具体单位待核实）",
+        "entities": "FY2013 Official Enrollment 中的蒙哥马利县学校记录",
+        "period": "FY2013",
+        "selection": "保留 School Type 和 FARMS 非空的记录；排除合计行、非实体学校行和重复学校记录，具体规则待核实。"
+      },
+      "attributes": {
+        "school_type": "School Type",
+        "farms": "FARMS"
+      },
+      "query": "按 School Type 比较 FY2013 蒙哥马利县学校 FARMS 指标的分布差异，用分组箱线图展示不同学校类型的 FARMS 水平和离群点。",
+      "category": "comparison",
+      "sources": [
+        {
+          "role": "主数据源，提供 School Type 与 FARMS",
+          "url": "https://data.montgomeryschoolsmd.org/resource/qfi7-ssj8.json"
+        }
+      ],
+      "verification_needed": [
+        "确认 FARMS 是人数、比例还是资格指标，以及是否可跨学校类型比较",
+        "核对 School Type 分类、合计行和重复学校记录"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Education"
+      ],
+      "width_estimate": {
+        "rows": 1000,
+        "columns": 2,
+        "given": 0,
+        "slots": 2000,
+        "assumptions": "目录计数为 1111 行；要求 School Type 与 FARMS 非空并排除合计行后，保守按 1000 行计。按 2 个原始业务列计，槽位=1000×2−0=2000。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_005",
+      "spec_ids": [
+        "spec_015"
+      ],
+      "scope": {
+        "grain": "每条 Required Reports 报告记录一行（按 Report # 或来源主键去重）",
+        "entities": "Texas Required Reports Prepared by State Agencies and Institutions of Higher Education（FY2025）中的报告记录",
+        "period": "FY2025",
+        "selection": "保留 RecipientCode 非空且 Report # 可识别的记录；排除汇总行和重复报告记录，具体去重规则待核实。"
+      },
+      "attributes": {
+        "id": "Report #",
+        "recipientcode": "RecipientCode"
+      },
+      "query": "按 RecipientCode 统计 FY2025 德州州级机构与高等教育机构应提交报告的记录数量与占比，展示接收编码维度的报告分布，用条形图展示。",
+      "category": "composition",
+      "sources": [
+        {
+          "role": "主数据源，提供 Report # 与 RecipientCode",
+          "url": "https://data.texas.gov/resource/urun-gd4c.json"
+        }
+      ],
+      "verification_needed": [
+        "确认 Report # 是否唯一，以及 RecipientCode 的分类含义",
+        "核对是否存在同一报告多条明细或汇总行"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Education"
+      ],
+      "width_estimate": {
+        "rows": 2500,
+        "columns": 2,
+        "given": 0,
+        "slots": 5000,
+        "assumptions": "目录计数为 2694 行；要求 RecipientCode 非空并按 Report # 去重后保守按 2500 行计。按 2 个原始业务列计，槽位=2500×2−0=5000。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_006",
+      "spec_ids": [
+        "spec_019"
+      ],
+      "scope": {
+        "grain": "每个市镇/受分配实体一行，具体记录单位待核实",
+        "entities": "Estimated Municipal Liquid Fuels (MLF) Allocations Report 2018 中的市镇分配记录",
+        "period": "2018",
+        "selection": "保留 Gross Allocation 非空且实体名称可识别的记录；排除合计行和非市镇层级行，具体规则待核实。"
+      },
+      "attributes": {
+        "gross_allocation": "Gross Allocation"
+      },
+      "query": "描述 2018 年宾夕法尼亚州 Estimated Municipal Liquid Fuels 分配中 Gross Allocation 的分布，识别高额分配市镇和分布偏态，用箱线图展示。",
+      "category": "distribution",
+      "sources": [
+        {
+          "role": "主数据源，提供 Gross Allocation",
+          "url": "https://data.pa.gov/resource/6fdb-j3fk.json"
+        }
+      ],
+      "verification_needed": [
+        "确认记录单位是市镇、县还是其他受分配实体",
+        "核对 Gross Allocation 的金额单位、是否含合计行和零值规则"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Economy & Development"
+      ],
+      "width_estimate": {
+        "rows": 2400,
+        "columns": 1,
+        "given": 0,
+        "slots": 2400,
+        "assumptions": "目录计数为 2560 行；要求 Gross Allocation 非空并排除合计行后保守按 2400 行计。按 1 个原始业务列计，槽位=2400×1−0=2400。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_007",
+      "spec_ids": [
+        "spec_025"
+      ],
+      "scope": {
+        "grain": "每个 NYC 公园运动设施点位/记录一行，具体记录单位待核实",
+        "entities": "Parks Closure Status Due to COVID-19: Athletic Facilities 中的运动设施记录",
+        "period": "approx_date_reopened、approx_date_closed、approx_date_nets_rims_goals_added、editdate 覆盖期（待核实）",
+        "selection": "保留 Borough 和设施关闭/开放状态非空的记录；排除无设施名称或仅系统编辑记录的行，具体状态字段名和过滤规则待核实。"
+      },
+      "attributes": {
+        "borough": "Borough",
+        "closure_status": "设施关闭/开放状态（原始字段名待核实）"
+      },
+      "query": "按 Borough 统计 NYC 运动设施在 COVID-19 期间的关闭/开放状态构成，比较不同行政区的设施状态差异，用百分比堆叠条形图展示。",
+      "category": "composition",
+      "sources": [
+        {
+          "role": "主数据源，提供 Borough 和设施关闭/开放状态",
+          "url": "https://data.cityofnewyork.us/resource/g3xg-qtbc.json"
+        }
+      ],
+      "verification_needed": [
+        "确认设施状态原始字段名、取值和更新时间口径",
+        "核对同一设施是否有多条历史记录，以及 Borough 缺失情况"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Sports"
+      ],
+      "width_estimate": {
+        "rows": 5500,
+        "columns": 2,
+        "given": 0,
+        "slots": 11000,
+        "assumptions": "目录计数为 5753 行；要求 Borough 和状态字段非空后保守按 5500 行计。按 2 个原始业务列计，槽位=5500×2−0=11000。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_008",
+      "spec_ids": [
+        "spec_029"
+      ],
+      "scope": {
+        "grain": "每个创意空间/演出场所/画廊/博物馆记录一行（按 CAMP_ID 去重）",
+        "entities": "Austin Creative Workspaces, Performance Venues, Galleries & Museums 中的场所记录",
+        "period": null,
+        "selection": "保留 CAMP_ID、Location 1 (city) 和场所类型字段非空的记录；排除重复 CAMP_ID 和非 Austin 实体，具体类型字段名待核实。"
+      },
+      "attributes": {
+        "camp_id": "CAMP_ID",
+        "location_1_city": "Location 1 (city)",
+        "venue_type": "Creative Workspaces/Performance Venues/Galleries & Museums 的场所类型标签（原始字段名待核实）"
+      },
+      "query": "按场所类型和 Location 1 (city) 统计 Austin 创意空间、演出场所、画廊与博物馆记录数量与占比，比较各类文化场所构成，用条形图展示。",
+      "category": "composition",
+      "sources": [
+        {
+          "role": "主数据源，提供 CAMP_ID、城市和场所类型",
+          "url": "https://datahub.austintexas.gov/resource/qxfh-ycp7.json"
+        }
+      ],
+      "verification_needed": [
+        "确认场所类型原始字段名和分类取值",
+        "核对 CAMP_ID 唯一性、城市字段是否全为 Austin 以及重复记录"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Arts & Culture"
+      ],
+      "width_estimate": {
+        "rows": 600,
+        "columns": 3,
+        "given": 0,
+        "slots": 1800,
+        "assumptions": "目录计数为 679 行；要求 CAMP_ID、城市和场所类型字段非空后保守按 600 行计。按 3 个原始业务列计，槽位=600×3−0=1800。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_009",
+      "spec_ids": [
+        "spec_032"
+      ],
+      "scope": {
+        "grain": "每条 Air Quality and Health Impacts 指标记录一行，具体地理/时间/指标组合待核实",
+        "entities": "NYC Air Quality and Health Impacts 中的地理单元-指标记录",
+        "period": "start_date 覆盖期（待核实）",
+        "selection": "保留 Geo Join ID 和 Data Value 非空的记录；排除无地理匹配、非数值指标和重复指标行，具体指标口径待核实。"
+      },
+      "attributes": {
+        "geo_join_id": "Geo Join ID",
+        "data_value": "Data Value"
+      },
+      "query": "描述 NYC Air Quality and Health Impacts 中 Data Value 的分布，识别不同地理连接单元下的指标离群值，用箱线图展示。",
+      "category": "distribution",
+      "sources": [
+        {
+          "role": "主数据源，提供 Geo Join ID 与 Data Value",
+          "url": "https://data.cityofnewyork.us/resource/c3uy-2p5r.json"
+        }
+      ],
+      "verification_needed": [
+        "确认 Data Value 是否混合了不同单位和指标，分布图是否需要按指标分层",
+        "核对 Geo Join ID 的地理层级和重复记录规则"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Earth & Environment"
+      ],
+      "width_estimate": {
+        "rows": 19000,
+        "columns": 2,
+        "given": 0,
+        "slots": 38000,
+        "assumptions": "目录计数为 19827 行；要求 Geo Join ID 与 Data Value 非空后保守按 19000 行计。按 2 个原始业务列计，槽位=19000×2−0=38000。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_010",
+      "spec_ids": [
+        "spec_002",
+        "spec_005"
+      ],
+      "scope": {
+        "grain": "标准化月份一行（同一月份连接 TS Index 与 Monthly Transportation Statistics 指标）",
+        "entities": "BTS Transportation Services Index 的 ENPLANE_D_D11 月度记录与 Monthly Transportation Statistics 的 U.S.-Canada 跨境货运月度记录",
+        "period": "两源共同覆盖月份（待核实）",
+        "selection": "将 obs_date/date 标准化为 YYYY-MM；保留两指标均非空且可匹配的月份；同一月份重复指标按口径去重。"
+      },
+      "attributes": {
+        "id": "TS Index 记录 ID（连接辅助原始字段）",
+        "enplane_d_d11": "ENPLANE_D_D11 航空登机量/指数值",
+        "date": "标准化后的共同月份",
+        "transborder_u_s_canada_freight": "U.S.-Canada 跨境货运指标值"
+      },
+      "query": "按共同月份连接 BTS 交通服务指数中的 ENPLANE_D_D11 与月度运输统计中的 U.S.-Canada 跨境货运量，分析二者同期相关性，用散点图并附双轴月度折线展示。",
+      "category": "correlation",
+      "sources": [
+        {
+          "role": "提供 ENPLANE_D_D11 月度指数；缺少该源无法衡量航空登机量变化",
+          "url": "https://data.bts.gov/resource/bw6n-ddqk.json"
+        },
+        {
+          "role": "提供 U.S.-Canada 跨境货运月度指标；缺少该源无法衡量跨境货运变化",
+          "url": "https://data.bts.gov/resource/crem-w557.json"
+        }
+      ],
+      "verification_needed": [
+        "确认 obs_date 与 date 的格式、频率和覆盖月份是否可一一匹配",
+        "核对 ENPLANE_D_D11 与跨境货运指标的单位、指数基期和缺失规则",
+        "确认两源是否为宽表月度记录，避免同一月份多指标行导致重复连接"
+      ],
+      "route": "combined",
+      "review_status": "built_case_019",
+      "domains": [
+        "Transportation"
+      ],
+      "width_estimate": {
+        "rows": 300,
+        "columns": 4,
+        "given": 0,
+        "slots": 1200,
+        "assumptions": "spec_002 有 321 行，spec_005 有 961 行；假设两源均可按月份连接，保守保留 300 个两指标均非空的匹配月份。按 4 个原始业务列计，槽位=300×4−0=1200。若实际匹配月份不足，则需扩展期次或补充指标。",
+        "linked_resources": 2,
+        "planned_resources": 2
+      },
+      "case_id": "case_019",
+      "refinement": {
+        "verified_at": "2026-12-08T03:50:00+00:00",
+        "summary": "两源均为BTS官方SODA资源。TSI 321行(2000-01..2026-09)，MTS美加跨境货运覆盖2006-01..2026-09共250月、入加卡车通行249月。逐月对齐后250行；字段单位已核(登机千人次、客座率%、货运现价美元、通行次数)。",
+        "width_corrected": {
+          "rows": 250,
+          "columns": 7,
+          "given": 500,
+          "slots": 1250,
+          "note": "given=year+month(题面给定范围)"
+        },
+        "positioning": "双源API逐月拼接任务；单资源批量下载捷径已披露，不宣称高难广搜。",
+        "built": {
+          "case_id": "case_019",
+          "rows": 249,
+          "W_info": 1245,
+          "S_collect": 2,
+          "note": "实际窗口为249个日历月（MTS 2023-04 存在重复月记录）；TSI 2026-09 三字段与 MTS 2026-09 卡车通行未发布，4 格 null。"
+        }
+      }
+    },
+    {
+      "id": "draft_011",
+      "spec_ids": [
+        "spec_036",
+        "spec_039",
+        "spec_040"
+      ],
+      "scope": {
+        "grain": "每个财政年度的每条债务报告申请记录一行（application_id + fiscal_year 去重）",
+        "entities": "Texas Local Government Debt Report (HB 1378) FY2016、FY2018、FY2021 的申请实体记录",
+        "period": "FY2016、FY2018、FY2021",
+        "selection": "三份报告采用统一 schema；保留 Entity Type 非空记录，按 fiscal_year + Application ID 去重；不跨年相加债务金额，仅比较实体类型构成和报告主体结构。"
+      },
+      "attributes": {
+        "application_id": "Application ID",
+        "entity_type": "Entity Type",
+        "fiscal_year": "财政年度（来源期次字段）"
+      },
+      "query": "合并 FY2016、FY2018、FY2021 德州地方政府债务报告申请记录，比较不同财政年度 Entity Type 的构成变化并观察报告主体结构，用分年度百分比堆叠条形图展示。",
+      "category": "comparison",
+      "sources": [
+        {
+          "role": "提供 FY2016 申请记录与 Entity Type；缺少该年无法观察 2016 年构成",
+          "url": "https://data.texas.gov/resource/4zvn-snz8.json"
+        },
+        {
+          "role": "提供 FY2018 申请记录与 Entity Type；缺少该年无法观察 2018 年构成",
+          "url": "https://data.texas.gov/resource/6h77-yxi3.json"
+        },
+        {
+          "role": "提供 FY2021 申请记录与 Entity Type；缺少该年无法观察 2021 年构成",
+          "url": "https://data.texas.gov/resource/atyy-2rrv.json"
+        }
+      ],
+      "verification_needed": [
+        "确认三个年度字段名和 Entity Type 编码是否完全一致",
+        "核对 Application ID 在年度内是否唯一、跨年是否可重复",
+        "确认是否存在合计行、空实体类型和财政年度口径差异"
+      ],
+      "route": "combined",
+      "review_status": "built_case_022_parallel_redesign",
+      "domains": [
+        "Government & Public policy"
+      ],
+      "width_estimate": {
+        "rows": 5500,
+        "columns": 3,
+        "given": 0,
+        "slots": 16500,
+        "assumptions": "三源过滤前分别为 2302、2579、983 行，合计 5864；要求 Entity Type 非空并按年度内 Application ID 去重后保守保留 5500 行。按 3 个原始业务列计，槽位=5500×3−0=16500。",
+        "linked_resources": 3,
+        "planned_resources": 3
+      },
+      "refinement": {
+        "verified_at": "2026-12-08T03:50:00+00:00",
+        "reason": "三份HB1378资源只含实体名册(application_id/entity_type/名称/地址)，无债务金额字段；debt_report_url指向各市自建网页且仅135/2302有值，无法按统一口径裁决债务数值，不满足属性可稳定裁决。",
+        "note_20261208": "并行会话将本候选重设计为仅名册构成（fiscal_year+application_id+entity_type，5864 行×3列，S_collect=3），建成 cases/case_022；本会话先前的否决仅针对债务金额口径，名册构成任务可裁决。"
+      }
+    },
+    {
+      "id": "draft_012",
+      "spec_ids": [
+        "spec_008",
+        "spec_009"
+      ],
+      "scope": {
+        "grain": "县/人口普查区 × 人口组 × 人口维度一行（族裔或性别维度分别保留，不合并同一人多重计数）",
+        "entities": "2026 Clean Energy Jobs Report 中 County-Census Ethnicity Comparison 与 County-Census Gender Comparison 两个比较表",
+        "period": "2026",
+        "selection": "两表均保留 Workers 非空且地理/人口组标签可识别的记录；以 demographic_dimension 区分族裔与性别，不做跨维度人数求和。"
+      },
+      "attributes": {
+        "county_census_area": "县/人口普查区地理标签（原始字段名待核实）",
+        "demographic_group": "族裔或性别组标签",
+        "demographic_dimension": "族裔/性别维度（来源表标识，待核实字段）",
+        "workers": "Workers 就业人数"
+      },
+      "query": "收集伊利诺伊州 2026 清洁能源就业报告的族裔与性别两张县/普查区比较表，按同一县/人口组粒度合并，比较不同人口维度下 Workers 的构成差异，用分组条形图展示。",
+      "category": "composition",
+      "sources": [
+        {
+          "role": "提供县/人口普查区 × 族裔分组的 Workers；缺少该源无法分析族裔维度",
+          "url": "https://illinois-edp.data.socrata.com/resource/59zh-3nhz.json"
+        },
+        {
+          "role": "提供县/人口普查区 × 性别分组的 Workers；缺少该源无法分析性别维度",
+          "url": "https://illinois-edp.data.socrata.com/resource/7rd7-bp48.json"
+        }
+      ],
+      "verification_needed": [
+        "确认两表的县/人口普查区键、人口组标签和 Workers 定义一致",
+        "核对族裔与性别分组是否存在重叠计数，不能直接相加",
+        "确认 demographic_dimension 能否由来源表稳定派生并进入表结构"
+      ],
+      "route": "combined",
+      "review_status": "pending",
+      "domains": [
+        "Energy & Environment"
+      ],
+      "width_estimate": {
+        "rows": 300,
+        "columns": 4,
+        "given": 0,
+        "slots": 1200,
+        "assumptions": "两源各 156 行；要求地理、人口组和 Workers 非空后保守按各 150 行计，共 300 行。按 4 个原始业务列计，槽位=300×4−0=1200。若实际缺失更多，则需补充其他人口维度或年份。",
+        "linked_resources": 2,
+        "planned_resources": 2
+      }
+    }
+  ],
+  "rejected": [],
+  "summary": {
+    "single": 9,
+    "combined": 3,
+    "rejected": 0,
+    "model_calls": 1
+  }
+}

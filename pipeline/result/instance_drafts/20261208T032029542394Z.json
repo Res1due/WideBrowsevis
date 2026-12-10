@@ -1,0 +1,1049 @@
+{
+  "run_id": "20261208T032029542394Z",
+  "specs_run_id": "20261208T031829850615Z",
+  "model": "deepseek-v4-flash",
+  "candidates": [
+    {
+      "id": "draft_001",
+      "spec_ids": [
+        "spec_001"
+      ],
+      "scope": {
+        "grain": "交通规划机构支出记录（机构-财政年度-支出类别/明细级，具体主键待核实）",
+        "entities": "bythenumbers.sco.ca.gov 中 Transportation Planning Agencies - Expenditures/Expenses 覆盖的加州交通规划机构",
+        "period": "来源覆盖的全部财政年度（具体年份范围待核实）",
+        "selection": "保留 Category 非空且金额字段可用的支出记录；排除汇总行、重复行与缺失关键财年的规则待核实"
+      },
+      "attributes": {
+        "agency_name": "交通规划机构名称或标识",
+        "fiscal_year": "支出所属财政年度",
+        "category": "Category",
+        "amount": "支出/费用金额"
+      },
+      "query": "收集加州交通规划机构的支出记录，分析各支出类别在财政年度间的构成和排名，使用堆叠条形图或排序条形图展示。",
+      "category": "composition",
+      "sources": [
+        {
+          "role": "界定支出范围并提供机构、财年、Category 与金额候选字段",
+          "url": "https://bythenumbers.sco.ca.gov/resource/32vn-k3k8.json"
+        }
+      ],
+      "verification_needed": [
+        "确认记录单位是机构-年度-支出类别还是更细支出明细",
+        "核对财政年度范围、金额字段单位与缺失规则",
+        "确认 Category 定义、汇总行与重复记录处理"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Transportation"
+      ],
+      "width_estimate": {
+        "rows": 66020,
+        "columns": 4,
+        "given": 0,
+        "slots": 264080,
+        "assumptions": "按来源 count=66,020 作为原始规模，保守假设过滤后仍约 66,020 行；仅计机构、财年、类别、金额 4 个可完整覆盖的原始业务列，未计待核实的明细字段。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_002",
+      "spec_ids": [
+        "spec_007"
+      ],
+      "scope": {
+        "grain": "建筑-报告年度级 BEUDO 披露记录",
+        "entities": "Cambridge Building Energy Use Disclosure Ordinance 覆盖的剑桥建筑",
+        "period": "2015-2024",
+        "selection": "保留 reporting_id 可用、报告年度可解析、天然气排放因子非空的建筑年度记录；排除重复报告和关键字段缺失记录"
+      },
+      "attributes": {
+        "reporting_id": "Reporting ID",
+        "building_id_or_address": "建筑标识或地址",
+        "reporting_year": "报告年度",
+        "property_use_type": "建筑用途类型",
+        "natural_gas_use_mmbtu": "天然气使用量（MMBtu）",
+        "natural_gas_emissions_factor_tco2e_mmbtu": "Natural Gas Emissions Factor (Metric Tons CO2e per Million Btus)"
+      },
+      "query": "收集 Cambridge BEUDO 2015-2024 建筑年度能耗披露记录，分析天然气排放因子的分布及其在不同建筑用途和年份间的差异，使用箱线图或分组箱线图展示。",
+      "category": "distribution",
+      "sources": [
+        {
+          "role": "界定建筑年度披露范围并提供报告 ID、天然气排放因子等候选字段",
+          "url": "https://data.cambridgema.gov/resource/72g6-j7aq.json"
+        }
+      ],
+      "verification_needed": [
+        "确认 reporting_id 是否唯一标识建筑年度报告",
+        "核对报告年度字段、建筑用途类型与天然气排放因子单位",
+        "确认缺失值、重复报告及建筑 ID/地址规范化方式"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Energy & Environment"
+      ],
+      "width_estimate": {
+        "rows": 8460,
+        "columns": 6,
+        "given": 0,
+        "slots": 50760,
+        "assumptions": "按来源 count=8,460 作为建筑年度记录规模；假设过滤后仍保留约 8,460 行，仅计 6 个核心原始业务列，建筑用途和年度字段需元数据核实。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_003",
+      "spec_ids": [
+        "spec_008"
+      ],
+      "scope": {
+        "grain": "NYC LL84 2018 报告中的建筑-年度披露记录",
+        "entities": "NYC Local Law 84 2018 报告中披露的建筑",
+        "period": "2018 报告版本，对应日历 2017 数据",
+        "selection": "保留 account_id 与 Largest Property Use Type 非空的记录；多户住宅密度比较时进一步要求该密度字段非空且非异常值"
+      },
+      "attributes": {
+        "account_id": "ACCOUNT_ID",
+        "largest_property_use_type": "Largest Property Use Type",
+        "multifamily_housing_total_1": "Multifamily Housing - Total Number of Residential Living Units Density (Number per 1,000 ft²)",
+        "year_ending": "Year Ending",
+        "generation_date": "Generation Date"
+      },
+      "query": "收集 NYC LL84 2018 建筑能耗与水披露数据，比较不同 Largest Property Use Type 下多户住宅居住单元密度的分布，使用分组箱线图展示。",
+      "category": "comparison",
+      "sources": [
+        {
+          "role": "界定 2018 报告版建筑披露范围并提供账户、建筑用途与多户住宅密度字段",
+          "url": "https://data.cityofnewyork.us/resource/4t62-jm4m.json"
+        }
+      ],
+      "verification_needed": [
+        "确认记录单位是建筑年度报告还是更细层级",
+        "核对多户住宅密度字段定义、单位与异常值",
+        "确认 Largest Property Use Type 分类口径及 account_id 唯一性"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Energy & Environment"
+      ],
+      "width_estimate": {
+        "rows": 34686,
+        "columns": 5,
+        "given": 0,
+        "slots": 173430,
+        "assumptions": "按来源 count=34,686 作为报告记录规模；假设过滤后仍保留约 34,686 行，仅计 5 个核心原始业务列，未计大量待核实能耗明细字段。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_004",
+      "spec_ids": [
+        "spec_008",
+        "spec_009",
+        "spec_010"
+      ],
+      "scope": {
+        "grain": "跨报告版本统一的 NYC LL84 建筑-报告年度披露记录",
+        "entities": "NYC Local Law 84 2018、2019 与 2023 至今版本覆盖的建筑",
+        "period": "2018、2019、2023 至今版本（对应日历 2017、2018、2022 至今）",
+        "selection": "保留可解析 property/account ID 且 Largest Property Use Type 非空的记录；按报告年份字段统一年份；统一建筑用途分类；排除重复报告和无法映射建筑标识的记录"
+      },
+      "attributes": {
+        "source_year": "报告版本或报告年份",
+        "property_id": "跨版本映射后的建筑/账户标识",
+        "largest_property_use_type": "Largest Property Use Type"
+      },
+      "query": "合并 NYC LL84 2018、2019 与 2023 至今披露数据，分析 Largest Property Use Type 构成随报告年份的变化，使用堆叠面积图或百分比堆叠条形图展示。",
+      "category": "trend",
+      "sources": [
+        {
+          "role": "提供 2018 报告版本作为历史基准年份",
+          "url": "https://data.cityofnewyork.us/resource/4t62-jm4m.json"
+        },
+        {
+          "role": "提供 2019 报告版本作为中间年份",
+          "url": "https://data.cityofnewyork.us/resource/4tys-3tzj.json"
+        },
+        {
+          "role": "提供 2023 至今报告版本作为近期覆盖",
+          "url": "https://data.cityofnewyork.us/resource/5zyy-y8am.json"
+        }
+      ],
+      "verification_needed": [
+        "确认跨版本建筑/账户标识可否稳定映射",
+        "核对 Largest Property Use Type 分类体系跨年份是否一致",
+        "确认各版本年份字段、重复报告和建筑合并规则"
+      ],
+      "route": "combined",
+      "review_status": "pending",
+      "domains": [
+        "Energy & Environment"
+      ],
+      "width_estimate": {
+        "rows": 200000,
+        "columns": 3,
+        "given": 0,
+        "slots": 600000,
+        "assumptions": "三源 count 合计 34,686+25,245+146,275=206,206；保守按 200,000 行纳入。仅计三源可共同覆盖的年份、property ID、Largest Property Use Type 3 列，不将各版本稀疏字段计入。",
+        "linked_resources": 3,
+        "planned_resources": 3
+      }
+    },
+    {
+      "id": "draft_005",
+      "spec_ids": [
+        "spec_010"
+      ],
+      "scope": {
+        "grain": "NYC LL84 2023 至今版本中的建筑-年度披露记录",
+        "entities": "NYC Local Law 84 2023 至今版本覆盖的建筑",
+        "period": "2023 至今报告版本，对应日历 2022 至今",
+        "selection": "保留 Largest Property Use Type 非空且报告提交日期或年度结束日期可解析的记录；排除重复建筑年度报告和关键字段缺失记录"
+      },
+      "attributes": {
+        "account_id": "建筑/账户标识",
+        "largest_property_use_type": "Largest Property Use Type",
+        "report_submission_date": "Report Submission Date",
+        "year_ending": "Year Ending",
+        "annual_maximum_demand_meter": "Annual Maximum Demand (Meter Name (Meter ID))"
+      },
+      "query": "收集 NYC LL84 2023 至今披露记录，按 Largest Property Use Type 对建筑披露记录数排序，并展示报告提交日期与年度结束日期的覆盖情况，使用排序条形图展示。",
+      "category": "ranking",
+      "sources": [
+        {
+          "role": "界定近期 NYC LL84 披露范围并提供建筑用途、报告日期与计量表字段",
+          "url": "https://data.cityofnewyork.us/resource/5zyy-y8am.json"
+        }
+      ],
+      "verification_needed": [
+        "确认 2023 至今版本覆盖年份与更新频率",
+        "核对 Report Submission Date 与 Year Ending 定义",
+        "确认建筑用途分类、重复报告和计量表字段口径"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Energy & Environment"
+      ],
+      "width_estimate": {
+        "rows": 146275,
+        "columns": 5,
+        "given": 0,
+        "slots": 731375,
+        "assumptions": "按来源 count=146,275 作为近期披露记录规模；保守假设过滤后仍约 146,275 行，仅计 5 个核心原始业务列，未计大量稀疏能耗明细字段。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_006",
+      "spec_ids": [
+        "spec_006",
+        "spec_007"
+      ],
+      "scope": {
+        "grain": "认证建筑与最新匹配 BEUDO 报告合并后的建筑级记录",
+        "entities": "Cambridge Certified Sustainable Buildings 清单中可匹配到 BEUDO 报告的建筑",
+        "period": "认证日期覆盖年份与 BEUDO 2015-2024；每栋建筑取最新可用 BEUDO 报告",
+        "selection": "仅保留可通过规范化 building_id 或地址匹配到至少一条 BEUDO 记录的认证建筑；同一建筑多认证并列展示认证类别/日期；BEUDO 取最新年度记录；排除无匹配认证建筑"
+      },
+      "attributes": {
+        "building_id": "Building ID",
+        "address": "建筑地址",
+        "energy_star_certification_category": "ENERGY STAR Certification Category",
+        "leed_certification_date": "LEED Certification Date",
+        "passive_house_final_certification_date": "Passive House Final Certification Date",
+        "enterprise_green_communities_certification_date": "Enterprise Green Communities Certification Date",
+        "beudo_reporting_year": "匹配到的 BEUDO 报告年度",
+        "natural_gas_emissions_factor_tco2e_mmbtu": "匹配到的 BEUDO 天然气排放因子"
+      },
+      "query": "连接 Cambridge 认证可持续建筑清单与 BEUDO 建筑年度报告，分析不同认证类别建筑的最新天然气排放因子分布，使用分组箱线图或散点图展示。",
+      "category": "comparison",
+      "sources": [
+        {
+          "role": "提供认证建筑清单、认证类别与认证日期，用于定义建筑认证状态",
+          "url": "https://data.cambridgema.gov/resource/4wmm-yatk.json"
+        },
+        {
+          "role": "提供匹配建筑的最新年度天然气使用与排放因子，用于比较认证类别差异",
+          "url": "https://data.cambridgema.gov/resource/72g6-j7aq.json"
+        }
+      ],
+      "verification_needed": [
+        "确认 building_id 或地址匹配率与规范化方式",
+        "核对最新 BEUDO 报告年份选择规则",
+        "确认认证日期字段、排放因子单位与缺失处理"
+      ],
+      "route": "combined",
+      "review_status": "built_case_020",
+      "domains": [
+        "Energy & Environment"
+      ],
+      "width_estimate": {
+        "rows": 160,
+        "columns": 8,
+        "given": 0,
+        "slots": 1280,
+        "assumptions": "认证清单 count=206；保守假设至少 78% 可匹配 BEUDO，计 160 行；仅计 8 个原始/匹配字段，未计派生指标。",
+        "linked_resources": 2,
+        "planned_resources": 2
+      },
+      "case_id": "case_020",
+      "refinement": {
+        "verified_at": "2026-12-08T03:55:00+00:00",
+        "summary": "认证名单206行(201个不同building_id，5处同名重复)与BEUDO 2024(849行)按building_id精确匹配且buildings_included_count=1的规则交得约119行；名单55行无LEED也无ES等级，按\"未公布等级=Not LEED\"公开规则分组。",
+        "width_corrected": {
+          "rows": 119,
+          "columns": 10,
+          "given": 119,
+          "slots": 1071,
+          "note": "given=data_year(2024)；最终行数以冻结规则重算为准"
+        },
+        "positioning": "双源拼接(名册+年度披露)，匹配规则为真实工作；两源均为单API批量可得，捷径披露。",
+        "built": {
+          "case_id": "case_020",
+          "rows": 119,
+          "W_info": 1071,
+          "S_collect": 2,
+          "note": "严格唯一匹配规则：119 行纳入、2 行多行歧义排除、83 行无单建筑匹配排除；gfa/year_built 各 4 格 null。"
+        }
+      }
+    },
+    {
+      "id": "draft_007",
+      "spec_ids": [
+        "spec_033",
+        "spec_032"
+      ],
+      "scope": {
+        "grain": "气象站-日级观测记录",
+        "entities": "Environment Canada 每日天气数据中有有效 station_id 并可连接站点的气象站",
+        "period": "每日天气数据源覆盖期（具体年份范围待核实）",
+        "selection": "保留 date 与 station_id 可解析、可连接 Weather Station Locations 的记录；分析温度和降水时排除缺失或哨兵值记录"
+      },
+      "attributes": {
+        "station_id": "Station ID",
+        "date": "Date",
+        "location_city": "Location (city)",
+        "station_elevation_m": "Station Elevation (m)",
+        "max_temperature_c": "日最高温度",
+        "min_temperature_c": "日最低温度",
+        "mean_temperature_c": "日平均温度",
+        "total_precipitation_mm": "日总降水量",
+        "total_snow_cm": "日总降雪量"
+      },
+      "query": "连接每日天气数据与气象站位置，分析不同城市/海拔气象站的日最高温、最低温和降水分布差异，使用分组箱线图或热力图展示。",
+      "category": "comparison",
+      "sources": [
+        {
+          "role": "提供逐日天气观测的温度、降水和日期字段",
+          "url": "https://data.edmonton.ca/resource/s4ws-tdws.json"
+        },
+        {
+          "role": "提供 station_id 对应的城市与站点海拔，用于分组和解释差异",
+          "url": "https://data.edmonton.ca/resource/q8e4-6g4e.json"
+        }
+      ],
+      "verification_needed": [
+        "确认 station_id 在站点表中唯一且连接完整",
+        "核对温度、降水、降雪单位及缺失哨兵值",
+        "确认每日数据日期范围和时区"
+      ],
+      "route": "combined",
+      "review_status": "pending",
+      "domains": [
+        "Earth & Environment"
+      ],
+      "width_estimate": {
+        "rows": 85779,
+        "columns": 9,
+        "given": 0,
+        "slots": 772011,
+        "assumptions": "每日天气 count=85,779；假设 station_id 在站点表唯一，连接不放大行数；仅计 9 个核心日级与站点字段，缺失哨兵值过滤后可能略低。",
+        "linked_resources": 2,
+        "planned_resources": 2
+      }
+    },
+    {
+      "id": "draft_008",
+      "spec_ids": [
+        "spec_031"
+      ],
+      "scope": {
+        "grain": "气象站-小时级观测记录",
+        "entities": "Environment Canada 小时天气数据覆盖的气象站",
+        "period": "小时天气数据源覆盖期（具体年份范围待核实）",
+        "selection": "保留 station_id 与 date_and_time 可解析的记录；趋势分析时排除温度、湿度、风速或降水缺失/哨兵值记录"
+      },
+      "attributes": {
+        "station_id": "Station ID",
+        "date_and_time": "Date and Time",
+        "location_city": "Location (city)",
+        "temperature_c": "小时温度",
+        "dew_point_c": "露点温度",
+        "relative_humidity_pct": "相对湿度",
+        "wind_speed_kmh": "风速",
+        "precipitation_mm": "小时降水量"
+      },
+      "query": "收集 Environment Canada 小时天气观测，分析 Edmonton 各站逐月温度和相对湿度的小时变化趋势，使用折线图或热力图展示。",
+      "category": "trend",
+      "sources": [
+        {
+          "role": "提供小时级天气观测与站点城市字段",
+          "url": "https://data.edmonton.ca/resource/ib2b-3mi4.json"
+        }
+      ],
+      "verification_needed": [
+        "确认小时记录时区、重复时间戳与缺失哨兵值",
+        "核对温度、湿度、风速和降水单位",
+        "确认 Location 城市字段与 station_id 映射"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Earth & Environment"
+      ],
+      "width_estimate": {
+        "rows": 2000000,
+        "columns": 8,
+        "given": 0,
+        "slots": 16000000,
+        "assumptions": "来源 count=2,020,031；保守按过滤后 2,000,000 行计；仅计 8 个核心小时观测与站点字段，未计全部原始气象列。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_009",
+      "spec_ids": [
+        "spec_023"
+      ],
+      "scope": {
+        "grain": "运动场地点位记录",
+        "entities": "City of Edmonton Sports Fields 点图层中的运动场地",
+        "period": null,
+        "selection": "保留 TYPE 与 WIDTH 非空的运动场地点位记录；排除重复点位和无宽度记录"
+      },
+      "attributes": {
+        "type": "TYPE",
+        "width": "WIDTH"
+      },
+      "query": "收集 Edmonton 运动场地点位数据，比较不同 TYPE 场地宽度分布，使用分组箱线图或条形图展示。",
+      "category": "comparison",
+      "sources": [
+        {
+          "role": "界定运动场地点位范围并提供场地类型与宽度字段",
+          "url": "https://data.edmonton.ca/resource/4evk-qt2w.json"
+        }
+      ],
+      "verification_needed": [
+        "确认 WIDTH 单位与场地类型分类",
+        "核对点位是否重复及无效几何记录",
+        "确认字段缺失和异常宽度处理"
+      ],
+      "route": "single",
+      "review_status": "built_withheld_case_023",
+      "domains": [
+        "Sports"
+      ],
+      "width_estimate": {
+        "rows": 960,
+        "columns": 2,
+        "given": 0,
+        "slots": 1920,
+        "assumptions": "按来源 count=960 作为点位记录规模；假设过滤后仍约 960 行，仅计 TYPE 和 WIDTH 2 个原始业务列。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      },
+      "refinement": {
+        "verified_at": "2026-12-08T09:00:00+00:00",
+        "note": "并行会话按其设计建成运动场地经验累积分布实例 case_023，因数据截止规则暂存 cases/withheld/case_023。本会话评估其 name 主键不稳定后改用同门户逐日天气（cases/case_023）。"
+      }
+    },
+    {
+      "id": "draft_010",
+      "spec_ids": [
+        "spec_023",
+        "spec_024"
+      ],
+      "scope": {
+        "grain": "运动场地设施记录（点位图层与面图层统一后的设施级记录）",
+        "entities": "Edmonton Sports Fields 点图层与 Sports Fields (Polygons) 面图层中的运动场地设施",
+        "period": null,
+        "selection": "保留两个图层中有效几何与关键类型字段的记录；按设施名称、ID 或空间位置建立点-面匹配；未匹配记录保留并标注 source_layer；排除无几何记录"
+      },
+      "attributes": {
+        "source_layer": "来源图层（点位或面）",
+        "field_identifier": "设施 ID 或名称",
+        "facility_type": "点位 TYPE 与面图层 FIXTURE_TYPE 统一后的设施类型",
+        "width": "点位 WIDTH",
+        "area": "面图层面积",
+        "geometry_type": "几何类型"
+      },
+      "query": "合并 Edmonton 运动场地点位与面图层，回答点位 TYPE 与面图层 FIXTURE_TYPE 的场地类型构成是否一致，并比较宽度/面积覆盖差异，使用条形图或散点图展示。",
+      "category": "comparison",
+      "sources": [
+        {
+          "role": "提供点图层的场地 TYPE 和 WIDTH，用于点位侧类型与宽度分析",
+          "url": "https://data.edmonton.ca/resource/4evk-qt2w.json"
+        },
+        {
+          "role": "提供面图层的 FIXTURE_TYPE 和面积，用于面侧类型与覆盖分析及点面对照",
+          "url": "https://data.edmonton.ca/resource/89iu-2ewr.json"
+        }
+      ],
+      "verification_needed": [
+        "确认点面匹配键、空间匹配阈值与重复设施处理",
+        "核对 TYPE 与 FIXTURE_TYPE 的分类交叉表",
+        "确认 WIDTH 与 area 单位及几何有效性"
+      ],
+      "route": "combined",
+      "review_status": "pending",
+      "domains": [
+        "Sports"
+      ],
+      "width_estimate": {
+        "rows": 4333,
+        "columns": 6,
+        "given": 0,
+        "slots": 25998,
+        "assumptions": "点位 count=960，面 count=3,373，合计 4,333；按并集保守保留全部记录；仅计 6 个可统一/并列的原始字段，未将仅单图层存在的稀疏字段全部计入。",
+        "linked_resources": 2,
+        "planned_resources": 2
+      }
+    },
+    {
+      "id": "draft_011",
+      "spec_ids": [
+        "spec_021"
+      ],
+      "scope": {
+        "grain": "NYC Summer Sports Experience 与 Kids in Motion 项目记录（场次/出勤/活动记录单位待核实）",
+        "entities": "NYC Parks 2022 年至今 Summer Sports Experience 与 Kids in Motion 项目",
+        "period": "2022 至今",
+        "selection": "保留 Borough 非空、日期可解析的记录；排除重复活动记录和关键字段缺失记录"
+      },
+      "attributes": {
+        "borough": "Borough",
+        "date": "Date",
+        "program_site": "项目场地或地点"
+      },
+      "query": "收集 NYC 2022 年至今 Summer Sports Experience 与 Kids in Motion 项目记录，分析各行政区项目记录数量占比及随时间变化，使用条形图或堆叠面积图展示。",
+      "category": "composition",
+      "sources": [
+        {
+          "role": "界定 2022 至今项目记录范围并提供行政区字段",
+          "url": "https://data.cityofnewyork.us/resource/4pta-f4ca.json"
+        }
+      ],
+      "verification_needed": [
+        "确认记录单位是活动场次、出勤记录还是项目汇总",
+        "核对日期范围、Borough 取值与场地标识",
+        "确认重复记录和缺失值处理"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Sports"
+      ],
+      "width_estimate": {
+        "rows": 21185,
+        "columns": 3,
+        "given": 0,
+        "slots": 63555,
+        "assumptions": "按来源 count=21,185 作为项目记录规模；假设过滤后仍约 21,185 行，仅计行政区、日期、场地 3 个核心原始字段。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_012",
+      "spec_ids": [
+        "spec_022"
+      ],
+      "scope": {
+        "grain": "NYC Summer Sports Experience 周度场地/日级出勤记录",
+        "entities": "NYC Summer Sports Experience 2017-2021 项目场地",
+        "period": "2017-2021",
+        "selection": "保留 week_start_date、week_end_date 可解析且 Thursday's Attendance 非空的记录；排除重复周/场地记录"
+      },
+      "attributes": {
+        "week_start_date": "Week Start Date",
+        "week_end_date": "Week End Date",
+        "site": "项目场地",
+        "day_of_week": "出勤日",
+        "thursday_attendance": "Thursday's Attendance"
+      },
+      "query": "收集 2017-2021 Summer Sports Experience 周度场地出勤记录，分析周四出勤人数在不同周次和场地间的分布，使用箱线图或折线图展示。",
+      "category": "distribution",
+      "sources": [
+        {
+          "role": "界定 2017-2021 周度出勤记录范围并提供周日期与周四出勤字段",
+          "url": "https://data.cityofnewyork.us/resource/xeg4-ic28.json"
+        }
+      ],
+      "verification_needed": [
+        "确认记录单位是场地-周还是场地-日",
+        "核对出勤人数定义、缺失值和重复周记录",
+        "确认周起止日期与场地字段一致性"
+      ],
+      "route": "single",
+      "review_status": "rejected_adjudicability",
+      "domains": [
+        "Sports"
+      ],
+      "width_estimate": {
+        "rows": 425,
+        "columns": 5,
+        "given": 0,
+        "slots": 2125,
+        "assumptions": "按来源 count=425 作为周度记录规模；假设过滤后仍约 425 行，仅计 5 个核心原始字段；若只计来源直接给出的周四出勤，则槽位下降，但周日期和场地字段用于分析。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      },
+      "refinement": {
+        "verified_at": "2026-12-09T06:00:00+00:00",
+        "reason": "sports_played 为 200+ 种自由文本且含 All Sports 汇总行与多粒度混排，无法按公开规则唯一裁决；改用同轮 draft_020（CDC 食源性前因）构建 distribution 实例 case_031。"
+      }
+    },
+    {
+      "id": "draft_013",
+      "spec_ids": [
+        "spec_030"
+      ],
+      "scope": {
+        "grain": "NYC 学校-年级-年度 ELA 测试结果记录（具体主键待核实）",
+        "entities": "NYC English Language Arts (ELA) Test Results 2006-2012 覆盖的学校与年级",
+        "period": "2006-2012",
+        "selection": "保留 Report Category 非空、年份与年级可解析、测试人数或平均分可用的记录；排除汇总重复行和关键字段缺失记录"
+      },
+      "attributes": {
+        "report_category": "Report Category",
+        "school_name": "学校名称或标识",
+        "grade": "年级",
+        "year": "测试年份",
+        "number_tested": "受测学生数",
+        "mean_scale_score": "平均量表分数",
+        "percent_level_3_4": "达到 Level 3-4 的比例"
+      },
+      "query": "收集 NYC 2006-2012 ELA 测试结果，分析不同 Report Category 的测试人数与平均分数构成和分布，使用条形图或分组箱线图展示。",
+      "category": "composition",
+      "sources": [
+        {
+          "role": "界定 NYC ELA 2006-2012 测试结果范围并提供报告类别与成绩字段",
+          "url": "https://data.cityofnewyork.us/resource/9uqq-k6t8.json"
+        }
+      ],
+      "verification_needed": [
+        "确认记录主键与 Report Category 含义",
+        "核对年级、年份、分数尺度跨年是否可比",
+        "确认测试人数、Level 比例和缺失值规则"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Arts & Culture"
+      ],
+      "width_estimate": {
+        "rows": 350000,
+        "columns": 7,
+        "given": 0,
+        "slots": 2450000,
+        "assumptions": "来源 count=367,859；保守按去重/缺失过滤后 350,000 行计；仅计 6 个核心原始业务列，未把全部成绩细分列计入。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_014",
+      "spec_ids": [
+        "spec_026"
+      ],
+      "scope": {
+        "grain": "Bronx 学校-年级-年度 ELA 测试结果记录",
+        "entities": "Bronx schools in English Language Arts ELA Test Results By Grade 2006-2011",
+        "period": "2006-2011",
+        "selection": "保留 Category 非空、年级和年份可解析、测试人数或平均分可用的记录；排除重复学校和汇总行"
+      },
+      "attributes": {
+        "category": "Category",
+        "school_name": "学校名称或标识",
+        "grade": "年级",
+        "year": "测试年份",
+        "number_tested": "受测学生数",
+        "mean_scale_score": "平均量表分数"
+      },
+      "query": "收集 Bronx 学校 2006-2011 ELA 测试结果，比较不同 Category 和年级的平均分数分布，使用分组箱线图或折线图展示。",
+      "category": "comparison",
+      "sources": [
+        {
+          "role": "界定 Bronx ELA 2006-2011 测试结果范围并提供类别与成绩字段",
+          "url": "https://bronx.lehman.cuny.edu/resource/vpv9-dhmq.json"
+        }
+      ],
+      "verification_needed": [
+        "确认 Category 含义与学校/年级层级",
+        "核对分数尺度跨年可比性",
+        "确认重复记录、缺失值和汇总行"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Arts & Culture"
+      ],
+      "width_estimate": {
+        "rows": 6236,
+        "columns": 6,
+        "given": 0,
+        "slots": 37416,
+        "assumptions": "按来源 count=6,236 作为测试结果记录规模；假设过滤后仍约 6,236 行，仅计 6 个核心原始业务列。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_015",
+      "spec_ids": [
+        "spec_017",
+        "spec_018"
+      ],
+      "scope": {
+        "grain": "Montgomery County 经济发展基金拨款/贷款项目奖励记录",
+        "entities": "Montgomery County Economic Development Fund Grant and Loan Program 2015-2024 项目记录",
+        "period": "2015-2024",
+        "selection": "合并 2015-2023 历史资源与 2024 资源，保留金额与年份可解析的记录；按受助方、项目、金额、日期或记录 ID 去重；统一字段名后纳入"
+      },
+      "attributes": {
+        "award_year": "奖励年份",
+        "recipient": "受助方/项目主体",
+        "program": "项目名称或计划",
+        "sub_category": "Sub Category",
+        "amount": "Amount",
+        "award_type": "拨款或贷款类型"
+      },
+      "query": "合并 Montgomery County 2015-2023 与 2024 经济发展基金拨款/贷款记录，分析拨款金额随年份和项目子类别的变化，使用折线图或分组箱线图展示。",
+      "category": "trend",
+      "sources": [
+        {
+          "role": "提供 2015-2023 历史拨款/贷款记录，用于构建长期趋势",
+          "url": "https://data.montgomerycountymd.gov/resource/cnrw-ucvw.json"
+        },
+        {
+          "role": "提供 2024 年记录，补齐最新年份并补充 Sub Category 字段",
+          "url": "https://data.montgomerycountymd.gov/resource/pu32-b96f.json"
+        }
+      ],
+      "verification_needed": [
+        "确认两源字段结构、年份字段和金额单位是否一致",
+        "核对 Sub Category 是否仅 2024 源提供及历史源是否有等价字段",
+        "确认受助方/项目去重键与拨款贷款类型定义"
+      ],
+      "route": "combined",
+      "review_status": "rejected_width_quality",
+      "domains": [
+        "Economy & Development"
+      ],
+      "width_estimate": {
+        "rows": 300,
+        "columns": 6,
+        "given": 0,
+        "slots": 1800,
+        "assumptions": "历史来源 count=288，2024 来源 count=12，合计 300；保守不扣减去重行；仅计 6 个可统一核心字段，未计仅单源存在的稀疏字段。",
+        "linked_resources": 2,
+        "planned_resources": 2
+      },
+      "refinement": {
+        "verified_at": "2026-12-08T03:55:00+00:00",
+        "reason": "历史源288行含大量完全重复行(唯一键仅108)且2018年两条键存在冲突值；2024源12行。按唯一键核减后约118行×5列−已给年份≈472槽，低于W_info>=1000门槛；重复/冲突无公开规则可裁决。"
+      }
+    },
+    {
+      "id": "draft_016",
+      "spec_ids": [
+        "spec_034"
+      ],
+      "scope": {
+        "grain": "MTA Pulse Survey 月度调查问题或指标记录",
+        "entities": "MTA Pulse Survey Beginning 2025 覆盖的调查问题与月度记录",
+        "period": "2025 起",
+        "selection": "保留 Month 与 Sample Size 可解析的记录；按调查问题和月份去重；排除样本量缺失记录"
+      },
+      "attributes": {
+        "month": "Month",
+        "sample_size": "Sample Size",
+        "survey_question": "调查问题或指标"
+      },
+      "query": "收集 MTA Pulse Survey 2025 起月度调查记录，分析样本量随时间变化及各调查问题的样本覆盖，使用折线图展示。",
+      "category": "trend",
+      "sources": [
+        {
+          "role": "界定 2025 起 MTA Pulse Survey 范围并提供月份与样本量字段",
+          "url": "https://data.ny.gov/resource/5754-yujh.json"
+        }
+      ],
+      "verification_needed": [
+        "确认记录单位是问题-月还是更细响应层级",
+        "核对 Month 格式、Sample Size 定义与缺失值",
+        "确认调查问题字段是否存在及去重规则"
+      ],
+      "route": "single",
+      "review_status": "built_case_021",
+      "domains": [
+        "Earth & Environment"
+      ],
+      "width_estimate": {
+        "rows": 2394,
+        "columns": 3,
+        "given": 0,
+        "slots": 7182,
+        "assumptions": "按来源 count=2,394 作为记录规模；假设过滤后仍约 2,394 行，仅计月份、样本量、调查问题 3 个核心字段。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      },
+      "case_id": "case_021",
+      "refinement": {
+        "verified_at": "2026-12-08T03:55:00+00:00",
+        "summary": "单资源2394行(2025-01..2026-09共18月；Bus 1134/Subway 1260)。行身份需(month,mode,bus_type,measure,score_grain,score_type)，bus_type区分Local/Express/SBS/All。19个问题全部覆盖18个月，无缺失score/sample。",
+        "width_corrected": {
+          "rows": 2394,
+          "columns": 10,
+          "given": 2394,
+          "slots": 21546,
+          "note": "given=month(题面给定范围)；question_text参与实体键但不逐值比较"
+        },
+        "positioning": "单一权威API的批量获取任务；宽度大但搜集路径单一，按实际定位不宣称高难广搜。",
+        "built": {
+          "case_id": "case_021",
+          "rows": 2394,
+          "W_info": 23940,
+          "S_collect": 1,
+          "note": "新增 time_period 业务列（432 行分时段）；行键含 time_period 后唯一。"
+        }
+      }
+    },
+    {
+      "id": "draft_017",
+      "spec_ids": [
+        "spec_011"
+      ],
+      "scope": {
+        "grain": "NYC 2021-2022 双语项目学校-项目记录",
+        "entities": "NYC 2021-2022 Bilingual Program List 覆盖的学校与双语项目",
+        "period": "2021-2022 学年",
+        "selection": "保留 School Category 非空且项目类型可解析的记录；排除重复学校-项目记录和关键字段缺失记录"
+      },
+      "attributes": {
+        "school_category": "School Category",
+        "school_name": "学校名称或标识",
+        "program_type": "双语/语言项目类型",
+        "language": "项目语言",
+        "grade_band": "年级段"
+      },
+      "query": "收集 2021-2022 NYC 双语项目清单，分析不同 School Category 下项目类型和语言的构成，使用条形图或堆叠条形图展示。",
+      "category": "composition",
+      "sources": [
+        {
+          "role": "界定 2021-2022 双语项目清单范围并提供 School Category 等候选字段",
+          "url": "https://data.cityofnewyork.us/resource/6iwb-7euj.json"
+        }
+      ],
+      "verification_needed": [
+        "确认记录单位是学校-项目还是项目-年级",
+        "核对 School Category 与项目类型、语言字段定义",
+        "确认重复记录和缺失值处理"
+      ],
+      "route": "single",
+      "review_status": "built_case_025",
+      "domains": [
+        "Education"
+      ],
+      "width_estimate": {
+        "rows": 538,
+        "columns": 5,
+        "given": 0,
+        "slots": 2690,
+        "assumptions": "按来源 count=538 作为项目记录规模；假设过滤后仍约 538 行，仅计 5 个核心原始/候选字段；项目类型与语言字段需元数据核实。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      },
+      "case_id": "case_025",
+      "refinement": {
+        "verified_at": "2026-12-08T09:00:00+00:00",
+        "summary": "538 行；行主键需含 special_education_model（同一学校+项目+语言在普通/特殊教育下多行）；gsed 与 sem 一一对应只保留 sem。",
+        "width_corrected": {
+          "rows": 538,
+          "columns": 9,
+          "given": 0,
+          "slots": 4842
+        },
+        "positioning": "单资源批量获取任务；树图布局由表计算。"
+      }
+    },
+    {
+      "id": "draft_018",
+      "spec_ids": [
+        "spec_025"
+      ],
+      "scope": {
+        "grain": "Edmonton Insight Community 除草剂使用调查记录",
+        "entities": "Edmonton Insight Community Herbicide Use 调查受访记录",
+        "period": "按 CompletionDate 覆盖的调查期次（待核实）",
+        "selection": "保留 CompletionDate 可解析且 Herbicides_Q4_All of these 非空的记录；排除重复受访记录"
+      },
+      "attributes": {
+        "completiondate": "CompletionDate",
+        "herbicides_q4_all_of_these": "Herbicides_Q4_All of these"
+      },
+      "query": "收集 Edmonton Insight Community 除草剂使用调查，分析选择 Herbicides_Q4_All of these 的记录随完成日期的变化，使用折线图或堆叠条形图展示。",
+      "category": "trend",
+      "sources": [
+        {
+          "role": "界定除草剂使用调查范围并提供完成日期与 Q4 选项字段",
+          "url": "https://data.edmonton.ca/resource/cyz6-5fzn.json"
+        }
+      ],
+      "verification_needed": [
+        "确认 Q4 字段编码是单选、多选还是二元标记",
+        "核对调查期次、CompletionDate 与重复受访者",
+        "确认缺失值和问卷逻辑"
+      ],
+      "route": "single",
+      "review_status": "pending",
+      "domains": [
+        "Sports"
+      ],
+      "width_estimate": {
+        "rows": 1517,
+        "columns": 2,
+        "given": 0,
+        "slots": 3034,
+        "assumptions": "按来源 count=1,517 作为调查记录规模；假设过滤后仍约 1,517 行，仅计完成日期与 Q4 选择字段 2 个原始业务列。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      }
+    },
+    {
+      "id": "draft_019",
+      "spec_ids": [
+        "spec_028"
+      ],
+      "scope": {
+        "grain": "CDC 餐厅食品安全文化研究观察/受访记录",
+        "entities": "Development of an Empirically Derived Measure of Food Safety Culture in Restaurants 覆盖的餐厅与受访记录",
+        "period": null,
+        "selection": "保留 Observation 可解析的记录；按餐厅和受访角色分析时排除关键标识缺失记录"
+      },
+      "attributes": {
+        "observation": "Observation",
+        "restaurant_id": "餐厅标识",
+        "respondent_role": "受访者角色"
+      },
+      "query": "收集 CDC 餐厅食品安全文化测量数据，描述 Observation 在不同餐厅和受访角色间的分布，使用箱线图或条形图展示。",
+      "category": "distribution",
+      "sources": [
+        {
+          "role": "界定餐厅食品安全文化研究范围并提供 Observation 字段",
+          "url": "https://data.cdc.gov/resource/37nu-tuw8.json"
+        }
+      ],
+      "verification_needed": [
+        "确认 Observation 量表含义与记录层级",
+        "核对餐厅/受访者标识是否存在及匿名化方式",
+        "确认缺失值和重复观察处理"
+      ],
+      "route": "single",
+      "review_status": "built_case_028",
+      "domains": [
+        "Arts & Culture"
+      ],
+      "width_estimate": {
+        "rows": 579,
+        "columns": 3,
+        "given": 0,
+        "slots": 1737,
+        "assumptions": "按来源 count=579 作为观察/受访记录规模；假设过滤后仍约 579 行，仅计 Observation、餐厅标识、受访角色 3 个核心字段。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      },
+      "case_id": "case_028",
+      "refinement": {
+        "verified_at": "2026-12-09T06:00:00+00:00",
+        "summary": "579 行；选取 q4/q5/q6/q13/q14/q16 六道李克特题（含反向题 q13，图表仅展示原始得分）；24 格未作答为 null。",
+        "width_corrected": {
+          "rows": 579,
+          "columns": 9,
+          "given": 0,
+          "slots": 5211
+        }
+      }
+    },
+    {
+      "id": "draft_020",
+      "spec_ids": [
+        "spec_029"
+      ],
+      "scope": {
+        "grain": "CDC 食源性疾病暴发环境前因记录",
+        "entities": "Environmental Antecedents of Foodborne Illness Outbreaks 覆盖的暴发事件及前因记录",
+        "period": null,
+        "selection": "保留 ID 可解析且 Improperly sized or installed equipment for the facility 字段非缺失的记录；按暴发事件分析时排除重复前因记录"
+      },
+      "attributes": {
+        "id": "ID",
+        "improperly_sized_or_installed": "Improperly sized or installed equipment for the facility",
+        "outbreak_setting": "暴发场景/设施类型"
+      },
+      "query": "收集 CDC 食源性疾病暴发环境前因数据，分析 Improperly sized or installed equipment 在不同暴发场景中的分布，使用条形图或箱线图展示。",
+      "category": "distribution",
+      "sources": [
+        {
+          "role": "界定食源性疾病暴发环境前因范围并提供 ID 与前因字段",
+          "url": "https://data.cdc.gov/resource/4khb-4xch.json"
+        }
+      ],
+      "verification_needed": [
+        "确认 ID 是暴发事件还是前因记录主键",
+        "核对 Improperly sized or installed equipment 字段编码",
+        "确认暴发场景分类和缺失值处理"
+      ],
+      "route": "single",
+      "review_status": "built_case_031",
+      "domains": [
+        "Arts & Culture"
+      ],
+      "width_estimate": {
+        "rows": 539,
+        "columns": 3,
+        "given": 0,
+        "slots": 1617,
+        "assumptions": "按来源 count=539 作为暴发前因记录规模；假设过滤后仍约 539 行，仅计 ID、设备前因、暴发场景 3 个核心字段。",
+        "linked_resources": 1,
+        "planned_resources": 1
+      },
+      "case_id": "case_031",
+      "refinement": {
+        "verified_at": "2026-12-09T06:00:00+00:00",
+        "summary": "539 行、27 种固定前因文案、2017-2019；主键 (id, contributing_factor) 唯一。",
+        "width_corrected": {
+          "rows": 539,
+          "columns": 4,
+          "given": 0,
+          "slots": 2156
+        }
+      }
+    }
+  ],
+  "rejected": [],
+  "summary": {
+    "single": 15,
+    "combined": 5,
+    "rejected": 0,
+    "model_calls": 1
+  }
+}

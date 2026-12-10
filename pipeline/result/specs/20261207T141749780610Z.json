@@ -1,0 +1,2734 @@
+{
+  "run_id": "20261207T141749780610Z",
+  "registry_run_id": "20261207T132144589746Z",
+  "registry_file": "20261207T132144589746Z.json",
+  "specifications": [
+    {
+      "domain": "Transportation",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofchicago.org",
+        "public passenger vehicle chauffeur survey"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofchicago.org/uk68-3rjc",
+          "title": "Public Passenger Vehicle Chauffeur Survey - 2021",
+          "url": "https://data.cityofchicago.org/resource/uk68-3rjc.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Public Passenger Vehicle Chauffeur Survey - 2021》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2021"
+        ],
+        "key_hint": [
+          "respondent_id"
+        ]
+      },
+      "A": {
+        "respondent_id": "Respondent ID",
+        "in_2019_before_covid_status": "In 2019 (before COVID), what best described your status as a chauffeur?"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 In 2019 (before COVID), what best described your status as a chauffeur? 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.cityofchicago.org/resource/uk68-3rjc.json?%24select=count%28%2A%29+AS+rows",
+          "error": "HTTP Error 503: Service Unavailable"
+        },
+        "planned_rows": null
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_001"
+    },
+    {
+      "domain": "Transportation",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.bts.gov",
+        "transportation services index and seasonally-adjusted transportation data"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": "Transportation",
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.bts.gov/bw6n-ddqk",
+          "title": "Transportation Services Index and Seasonally-Adjusted Transportation Data",
+          "url": "https://data.bts.gov/resource/bw6n-ddqk.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Transportation Services Index and Seasonally-Adjusted Transportation Data》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "obs_date"
+        ],
+        "key_hint": [
+          "id"
+        ]
+      },
+      "A": {
+        "id": "ID",
+        "enplane_d_d11": "ENPLANE_D_D11"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 ENPLANE_D_D11 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "estimated",
+        "information": 642,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.bts.gov/resource/bw6n-ddqk.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 321
+        },
+        "planned_rows": 321,
+        "columns": 2,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_002"
+    },
+    {
+      "domain": "Transportation",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofchicago.org",
+        "public passenger vehicle chauffeur survey"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofchicago.org/uk68-3rjc",
+          "title": "Public Passenger Vehicle Chauffeur Survey - 2021",
+          "url": "https://data.cityofchicago.org/resource/uk68-3rjc.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Public Passenger Vehicle Chauffeur Survey - 2021》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "拟取 Other chauffeur expenses 最高的最多 200 条记录，确认实体键和同值规则。",
+        "time_hint": [
+          "2021"
+        ],
+        "key_hint": [
+          "respondent_id"
+        ],
+        "top_k": 200
+      },
+      "A": {
+        "respondent_id": "Respondent ID",
+        "average_weekly_expenses_other": "Other chauffeur expenses"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Other chauffeur expenses 排列入选记录。",
+      "χ": "条形图",
+      "c_p": "ranking",
+      "w_p": {
+        "status": "upper_bound",
+        "information": null,
+        "source_breadth": 1,
+        "note": "按提议的排名行数上限计算，实际纳入行数待核实。",
+        "information_upper_bound": 400,
+        "planned_rows": 200,
+        "columns": 2,
+        "given": 0,
+        "row_estimate_basis": {
+          "url": "https://data.cityofchicago.org/resource/uk68-3rjc.json?%24select=count%28%2A%29+AS+rows",
+          "error": "HTTP Error 503: Service Unavailable"
+        }
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_003"
+    },
+    {
+      "domain": "Transportation",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.bts.gov",
+        "transportation services index and seasonally-adjusted transportation data"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": "Transportation",
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.bts.gov/bw6n-ddqk",
+          "title": "Transportation Services Index and Seasonally-Adjusted Transportation Data",
+          "url": "https://data.bts.gov/resource/bw6n-ddqk.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Transportation Services Index and Seasonally-Adjusted Transportation Data》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "拟取 ENPLANE_D_D11 最高的最多 200 条记录，确认实体键和同值规则。",
+        "time_hint": [
+          "obs_date"
+        ],
+        "key_hint": [
+          "id"
+        ],
+        "top_k": 200
+      },
+      "A": {
+        "id": "ID",
+        "enplane_d_d11": "ENPLANE_D_D11"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 ENPLANE_D_D11 排列入选记录。",
+      "χ": "条形图",
+      "c_p": "ranking",
+      "w_p": {
+        "status": "estimated",
+        "information": 400,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "planned_rows": 200,
+        "columns": 2,
+        "given": 0,
+        "row_estimate_basis": {
+          "url": "https://data.bts.gov/resource/bw6n-ddqk.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 321
+        }
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_004"
+    },
+    {
+      "domain": "Transportation",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.bts.gov",
+        "monthly transportation statistics"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": "Transportation",
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.bts.gov/crem-w557",
+          "title": "Monthly Transportation Statistics",
+          "url": "https://data.bts.gov/resource/crem-w557.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Monthly Transportation Statistics》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "date"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "date": "Date",
+        "transborder_u_s_canada_freight": "Transborder - U.S. - Canada Freight"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Date 分期比较 Transborder - U.S. - Canada Freight 的中位数。",
+      "χ": "折线图",
+      "c_p": "trend",
+      "w_p": {
+        "status": "estimated",
+        "information": 1922,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.bts.gov/resource/crem-w557.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 961
+        },
+        "planned_rows": 961,
+        "columns": 2,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_005"
+    },
+    {
+      "domain": "Energy & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.montgomerycountymd.gov",
+        "energy benchmarking all sites"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.montgomerycountymd.gov/a2za-msqw",
+          "title": "2022 Energy Benchmarking All Sites",
+          "url": "https://data.montgomerycountymd.gov/resource/a2za-msqw.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《2022 Energy Benchmarking All Sites》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2022"
+        ],
+        "key_hint": [
+          "espm_property_id"
+        ]
+      },
+      "A": {
+        "espm_property_id": "ESPM Property ID",
+        "benchmarking_group": "Benchmarking Group"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Benchmarking Group 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "estimated",
+        "information": 2770,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.montgomerycountymd.gov/resource/a2za-msqw.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 1385
+        },
+        "planned_rows": 1385,
+        "columns": 2,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_006"
+    },
+    {
+      "domain": "Energy & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.ny.gov",
+        "nyserda soils data for use in the large scale renewables and ny sun programs"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.ny.gov/3adt-u62m",
+          "title": "NYSERDA 2026 Soils Data for use in the Large-Scale Renewables and NY-Sun Programs",
+          "url": "https://data.ny.gov/resource/3adt-u62m.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《NYSERDA 2026 Soils Data for use in the Large-Scale Renewables and NY-Sun Programs》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2026"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "tdn_ton_acre": "TDN (ton/acre)"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 TDN (ton/acre) 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "estimated",
+        "information": 8394,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.ny.gov/resource/3adt-u62m.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 8394
+        },
+        "planned_rows": 8394,
+        "columns": 1,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_007"
+    },
+    {
+      "domain": "Energy & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "illinois-edp.data.socrata.com",
+        "clean energy jobs report county census ethnicity comparison"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "illinois-edp.data.socrata.com/59zh-3nhz",
+          "title": "2026 Clean Energy Jobs Report - County-Census Ethnicity Comparison",
+          "url": "https://illinois-edp.data.socrata.com/resource/59zh-3nhz.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《2026 Clean Energy Jobs Report - County-Census Ethnicity Comparison》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2026"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "workers": "Workers"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Workers 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "estimated",
+        "information": 156,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://illinois-edp.data.socrata.com/resource/59zh-3nhz.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 156
+        },
+        "planned_rows": 156,
+        "columns": 1,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_008"
+    },
+    {
+      "domain": "Energy & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "illinois-edp.data.socrata.com",
+        "clean energy jobs report county census gender comparison"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "illinois-edp.data.socrata.com/7rd7-bp48",
+          "title": "2026 Clean Energy Jobs Report - County-Census Gender Comparison",
+          "url": "https://illinois-edp.data.socrata.com/resource/7rd7-bp48.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《2026 Clean Energy Jobs Report - County-Census Gender Comparison》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2026"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "workers": "Workers"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Workers 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "estimated",
+        "information": 156,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://illinois-edp.data.socrata.com/resource/7rd7-bp48.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 156
+        },
+        "planned_rows": 156,
+        "columns": 1,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_009"
+    },
+    {
+      "domain": "Energy & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "illinois-edp.data.socrata.com",
+        "clean energy jobs report il vs non il"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "illinois-edp.data.socrata.com/8ph6-ijrn",
+          "title": "2026 Clean Energy Jobs Report - IL vs Non-IL",
+          "url": "https://illinois-edp.data.socrata.com/resource/8ph6-ijrn.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《2026 Clean Energy Jobs Report - IL vs Non-IL》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2026"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "state_of_residence": "State of Residence",
+        "percent": "Percent"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 State of Residence 比较 Percent 的分布。",
+      "χ": "分组箱线图",
+      "c_p": "comparison",
+      "w_p": {
+        "status": "estimated",
+        "information": 70,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://illinois-edp.data.socrata.com/resource/8ph6-ijrn.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 35
+        },
+        "planned_rows": 35,
+        "columns": 2,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_010"
+    },
+    {
+      "domain": "Education",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "doe special education city council report june 14"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/kiy2-qiem",
+          "title": "DOE Special Education City Council Report June 14, 2021",
+          "url": "https://data.cityofnewyork.us/resource/kiy2-qiem.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《DOE Special Education City Council Report June 14, 2021》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2021"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "primary_program_type": "Primary Program Type"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Primary Program Type 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.cityofnewyork.us/resource/kiy2-qiem.json?%24select=count%28%2A%29+AS+rows",
+          "error": "HTTP Error 503: Service Unavailable"
+        },
+        "planned_rows": null
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_011"
+    },
+    {
+      "domain": "Education",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "doe special education city council report april 1"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/yeu7-rqiu",
+          "title": "DOE Special Education City Council Report April 1, 2021",
+          "url": "https://data.cityofnewyork.us/resource/yeu7-rqiu.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《DOE Special Education City Council Report April 1, 2021》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2021"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "percent_fully_receiving": "Percent Fully Receiving"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Percent Fully Receiving 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.cityofnewyork.us/resource/yeu7-rqiu.json?%24select=count%28%2A%29+AS+rows",
+          "error": "HTTP Error 503: Service Unavailable"
+        },
+        "planned_rows": null
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_012"
+    },
+    {
+      "domain": "Education",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.montgomeryschoolsmd.org",
+        "official enrollment"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.montgomeryschoolsmd.org/qfi7-ssj8",
+          "title": "FY2013 Official Enrollment",
+          "url": "https://data.montgomeryschoolsmd.org/resource/qfi7-ssj8.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《FY2013 Official Enrollment》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": []
+      },
+      "A": {
+        "school_type": "School Type",
+        "farms": "FARMS"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 School Type 比较 FARMS 的分布。",
+      "χ": "分组箱线图",
+      "c_p": "comparison",
+      "w_p": {
+        "status": "estimated",
+        "information": 2222,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.montgomeryschoolsmd.org/resource/qfi7-ssj8.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 1111
+        },
+        "planned_rows": 1111,
+        "columns": 2,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_013"
+    },
+    {
+      "domain": "Education",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.orcities.org",
+        "elected officials compensation benefits"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.orcities.org/cnvs-rjyj",
+          "title": "Elected Officials Compensation & Benefits 2019",
+          "url": "https://data.orcities.org/resource/cnvs-rjyj.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Elected Officials Compensation & Benefits 2019》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2019"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "city": "City"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 City 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "estimated",
+        "information": 85,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.orcities.org/resource/cnvs-rjyj.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 85
+        },
+        "planned_rows": 85,
+        "columns": 1,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_014"
+    },
+    {
+      "domain": "Education",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.texas.gov",
+        "required reports prepared by state agencies and institutions of higher education"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.texas.gov/urun-gd4c",
+          "title": "Required Reports Prepared by State Agencies and Institutions of Higher Education (Fiscal Year 2025)",
+          "url": "https://data.texas.gov/resource/urun-gd4c.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Required Reports Prepared by State Agencies and Institutions of Higher Education (Fiscal Year 2025)》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2025"
+        ],
+        "key_hint": [
+          "id"
+        ]
+      },
+      "A": {
+        "id": "Report #",
+        "recipientcode": "RecipientCode"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 RecipientCode 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "estimated",
+        "information": 5388,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.texas.gov/resource/urun-gd4c.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 2694
+        },
+        "planned_rows": 2694,
+        "columns": 2,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_015"
+    },
+    {
+      "domain": "Economy & Development",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.montgomerycountymd.gov",
+        "fin economic development fund grant and loan program"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.montgomerycountymd.gov/pu32-b96f",
+          "title": "FIN - Economic Development Fund Grant and Loan Program 2024",
+          "url": "https://data.montgomerycountymd.gov/resource/pu32-b96f.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《FIN - Economic Development Fund Grant and Loan Program 2024》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2024"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "sub_category": "Sub Category"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Sub Category 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "estimated",
+        "information": 12,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.montgomerycountymd.gov/resource/pu32-b96f.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 12
+        },
+        "planned_rows": 12,
+        "columns": 1,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_016"
+    },
+    {
+      "domain": "Economy & Development",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.pa.gov",
+        "stem degrees certificates awarded by race ethnicity by year community and economic development"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.pa.gov/58ek-3ea9",
+          "title": "STEM Degrees/Certificates Awarded by Race/Ethnicity By year (2019) Community and Economic Development",
+          "url": "https://data.pa.gov/resource/58ek-3ea9.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《STEM Degrees/Certificates Awarded by Race/Ethnicity By year (2019) Community and Economic Development》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2019"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "value": "% of Total Degrees/Certificates"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 % of Total Degrees/Certificates 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "estimated",
+        "information": 14,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.pa.gov/resource/58ek-3ea9.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 14
+        },
+        "planned_rows": 14,
+        "columns": 1,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_017"
+    },
+    {
+      "domain": "Economy & Development",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.pa.gov",
+        "foreign born population by metro area by year department of community economic development"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.pa.gov/6a8w-u999",
+          "title": "Foreign-Born Population By Metro Area By Year (2019)  Department of Community & Economic Development",
+          "url": "https://data.pa.gov/resource/6a8w-u999.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Foreign-Born Population By Metro Area By Year (2019)  Department of Community & Economic Development》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2019"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "count_of_foreign_born_population": "Count of Foreign-Born Population"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Count of Foreign-Born Population 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "estimated",
+        "information": 9,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.pa.gov/resource/6a8w-u999.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 9
+        },
+        "planned_rows": 9,
+        "columns": 1,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_018"
+    },
+    {
+      "domain": "Economy & Development",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.pa.gov",
+        "estimated municipal liquid fuels mlf allocations report community and economic development"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.pa.gov/6fdb-j3fk",
+          "title": "Estimated Municipal Liquid Fuels (MLF) Allocations Report 2018 Community and Economic Development",
+          "url": "https://data.pa.gov/resource/6fdb-j3fk.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Estimated Municipal Liquid Fuels (MLF) Allocations Report 2018 Community and Economic Development》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2018"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "gross_allocation": "Gross Allocation"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Gross Allocation 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "estimated",
+        "information": 2560,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.pa.gov/resource/6fdb-j3fk.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 2560
+        },
+        "planned_rows": 2560,
+        "columns": 1,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_019"
+    },
+    {
+      "domain": "Economy & Development",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.pa.gov",
+        "number of companies on the inc 5000 list by industry by year community and economic development"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.pa.gov/8dv7-pepi",
+          "title": "Number of Companies on the Inc. 5000 List by Industry by Year (2020) Community and Economic Development",
+          "url": "https://data.pa.gov/resource/8dv7-pepi.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Number of Companies on the Inc. 5000 List by Industry by Year (2020) Community and Economic Development》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2020"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "count_of_companies": "Count of Companies"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Count of Companies 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "estimated",
+        "information": 24,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.pa.gov/resource/8dv7-pepi.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 24
+        },
+        "planned_rows": 24,
+        "columns": 1,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_020"
+    },
+    {
+      "domain": "Sports",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "summer sports experience and kids in motion programming to current"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/4pta-f4ca",
+          "title": "Summer Sports Experience and \"Kids in Motion\" Programming: 2022 to current",
+          "url": "https://data.cityofnewyork.us/resource/4pta-f4ca.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Summer Sports Experience and \"Kids in Motion\" Programming: 2022 to current》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2022"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "borough": "Borough"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Borough 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.cityofnewyork.us/resource/4pta-f4ca.json?%24select=count%28%2A%29+AS+rows",
+          "error": "HTTP Error 503: Service Unavailable"
+        },
+        "planned_rows": null
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_021"
+    },
+    {
+      "domain": "Sports",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "athletic facilities"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": "athletic facilities",
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/qnem-b8re",
+          "title": "Athletic Facilities",
+          "url": "https://data.cityofnewyork.us/resource/qnem-b8re.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Athletic Facilities》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": []
+      },
+      "A": {
+        "precinct": "PRECINCT"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 PRECINCT 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.cityofnewyork.us/resource/qnem-b8re.json?%24select=count%28%2A%29+AS+rows",
+          "error": "HTTP Error 503: Service Unavailable"
+        },
+        "planned_rows": null
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_022"
+    },
+    {
+      "domain": "Sports",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.edmonton.ca",
+        "track sports fields"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": "sports fields",
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.edmonton.ca/ykrg-bwt7",
+          "title": "Track Sports Fields",
+          "url": "https://data.edmonton.ca/resource/ykrg-bwt7.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Track Sports Fields》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": []
+      },
+      "A": {
+        "location_city": "LOCATION (city)"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 LOCATION (city) 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "estimated",
+        "information": 14,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.edmonton.ca/resource/ykrg-bwt7.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 14
+        },
+        "planned_rows": 14,
+        "columns": 1,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_023"
+    },
+    {
+      "domain": "Sports",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "opendata.maryland.gov",
+        "sport venues - boxing"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": "sport venues",
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "opendata.maryland.gov/gnht-htfp",
+          "title": "Sport Venues - Boxing",
+          "url": "https://opendata.maryland.gov/resource/gnht-htfp.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Sport Venues - Boxing》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": []
+      },
+      "A": {
+        "city": "City"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 City 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "estimated",
+        "information": 10,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://opendata.maryland.gov/resource/gnht-htfp.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 10
+        },
+        "planned_rows": 10,
+        "columns": 1,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_024"
+    },
+    {
+      "domain": "Sports",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "parks closure status due to covid-19: athletic facilities"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": "athletic facilities",
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/g3xg-qtbc",
+          "title": "Parks Closure Status Due to COVID-19: Athletic Facilities",
+          "url": "https://data.cityofnewyork.us/resource/g3xg-qtbc.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Parks Closure Status Due to COVID-19: Athletic Facilities》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "approx_date_reopened",
+          "approx_date_closed",
+          "approx_date_nets_rims_goals_added",
+          "editdate"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "borough": "Borough"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Borough 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "estimated",
+        "information": 5753,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.cityofnewyork.us/resource/g3xg-qtbc.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 5753
+        },
+        "planned_rows": 5753,
+        "columns": 1,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_025"
+    },
+    {
+      "domain": "Arts & Culture",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "celebratingcities.data.socrata.com",
+        "public art inventory"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": "public art inventory",
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "celebratingcities.data.socrata.com/qtde-si6z",
+          "title": "Public Art Inventory",
+          "url": "https://celebratingcities.data.socrata.com/resource/qtde-si6z.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Public Art Inventory》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": []
+      },
+      "A": {
+        "location_1_city": "Location 1 (city)"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Location 1 (city) 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "estimated",
+        "information": 678,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://celebratingcities.data.socrata.com/resource/qtde-si6z.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 678
+        },
+        "planned_rows": 678,
+        "columns": 1,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_026"
+    },
+    {
+      "domain": "Arts & Culture",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.lacity.org",
+        "museums"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": "museums",
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.lacity.org/28qc-63jv",
+          "title": "Museums",
+          "url": "https://data.lacity.org/resource/28qc-63jv.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Museums》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": []
+      },
+      "A": {
+        "city": "City"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 City 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "estimated",
+        "information": 3,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.lacity.org/resource/28qc-63jv.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 3
+        },
+        "planned_rows": 3,
+        "columns": 1,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_027"
+    },
+    {
+      "domain": "Arts & Culture",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "public design commission outdoor public art inventory"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": "public art inventory",
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/2pg3-gcaa",
+          "title": "Public Design Commission Outdoor Public Art Inventory",
+          "url": "https://data.cityofnewyork.us/resource/2pg3-gcaa.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Public Design Commission Outdoor Public Art Inventory》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": []
+      },
+      "A": {
+        "borough": "Borough"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Borough 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.cityofnewyork.us/resource/2pg3-gcaa.json?%24select=count%28%2A%29+AS+rows",
+          "error": "HTTP Error 503: Service Unavailable"
+        },
+        "planned_rows": null
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_028"
+    },
+    {
+      "domain": "Arts & Culture",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "datahub.austintexas.gov",
+        "creative workspaces, performance venues, galleries & museums"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": "museums",
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "datahub.austintexas.gov/qxfh-ycp7",
+          "title": "Creative Workspaces, Performance Venues, Galleries & Museums",
+          "url": "https://datahub.austintexas.gov/resource/qxfh-ycp7.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Creative Workspaces, Performance Venues, Galleries & Museums》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": [
+          "camp_id"
+        ]
+      },
+      "A": {
+        "camp_id": "CAMP_ID",
+        "location_1_city": "Location 1 (city)"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Location 1 (city) 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "estimated",
+        "information": 1358,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://datahub.austintexas.gov/resource/qxfh-ycp7.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 679
+        },
+        "planned_rows": 679,
+        "columns": 2,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_029"
+    },
+    {
+      "domain": "Arts & Culture",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "usc.data.socrata.com",
+        "museums (cv)"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": "museums",
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "usc.data.socrata.com/f2u2-q9s9",
+          "title": "Museums (CV)",
+          "url": "https://usc.data.socrata.com/resource/f2u2-q9s9.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Museums (CV)》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "date"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "count": "Count"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Count 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "estimated",
+        "information": 103,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://usc.data.socrata.com/resource/f2u2-q9s9.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 103
+        },
+        "planned_rows": 103,
+        "columns": 1,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_030"
+    },
+    {
+      "domain": "Earth & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "ontario.demo.socrata.com",
+        "greenhouse gas emissions"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "ontario.demo.socrata.com/fiu2-7xrh",
+          "title": "Greenhouse Gas Emissions 2012",
+          "url": "https://ontario.demo.socrata.com/resource/fiu2-7xrh.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Greenhouse Gas Emissions 2012》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2012"
+        ],
+        "key_hint": [
+          "environment_canada_ghg_unique_id_no_facility_id"
+        ]
+      },
+      "A": {
+        "environment_canada_ghg_unique_id_no_facility_id": "Environment Canada GHG Unique ID No. (Facility ID)",
+        "facility_city": "Facility City"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Facility City 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "estimated",
+        "information": 300,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://ontario.demo.socrata.com/resource/fiu2-7xrh.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 150
+        },
+        "planned_rows": 150,
+        "columns": 2,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_031"
+    },
+    {
+      "domain": "Earth & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "air quality and health impacts"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": "air quality",
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/c3uy-2p5r",
+          "title": "Air Quality and Health Impacts",
+          "url": "https://data.cityofnewyork.us/resource/c3uy-2p5r.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Air Quality and Health Impacts》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "start_date"
+        ],
+        "key_hint": [
+          "geo_join_id"
+        ]
+      },
+      "A": {
+        "geo_join_id": "Geo Join ID",
+        "data_value": "Data Value"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Data Value 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "estimated",
+        "information": 39654,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.cityofnewyork.us/resource/c3uy-2p5r.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 19827
+        },
+        "planned_rows": 19827,
+        "columns": 2,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_032"
+    },
+    {
+      "domain": "Earth & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "distribution water quality"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": "water quality",
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/bkwf-xfky",
+          "title": "Distribution Water Quality",
+          "url": "https://data.cityofnewyork.us/resource/bkwf-xfky.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Distribution Water Quality》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "sampledatetime"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "sample_type": "Sample_Type"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Sample_Type 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.cityofnewyork.us/resource/bkwf-xfky.json?%24select=count%28%2A%29+AS+rows",
+          "error": "HTTP Error 503: Service Unavailable"
+        },
+        "planned_rows": null
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_033"
+    },
+    {
+      "domain": "Earth & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofchicago.org",
+        "beach weather stations - automated sensors"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": "weather stations",
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofchicago.org/k7hf-8y75",
+          "title": "Beach Weather Stations - Automated Sensors",
+          "url": "https://data.cityofchicago.org/resource/k7hf-8y75.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Beach Weather Stations - Automated Sensors》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "measurement_timestamp"
+        ],
+        "key_hint": [
+          "measurement_id"
+        ]
+      },
+      "A": {
+        "measurement_id": "Measurement ID",
+        "measurement_timestamp": "Measurement Timestamp",
+        "total_rain": "Total Rain"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Measurement Timestamp 分期比较 Total Rain 的中位数。",
+      "χ": "折线图",
+      "c_p": "trend",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.cityofchicago.org/resource/k7hf-8y75.json?%24select=count%28%2A%29+AS+rows",
+          "error": "HTTP Error 503: Service Unavailable"
+        },
+        "planned_rows": null
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_034"
+    },
+    {
+      "domain": "Earth & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "ontario.demo.socrata.com",
+        "greenhouse gas emissions"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "ontario.demo.socrata.com/fiu2-7xrh",
+          "title": "Greenhouse Gas Emissions 2012",
+          "url": "https://ontario.demo.socrata.com/resource/fiu2-7xrh.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Greenhouse Gas Emissions 2012》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "拟取 Methane (CH4) in CO2e (t) 最高的最多 200 条记录，确认实体键和同值规则。",
+        "time_hint": [
+          "2012"
+        ],
+        "key_hint": [
+          "environment_canada_ghg_unique_id_no_facility_id"
+        ],
+        "top_k": 200
+      },
+      "A": {
+        "environment_canada_ghg_unique_id_no_facility_id": "Environment Canada GHG Unique ID No. (Facility ID)",
+        "methane_ch4_in_co2e_t": "Methane (CH4) in CO2e (t)"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Methane (CH4) in CO2e (t) 排列入选记录。",
+      "χ": "条形图",
+      "c_p": "ranking",
+      "w_p": {
+        "status": "estimated",
+        "information": 300,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "planned_rows": 150,
+        "columns": 2,
+        "given": 0,
+        "row_estimate_basis": {
+          "url": "https://ontario.demo.socrata.com/resource/fiu2-7xrh.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 150
+        }
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_035"
+    },
+    {
+      "domain": "Government & Public policy",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.texas.gov",
+        "local government debt report hb 1378"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.texas.gov/4zvn-snz8",
+          "title": "Local Government Debt Report (HB 1378) FY 2016",
+          "url": "https://data.texas.gov/resource/4zvn-snz8.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Local Government Debt Report (HB 1378) FY 2016》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2016"
+        ],
+        "key_hint": [
+          "application_id"
+        ]
+      },
+      "A": {
+        "application_id": "Application ID",
+        "entity_type": "Entity Type"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Entity Type 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "estimated",
+        "information": 4604,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.texas.gov/resource/4zvn-snz8.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 2302
+        },
+        "planned_rows": 2302,
+        "columns": 2,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_036"
+    },
+    {
+      "domain": "Government & Public policy",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "opendata.maryland.gov",
+        "local government expenditures by category"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "opendata.maryland.gov/aid4-m6ib",
+          "title": "Local Government Expenditures By Category – Fiscal Year 2010",
+          "url": "https://opendata.maryland.gov/resource/aid4-m6ib.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Local Government Expenditures By Category – Fiscal Year 2010》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2010"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "percent_municipal": "Percentage of Local Funding from Municipalities"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Percentage of Local Funding from Municipalities 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "estimated",
+        "information": 17,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://opendata.maryland.gov/resource/aid4-m6ib.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 17
+        },
+        "planned_rows": 17,
+        "columns": 1,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_037"
+    },
+    {
+      "domain": "Government & Public policy",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "opendata.maryland.gov",
+        "local government expenditures"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "opendata.maryland.gov/sem9-aqf8",
+          "title": "Local Government Expenditures - Fiscal Year 2010",
+          "url": "https://opendata.maryland.gov/resource/sem9-aqf8.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Local Government Expenditures - Fiscal Year 2010》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2010"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "percent_municipal": "Percent Municipal"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Percent Municipal 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "estimated",
+        "information": 25,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://opendata.maryland.gov/resource/sem9-aqf8.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 25
+        },
+        "planned_rows": 25,
+        "columns": 1,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_038"
+    },
+    {
+      "domain": "Government & Public policy",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.texas.gov",
+        "local government debt report hb 1378"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.texas.gov/6h77-yxi3",
+          "title": "Local Government Debt Report (HB 1378) FY 2018",
+          "url": "https://data.texas.gov/resource/6h77-yxi3.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Local Government Debt Report (HB 1378) FY 2018》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2018"
+        ],
+        "key_hint": [
+          "application_id"
+        ]
+      },
+      "A": {
+        "application_id": "Application ID",
+        "entity_type": "Entity Type"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Entity Type 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "estimated",
+        "information": 5158,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.texas.gov/resource/6h77-yxi3.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 2579
+        },
+        "planned_rows": 2579,
+        "columns": 2,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_039"
+    },
+    {
+      "domain": "Government & Public policy",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.texas.gov",
+        "local government debt report hb 1378"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.texas.gov/atyy-2rrv",
+          "title": "Local Government Debt Report (HB 1378) FY 2021",
+          "url": "https://data.texas.gov/resource/atyy-2rrv.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Local Government Debt Report (HB 1378) FY 2021》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2021"
+        ],
+        "key_hint": [
+          "application_id"
+        ]
+      },
+      "A": {
+        "application_id": "Application ID",
+        "entity_type": "Entity Type"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Entity Type 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "estimated",
+        "information": 1966,
+        "source_breadth": 1,
+        "note": "按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。",
+        "row_estimate_basis": {
+          "url": "https://data.texas.gov/resource/atyy-2rrv.json?%24select=count%28%2A%29+AS+rows",
+          "source_rows": 983
+        },
+        "planned_rows": 983,
+        "columns": 2,
+        "given": 0
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_040"
+    }
+  ],
+  "screened_out": [],
+  "requested_domains": [
+    "Transportation",
+    "Energy & Environment",
+    "Education",
+    "Economy & Development",
+    "Sports",
+    "Arts & Culture",
+    "Earth & Environment",
+    "Government & Public policy"
+  ],
+  "quota_per_domain": 5,
+  "initial_scopes": {
+    "Transportation": 2,
+    "Energy & Environment": 46,
+    "Education": 7,
+    "Economy & Development": 29,
+    "Sports": 1,
+    "Arts & Culture": 0,
+    "Earth & Environment": 2,
+    "Government & Public policy": 10
+  },
+  "supplement_searches": [
+    {
+      "domain": "Transportation",
+      "query": "Transportation",
+      "new_resources": [
+        "data.bts.gov/bw6n-ddqk",
+        "data.bts.gov/crem-w557",
+        "data.cityofchicago.org/pubx-yq2d",
+        "data.cityofchicago.org/pr57-gg9e",
+        "data.cityofnewyork.us/hg3c-2jsy"
+      ]
+    },
+    {
+      "domain": "Sports",
+      "query": "athletic facilities",
+      "new_resources": [
+        "data.cityofnewyork.us/qnem-b8re",
+        "data.cityofnewyork.us/g3xg-qtbc"
+      ]
+    },
+    {
+      "domain": "Sports",
+      "query": "sports fields",
+      "new_resources": [
+        "data.edmonton.ca/ykrg-bwt7",
+        "data.edmonton.ca/89iu-2ewr"
+      ]
+    },
+    {
+      "domain": "Sports",
+      "query": "sport venues",
+      "new_resources": [
+        "opendata.maryland.gov/gnht-htfp",
+        "opendata.maryland.gov/4wqf-n8z8"
+      ]
+    },
+    {
+      "domain": "Arts & Culture",
+      "query": "public art inventory",
+      "new_resources": [
+        "celebratingcities.data.socrata.com/qtde-si6z",
+        "data.cityofnewyork.us/2pg3-gcaa"
+      ]
+    },
+    {
+      "domain": "Arts & Culture",
+      "query": "museums",
+      "new_resources": [
+        "data.lacity.org/28qc-63jv",
+        "datahub.austintexas.gov/qxfh-ycp7",
+        "usc.data.socrata.com/f2u2-q9s9",
+        "datahub.austintexas.gov/w2pp-ceu8",
+        "usc.data.socrata.com/25hc-ei8k"
+      ]
+    },
+    {
+      "domain": "Arts & Culture",
+      "query": "cultural venues",
+      "new_resources": []
+    },
+    {
+      "domain": "Earth & Environment",
+      "query": "air quality",
+      "new_resources": [
+        "data.cityofnewyork.us/c3uy-2p5r",
+        "www.data.act.gov.au/94a5-zqnn",
+        "data.calgary.ca/uqjm-jxgp",
+        "data.winnipeg.ca/f58p-2ju3",
+        "internal.open.piercecountywa.gov/ua9t-9awz"
+      ]
+    },
+    {
+      "domain": "Earth & Environment",
+      "query": "water quality",
+      "new_resources": [
+        "data.cityofnewyork.us/bkwf-xfky",
+        "datahub.austintexas.gov/5tye-7ray",
+        "data.kingcounty.gov/vwmt-pvjw",
+        "data.cityofnewyork.us/5uug-f49n",
+        "data.marincounty.gov/88ua-5nh2"
+      ]
+    },
+    {
+      "domain": "Earth & Environment",
+      "query": "weather stations",
+      "new_resources": [
+        "data.cityofchicago.org/k7hf-8y75",
+        "internal.open.piercecountywa.gov/qbnf-cmy5",
+        "cos-data.seattle.gov/egc4-d24i"
+      ]
+    }
+  ],
+  "discovery_errors": [],
+  "review_notes": [
+    "所有规范待人工核验，生成预算用于组织首阅。",
+    "统计期、字段含义、接口覆盖及连接假设可在人工筛选时核查。"
+  ],
+  "summary": {
+    "source_groups": [
+      {
+        "representative": "spec_026",
+        "alternatives": [],
+        "source_urls": [
+          "https://celebratingcities.data.socrata.com/resource/qtde-si6z.json"
+        ],
+        "domain": "Arts & Culture"
+      },
+      {
+        "representative": "spec_028",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/2pg3-gcaa.json"
+        ],
+        "domain": "Arts & Culture"
+      },
+      {
+        "representative": "spec_027",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.lacity.org/resource/28qc-63jv.json"
+        ],
+        "domain": "Arts & Culture"
+      },
+      {
+        "representative": "spec_029",
+        "alternatives": [],
+        "source_urls": [
+          "https://datahub.austintexas.gov/resource/qxfh-ycp7.json"
+        ],
+        "domain": "Arts & Culture"
+      },
+      {
+        "representative": "spec_030",
+        "alternatives": [],
+        "source_urls": [
+          "https://usc.data.socrata.com/resource/f2u2-q9s9.json"
+        ],
+        "domain": "Arts & Culture"
+      },
+      {
+        "representative": "spec_034",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofchicago.org/resource/k7hf-8y75.json"
+        ],
+        "domain": "Earth & Environment"
+      },
+      {
+        "representative": "spec_033",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/bkwf-xfky.json"
+        ],
+        "domain": "Earth & Environment"
+      },
+      {
+        "representative": "spec_032",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/c3uy-2p5r.json"
+        ],
+        "domain": "Earth & Environment"
+      },
+      {
+        "representative": "spec_035",
+        "alternatives": [],
+        "source_urls": [
+          "https://ontario.demo.socrata.com/resource/fiu2-7xrh.json"
+        ],
+        "domain": "Earth & Environment"
+      },
+      {
+        "representative": "spec_031",
+        "alternatives": [],
+        "source_urls": [
+          "https://ontario.demo.socrata.com/resource/fiu2-7xrh.json"
+        ],
+        "domain": "Earth & Environment"
+      },
+      {
+        "representative": "spec_016",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.montgomerycountymd.gov/resource/pu32-b96f.json"
+        ],
+        "domain": "Economy & Development"
+      },
+      {
+        "representative": "spec_017",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.pa.gov/resource/58ek-3ea9.json"
+        ],
+        "domain": "Economy & Development"
+      },
+      {
+        "representative": "spec_018",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.pa.gov/resource/6a8w-u999.json"
+        ],
+        "domain": "Economy & Development"
+      },
+      {
+        "representative": "spec_019",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.pa.gov/resource/6fdb-j3fk.json"
+        ],
+        "domain": "Economy & Development"
+      },
+      {
+        "representative": "spec_020",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.pa.gov/resource/8dv7-pepi.json"
+        ],
+        "domain": "Economy & Development"
+      },
+      {
+        "representative": "spec_011",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/kiy2-qiem.json"
+        ],
+        "domain": "Education"
+      },
+      {
+        "representative": "spec_012",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/yeu7-rqiu.json"
+        ],
+        "domain": "Education"
+      },
+      {
+        "representative": "spec_013",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.montgomeryschoolsmd.org/resource/qfi7-ssj8.json"
+        ],
+        "domain": "Education"
+      },
+      {
+        "representative": "spec_014",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.orcities.org/resource/cnvs-rjyj.json"
+        ],
+        "domain": "Education"
+      },
+      {
+        "representative": "spec_015",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.texas.gov/resource/urun-gd4c.json"
+        ],
+        "domain": "Education"
+      },
+      {
+        "representative": "spec_006",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.montgomerycountymd.gov/resource/a2za-msqw.json"
+        ],
+        "domain": "Energy & Environment"
+      },
+      {
+        "representative": "spec_007",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.ny.gov/resource/3adt-u62m.json"
+        ],
+        "domain": "Energy & Environment"
+      },
+      {
+        "representative": "spec_008",
+        "alternatives": [],
+        "source_urls": [
+          "https://illinois-edp.data.socrata.com/resource/59zh-3nhz.json"
+        ],
+        "domain": "Energy & Environment"
+      },
+      {
+        "representative": "spec_009",
+        "alternatives": [],
+        "source_urls": [
+          "https://illinois-edp.data.socrata.com/resource/7rd7-bp48.json"
+        ],
+        "domain": "Energy & Environment"
+      },
+      {
+        "representative": "spec_010",
+        "alternatives": [],
+        "source_urls": [
+          "https://illinois-edp.data.socrata.com/resource/8ph6-ijrn.json"
+        ],
+        "domain": "Energy & Environment"
+      },
+      {
+        "representative": "spec_036",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.texas.gov/resource/4zvn-snz8.json"
+        ],
+        "domain": "Government & Public policy"
+      },
+      {
+        "representative": "spec_039",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.texas.gov/resource/6h77-yxi3.json"
+        ],
+        "domain": "Government & Public policy"
+      },
+      {
+        "representative": "spec_040",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.texas.gov/resource/atyy-2rrv.json"
+        ],
+        "domain": "Government & Public policy"
+      },
+      {
+        "representative": "spec_037",
+        "alternatives": [],
+        "source_urls": [
+          "https://opendata.maryland.gov/resource/aid4-m6ib.json"
+        ],
+        "domain": "Government & Public policy"
+      },
+      {
+        "representative": "spec_038",
+        "alternatives": [],
+        "source_urls": [
+          "https://opendata.maryland.gov/resource/sem9-aqf8.json"
+        ],
+        "domain": "Government & Public policy"
+      },
+      {
+        "representative": "spec_021",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/4pta-f4ca.json"
+        ],
+        "domain": "Sports"
+      },
+      {
+        "representative": "spec_025",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/g3xg-qtbc.json"
+        ],
+        "domain": "Sports"
+      },
+      {
+        "representative": "spec_022",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/qnem-b8re.json"
+        ],
+        "domain": "Sports"
+      },
+      {
+        "representative": "spec_023",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.edmonton.ca/resource/ykrg-bwt7.json"
+        ],
+        "domain": "Sports"
+      },
+      {
+        "representative": "spec_024",
+        "alternatives": [],
+        "source_urls": [
+          "https://opendata.maryland.gov/resource/gnht-htfp.json"
+        ],
+        "domain": "Sports"
+      },
+      {
+        "representative": "spec_004",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.bts.gov/resource/bw6n-ddqk.json"
+        ],
+        "domain": "Transportation"
+      },
+      {
+        "representative": "spec_002",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.bts.gov/resource/bw6n-ddqk.json"
+        ],
+        "domain": "Transportation"
+      },
+      {
+        "representative": "spec_005",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.bts.gov/resource/crem-w557.json"
+        ],
+        "domain": "Transportation"
+      },
+      {
+        "representative": "spec_003",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofchicago.org/resource/uk68-3rjc.json"
+        ],
+        "domain": "Transportation"
+      },
+      {
+        "representative": "spec_001",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofchicago.org/resource/uk68-3rjc.json"
+        ],
+        "domain": "Transportation"
+      }
+    ],
+    "candidates": 40,
+    "screened_out": 0,
+    "by_status": {
+      "needs_review": 40
+    },
+    "by_category": {
+      "composition": 18,
+      "distribution": 15,
+      "correlation": 0,
+      "trend": 2,
+      "ranking": 3,
+      "comparison": 2
+    },
+    "by_domain": {
+      "Arts & Culture": 5,
+      "Earth & Environment": 5,
+      "Economy & Development": 5,
+      "Education": 5,
+      "Energy & Environment": 5,
+      "Government & Public policy": 5,
+      "Sports": 5,
+      "Transportation": 5
+    }
+  }
+}

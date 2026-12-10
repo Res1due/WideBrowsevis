@@ -1,0 +1,13 @@
+{
+  "dataset_url": "https://huggingface.co/datasets/ByteDance-Seed/WideSearch",
+  "revision": "6531a7e5b497d44c8912407e0cb3dc95bd98cc09",
+  "local_frozen_copy": "/Users/resii/Desktop/widebrowse-vis/cases/case_007/evidence/audit/widesearch.jsonl",
+  "sha256": "bba28ec51dce28fa617f82617d88fcd6bdd4cd4d7f0a4d70db07d7fa8a90bdf4",
+  "read_example": {
+    "instance_id": "ws_en_014",
+    "query": "What are the world's busiest airports by passenger traffic? List the top ten busiest airports between 2020-2024 (including 2020 and 2024). I want to know about their rank, specific location (including city, district, road), total passengers (with precision to the person) and code(IATA/ICAO). \n\n Please organize the results in one Markdown table with the following column names in order: \nYear, Airport, Rank, Location, Total Passengers, Code(IATA/ICAO) \n\nDon't ask me any questions, just output the results according to the columns without omitting cells arbitrarily. The output format is ```markdown\n{data_content}\n```.",
+    "evaluation": "{\"unique_columns\": [\"year\", \"rank\"], \"required\": [\"year\", \"airport\", \"rank\", \"location\", \"totalpassengers\", \"code(iata/icao)\"], \"eval_pipeline\": {\"year\": {\"preprocess\": [\"norm_str\"], \"metric\": [\"exact_match\"]}, \"rank\": {\"preprocess\": [\"norm_str\"], \"metric\": [\"exact_match\"]}, \"code(iata/icao)\": {\"preprocess\": [\"norm_str\"], \"metric\": [\"exact_match\"]}, \"totalpassengers\": {\"preprocess\": [\"extract_number\"], \"metric\": [\"number_near\"], \"criterion\": 0.05}, \"location\": {\"preprocess\": [\"norm_str\"], \"metric\": [\"llm_judge\"], \"criterion\": \"It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence.\"}, \"airport\": {\"preprocess\": [\"norm_str\"], \"metric\": [\"llm_judge\"], \"criterion\": \"It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence.\"}}}",
+    "language": "en"
+  },
+  "adaptation": "借鉴按年度排名确定实体集合和统一属性的组织方式；本例依据FAA官方档案另行定义美国登机人次范围、逐年Top50总体和Top10/11–50构成分析。不是全球机场吞吐量题目复刻。"
+}

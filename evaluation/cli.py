@@ -1,0 +1,57 @@
+"""CLI parsing only; the pipeline owns execution and retries."""
+from __future__ import annotations
+import argparse
+from pathlib import Path
+import sys
+from . import common, pipeline
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(description='Run a single case or a batch through generation and L1/L2/L3 evaluation.',
+                                     formatter_class=argparse.ArgumentDefaultsHelpFormatter, allow_abbrev=False)
+    parser.add_argument('--run-mode', choices=['single', 'batch'], default='single',
+                        help='Run one --case or a batch from configured cases_root; separate from generation --mode')
+    parser.add_argument('--batch', type=int, help='Number of cases to run; required with --run-mode batch')
+    parser.add_argument('--case', type=Path, default=common.CASE / 'case.json',
+                        help='Path to case.json; evaluation references are read from gold/ beside it')
+    parser.add_argument('--submission', type=Path, help='Evaluate an existing Appendix F JSON submission instead of generating one')
+    parser.add_argument('--provider', default='deepseek',
+                        help='A top-level providers configuration name or alias; GPT evaluation stays fixed')
+    parser.add_argument('--model', default='deepseek-v4-pro',
+                        help='Generation model ID; specify both --provider and --model when changing company')
+    parser.add_argument('--mode', choices=['search', 'no_browse', 'agent', 'all'], default='search',
+                        help='Generation paradigm: native search, direct generation, a tool-calling Agent, '
+                             'or all three in one batch')
+    parser.add_argument('--agent-max-steps', type=int, default=None, help='Override agent.limits.max_steps from bv_config.json')
+    parser.add_argument('--agent-timeout', type=int, default=None, help='Override agent.limits.timeout_seconds; excludes final evaluation')
+    parser.add_argument('--reevaluate-l2', type=Path, help='Re-evaluate L2 of an existing run; no generation or L3 request')
+    return parser
+
+
+def main(argv=None):
+    parser = build_parser()
+    supplied = sys.argv[1:] if argv is None else argv
+    args = parser.parse_args(supplied)
+    if args.reevaluate_l2:
+        if any(arg.split('=',1)[0] in {'--submission','--provider','--model','--mode','--agent-max-steps','--agent-timeout','--run-mode','--batch'} for arg in supplied):
+            parser.error('--reevaluate-l2 only accepts an optional --case override')
+        override = args.case if any(arg.split('=',1)[0] == '--case' for arg in supplied) else None
+        return pipeline.reevaluate_l2(args.reevaluate_l2, override)
+    if args.submission and any(arg.split('=', 1)[0] in {'--provider', '--model', '--mode', '--agent-max-steps', '--agent-timeout'} for arg in supplied):
+        parser.error('--submission cannot be combined with --provider, --model or --mode; it does not generate a new answer')
+    if any(v is not None and v <= 0 for v in [args.agent_max_steps, args.agent_timeout]):
+        parser.error('Agent budgets must be positive')
+    if args.mode not in ('agent', 'all') and any(arg.split('=', 1)[0] in {'--agent-max-steps', '--agent-timeout'} for arg in supplied):
+        parser.error('Agent budget options require --mode agent or all')
+    if args.mode == 'all' and args.run_mode != 'batch':
+        parser.error('--mode all requires --run-mode batch')
+    if args.run_mode == 'batch':
+        if args.batch is None or args.batch <= 0:
+            parser.error('--run-mode batch requires --batch with a positive case count')
+        if args.submission or any(arg.split('=', 1)[0] == '--case' for arg in supplied):
+            parser.error('Batch mode uses cases_root and cannot be combined with --case or --submission')
+        from . import batch
+        return batch.run(args)
+    if args.batch is not None:
+        parser.error('--batch requires --run-mode batch')
+    return pipeline.run(args)

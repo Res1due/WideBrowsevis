@@ -1,0 +1,10 @@
+FROM python:3.11-slim
+RUN pip install --no-cache-dir pandas==3.0.6 altair==6.3.0 vl-convert-python==1.9.0.post1
+RUN apt-get update && apt-get install -y --no-install-recommends nodejs npm && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+RUN npm install --omit=dev --no-package-lock vega@6.2.0
+COPY run_bv.py /app/run_bv.py
+COPY evaluation/ /app/evaluation/
+ENV PYTHONDONTWRITEBYTECODE=1 HOME=/tmp
+USER 65534:65534
+ENTRYPOINT ["python", "/app/run_bv.py", "--worker"]

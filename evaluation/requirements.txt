@@ -1,0 +1,17 @@
+# Shared dependencies for the local Agent and its Docker worker.
+# Rendering dependencies remain pinned in Dockerfile.bv.
+
+# Agent orchestration and model APIs
+smolagents[litellm]==1.26.0
+litellm==1.106.6
+# Required by the LiteLLM Responses import path; no MCP server is enabled.
+mcp==2.2.0
+httpx==0.28.1
+python-dotenv==1.2.4
+tiktoken==0.14.0
+
+# Downloaded document parsing
+pypdf==6.12.0
+pdfplumber==0.11.9
+openpyxl==3.1.5
+beautifulsoup4==4.14.3

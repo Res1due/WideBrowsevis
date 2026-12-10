@@ -1,0 +1,50 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.bv
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile.bv
+#1 transferring dockerfile: 340B done
+#1 DONE 0.0s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 1.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 456B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.89kB done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:673719e071ecf27434fd2635bbd8d00f49f4fdd81f243143438a42ced8bedf60
+#6 resolve docker.io/library/python:3.11-slim@sha256:673719e071ecf27434fd2635bbd8d00f49f4fdd81f243143438a42ced8bedf60 0.0s done
+#6 DONE 0.0s
+
+#7 [2/5] RUN pip install --no-cache-dir pandas==3.0.6 altair==6.3.0 vl-convert-python==1.9.0.post1
+#7 CACHED
+
+#8 [3/5] WORKDIR /app
+#8 CACHED
+
+#9 [4/5] COPY run_bv.py /app/run_bv.py
+#9 CACHED
+
+#10 [5/5] COPY evaluation/ /app/evaluation/
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers 0.0s done
+#11 exporting manifest sha256:701e10402ee29af32db19293d946b8ff5965d192e962b38916261c84c1aa0662 done
+#11 exporting config sha256:5e74cca6150de3d811539bcce0ac5b696273fcd6bba48a636242be9086af1d1c done
+#11 exporting attestation manifest sha256:9f5eb63e9954db9ff9c414199385cc259c0649db52ece5f42f3c2f9655ae0dc8 done
+#11 exporting manifest list sha256:db51a5293faaf70cca7c9eb1d73b307bbc0aa2de8125a2494e1df1b6157b53ec done
+#11 naming to docker.io/library/widevis-bv:local done
+#11 unpacking to docker.io/library/widevis-bv:local done
+#11 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/g02sz0iscjjl6j9r37aerj2fn

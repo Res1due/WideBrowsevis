@@ -1,0 +1,59 @@
+{
+  "case_id": "case_008",
+  "verified_at": "2026-11-02T13:19:57.131007+00:00",
+  "status": "automatic_checks_passed",
+  "rows": 255,
+  "business_columns": 8,
+  "fact_cells_checked": 2040,
+  "snapshots_hashed": 292,
+  "width": {
+    "r": 255,
+    "c": 8,
+    "table_volume": 2040,
+    "given_information": 255,
+    "W_info": 1785,
+    "unknown_slots_with_values": 1785,
+    "missing_unknown_slots": 0,
+    "S_answer": 255,
+    "S_collect": 270,
+    "S_collect_components": {
+      "individual_final_TCR_PDFs": 255,
+      "annual_scope_pages": 15
+    },
+    "interpretation": "Observed report-by-report reference route, not a minimum. Annual summaries and HURDAT may cover many cells with fewer fetches; see shortcut audit."
+  },
+  "source_checks": {
+    "named_cohort": 255,
+    "excluded_systems": 22,
+    "original_pdf_evidence_pages_checked": 514,
+    "annual_summary_disagreements": [
+      [
+        "AL022022",
+        "max_wind_kt",
+        100,
+        50
+      ],
+      [
+        "AL022022",
+        "min_pressure_hpa",
+        964,
+        996
+      ]
+    ],
+    "limitation": "Literal quote/numeric and cohort checks; phase interpretation still requires independent human review."
+  },
+  "L1_self": 100.0,
+  "L2_rebuilt": 100.0,
+  "interaction_checks": {
+    "rendered_control_states": 60,
+    "all_records_reachable": true,
+    "sort_and_marks_checked": true,
+    "missing_and_input_perturbation_checked": true,
+    "method": "Vega scenegraph after changing control parameter values; not a browser input-event test."
+  },
+  "docker": null,
+  "independent_human_review": "pending",
+  "browser_input_event_test": "not performed",
+  "agent_pilot": "not performed",
+  "paid_api_calls": 0
+}

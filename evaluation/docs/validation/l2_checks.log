@@ -1,0 +1,7 @@
+Unit command: python -m unittest discover -s tests
+Ran 140 tests in 6.814s
+OK (skipped=9)
+
+Docker command: BV_DOCKER_TESTS=1 PYTHONPATH=tests:. python -m unittest test_bv.DockerChecks test_l2_evidence
+Ran 14 tests in 36.805s
+OK

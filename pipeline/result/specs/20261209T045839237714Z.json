@@ -1,0 +1,3022 @@
+{
+  "run_id": "20261209T045839237714Z",
+  "registry_run_id": "20261209T045817646933Z",
+  "registry_file": "20261209T045817646933Z.json",
+  "specifications": [
+    {
+      "domain": "Transportation",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "bythenumbers.sco.ca.gov",
+        "transportation planning agencies - expenditures/expenses"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "bythenumbers.sco.ca.gov/32vn-k3k8",
+          "title": "Transportation Planning Agencies - Expenditures/Expenses",
+          "url": "https://bythenumbers.sco.ca.gov/resource/32vn-k3k8.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Transportation Planning Agencies - Expenditures/Expenses》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": []
+      },
+      "A": {
+        "category": "Category"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Category 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_001"
+    },
+    {
+      "domain": "Transportation",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "bythenumbers.sco.ca.gov",
+        "transportation planning agencies that filed late or failed to file fy 2022-23 ftrs"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "bythenumbers.sco.ca.gov/392z-bh7q",
+          "title": "Transportation Planning Agencies that filed late or failed to file FY 2022-23 FTRs",
+          "url": "https://bythenumbers.sco.ca.gov/resource/392z-bh7q.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Transportation Planning Agencies that filed late or failed to file FY 2022-23 FTRs》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "date_report_submitted"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "no": "No."
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 No. 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_002"
+    },
+    {
+      "domain": "Transportation",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "bythenumbers.sco.ca.gov",
+        "transportation planning agencies that filed late or failed to file fy 2019-20 ftrs"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "bythenumbers.sco.ca.gov/9392-gji7",
+          "title": "Transportation Planning Agencies that filed late or failed to file FY 2019-20 FTRs",
+          "url": "https://bythenumbers.sco.ca.gov/resource/9392-gji7.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Transportation Planning Agencies that filed late or failed to file FY 2019-20 FTRs》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "date_report_submitted"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "status": "Status",
+        "no": "No."
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Status 比较 No. 的分布。",
+      "χ": "分组箱线图",
+      "c_p": "comparison",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_003"
+    },
+    {
+      "domain": "Transportation",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "bythenumbers.sco.ca.gov",
+        "transportation planning agencies that filed late or failed to file fy 2021-22 ftrs"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "bythenumbers.sco.ca.gov/aa5k-jqye",
+          "title": "Transportation Planning Agencies that filed late or failed to file FY 2021-22 FTRs",
+          "url": "https://bythenumbers.sco.ca.gov/resource/aa5k-jqye.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Transportation Planning Agencies that filed late or failed to file FY 2021-22 FTRs》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "date_report_submitted"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "date_report_submitted": "Date Report Submitted",
+        "no": "No."
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Date Report Submitted 分期比较 No. 的中位数。",
+      "χ": "折线图",
+      "c_p": "trend",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_004"
+    },
+    {
+      "domain": "Transportation",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "bythenumbers.sco.ca.gov",
+        "transportation planning agencies that filed late or failed to file fy 2024-25 ftrs"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "bythenumbers.sco.ca.gov/apz4-qreu",
+          "title": "Transportation Planning Agencies that filed late or failed to file FY 2024-25 FTRs",
+          "url": "https://bythenumbers.sco.ca.gov/resource/apz4-qreu.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Transportation Planning Agencies that filed late or failed to file FY 2024-25 FTRs》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "date_report_submitted"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "status": "Status"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Status 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_005"
+    },
+    {
+      "domain": "Transportation",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "bythenumbers.sco.ca.gov",
+        "transportation planning agencies' net pension asset and liability for fiscal years 2020-21 to 2022-23"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "bythenumbers.sco.ca.gov/bfi7-iukt",
+          "title": "Transportation Planning Agencies' Net Pension Asset and Liability for Fiscal Years 2020-21 to 2022-23",
+          "url": "https://bythenumbers.sco.ca.gov/resource/bfi7-iukt.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Transportation Planning Agencies' Net Pension Asset and Liability for Fiscal Years 2020-21 to 2022-23》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2020",
+          "2022"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "governmental_funds_net_pension": "Governmental Funds (Net Pension Asset) $"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Governmental Funds (Net Pension Asset) $ 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_006"
+    },
+    {
+      "domain": "Energy & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cambridgema.gov",
+        "certified sustainable buildings"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cambridgema.gov/4wmm-yatk",
+          "title": "Certified Sustainable Buildings",
+          "url": "https://data.cambridgema.gov/resource/4wmm-yatk.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Certified Sustainable Buildings》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "passive_house_final_certification_date",
+          "enterprise_green_communities_certification_date",
+          "leed_certification_date"
+        ],
+        "key_hint": [
+          "building_id"
+        ]
+      },
+      "A": {
+        "building_id": "Building ID",
+        "energy_star_certification_category": "ENERGY STAR Certification Category"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 ENERGY STAR Certification Category 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_007"
+    },
+    {
+      "domain": "Energy & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cambridgema.gov",
+        "cambridge building energy use disclosure ordinance (beudo) data 2015-2024"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cambridgema.gov/72g6-j7aq",
+          "title": "Cambridge Building Energy Use Disclosure Ordinance (BEUDO) Data 2015-2024",
+          "url": "https://data.cambridgema.gov/resource/72g6-j7aq.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Cambridge Building Energy Use Disclosure Ordinance (BEUDO) Data 2015-2024》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2015",
+          "2024"
+        ],
+        "key_hint": [
+          "reporting_id"
+        ]
+      },
+      "A": {
+        "reporting_id": "Reporting ID",
+        "natural_gas_emissions_factor_tco2e_mmbtu": "Natural Gas Emissions Factor (Metric Tons CO2e per Million Btus)"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Natural Gas Emissions Factor (Metric Tons CO2e per Million Btus) 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_008"
+    },
+    {
+      "domain": "Energy & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "energy and water data disclosure for local law 84 2018 (data for calendar year 2017)"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/4t62-jm4m",
+          "title": "Energy and Water Data Disclosure for Local Law 84 2018 (Data for Calendar Year 2017)",
+          "url": "https://data.cityofnewyork.us/resource/4t62-jm4m.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Energy and Water Data Disclosure for Local Law 84 2018 (Data for Calendar Year 2017)》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "energy_star_certification_1",
+          "generation_date",
+          "year_ending",
+          "third_party_certification",
+          "water_current_date",
+          "annual_maximum_demand_mm",
+          "data_quality_checker_date",
+          "third_party_certification_2"
+        ],
+        "key_hint": [
+          "account_id"
+        ]
+      },
+      "A": {
+        "account_id": "ACCOUNT_ID",
+        "largest_property_use_type": "Largest Property Use Type",
+        "total_ghg_emissions_metric": "Total GHG Emissions (Metric Tons CO2e)"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Largest Property Use Type 比较 Total GHG Emissions (Metric Tons CO2e) 的分布。",
+      "χ": "分组箱线图",
+      "c_p": "comparison",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_009"
+    },
+    {
+      "domain": "Energy & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "energy and water data disclosure for local law 84 2019 (data for calendar year 2018)"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/4tys-3tzj",
+          "title": "Energy and Water Data Disclosure for Local Law 84 2019 (Data for Calendar Year 2018)",
+          "url": "https://data.cityofnewyork.us/resource/4tys-3tzj.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Energy and Water Data Disclosure for Local Law 84 2019 (Data for Calendar Year 2018)》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "year_ending",
+          "generation_date",
+          "release_date"
+        ],
+        "key_hint": [
+          "annual_maximum_demand_meter"
+        ]
+      },
+      "A": {
+        "annual_maximum_demand_meter": "Annual Maximum Demand (Meter Name (Meter ID))",
+        "year_ending": "Year Ending",
+        "occupancy": "Occupancy"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Year Ending 分期比较 Occupancy 的中位数。",
+      "χ": "折线图",
+      "c_p": "trend",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_010"
+    },
+    {
+      "domain": "Energy & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "nyc building energy and water data disclosure for local law 84 2023 to present (data for calendar year 2022-present)"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/5zyy-y8am",
+          "title": "NYC Building Energy and Water Data Disclosure for Local Law 84 2023 to Present (Data for Calendar Year 2022-Present)",
+          "url": "https://data.cityofnewyork.us/resource/5zyy-y8am.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《NYC Building Energy and Water Data Disclosure for Local Law 84 2023 to Present (Data for Calendar Year 2022-Present)》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "year_ending",
+          "report_generation_date",
+          "last_modified_date_gas_meters",
+          "report_submission_date",
+          "last_modified_date_property",
+          "last_modified_date_non",
+          "last_modified_date_water",
+          "last_modified_date_property_1",
+          "last_modified_date_electric",
+          "last_modified_date_property_2"
+        ],
+        "key_hint": [
+          "annual_maximum_demand_meter"
+        ]
+      },
+      "A": {
+        "annual_maximum_demand_meter": "Annual Maximum Demand (Meter Name (Meter ID))",
+        "largest_property_use_type": "Largest Property Use Type"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Largest Property Use Type 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_011"
+    },
+    {
+      "domain": "Energy & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "energy and water data disclosure for local law 84 2016 (data for calendar year 2015)"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/77q4-nkfh",
+          "title": "Energy and Water Data Disclosure for Local Law 84 2016 (Data for Calendar Year 2015)",
+          "url": "https://data.cityofnewyork.us/resource/77q4-nkfh.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Energy and Water Data Disclosure for Local Law 84 2016 (Data for Calendar Year 2015)》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "release_date",
+          "generation_date",
+          "year_ending"
+        ],
+        "key_hint": [
+          "costar_property_id"
+        ]
+      },
+      "A": {
+        "costar_property_id": "CoStar Property ID",
+        "occupancy": "Occupancy"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Occupancy 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_012"
+    },
+    {
+      "domain": "Education",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "2017-2018 physical education instruction - school level"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/2bs8-z87y",
+          "title": "2017-2018 Physical Education Instruction - School Level",
+          "url": "https://data.cityofnewyork.us/resource/2bs8-z87y.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《2017-2018 Physical Education Instruction - School Level》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2017",
+          "2018"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "category": "Category"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Category 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_013"
+    },
+    {
+      "domain": "Education",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "2016-17 physical education - pe instruction - school level"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/2emc-na4n",
+          "title": "2016-17 Physical Education - PE Instruction - School Level",
+          "url": "https://data.cityofnewyork.us/resource/2emc-na4n.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《2016-17 Physical Education - PE Instruction - School Level》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2016"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "category": "Category"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Category 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_014"
+    },
+    {
+      "domain": "Education",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "2016-17 physical education - pe instruction - district level"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/2vha-97jm",
+          "title": "2016-17 Physical Education - PE Instruction - District Level",
+          "url": "https://data.cityofnewyork.us/resource/2vha-97jm.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《2016-17 Physical Education - PE Instruction - District Level》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2016"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "category": "Category"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Category 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_015"
+    },
+    {
+      "domain": "Education",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "2021 - 2022 bilingual program list"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/6iwb-7euj",
+          "title": "2021 - 2022 Bilingual Program List",
+          "url": "https://data.cityofnewyork.us/resource/6iwb-7euj.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《2021 - 2022 Bilingual Program List》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2021",
+          "2022"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "school_category": "School Category"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 School Category 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_016"
+    },
+    {
+      "domain": "Education",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "students receiving recommended special education programs by program type"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/6thv-9wgt",
+          "title": "Students Receiving Recommended Special Education Programs by Program Type",
+          "url": "https://data.cityofnewyork.us/resource/6thv-9wgt.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Students Receiving Recommended Special Education Programs by Program Type》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": []
+      },
+      "A": {
+        "fully_receiving": "Fully Receiving"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Fully Receiving 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_017"
+    },
+    {
+      "domain": "Education",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "2016-17 physical education - licensed pe teachers"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/7uuj-b95m",
+          "title": "2016-17 Physical Education - Licensed PE Teachers",
+          "url": "https://data.cityofnewyork.us/resource/7uuj-b95m.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《2016-17 Physical Education - Licensed PE Teachers》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2016"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "admin_district": "Admin District"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Admin District 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_018"
+    },
+    {
+      "domain": "Economy & Development",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "real-world fuel efficiency"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/mn2p-34if",
+          "title": "Real-World Fuel Efficiency",
+          "url": "https://data.cityofnewyork.us/resource/mn2p-34if.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Real-World Fuel Efficiency》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": []
+      },
+      "A": {
+        "standard_type": "STANDARD TYPE"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 STANDARD TYPE 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_019"
+    },
+    {
+      "domain": "Economy & Development",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.montgomerycountymd.gov",
+        "fin - economic development fund grant and loan program 2015 to 2023"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.montgomerycountymd.gov/cnrw-ucvw",
+          "title": "FIN - Economic Development Fund Grant and Loan Program 2015 to 2023",
+          "url": "https://data.montgomerycountymd.gov/resource/cnrw-ucvw.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《FIN - Economic Development Fund Grant and Loan Program 2015 to 2023》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2015",
+          "2023"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "amount": "Amount"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Amount 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_020"
+    },
+    {
+      "domain": "Economy & Development",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.montgomerycountymd.gov",
+        "fin economic development fund grant and loan program"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.montgomerycountymd.gov/pu32-b96f",
+          "title": "FIN - Economic Development Fund Grant and Loan Program 2024",
+          "url": "https://data.montgomerycountymd.gov/resource/pu32-b96f.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《FIN - Economic Development Fund Grant and Loan Program 2024》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2024"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "sub_category": "Sub Category",
+        "quantity": "Quantity"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Sub Category 比较 Quantity 的分布。",
+      "χ": "分组箱线图",
+      "c_p": "comparison",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_021"
+    },
+    {
+      "domain": "Economy & Development",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.montgomerycountymd.gov",
+        "agriculture transfer development rights"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.montgomerycountymd.gov/ue5w-cbi4",
+          "title": "Agriculture Transfer Development Rights",
+          "url": "https://data.montgomerycountymd.gov/resource/ue5w-cbi4.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Agriculture Transfer Development Rights》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": []
+      },
+      "A": {
+        "average_prices_tdr": "Average Prices/TDR"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Average Prices/TDR 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_022"
+    },
+    {
+      "domain": "Economy & Development",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.pa.gov",
+        "employment at foreign-owned companies (foc): pennsylvania (2010-2018) community and economic development"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.pa.gov/25g9-pwcg",
+          "title": "Employment at Foreign-Owned Companies (FOC): Pennsylvania (2010-2018) Community and Economic Development",
+          "url": "https://data.pa.gov/resource/25g9-pwcg.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Employment at Foreign-Owned Companies (FOC): Pennsylvania (2010-2018) Community and Economic Development》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2010",
+          "2018"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "pa_foc_employment_as_percentage_of_total_pa_emp": "PA FOC Employment as % of Total PA Employment"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 PA FOC Employment as % of Total PA Employment 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_023"
+    },
+    {
+      "domain": "Economy & Development",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.pa.gov",
+        "sbir and sttr funding in pa per $1 million in gdp (2009-2019) community and economic development"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.pa.gov/47na-ga99",
+          "title": "SBIR and STTR Funding in PA per $1 Million in GDP (2009-2019) Community and Economic Development",
+          "url": "https://data.pa.gov/resource/47na-ga99.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《SBIR and STTR Funding in PA per $1 Million in GDP (2009-2019) Community and Economic Development》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2009",
+          "2019"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "state": "State"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 State 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_024"
+    },
+    {
+      "domain": "Sports",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "summer sports experience and kids in motion programming to current"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/4pta-f4ca",
+          "title": "Summer Sports Experience and \"Kids in Motion\" Programming: 2022 to current",
+          "url": "https://data.cityofnewyork.us/resource/4pta-f4ca.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Summer Sports Experience and \"Kids in Motion\" Programming: 2022 to current》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "date"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "borough": "Borough"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Borough 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_025"
+    },
+    {
+      "domain": "Sports",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "summer sports experience: 2017 to 2021"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/xeg4-ic28",
+          "title": "Summer Sports Experience: 2017 to 2021",
+          "url": "https://data.cityofnewyork.us/resource/xeg4-ic28.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Summer Sports Experience: 2017 to 2021》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "week_start_date",
+          "week_end_date"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "sunday_s_attendance": "Sunday's Attendance"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Sunday's Attendance 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_026"
+    },
+    {
+      "domain": "Sports",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.edmonton.ca",
+        "sports fields"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.edmonton.ca/4evk-qt2w",
+          "title": "Sports Fields",
+          "url": "https://data.edmonton.ca/resource/4evk-qt2w.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Sports Fields》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": []
+      },
+      "A": {
+        "type": "TYPE",
+        "width": "WIDTH"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 TYPE 比较 WIDTH 的分布。",
+      "χ": "分组箱线图",
+      "c_p": "comparison",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_027"
+    },
+    {
+      "domain": "Sports",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.edmonton.ca",
+        "sports fields (polygons)"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.edmonton.ca/89iu-2ewr",
+          "title": "Sports Fields (Polygons)",
+          "url": "https://data.edmonton.ca/resource/89iu-2ewr.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Sports Fields (Polygons)》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": [
+          "id"
+        ]
+      },
+      "A": {
+        "id": "ID",
+        "fixture_type": "FIXTURE_TYPE"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 FIXTURE_TYPE 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_028"
+    },
+    {
+      "domain": "Sports",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.edmonton.ca",
+        "herbicide use - edmonton insight community"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.edmonton.ca/cyz6-5fzn",
+          "title": "Herbicide Use - Edmonton Insight Community",
+          "url": "https://data.edmonton.ca/resource/cyz6-5fzn.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Herbicide Use - Edmonton Insight Community》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "responsedate",
+          "completiondate"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "responsedate": "ResponseDate",
+        "herbicides_q4_none_of_these": "Herbicides_Q4_None of these"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 ResponseDate 分期比较 Herbicides_Q4_None of these 的中位数。",
+      "χ": "折线图",
+      "c_p": "trend",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_029"
+    },
+    {
+      "domain": "Sports",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.edmonton.ca",
+        "parks and open spaces - edmonton insight community"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.edmonton.ca/m7zj-qu8k",
+          "title": "Parks and Open Spaces - Edmonton Insight Community",
+          "url": "https://data.edmonton.ca/resource/m7zj-qu8k.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Parks and Open Spaces - Edmonton Insight Community》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "responsedate",
+          "completiondate"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "parks_openspaces_q1_i_have_1": "Parks_OpenSpaces_Q1_I have booked or used picnic tables/benches, BBQ pits and/or other sites for small groups of people"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Parks_OpenSpaces_Q1_I have booked or used picnic tables/benches, BBQ pits and/or other sites for small groups of people 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_030"
+    },
+    {
+      "domain": "Arts & Culture",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "bronx.lehman.cuny.edu",
+        "english language arts  ela  test results by grade 2006-2011 - bronx schools"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "bronx.lehman.cuny.edu/vpv9-dhmq",
+          "title": "English Language Arts  ELA  Test Results By Grade 2006-2011 - Bronx Schools",
+          "url": "https://bronx.lehman.cuny.edu/resource/vpv9-dhmq.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《English Language Arts  ELA  Test Results By Grade 2006-2011 - Bronx Schools》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2006",
+          "2011"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "category": "Category"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Category 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_031"
+    },
+    {
+      "domain": "Arts & Culture",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.bloomington.in.gov",
+        "bloomington entertainment arts district"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.bloomington.in.gov/ik6r-d5s3",
+          "title": "Bloomington Entertainment Arts District",
+          "url": "https://data.bloomington.in.gov/resource/ik6r-d5s3.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Bloomington Entertainment Arts District》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": []
+      },
+      "A": {
+        "st_area_shape": "Area (sq ft)"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Area (sq ft) 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_032"
+    },
+    {
+      "domain": "Arts & Culture",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cdc.gov",
+        "development of an empirically derived measure of food safety culture in restaurants"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cdc.gov/37nu-tuw8",
+          "title": "Development of an Empirically Derived Measure of Food Safety Culture in Restaurants",
+          "url": "https://data.cdc.gov/resource/37nu-tuw8.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Development of an Empirically Derived Measure of Food Safety Culture in Restaurants》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": []
+      },
+      "A": {
+        "observation": "Observation"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Observation 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_033"
+    },
+    {
+      "domain": "Arts & Culture",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cdc.gov",
+        "environmental antecedents of foodborne illness outbreaks"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cdc.gov/4khb-4xch",
+          "title": "Environmental Antecedents of Foodborne Illness Outbreaks",
+          "url": "https://data.cdc.gov/resource/4khb-4xch.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Environmental Antecedents of Foodborne Illness Outbreaks》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": [
+          "id"
+        ]
+      },
+      "A": {
+        "id": "ID",
+        "language_barrier_between": "Language barrier between management and employees"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Language barrier between management and employees 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_034"
+    },
+    {
+      "domain": "Arts & Culture",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "english language arts (ela) test results 2006-2012"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/9uqq-k6t8",
+          "title": "English Language Arts (ELA) Test Results 2006-2012",
+          "url": "https://data.cityofnewyork.us/resource/9uqq-k6t8.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《English Language Arts (ELA) Test Results 2006-2012》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2006",
+          "2012"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "report_category": "Report Category"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Report Category 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_035"
+    },
+    {
+      "domain": "Arts & Culture",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "english language arts (ela) test results 2013-2023"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/iebs-5yhr",
+          "title": "English Language Arts (ELA) Test Results 2013-2023",
+          "url": "https://data.cityofnewyork.us/resource/iebs-5yhr.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《English Language Arts (ELA) Test Results 2013-2023》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2013",
+          "2023"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "report_category": "Report Category"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Report Category 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_036"
+    },
+    {
+      "domain": "Earth & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.edmonton.ca",
+        "weather data (hourly) - environment canada"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.edmonton.ca/ib2b-3mi4",
+          "title": "Weather Data (Hourly) - Environment Canada",
+          "url": "https://data.edmonton.ca/resource/ib2b-3mi4.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Weather Data (Hourly) - Environment Canada》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "date_and_time"
+        ],
+        "key_hint": [
+          "station_id"
+        ]
+      },
+      "A": {
+        "station_id": "Station ID",
+        "location_city": "Location (city)"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Location (city) 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_037"
+    },
+    {
+      "domain": "Earth & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.edmonton.ca",
+        "weather station locations - environment canada"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.edmonton.ca/q8e4-6g4e",
+          "title": "Weather Station Locations - Environment Canada",
+          "url": "https://data.edmonton.ca/resource/q8e4-6g4e.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Weather Station Locations - Environment Canada》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [],
+        "key_hint": [
+          "station_id"
+        ]
+      },
+      "A": {
+        "station_id": "Station ID",
+        "station_elevation_m": "Station Elevation (m)"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 Station Elevation (m) 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_038"
+    },
+    {
+      "domain": "Earth & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.edmonton.ca",
+        "weather data (daily) - environment canada"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.edmonton.ca/s4ws-tdws",
+          "title": "Weather Data (Daily) - Environment Canada",
+          "url": "https://data.edmonton.ca/resource/s4ws-tdws.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Weather Data (Daily) - Environment Canada》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "date"
+        ],
+        "key_hint": [
+          "station_id"
+        ]
+      },
+      "A": {
+        "station_id": "Station ID",
+        "location_city": "Location (city)",
+        "mean_temperature_c": "Mean Temperature (C)"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Location (city) 比较 Mean Temperature (C) 的分布。",
+      "χ": "分组箱线图",
+      "c_p": "comparison",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_039"
+    },
+    {
+      "domain": "Earth & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.ny.gov",
+        "mta pulse survey: beginning 2025"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.ny.gov/5754-yujh",
+          "title": "MTA Pulse Survey: Beginning 2025",
+          "url": "https://data.ny.gov/resource/5754-yujh.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《MTA Pulse Survey: Beginning 2025》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "month"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "month": "Month",
+        "score": "Score"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Month 分期比较 Score 的中位数。",
+      "χ": "折线图",
+      "c_p": "trend",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_040"
+    },
+    {
+      "domain": "Earth & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.ny.gov",
+        "mta bus passenger environment survey: 2015-2019"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.ny.gov/m7ag-xvyh",
+          "title": "MTA Bus Passenger Environment Survey: 2015-2019",
+          "url": "https://data.ny.gov/resource/m7ag-xvyh.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《MTA Bus Passenger Environment Survey: 2015-2019》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "month"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "trip_type": "trip_type"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 trip_type 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_041"
+    },
+    {
+      "domain": "Earth & Environment",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.ny.gov",
+        "mta subway station passenger environment survey: 2015 to 2018"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.ny.gov/qve8-dj3u",
+          "title": "MTA Subway Station Passenger Environment Survey: 2015 to 2018",
+          "url": "https://data.ny.gov/resource/qve8-dj3u.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《MTA Subway Station Passenger Environment Survey: 2015 to 2018》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "month"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "information_score": "information score"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "描述 information score 的分布。",
+      "χ": "箱线图",
+      "c_p": "distribution",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_042"
+    },
+    {
+      "domain": "Government & Public policy",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cdc.gov",
+        "u.s. state and territorial public mask mandates from april 10, 2020 through july 20, 2021 by county by day"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cdc.gov/42jj-z7fa",
+          "title": "U.S. State and Territorial Public Mask Mandates From April 10, 2020 through July 20, 2021 by County by Day",
+          "url": "https://data.cdc.gov/resource/42jj-z7fa.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《U.S. State and Territorial Public Mask Mandates From April 10, 2020 through July 20, 2021 by County by Day》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2020",
+          "2021"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "state_tribe_territory": "State_Tribe_Territory"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 State_Tribe_Territory 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_043"
+    },
+    {
+      "domain": "Government & Public policy",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cdc.gov",
+        "u.s. state and territorial public mask mandates from april 10, 2020 through august 15, 2021 by county by day"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cdc.gov/62d6-pm5i",
+          "title": "U.S. State and Territorial Public Mask Mandates From April 10, 2020 through August 15, 2021 by County by Day",
+          "url": "https://data.cdc.gov/resource/62d6-pm5i.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《U.S. State and Territorial Public Mask Mandates From April 10, 2020 through August 15, 2021 by County by Day》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2020",
+          "2021"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "state_tribe_territory": "State_Tribe_Territory"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 State_Tribe_Territory 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_044"
+    },
+    {
+      "domain": "Government & Public policy",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cdc.gov",
+        "u.s. state and territorial orders closing and reopening bars issued from march 11, 2020 through august 15, 2021 by county by day"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cdc.gov/9kjw-3miq",
+          "title": "U.S. State and Territorial Orders Closing and Reopening Bars Issued from March 11, 2020 through August 15, 2021 by County by Day",
+          "url": "https://data.cdc.gov/resource/9kjw-3miq.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《U.S. State and Territorial Orders Closing and Reopening Bars Issued from March 11, 2020 through August 15, 2021 by County by Day》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2020",
+          "2021"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "business_type": "Business_Type"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Business_Type 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_045"
+    },
+    {
+      "domain": "Government & Public policy",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cdc.gov",
+        "u.s. state and territorial orders closing and reopening restaurants issued from march 11, 2020 through august 15, 2021 by county by day"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cdc.gov/azmd-939x",
+          "title": "U.S. State and Territorial Orders Closing and Reopening Restaurants Issued from March 11, 2020 through August 15, 2021 by County by Day",
+          "url": "https://data.cdc.gov/resource/azmd-939x.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《U.S. State and Territorial Orders Closing and Reopening Restaurants Issued from March 11, 2020 through August 15, 2021 by County by Day》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2020",
+          "2021"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "business_type": "Business_Type"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Business_Type 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_046"
+    },
+    {
+      "domain": "Government & Public policy",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cdc.gov",
+        "u.s. state and territorial public mask mandates from april 8, 2020 through august 15, 2021 by state by day"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cdc.gov/tzyy-aayg",
+          "title": "U.S. State and Territorial Public Mask Mandates From April 8, 2020 through August 15, 2021 by State by Day",
+          "url": "https://data.cdc.gov/resource/tzyy-aayg.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《U.S. State and Territorial Public Mask Mandates From April 8, 2020 through August 15, 2021 by State by Day》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "2020",
+          "2021"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "state_tribe_territory": "State_Tribe_Territory"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 State_Tribe_Territory 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_047"
+    },
+    {
+      "domain": "Government & Public policy",
+      "route": "catalog",
+      "source_support": "metadata_only",
+      "resource_family": [
+        "data.cityofnewyork.us",
+        "policy and procedure recommendations (ppr) portal"
+      ],
+      "record_basis": "catalog_rows",
+      "discovery_query": null,
+      "review_status": "pending",
+      "screen_status": "needs_review",
+      "S": [
+        {
+          "source_id": "data.cityofnewyork.us/jstn-jaut",
+          "title": "Policy and Procedure Recommendations (PPR) Portal",
+          "url": "https://data.cityofnewyork.us/resource/jstn-jaut.json",
+          "role": "界定范围并提供候选属性"
+        }
+      ],
+      "Ω": {
+        "scope": "《Policy and Procedure Recommendations (PPR) Portal》所覆盖的来源记录",
+        "grain": "每条来源记录一行，具体记录单位待核实",
+        "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+        "time_hint": [
+          "date_implemented",
+          "date_issued"
+        ],
+        "key_hint": []
+      },
+      "A": {
+        "acceptance_status": "Acceptance Status"
+      },
+      "attribute_basis": "catalog_label",
+      "f": "按 Acceptance Status 统计记录数量与占比。",
+      "χ": "条形图",
+      "c_p": "composition",
+      "w_p": {
+        "status": "unknown",
+        "information": null,
+        "source_breadth": 1,
+        "note": "计划使用一个目录资源，符合规则的记录总数待核实。"
+      },
+      "verification_needed": [
+        "确认记录单位、范围及实际统计期",
+        "核对字段定义、缺失规则与数据覆盖"
+      ],
+      "source_warning": false,
+      "id": "spec_048"
+    }
+  ],
+  "screened_out": [],
+  "requested_domains": [
+    "Transportation",
+    "Energy & Environment",
+    "Education",
+    "Economy & Development",
+    "Sports",
+    "Arts & Culture",
+    "Earth & Environment",
+    "Government & Public policy"
+  ],
+  "quota_per_domain": 6,
+  "initial_scopes": {
+    "Transportation": 30,
+    "Energy & Environment": 82,
+    "Education": 62,
+    "Economy & Development": 52,
+    "Sports": 87,
+    "Arts & Culture": 8,
+    "Earth & Environment": 34,
+    "Government & Public policy": 35
+  },
+  "supplement_searches": [],
+  "discovery_errors": [
+    {
+      "domain": "Transportation",
+      "topic": "transportation network provider",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Transportation",
+      "topic": "transportation plan",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Transportation",
+      "topic": "transportation planning agencies",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Transportation",
+      "topic": "transportation services index",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Energy & Environment",
+      "topic": "building energy",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Energy & Environment",
+      "topic": "environment canada",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Energy & Environment",
+      "topic": "alternative energy",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Energy & Environment",
+      "topic": "passenger environment",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Education",
+      "topic": "higher education",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Education",
+      "topic": "continuing education",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Education",
+      "topic": "special education",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Education",
+      "topic": "physical education",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Economy & Development",
+      "topic": "fuel economy",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Economy & Development",
+      "topic": "economic development",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Economy & Development",
+      "topic": "fiscal year",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Economy & Development",
+      "topic": "development rights",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Sports",
+      "topic": "sports fields",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Sports",
+      "topic": "summer sports experience",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Sports",
+      "topic": "water sports",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Sports",
+      "topic": "extreme sports",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Arts & Culture",
+      "topic": "english language arts",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Arts & Culture",
+      "topic": "food safety culture",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Arts & Culture",
+      "topic": "entertainment arts district",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Arts & Culture",
+      "topic": "traffic safety culture",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Earth & Environment",
+      "topic": "transit routes",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Earth & Environment",
+      "topic": "environment canada",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Earth & Environment",
+      "topic": "prince george",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Earth & Environment",
+      "topic": "passenger environment",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Government & Public policy",
+      "topic": "local government",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Government & Public policy",
+      "topic": "public health",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Government & Public policy",
+      "topic": "policy and procedure recommendation",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    },
+    {
+      "domain": "Government & Public policy",
+      "topic": "government community",
+      "error": "Set DEEPSEEK_API_KEY or disable web_search in config/settings.json."
+    }
+  ],
+  "review_notes": [
+    "所有规范待人工核验，生成预算用于组织首阅。",
+    "统计期、字段含义、接口覆盖及连接假设可在人工筛选时核查。"
+  ],
+  "summary": {
+    "source_groups": [
+      {
+        "representative": "spec_031",
+        "alternatives": [],
+        "source_urls": [
+          "https://bronx.lehman.cuny.edu/resource/vpv9-dhmq.json"
+        ],
+        "domain": "Arts & Culture"
+      },
+      {
+        "representative": "spec_032",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.bloomington.in.gov/resource/ik6r-d5s3.json"
+        ],
+        "domain": "Arts & Culture"
+      },
+      {
+        "representative": "spec_033",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cdc.gov/resource/37nu-tuw8.json"
+        ],
+        "domain": "Arts & Culture"
+      },
+      {
+        "representative": "spec_034",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cdc.gov/resource/4khb-4xch.json"
+        ],
+        "domain": "Arts & Culture"
+      },
+      {
+        "representative": "spec_035",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/9uqq-k6t8.json"
+        ],
+        "domain": "Arts & Culture"
+      },
+      {
+        "representative": "spec_036",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/iebs-5yhr.json"
+        ],
+        "domain": "Arts & Culture"
+      },
+      {
+        "representative": "spec_037",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.edmonton.ca/resource/ib2b-3mi4.json"
+        ],
+        "domain": "Earth & Environment"
+      },
+      {
+        "representative": "spec_038",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.edmonton.ca/resource/q8e4-6g4e.json"
+        ],
+        "domain": "Earth & Environment"
+      },
+      {
+        "representative": "spec_039",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.edmonton.ca/resource/s4ws-tdws.json"
+        ],
+        "domain": "Earth & Environment"
+      },
+      {
+        "representative": "spec_040",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.ny.gov/resource/5754-yujh.json"
+        ],
+        "domain": "Earth & Environment"
+      },
+      {
+        "representative": "spec_041",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.ny.gov/resource/m7ag-xvyh.json"
+        ],
+        "domain": "Earth & Environment"
+      },
+      {
+        "representative": "spec_042",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.ny.gov/resource/qve8-dj3u.json"
+        ],
+        "domain": "Earth & Environment"
+      },
+      {
+        "representative": "spec_019",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/mn2p-34if.json"
+        ],
+        "domain": "Economy & Development"
+      },
+      {
+        "representative": "spec_020",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.montgomerycountymd.gov/resource/cnrw-ucvw.json"
+        ],
+        "domain": "Economy & Development"
+      },
+      {
+        "representative": "spec_021",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.montgomerycountymd.gov/resource/pu32-b96f.json"
+        ],
+        "domain": "Economy & Development"
+      },
+      {
+        "representative": "spec_022",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.montgomerycountymd.gov/resource/ue5w-cbi4.json"
+        ],
+        "domain": "Economy & Development"
+      },
+      {
+        "representative": "spec_023",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.pa.gov/resource/25g9-pwcg.json"
+        ],
+        "domain": "Economy & Development"
+      },
+      {
+        "representative": "spec_024",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.pa.gov/resource/47na-ga99.json"
+        ],
+        "domain": "Economy & Development"
+      },
+      {
+        "representative": "spec_013",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/2bs8-z87y.json"
+        ],
+        "domain": "Education"
+      },
+      {
+        "representative": "spec_014",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/2emc-na4n.json"
+        ],
+        "domain": "Education"
+      },
+      {
+        "representative": "spec_015",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/2vha-97jm.json"
+        ],
+        "domain": "Education"
+      },
+      {
+        "representative": "spec_016",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/6iwb-7euj.json"
+        ],
+        "domain": "Education"
+      },
+      {
+        "representative": "spec_017",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/6thv-9wgt.json"
+        ],
+        "domain": "Education"
+      },
+      {
+        "representative": "spec_018",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/7uuj-b95m.json"
+        ],
+        "domain": "Education"
+      },
+      {
+        "representative": "spec_007",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cambridgema.gov/resource/4wmm-yatk.json"
+        ],
+        "domain": "Energy & Environment"
+      },
+      {
+        "representative": "spec_008",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cambridgema.gov/resource/72g6-j7aq.json"
+        ],
+        "domain": "Energy & Environment"
+      },
+      {
+        "representative": "spec_009",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/4t62-jm4m.json"
+        ],
+        "domain": "Energy & Environment"
+      },
+      {
+        "representative": "spec_010",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/4tys-3tzj.json"
+        ],
+        "domain": "Energy & Environment"
+      },
+      {
+        "representative": "spec_011",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/5zyy-y8am.json"
+        ],
+        "domain": "Energy & Environment"
+      },
+      {
+        "representative": "spec_012",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/77q4-nkfh.json"
+        ],
+        "domain": "Energy & Environment"
+      },
+      {
+        "representative": "spec_043",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cdc.gov/resource/42jj-z7fa.json"
+        ],
+        "domain": "Government & Public policy"
+      },
+      {
+        "representative": "spec_044",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cdc.gov/resource/62d6-pm5i.json"
+        ],
+        "domain": "Government & Public policy"
+      },
+      {
+        "representative": "spec_045",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cdc.gov/resource/9kjw-3miq.json"
+        ],
+        "domain": "Government & Public policy"
+      },
+      {
+        "representative": "spec_046",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cdc.gov/resource/azmd-939x.json"
+        ],
+        "domain": "Government & Public policy"
+      },
+      {
+        "representative": "spec_047",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cdc.gov/resource/tzyy-aayg.json"
+        ],
+        "domain": "Government & Public policy"
+      },
+      {
+        "representative": "spec_048",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/jstn-jaut.json"
+        ],
+        "domain": "Government & Public policy"
+      },
+      {
+        "representative": "spec_025",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/4pta-f4ca.json"
+        ],
+        "domain": "Sports"
+      },
+      {
+        "representative": "spec_026",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.cityofnewyork.us/resource/xeg4-ic28.json"
+        ],
+        "domain": "Sports"
+      },
+      {
+        "representative": "spec_027",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.edmonton.ca/resource/4evk-qt2w.json"
+        ],
+        "domain": "Sports"
+      },
+      {
+        "representative": "spec_028",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.edmonton.ca/resource/89iu-2ewr.json"
+        ],
+        "domain": "Sports"
+      },
+      {
+        "representative": "spec_029",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.edmonton.ca/resource/cyz6-5fzn.json"
+        ],
+        "domain": "Sports"
+      },
+      {
+        "representative": "spec_030",
+        "alternatives": [],
+        "source_urls": [
+          "https://data.edmonton.ca/resource/m7zj-qu8k.json"
+        ],
+        "domain": "Sports"
+      },
+      {
+        "representative": "spec_001",
+        "alternatives": [],
+        "source_urls": [
+          "https://bythenumbers.sco.ca.gov/resource/32vn-k3k8.json"
+        ],
+        "domain": "Transportation"
+      },
+      {
+        "representative": "spec_002",
+        "alternatives": [],
+        "source_urls": [
+          "https://bythenumbers.sco.ca.gov/resource/392z-bh7q.json"
+        ],
+        "domain": "Transportation"
+      },
+      {
+        "representative": "spec_003",
+        "alternatives": [],
+        "source_urls": [
+          "https://bythenumbers.sco.ca.gov/resource/9392-gji7.json"
+        ],
+        "domain": "Transportation"
+      },
+      {
+        "representative": "spec_004",
+        "alternatives": [],
+        "source_urls": [
+          "https://bythenumbers.sco.ca.gov/resource/aa5k-jqye.json"
+        ],
+        "domain": "Transportation"
+      },
+      {
+        "representative": "spec_005",
+        "alternatives": [],
+        "source_urls": [
+          "https://bythenumbers.sco.ca.gov/resource/apz4-qreu.json"
+        ],
+        "domain": "Transportation"
+      },
+      {
+        "representative": "spec_006",
+        "alternatives": [],
+        "source_urls": [
+          "https://bythenumbers.sco.ca.gov/resource/bfi7-iukt.json"
+        ],
+        "domain": "Transportation"
+      }
+    ],
+    "candidates": 48,
+    "screened_out": 0,
+    "by_status": {
+      "needs_review": 48
+    },
+    "by_category": {
+      "composition": 24,
+      "distribution": 15,
+      "correlation": 0,
+      "trend": 4,
+      "ranking": 0,
+      "comparison": 5
+    },
+    "by_domain": {
+      "Arts & Culture": 6,
+      "Earth & Environment": 6,
+      "Economy & Development": 6,
+      "Education": 6,
+      "Energy & Environment": 6,
+      "Government & Public policy": 6,
+      "Sports": 6,
+      "Transportation": 6
+    }
+  }
+}

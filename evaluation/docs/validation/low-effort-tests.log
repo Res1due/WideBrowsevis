@@ -1,0 +1,232 @@
+/opt/homebrew/Caskroom/miniconda/base/envs/widesearchvis/lib/python3.11/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:24: DeprecationWarning: open_text is deprecated. Use files() instead. Refer to https://importlib-resources.readthedocs.io/en/latest/using.html#migrating-from-legacy for migration advice.
+  with importlib.resources.open_text(
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpjrlpkj3k/runs/20261103T044905Z-880953
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpjrlpkj3k/runs/20261103T044905Z-880953"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpjrlpkj3k/runs/20261103T044905Z-9bd0f8
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpjrlpkj3k/runs/20261103T044905Z-9bd0f8"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp1w7zltjj/runs/20261103T044907Z-2c329a
+Expecting value: line 1 column 1 (char 0)
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp1w7zltjj/runs/20261103T044907Z-2c329a"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp1w7zltjj/runs/20261103T044907Z-edc9a3
+[Errno 2] No such file or directory: '/private/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp1w7zltjj/example/gold/policy.json'
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp1w7zltjj/runs/20261103T044907Z-edc9a3"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-e221c3
+Generating with deepseek/deepseek-v4-pro and native web search (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-e221c3"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-b3eded
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-b3eded"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-af3510
+Generating with deepseek/deepseek-flash and no browsing tools (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-af3510"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-209c40
+Generating with openai/gpt-6.1-sol and no browsing tools (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-209c40"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-95e9bb
+Generating with gemini/gemini-3.5-flash and no browsing tools (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-95e9bb"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-5682c1
+Generating with claude/claude-sonnet-4-6 and native web search (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-5682c1"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-3d4ec7
+Generating with kimi/kimi-k3.1-pro and native web search (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-3d4ec7"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-cb431d
+Generating with qwen/qwen-plus and native web search (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-cb431d"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-5ebe90
+Generating with glm/glm-5.3 and native web search (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-5ebe90"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-bb07ea
+Generating with claude/claude-sonnet-4-6 and no browsing tools (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-bb07ea"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-b9069f
+Generating with kimi/kimi-k3.1-pro and no browsing tools (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-b9069f"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-eeab83
+Generating with qwen/qwen-plus and no browsing tools (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-eeab83"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-2ecb1e
+Generating with glm/glm-5.3 and no browsing tools (up to 15 minutes per request)...
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+{"status": "complete", "overall": 100.0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpfy06kb2z/runs/20261103T044907Z-2ecb1e"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpf40s2sq1/runs/20261103T044907Z-8f2a12
+[Errno 2] No such file or directory: '/private/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpf40s2sq1/case/gold/accepted_sources.json'
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpf40s2sq1/runs/20261103T044907Z-8f2a12"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpf40s2sq1/runs/20261103T044907Z-60e6a6
+gold/accepted_sources.json must be a nonempty array of URL strings
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpf40s2sq1/runs/20261103T044907Z-60e6a6"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpf40s2sq1/runs/20261103T044907Z-fd834d
+gold/accepted_sources.json must be a nonempty array of URL strings
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpf40s2sq1/runs/20261103T044907Z-fd834d"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpf40s2sq1/runs/20261103T044907Z-dece58
+gold/accepted_sources.json contains an invalid HTTP(S) URL
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpf40s2sq1/runs/20261103T044907Z-dece58"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpf40s2sq1/runs/20261103T044907Z-9160d5
+gold/accepted_sources.json must be a nonempty array of URL strings
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmpf40s2sq1/runs/20261103T044907Z-9160d5"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmplfta747_/runs/20261103T044907Z-db652e
+Generating with deepseek/deepseek-v4-pro and native web search (up to 15 minutes per request)...
+Response has no assistant output text
+{"status": "completion_failed", "overall": 0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmplfta747_/runs/20261103T044907Z-db652e"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmplfta747_/runs/20261103T044907Z-2c9478
+Generating with openai/gpt-6.1-sol and native web search (up to 15 minutes per request)...
+Response has no assistant output text
+{"status": "completion_failed", "overall": 0, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmplfta747_/runs/20261103T044907Z-2c9478"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmplfta747_/runs/20261103T044907Z-a01193
+Rendering submitted code inside offline Docker...
+Comparing reference image and generated image with GPT...
+test outage
+{"status": "evaluation_incomplete", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmplfta747_/runs/20261103T044907Z-a01193"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmplfta747_/runs/20261103T044907Z-8c9d84
+Generating with deepseek/deepseek-v4-pro and no browsing tools (up to 15 minutes per request)...
+NoBrowse response unexpectedly contains search/grounding records; refusing a contaminated baseline
+{"status": "evaluation_incomplete", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmplfta747_/runs/20261103T044907Z-8c9d84"}
+Run directory: /var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp5ggz6q1c/runs/20261103T044907Z-3ac476
+case.json attributes must match the business columns in gold/policy.json
+{"status": "setup_blocked", "overall": null, "results": "/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp5ggz6q1c/runs/20261103T044907Z-3ac476"}
+Generating with claude/claude-sonnet-4-6 and no browsing tools (up to 15 minutes per request)...
+Generating with kimi/kimi-k3.1-pro and no browsing tools (up to 15 minutes per request)...
+Generating with qwen/qwen-plus and no browsing tools (up to 15 minutes per request)...
+Generating with glm/glm-5.3 and no browsing tools (up to 15 minutes per request)...
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Benchmark item id: reasoning-check                                           │
+│ Natural language query (NLQ): Collect x and plot it.                         │
+│ Required attributes (exact field name -> brief description):                 │
+│ {                                                                            │
+│   "x": "value"                                                               │
+│ }                                                                            │
+│ Task:                                                                        │
+│ 1. Search for the data needed to answer the NLQ and fill the declared        │
+│ attributes. Use the exact attribute keys; do not translate, abbreviate, or   │
+│ rename them.                                                                 │
+│ 2. Return ONE JSON object with top-level keys viz_code, data_table,          │
+│ extraction_log only:                                                         │
+│ - viz_code: Python using pandas + Altair (assign `chart`; use injected `df`) │
+│ - data_table: WIDE table as a list of row dicts, each containing every       │
+│ declared attribute in the order above; follow the stated units, precision,   │
+│ types, and categorical labels; missing values must be JSON null              │
+│ - extraction_log: metadata including source_urls                             │
+│ Respond with that single JSON object only. No markdown explanation.          │
+│                                                                              │
+╰─ LoggedModel - openai/deepseek-flash ────────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'search' with arguments: {'query': 'x'}                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'results': |{'x': 1}]}
+[Step 1: Duration 0.00 seconds| Input tokens: 5 | Output tokens: 4]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: {'answer': {'viz_code': "chart  │
+│ = alt.Chart(df).mark_point().encode(x='x:Q')", 'data_table': [{'x': 1}],     │
+│ 'extraction_log': {'source_urls': ['https://example.org']}}}                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'viz_code': "chart = alt.Chart(df).mark_point().encode(x='x:Q')",
+'data_table': |{'x': 1}], 'extraction_log': {'source_urls': 
+|'https://example.org']}}
+Final answer: {'viz_code': "chart = alt.Chart(df).mark_point().encode(x='x:Q')",
+'data_table': [{'x': 1}], 'extraction_log': {'source_urls': 
+['https://example.org']}}
+[Step 2: Duration 0.00 seconds| Input tokens: 10 | Output tokens: 8]
+╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Benchmark item id: reasoning-check                                           │
+│ Natural language query (NLQ): Collect x and plot it.                         │
+│ Required attributes (exact field name -> brief description):                 │
+│ {                                                                            │
+│   "x": "value"                                                               │
+│ }                                                                            │
+│ Task:                                                                        │
+│ 1. Search for the data needed to answer the NLQ and fill the declared        │
+│ attributes. Use the exact attribute keys; do not translate, abbreviate, or   │
+│ rename them.                                                                 │
+│ 2. Return ONE JSON object with top-level keys viz_code, data_table,          │
+│ extraction_log only:                                                         │
+│ - viz_code: Python using pandas + Altair (assign `chart`; use injected `df`) │
+│ - data_table: WIDE table as a list of row dicts, each containing every       │
+│ declared attribute in the order above; follow the stated units, precision,   │
+│ types, and categorical labels; missing values must be JSON null              │
+│ - extraction_log: metadata including source_urls                             │
+│ Respond with that single JSON object only. No markdown explanation.          │
+│                                                                              │
+╰─ LoggedModel - openai/gpt-6-sol ─────────────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'search' with arguments: {'query': 'x'}                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'results': |{'x': 1}]}
+[Step 1: Duration 0.00 seconds| Input tokens: 5 | Output tokens: 4]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: {'answer': {'viz_code': "chart  │
+│ = alt.Chart(df).mark_point().encode(x='x:Q')", 'data_table': [{'x': 1}],     │
+│ 'extraction_log': {'source_urls': ['https://example.org']}}}                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: {'viz_code': "chart = alt.Chart(df).mark_point().encode(x='x:Q')",
+'data_table': |{'x': 1}], 'extraction_log': {'source_urls': 
+|'https://example.org']}}
+Final answer: {'viz_code': "chart = alt.Chart(df).mark_point().encode(x='x:Q')",
+'data_table': [{'x': 1}], 'extraction_log': {'source_urls': 
+['https://example.org']}}
+[Step 2: Duration 0.00 seconds| Input tokens: 10 | Output tokens: 8]
+----------------------------------------------------------------------
+Ran 88 tests in 3.204s
+
+OK (skipped=6)

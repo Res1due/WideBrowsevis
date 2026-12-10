@@ -1,0 +1,165 @@
+{
+  "cases_root": "/Users/resii/Desktop/widebrowse-vis/cases",
+  "providers": {
+    "openai": {
+      "prefix": "openai",
+      "api_base": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY"
+    },
+    "openai_gpt6": {
+      "alias_of": "openai"
+    },
+    "deepseek": {
+      "prefix": "openai",
+      "api_base": "https://api.deepseek.com",
+      "api_key_env": "DEEPSEEK_API_KEY"
+    },
+    "claude": {
+      "prefix": "anthropic",
+      "api_base": "https://api.anthropic.com",
+      "api_key_env": "ANTHROPIC_API_KEY"
+    },
+    "gemini": {
+      "prefix": "gemini",
+      "api_base": "https://generativelanguage.googleapis.com/v1beta",
+      "api_key_env": "GEMINI_API_KEY"
+    },
+    "kimi": {
+      "prefix": "openai",
+      "api_base": "https://api.moonshot.cn/v1",
+      "api_key_env": "MOONSHOT_API_KEY"
+    },
+    "qwen": {
+      "prefix": "dashscope",
+      "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "api_key_env": "DASHSCOPE_API_KEY"
+    },
+    "glm": {
+      "prefix": "zai",
+      "api_base": "https://open.bigmodel.cn/api/paas/v4",
+      "api_key_env": "ZHIPU_API_KEY"
+    }
+  },
+  "generation_defaults": {
+    "tool_choice": "auto"
+  },
+  "provider_overrides": {
+    "claude": {
+      "thinking": {
+        "type": "adaptive"
+      },
+      "allowed_openai_params": [
+        "thinking"
+      ]
+    },
+    "qwen": {
+      "extra_body": {
+        "enable_thinking": true
+      }
+    },
+    "glm": {
+      "allowed_openai_params": [
+        "reasoning_effort"
+      ]
+    }
+  },
+  "model_overrides": {
+    "openai/gpt-5.2": {"reasoning_effort": "none"},
+    "openai/gpt-5.4": {"reasoning_effort": "none"},
+    "openai/gpt-5.5": {"reasoning_effort": "none"},
+    "openai/gpt-6-luna": {"reasoning_effort": "none"},
+    "openai/gpt-6-sol": {"reasoning_effort": "none"},
+    "deepseek/deepseek-v4-pro": {"reasoning_effort": "none"},
+    "deepseek/deepseek-flash": {"reasoning_effort": "none"},
+    "claude/claude-opus-4-6": {"thinking": {"type": "disabled"}},
+    "claude/claude-opus-4-7": {"thinking": {"type": "disabled"}},
+    "claude/claude-opus-4-8": {"thinking": {"type": "disabled"}},
+    "claude/claude-sonnet-4-6": {"thinking": {"type": "disabled"}},
+    "qwen/qwen3.8-flash": {"extra_body": {"enable_thinking": false}}
+  },
+  "search": {
+    "default_params": {
+      "tools": [
+        {
+          "type": "web_search"
+        }
+      ]
+    },
+    "provider_overrides": {
+      "openai": {
+        "params": {
+          "max_tool_calls": 15
+        }
+      },
+      "deepseek": {
+        "supported_models": [
+          "deepseek-v4-pro"
+        ],
+        "params": {
+          "text": {
+            "format": {
+              "type": "json_object"
+            }
+          }
+        }
+      },
+      "kimi": {
+        "params": {
+          "include": [
+            "web_search_call.action.sources"
+          ]
+        }
+      },
+      "qwen": {
+        "params": {
+          "tools": [],
+          "extra_body": {
+            "enable_search": true
+          }
+        }
+      },
+      "glm": {
+        "params": {
+          "tools": [],
+          "extra_body": {
+            "tools": [
+              {
+                "type": "web_search",
+                "web_search": {
+                  "enable": true,
+                  "search_engine": "search_pro",
+                  "search_result": true
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "agent": {
+    "search_url": "https://api.deepseek.com/v1/tools/search",
+    "search_api_key_env": "DEEPSEEK_API_KEY",
+    "worker_image": "widevis-agent:local",
+    "limits": {
+      "max_steps": 300,
+      "run_max_retries": 3,
+      "timeout_seconds": 1800,
+      "model_timeout_seconds": 120,
+      "model_max_retries": 2,
+      "tool_timeout_seconds": 120,
+      "http_timeout_seconds": 30,
+      "search_max_retries": 2,
+      "history_steps": 12
+    }
+  },
+  "docker_image": "widevis-bv:local",
+  "judge_model": "gpt-6.2-sol",
+  "l2": {
+    "input_tokens": 260000,
+    "max_states": 6,
+    "table_chars": 6000,
+    "probe_chars": 24000,
+    "perturbation_chars": 6000
+  }
+}

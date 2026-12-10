@@ -1,0 +1,22 @@
+# Secrets and local environment
+.env
+.env.*
+.env.example
+
+# OS and Python caches
+.DS_Store
+__pycache__/
+*.pyc
+
+# Ignored project directories and docs
+cases/
+output/
+outputs/
+paper/
+prompts_clean/
+runs/
+skills/
+tests/
+tmp/
+AGENTS.md
+README-bv.md

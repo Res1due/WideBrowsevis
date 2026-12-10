@@ -1,0 +1,7 @@
+FROM widevis-bv:local
+USER root
+COPY evaluation/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+COPY evaluation/ /app/evaluation/
+USER 65534:65534
+ENTRYPOINT ["python", "-m", "evaluation.execution.worker"]

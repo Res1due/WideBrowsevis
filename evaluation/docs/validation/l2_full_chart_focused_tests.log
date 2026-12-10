@@ -1,0 +1,29 @@
+test_changed_derived_identity_does_not_prove_unchanged_geometry (test_l2_evidence.EvidenceChecks.test_changed_derived_identity_does_not_prove_unchanged_geometry) ... ok
+test_character_budget_includes_its_own_metadata (test_l2_evidence.EvidenceChecks.test_character_budget_includes_its_own_metadata) ... ok
+test_default_runtime_error_never_becomes_a_model_zero (test_l2_evidence.EvidenceChecks.test_default_runtime_error_never_becomes_a_model_zero) ... ok
+test_exactly_one_judge_request_uses_only_public_task_and_submission_evidence (test_l2_evidence.EvidenceChecks.test_exactly_one_judge_request_uses_only_public_task_and_submission_evidence) ... ok
+test_explicit_iso_dates_group_in_utc_and_report_parse_failures (test_l2_evidence.EvidenceChecks.test_explicit_iso_dates_group_in_utc_and_report_parse_failures) ... ok
+test_failed_probe_is_incomplete_not_zero_and_billing_propagates (test_l2_evidence.EvidenceChecks.test_failed_probe_is_incomplete_not_zero_and_billing_propagates) ... ok
+test_full_chart_is_preserved_and_over_budget_requests_are_not_sent (test_l2_evidence.EvidenceChecks.test_full_chart_is_preserved_and_over_budget_requests_are_not_sent) ... ok
+test_full_comparison_separates_color_only_membership_and_order (test_l2_evidence.EvidenceChecks.test_full_comparison_separates_color_only_membership_and_order) ... ok
+test_judge_must_ground_claims_in_existing_query_or_public_rubric (test_l2_evidence.EvidenceChecks.test_judge_must_ground_claims_in_existing_query_or_public_rubric) ... ok
+test_l1_rules_and_gold_scores_remain_unchanged_for_all_cases (test_l2_evidence.EvidenceChecks.test_l1_rules_and_gold_scores_remain_unchanged_for_all_cases) ... ok
+test_numeric_strings_add_statistics_without_mutating_identifiers (test_l2_evidence.EvidenceChecks.test_numeric_strings_add_statistics_without_mutating_identifiers) ... ok
+test_perturbation_budget_never_drops_experiment_records (test_l2_evidence.EvidenceChecks.test_perturbation_budget_never_drops_experiment_records) ... ok
+test_perturbation_input_assertion_is_inconclusive_not_penalty (test_l2_evidence.EvidenceChecks.test_perturbation_input_assertion_is_inconclusive_not_penalty) ... ok
+test_reevaluate_cli_only_updates_l2_without_generation_or_l3 (test_l2_evidence.EvidenceChecks.test_reevaluate_cli_only_updates_l2_without_generation_or_l3) ... Re-evaluating L2 from saved submission: /private/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp9usud9pe
+ok
+test_requirement_schema_normalizes_multiline_queries_without_changing_task (test_l2_evidence.EvidenceChecks.test_requirement_schema_normalizes_multiline_queries_without_changing_task) ... ok
+test_runtime_samples_retain_facet_and_identifier_fields (test_l2_evidence.EvidenceChecks.test_runtime_samples_retain_facet_and_identifier_fields) ... ok
+test_scoring_summary_is_required_nonempty_and_preserved (test_l2_evidence.EvidenceChecks.test_scoring_summary_is_required_nonempty_and_preserved) ... ok
+test_summary_uses_full_statistics_and_character_budget_not_category_cutoff (test_l2_evidence.EvidenceChecks.test_summary_uses_full_statistics_and_character_budget_not_category_cutoff) ... ok
+test_weights_null_applicability_bad_scores_and_fake_evidence (test_l2_evidence.EvidenceChecks.test_weights_null_applicability_bad_scores_and_fake_evidence) ... ok
+test_all_thirteen_reference_specs_without_plans (test_l2_evidence.RuntimeChecks.test_all_thirteen_reference_specs_without_plans) ... ok
+test_color_highlight_dead_control_and_interval_boundary (test_l2_evidence.RuntimeChecks.test_color_highlight_dead_control_and_interval_boundary) ... ok
+test_scored_code_capture_exposes_source_and_derived_values (test_l2_evidence.RuntimeChecks.test_scored_code_capture_exposes_source_and_derived_values) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 15.351s
+
+OK
+{"status": "complete", "L2": 75, "results": "/private/var/folders/3f/_j1r5d4j769cpr7yw1jsh3180000gn/T/tmp9usud9pe"}

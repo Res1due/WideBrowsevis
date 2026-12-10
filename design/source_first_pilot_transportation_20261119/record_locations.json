@@ -1,0 +1,6502 @@
+[
+  {
+    "year": 2015,
+    "locid": "ATL",
+    "published_rank": 1,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 2,
+    "cells": {
+      "locid": "D2",
+      "airport_name": "F2",
+      "enplanements": "I2"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "LAX",
+    "published_rank": 2,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 3,
+    "cells": {
+      "locid": "D3",
+      "airport_name": "F3",
+      "enplanements": "I3"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "ORD",
+    "published_rank": 3,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 4,
+    "cells": {
+      "locid": "D4",
+      "airport_name": "F4",
+      "enplanements": "I4"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "DFW",
+    "published_rank": 4,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 5,
+    "cells": {
+      "locid": "D5",
+      "airport_name": "F5",
+      "enplanements": "I5"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "JFK",
+    "published_rank": 5,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 6,
+    "cells": {
+      "locid": "D6",
+      "airport_name": "F6",
+      "enplanements": "I6"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "DEN",
+    "published_rank": 6,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 7,
+    "cells": {
+      "locid": "D7",
+      "airport_name": "F7",
+      "enplanements": "I7"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "SFO",
+    "published_rank": 7,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 8,
+    "cells": {
+      "locid": "D8",
+      "airport_name": "F8",
+      "enplanements": "I8"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "CLT",
+    "published_rank": 8,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 9,
+    "cells": {
+      "locid": "D9",
+      "airport_name": "F9",
+      "enplanements": "I9"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "LAS",
+    "published_rank": 9,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 10,
+    "cells": {
+      "locid": "D10",
+      "airport_name": "F10",
+      "enplanements": "I10"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "PHX",
+    "published_rank": 10,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 11,
+    "cells": {
+      "locid": "D11",
+      "airport_name": "F11",
+      "enplanements": "I11"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "MIA",
+    "published_rank": 11,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 12,
+    "cells": {
+      "locid": "D12",
+      "airport_name": "F12",
+      "enplanements": "I12"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "IAH",
+    "published_rank": 12,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 13,
+    "cells": {
+      "locid": "D13",
+      "airport_name": "F13",
+      "enplanements": "I13"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "SEA",
+    "published_rank": 13,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 14,
+    "cells": {
+      "locid": "D14",
+      "airport_name": "F14",
+      "enplanements": "I14"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "MCO",
+    "published_rank": 14,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 15,
+    "cells": {
+      "locid": "D15",
+      "airport_name": "F15",
+      "enplanements": "I15"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "EWR",
+    "published_rank": 15,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 16,
+    "cells": {
+      "locid": "D16",
+      "airport_name": "F16",
+      "enplanements": "I16"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "MSP",
+    "published_rank": 16,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 17,
+    "cells": {
+      "locid": "D17",
+      "airport_name": "F17",
+      "enplanements": "I17"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "BOS",
+    "published_rank": 17,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 18,
+    "cells": {
+      "locid": "D18",
+      "airport_name": "F18",
+      "enplanements": "I18"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "DTW",
+    "published_rank": 18,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 19,
+    "cells": {
+      "locid": "D19",
+      "airport_name": "F19",
+      "enplanements": "I19"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "PHL",
+    "published_rank": 19,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 20,
+    "cells": {
+      "locid": "D20",
+      "airport_name": "F20",
+      "enplanements": "I20"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "LGA",
+    "published_rank": 20,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 21,
+    "cells": {
+      "locid": "D21",
+      "airport_name": "F21",
+      "enplanements": "I21"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "FLL",
+    "published_rank": 21,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 22,
+    "cells": {
+      "locid": "D22",
+      "airport_name": "F22",
+      "enplanements": "I22"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "BWI",
+    "published_rank": 22,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 23,
+    "cells": {
+      "locid": "D23",
+      "airport_name": "F23",
+      "enplanements": "I23"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "DCA",
+    "published_rank": 23,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 24,
+    "cells": {
+      "locid": "D24",
+      "airport_name": "F24",
+      "enplanements": "I24"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "MDW",
+    "published_rank": 24,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 25,
+    "cells": {
+      "locid": "D25",
+      "airport_name": "F25",
+      "enplanements": "I25"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "SLC",
+    "published_rank": 25,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 26,
+    "cells": {
+      "locid": "D26",
+      "airport_name": "F26",
+      "enplanements": "I26"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "IAD",
+    "published_rank": 26,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 27,
+    "cells": {
+      "locid": "D27",
+      "airport_name": "F27",
+      "enplanements": "I27"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "SAN",
+    "published_rank": 27,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 28,
+    "cells": {
+      "locid": "D28",
+      "airport_name": "F28",
+      "enplanements": "I28"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "HNL",
+    "published_rank": 28,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 29,
+    "cells": {
+      "locid": "D29",
+      "airport_name": "F29",
+      "enplanements": "I29"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "TPA",
+    "published_rank": 29,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 30,
+    "cells": {
+      "locid": "D30",
+      "airport_name": "F30",
+      "enplanements": "I30"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "PDX",
+    "published_rank": 30,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 31,
+    "cells": {
+      "locid": "D31",
+      "airport_name": "F31",
+      "enplanements": "I31"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "DAL",
+    "published_rank": 31,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 32,
+    "cells": {
+      "locid": "D32",
+      "airport_name": "F32",
+      "enplanements": "I32"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "STL",
+    "published_rank": 32,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 33,
+    "cells": {
+      "locid": "D33",
+      "airport_name": "F33",
+      "enplanements": "I33"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "HOU",
+    "published_rank": 33,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 34,
+    "cells": {
+      "locid": "D34",
+      "airport_name": "F34",
+      "enplanements": "I34"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "AUS",
+    "published_rank": 34,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 35,
+    "cells": {
+      "locid": "D35",
+      "airport_name": "F35",
+      "enplanements": "I35"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "BNA",
+    "published_rank": 35,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 36,
+    "cells": {
+      "locid": "D36",
+      "airport_name": "F36",
+      "enplanements": "I36"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "OAK",
+    "published_rank": 36,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 37,
+    "cells": {
+      "locid": "D37",
+      "airport_name": "F37",
+      "enplanements": "I37"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "MSY",
+    "published_rank": 37,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 38,
+    "cells": {
+      "locid": "D38",
+      "airport_name": "F38",
+      "enplanements": "I38"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "MCI",
+    "published_rank": 38,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 39,
+    "cells": {
+      "locid": "D39",
+      "airport_name": "F39",
+      "enplanements": "I39"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "RDU",
+    "published_rank": 39,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 40,
+    "cells": {
+      "locid": "D40",
+      "airport_name": "F40",
+      "enplanements": "I40"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "SNA",
+    "published_rank": 40,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 41,
+    "cells": {
+      "locid": "D41",
+      "airport_name": "F41",
+      "enplanements": "I41"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "SJC",
+    "published_rank": 41,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 42,
+    "cells": {
+      "locid": "D42",
+      "airport_name": "F42",
+      "enplanements": "I42"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "SMF",
+    "published_rank": 42,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 43,
+    "cells": {
+      "locid": "D43",
+      "airport_name": "F43",
+      "enplanements": "I43"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "SJU",
+    "published_rank": 43,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 44,
+    "cells": {
+      "locid": "D44",
+      "airport_name": "F44",
+      "enplanements": "I44"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "RSW",
+    "published_rank": 44,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 45,
+    "cells": {
+      "locid": "D45",
+      "airport_name": "F45",
+      "enplanements": "I45"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "SAT",
+    "published_rank": 45,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 46,
+    "cells": {
+      "locid": "D46",
+      "airport_name": "F46",
+      "enplanements": "I46"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "CLE",
+    "published_rank": 46,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 47,
+    "cells": {
+      "locid": "D47",
+      "airport_name": "F47",
+      "enplanements": "I47"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "PIT",
+    "published_rank": 47,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 48,
+    "cells": {
+      "locid": "D48",
+      "airport_name": "F48",
+      "enplanements": "I48"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "IND",
+    "published_rank": 48,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 49,
+    "cells": {
+      "locid": "D49",
+      "airport_name": "F49",
+      "enplanements": "I49"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "CMH",
+    "published_rank": 49,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 50,
+    "cells": {
+      "locid": "D50",
+      "airport_name": "F50",
+      "enplanements": "I50"
+    }
+  },
+  {
+    "year": 2015,
+    "locid": "MKE",
+    "published_rank": 50,
+    "source_file": "snapshots/faa_2015.xlsx",
+    "sheet": "CY 2015 Enplanements for CS",
+    "excel_row": 51,
+    "cells": {
+      "locid": "D51",
+      "airport_name": "F51",
+      "enplanements": "I51"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "ATL",
+    "published_rank": 1,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 2,
+    "cells": {
+      "locid": "D2",
+      "airport_name": "F2",
+      "enplanements": "I2"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "LAX",
+    "published_rank": 2,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 3,
+    "cells": {
+      "locid": "D3",
+      "airport_name": "F3",
+      "enplanements": "I3"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "ORD",
+    "published_rank": 3,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 4,
+    "cells": {
+      "locid": "D4",
+      "airport_name": "F4",
+      "enplanements": "I4"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "DFW",
+    "published_rank": 4,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 5,
+    "cells": {
+      "locid": "D5",
+      "airport_name": "F5",
+      "enplanements": "I5"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "JFK",
+    "published_rank": 5,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 6,
+    "cells": {
+      "locid": "D6",
+      "airport_name": "F6",
+      "enplanements": "I6"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "DEN",
+    "published_rank": 6,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 7,
+    "cells": {
+      "locid": "D7",
+      "airport_name": "F7",
+      "enplanements": "I7"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "SFO",
+    "published_rank": 7,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 8,
+    "cells": {
+      "locid": "D8",
+      "airport_name": "F8",
+      "enplanements": "I8"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "LAS",
+    "published_rank": 8,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 9,
+    "cells": {
+      "locid": "D9",
+      "airport_name": "F9",
+      "enplanements": "I9"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "SEA",
+    "published_rank": 9,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 10,
+    "cells": {
+      "locid": "D10",
+      "airport_name": "F10",
+      "enplanements": "I10"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "CLT",
+    "published_rank": 10,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 11,
+    "cells": {
+      "locid": "D11",
+      "airport_name": "F11",
+      "enplanements": "I11"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "PHX",
+    "published_rank": 11,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 12,
+    "cells": {
+      "locid": "D12",
+      "airport_name": "F12",
+      "enplanements": "I12"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "MIA",
+    "published_rank": 12,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 13,
+    "cells": {
+      "locid": "D13",
+      "airport_name": "F13",
+      "enplanements": "I13"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "MCO",
+    "published_rank": 13,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 14,
+    "cells": {
+      "locid": "D14",
+      "airport_name": "F14",
+      "enplanements": "I14"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "IAH",
+    "published_rank": 14,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 15,
+    "cells": {
+      "locid": "D15",
+      "airport_name": "F15",
+      "enplanements": "I15"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "EWR",
+    "published_rank": 15,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 16,
+    "cells": {
+      "locid": "D16",
+      "airport_name": "F16",
+      "enplanements": "I16"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "MSP",
+    "published_rank": 16,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 17,
+    "cells": {
+      "locid": "D17",
+      "airport_name": "F17",
+      "enplanements": "I17"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "BOS",
+    "published_rank": 17,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 18,
+    "cells": {
+      "locid": "D18",
+      "airport_name": "F18",
+      "enplanements": "I18"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "DTW",
+    "published_rank": 18,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 19,
+    "cells": {
+      "locid": "D19",
+      "airport_name": "F19",
+      "enplanements": "I19"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "LGA",
+    "published_rank": 19,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 20,
+    "cells": {
+      "locid": "D20",
+      "airport_name": "F20",
+      "enplanements": "I20"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "PHL",
+    "published_rank": 20,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 21,
+    "cells": {
+      "locid": "D21",
+      "airport_name": "F21",
+      "enplanements": "I21"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "FLL",
+    "published_rank": 21,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 22,
+    "cells": {
+      "locid": "D22",
+      "airport_name": "F22",
+      "enplanements": "I22"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "BWI",
+    "published_rank": 22,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 23,
+    "cells": {
+      "locid": "D23",
+      "airport_name": "F23",
+      "enplanements": "I23"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "DCA",
+    "published_rank": 23,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 24,
+    "cells": {
+      "locid": "D24",
+      "airport_name": "F24",
+      "enplanements": "I24"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "SLC",
+    "published_rank": 24,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 25,
+    "cells": {
+      "locid": "D25",
+      "airport_name": "F25",
+      "enplanements": "I25"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "MDW",
+    "published_rank": 25,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 26,
+    "cells": {
+      "locid": "D26",
+      "airport_name": "F26",
+      "enplanements": "I26"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "IAD",
+    "published_rank": 26,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 27,
+    "cells": {
+      "locid": "D27",
+      "airport_name": "F27",
+      "enplanements": "I27"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "SAN",
+    "published_rank": 27,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 28,
+    "cells": {
+      "locid": "D28",
+      "airport_name": "F28",
+      "enplanements": "I28"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "HNL",
+    "published_rank": 28,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 29,
+    "cells": {
+      "locid": "D29",
+      "airport_name": "F29",
+      "enplanements": "I29"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "TPA",
+    "published_rank": 29,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 30,
+    "cells": {
+      "locid": "D30",
+      "airport_name": "F30",
+      "enplanements": "I30"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "PDX",
+    "published_rank": 30,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 31,
+    "cells": {
+      "locid": "D31",
+      "airport_name": "F31",
+      "enplanements": "I31"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "DAL",
+    "published_rank": 31,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 33,
+    "cells": {
+      "locid": "D33",
+      "airport_name": "F33",
+      "enplanements": "I33"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "STL",
+    "published_rank": 32,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 34,
+    "cells": {
+      "locid": "D34",
+      "airport_name": "F34",
+      "enplanements": "I34"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "BNA",
+    "published_rank": 33,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 35,
+    "cells": {
+      "locid": "D35",
+      "airport_name": "F35",
+      "enplanements": "I35"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "HOU",
+    "published_rank": 34,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 36,
+    "cells": {
+      "locid": "D36",
+      "airport_name": "F36",
+      "enplanements": "I36"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "AUS",
+    "published_rank": 35,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 37,
+    "cells": {
+      "locid": "D37",
+      "airport_name": "F37",
+      "enplanements": "I37"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "OAK",
+    "published_rank": 36,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 38,
+    "cells": {
+      "locid": "D38",
+      "airport_name": "F38",
+      "enplanements": "I38"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "MSY",
+    "published_rank": 37,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 39,
+    "cells": {
+      "locid": "D39",
+      "airport_name": "F39",
+      "enplanements": "I39"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "RDU",
+    "published_rank": 38,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 40,
+    "cells": {
+      "locid": "D40",
+      "airport_name": "F40",
+      "enplanements": "I40"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "MCI",
+    "published_rank": 39,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 41,
+    "cells": {
+      "locid": "D41",
+      "airport_name": "F41",
+      "enplanements": "I41"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "SJC",
+    "published_rank": 40,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 42,
+    "cells": {
+      "locid": "D42",
+      "airport_name": "F42",
+      "enplanements": "I42"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "SNA",
+    "published_rank": 41,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 43,
+    "cells": {
+      "locid": "D43",
+      "airport_name": "F43",
+      "enplanements": "I43"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "SMF",
+    "published_rank": 42,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 44,
+    "cells": {
+      "locid": "D44",
+      "airport_name": "F44",
+      "enplanements": "I44"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "SJU",
+    "published_rank": 43,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 45,
+    "cells": {
+      "locid": "D45",
+      "airport_name": "F45",
+      "enplanements": "I45"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "RSW",
+    "published_rank": 44,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 46,
+    "cells": {
+      "locid": "D46",
+      "airport_name": "F46",
+      "enplanements": "I46"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "IND",
+    "published_rank": 45,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 47,
+    "cells": {
+      "locid": "D47",
+      "airport_name": "F47",
+      "enplanements": "I47"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "SAT",
+    "published_rank": 46,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 48,
+    "cells": {
+      "locid": "D48",
+      "airport_name": "F48",
+      "enplanements": "I48"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "CLE",
+    "published_rank": 47,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 49,
+    "cells": {
+      "locid": "D49",
+      "airport_name": "F49",
+      "enplanements": "I49"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "PIT",
+    "published_rank": 48,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 50,
+    "cells": {
+      "locid": "D50",
+      "airport_name": "F50",
+      "enplanements": "I50"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "CMH",
+    "published_rank": 49,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 51,
+    "cells": {
+      "locid": "D51",
+      "airport_name": "F51",
+      "enplanements": "I51"
+    }
+  },
+  {
+    "year": 2016,
+    "locid": "OGG",
+    "published_rank": 50,
+    "source_file": "snapshots/faa_2016.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 52,
+    "cells": {
+      "locid": "D52",
+      "airport_name": "F52",
+      "enplanements": "I52"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "ATL",
+    "published_rank": 1,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 2,
+    "cells": {
+      "locid": "D2",
+      "airport_name": "F2",
+      "enplanements": "I2"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "LAX",
+    "published_rank": 2,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 3,
+    "cells": {
+      "locid": "D3",
+      "airport_name": "F3",
+      "enplanements": "I3"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "ORD",
+    "published_rank": 3,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 4,
+    "cells": {
+      "locid": "D4",
+      "airport_name": "F4",
+      "enplanements": "I4"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "DFW",
+    "published_rank": 4,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 5,
+    "cells": {
+      "locid": "D5",
+      "airport_name": "F5",
+      "enplanements": "I5"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "DEN",
+    "published_rank": 5,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 6,
+    "cells": {
+      "locid": "D6",
+      "airport_name": "F6",
+      "enplanements": "I6"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "JFK",
+    "published_rank": 6,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 7,
+    "cells": {
+      "locid": "D7",
+      "airport_name": "F7",
+      "enplanements": "I7"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "SFO",
+    "published_rank": 7,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 8,
+    "cells": {
+      "locid": "D8",
+      "airport_name": "F8",
+      "enplanements": "I8"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "LAS",
+    "published_rank": 8,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 9,
+    "cells": {
+      "locid": "D9",
+      "airport_name": "F9",
+      "enplanements": "I9"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "SEA",
+    "published_rank": 9,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 10,
+    "cells": {
+      "locid": "D10",
+      "airport_name": "F10",
+      "enplanements": "I10"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "CLT",
+    "published_rank": 10,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 11,
+    "cells": {
+      "locid": "D11",
+      "airport_name": "F11",
+      "enplanements": "I11"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "EWR",
+    "published_rank": 11,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 12,
+    "cells": {
+      "locid": "D12",
+      "airport_name": "F12",
+      "enplanements": "I12"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "MCO",
+    "published_rank": 12,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 13,
+    "cells": {
+      "locid": "D13",
+      "airport_name": "F13",
+      "enplanements": "I13"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "PHX",
+    "published_rank": 13,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 14,
+    "cells": {
+      "locid": "D14",
+      "airport_name": "F14",
+      "enplanements": "I14"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "MIA",
+    "published_rank": 14,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 15,
+    "cells": {
+      "locid": "D15",
+      "airport_name": "F15",
+      "enplanements": "I15"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "IAH",
+    "published_rank": 15,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 16,
+    "cells": {
+      "locid": "D16",
+      "airport_name": "F16",
+      "enplanements": "I16"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "BOS",
+    "published_rank": 16,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 17,
+    "cells": {
+      "locid": "D17",
+      "airport_name": "F17",
+      "enplanements": "I17"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "MSP",
+    "published_rank": 17,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 18,
+    "cells": {
+      "locid": "D18",
+      "airport_name": "F18",
+      "enplanements": "I18"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "DTW",
+    "published_rank": 18,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 19,
+    "cells": {
+      "locid": "D19",
+      "airport_name": "F19",
+      "enplanements": "I19"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "FLL",
+    "published_rank": 19,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 20,
+    "cells": {
+      "locid": "D20",
+      "airport_name": "F20",
+      "enplanements": "I20"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "LGA",
+    "published_rank": 20,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 21,
+    "cells": {
+      "locid": "D21",
+      "airport_name": "F21",
+      "enplanements": "I21"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "PHL",
+    "published_rank": 21,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 22,
+    "cells": {
+      "locid": "D22",
+      "airport_name": "F22",
+      "enplanements": "I22"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "BWI",
+    "published_rank": 22,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 23,
+    "cells": {
+      "locid": "D23",
+      "airport_name": "F23",
+      "enplanements": "I23"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "SLC",
+    "published_rank": 23,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 24,
+    "cells": {
+      "locid": "D24",
+      "airport_name": "F24",
+      "enplanements": "I24"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "DCA",
+    "published_rank": 24,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 25,
+    "cells": {
+      "locid": "D25",
+      "airport_name": "F25",
+      "enplanements": "I25"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "SAN",
+    "published_rank": 25,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 26,
+    "cells": {
+      "locid": "D26",
+      "airport_name": "F26",
+      "enplanements": "I26"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "IAD",
+    "published_rank": 26,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 27,
+    "cells": {
+      "locid": "D27",
+      "airport_name": "F27",
+      "enplanements": "I27"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "MDW",
+    "published_rank": 27,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 28,
+    "cells": {
+      "locid": "D28",
+      "airport_name": "F28",
+      "enplanements": "I28"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "HNL",
+    "published_rank": 28,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 29,
+    "cells": {
+      "locid": "D29",
+      "airport_name": "F29",
+      "enplanements": "I29"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "TPA",
+    "published_rank": 29,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 30,
+    "cells": {
+      "locid": "D30",
+      "airport_name": "F30",
+      "enplanements": "I30"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "PDX",
+    "published_rank": 30,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 31,
+    "cells": {
+      "locid": "D31",
+      "airport_name": "F31",
+      "enplanements": "I31"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "DAL",
+    "published_rank": 31,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 33,
+    "cells": {
+      "locid": "D33",
+      "airport_name": "F33",
+      "enplanements": "I33"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "STL",
+    "published_rank": 32,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 34,
+    "cells": {
+      "locid": "D34",
+      "airport_name": "F34",
+      "enplanements": "I34"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "BNA",
+    "published_rank": 33,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 35,
+    "cells": {
+      "locid": "D35",
+      "airport_name": "F35",
+      "enplanements": "I35"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "AUS",
+    "published_rank": 34,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 36,
+    "cells": {
+      "locid": "D36",
+      "airport_name": "F36",
+      "enplanements": "I36"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "HOU",
+    "published_rank": 35,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 37,
+    "cells": {
+      "locid": "D37",
+      "airport_name": "F37",
+      "enplanements": "I37"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "OAK",
+    "published_rank": 36,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 38,
+    "cells": {
+      "locid": "D38",
+      "airport_name": "F38",
+      "enplanements": "I38"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "SJC",
+    "published_rank": 37,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 39,
+    "cells": {
+      "locid": "D39",
+      "airport_name": "F39",
+      "enplanements": "I39"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "MSY",
+    "published_rank": 38,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 40,
+    "cells": {
+      "locid": "D40",
+      "airport_name": "F40",
+      "enplanements": "I40"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "RDU",
+    "published_rank": 39,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 41,
+    "cells": {
+      "locid": "D41",
+      "airport_name": "F41",
+      "enplanements": "I41"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "MCI",
+    "published_rank": 40,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 42,
+    "cells": {
+      "locid": "D42",
+      "airport_name": "F42",
+      "enplanements": "I42"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "SMF",
+    "published_rank": 41,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 43,
+    "cells": {
+      "locid": "D43",
+      "airport_name": "F43",
+      "enplanements": "I43"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "SNA",
+    "published_rank": 42,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 44,
+    "cells": {
+      "locid": "D44",
+      "airport_name": "F44",
+      "enplanements": "I44"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "CLE",
+    "published_rank": 43,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 45,
+    "cells": {
+      "locid": "D45",
+      "airport_name": "F45",
+      "enplanements": "I45"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "SAT",
+    "published_rank": 44,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 46,
+    "cells": {
+      "locid": "D46",
+      "airport_name": "F46",
+      "enplanements": "I46"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "RSW",
+    "published_rank": 45,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 47,
+    "cells": {
+      "locid": "D47",
+      "airport_name": "F47",
+      "enplanements": "I47"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "IND",
+    "published_rank": 46,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 48,
+    "cells": {
+      "locid": "D48",
+      "airport_name": "F48",
+      "enplanements": "I48"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "PIT",
+    "published_rank": 47,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 49,
+    "cells": {
+      "locid": "D49",
+      "airport_name": "F49",
+      "enplanements": "I49"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "SJU",
+    "published_rank": 48,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 50,
+    "cells": {
+      "locid": "D50",
+      "airport_name": "F50",
+      "enplanements": "I50"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "CVG",
+    "published_rank": 49,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 51,
+    "cells": {
+      "locid": "D51",
+      "airport_name": "F51",
+      "enplanements": "I51"
+    }
+  },
+  {
+    "year": 2017,
+    "locid": "CMH",
+    "published_rank": 50,
+    "source_file": "snapshots/faa_2017.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 52,
+    "cells": {
+      "locid": "D52",
+      "airport_name": "F52",
+      "enplanements": "I52"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "ATL",
+    "published_rank": 1,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 2,
+    "cells": {
+      "locid": "D2",
+      "airport_name": "F2",
+      "enplanements": "I2"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "LAX",
+    "published_rank": 2,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 3,
+    "cells": {
+      "locid": "D3",
+      "airport_name": "F3",
+      "enplanements": "I3"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "ORD",
+    "published_rank": 3,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 4,
+    "cells": {
+      "locid": "D4",
+      "airport_name": "F4",
+      "enplanements": "I4"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "DFW",
+    "published_rank": 4,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 5,
+    "cells": {
+      "locid": "D5",
+      "airport_name": "F5",
+      "enplanements": "I5"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "DEN",
+    "published_rank": 5,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 6,
+    "cells": {
+      "locid": "D6",
+      "airport_name": "F6",
+      "enplanements": "I6"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "JFK",
+    "published_rank": 6,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 7,
+    "cells": {
+      "locid": "D7",
+      "airport_name": "F7",
+      "enplanements": "I7"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "SFO",
+    "published_rank": 7,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 8,
+    "cells": {
+      "locid": "D8",
+      "airport_name": "F8",
+      "enplanements": "I8"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "SEA",
+    "published_rank": 8,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 9,
+    "cells": {
+      "locid": "D9",
+      "airport_name": "F9",
+      "enplanements": "I9"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "LAS",
+    "published_rank": 9,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 10,
+    "cells": {
+      "locid": "D10",
+      "airport_name": "F10",
+      "enplanements": "I10"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "MCO",
+    "published_rank": 10,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 11,
+    "cells": {
+      "locid": "D11",
+      "airport_name": "F11",
+      "enplanements": "I11"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "EWR",
+    "published_rank": 11,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 12,
+    "cells": {
+      "locid": "D12",
+      "airport_name": "F12",
+      "enplanements": "I12"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "CLT",
+    "published_rank": 12,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 13,
+    "cells": {
+      "locid": "D13",
+      "airport_name": "F13",
+      "enplanements": "I13"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "PHX",
+    "published_rank": 13,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 14,
+    "cells": {
+      "locid": "D14",
+      "airport_name": "F14",
+      "enplanements": "I14"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "IAH",
+    "published_rank": 14,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 15,
+    "cells": {
+      "locid": "D15",
+      "airport_name": "F15",
+      "enplanements": "I15"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "MIA",
+    "published_rank": 15,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 16,
+    "cells": {
+      "locid": "D16",
+      "airport_name": "F16",
+      "enplanements": "I16"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "BOS",
+    "published_rank": 16,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 17,
+    "cells": {
+      "locid": "D17",
+      "airport_name": "F17",
+      "enplanements": "I17"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "MSP",
+    "published_rank": 17,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 18,
+    "cells": {
+      "locid": "D18",
+      "airport_name": "F18",
+      "enplanements": "I18"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "FLL",
+    "published_rank": 18,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 19,
+    "cells": {
+      "locid": "D19",
+      "airport_name": "F19",
+      "enplanements": "I19"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "DTW",
+    "published_rank": 19,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 20,
+    "cells": {
+      "locid": "D20",
+      "airport_name": "F20",
+      "enplanements": "I20"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "PHL",
+    "published_rank": 20,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 21,
+    "cells": {
+      "locid": "D21",
+      "airport_name": "F21",
+      "enplanements": "I21"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "LGA",
+    "published_rank": 21,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 22,
+    "cells": {
+      "locid": "D22",
+      "airport_name": "F22",
+      "enplanements": "I22"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "BWI",
+    "published_rank": 22,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 23,
+    "cells": {
+      "locid": "D23",
+      "airport_name": "F23",
+      "enplanements": "I23"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "SLC",
+    "published_rank": 23,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 24,
+    "cells": {
+      "locid": "D24",
+      "airport_name": "F24",
+      "enplanements": "I24"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "SAN",
+    "published_rank": 24,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 25,
+    "cells": {
+      "locid": "D25",
+      "airport_name": "F25",
+      "enplanements": "I25"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "IAD",
+    "published_rank": 25,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 26,
+    "cells": {
+      "locid": "D26",
+      "airport_name": "F26",
+      "enplanements": "I26"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "DCA",
+    "published_rank": 26,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 27,
+    "cells": {
+      "locid": "D27",
+      "airport_name": "F27",
+      "enplanements": "I27"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "MDW",
+    "published_rank": 27,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 28,
+    "cells": {
+      "locid": "D28",
+      "airport_name": "F28",
+      "enplanements": "I28"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "TPA",
+    "published_rank": 28,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 29,
+    "cells": {
+      "locid": "D29",
+      "airport_name": "F29",
+      "enplanements": "I29"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "HNL",
+    "published_rank": 29,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 30,
+    "cells": {
+      "locid": "D30",
+      "airport_name": "F30",
+      "enplanements": "I30"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "PDX",
+    "published_rank": 30,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 31,
+    "cells": {
+      "locid": "D31",
+      "airport_name": "F31",
+      "enplanements": "I31"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "BNA",
+    "published_rank": 31,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 33,
+    "cells": {
+      "locid": "D33",
+      "airport_name": "F33",
+      "enplanements": "I33"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "DAL",
+    "published_rank": 32,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 34,
+    "cells": {
+      "locid": "D34",
+      "airport_name": "F34",
+      "enplanements": "I34"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "AUS",
+    "published_rank": 33,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 35,
+    "cells": {
+      "locid": "D35",
+      "airport_name": "F35",
+      "enplanements": "I35"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "STL",
+    "published_rank": 34,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 36,
+    "cells": {
+      "locid": "D36",
+      "airport_name": "F36",
+      "enplanements": "I36"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "HOU",
+    "published_rank": 35,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 37,
+    "cells": {
+      "locid": "D37",
+      "airport_name": "F37",
+      "enplanements": "I37"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "SJC",
+    "published_rank": 36,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 38,
+    "cells": {
+      "locid": "D38",
+      "airport_name": "F38",
+      "enplanements": "I38"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "OAK",
+    "published_rank": 37,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 39,
+    "cells": {
+      "locid": "D39",
+      "airport_name": "F39",
+      "enplanements": "I39"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "MSY",
+    "published_rank": 38,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 40,
+    "cells": {
+      "locid": "D40",
+      "airport_name": "F40",
+      "enplanements": "I40"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "RDU",
+    "published_rank": 39,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 41,
+    "cells": {
+      "locid": "D41",
+      "airport_name": "F41",
+      "enplanements": "I41"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "SMF",
+    "published_rank": 40,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 42,
+    "cells": {
+      "locid": "D42",
+      "airport_name": "F42",
+      "enplanements": "I42"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "MCI",
+    "published_rank": 41,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 43,
+    "cells": {
+      "locid": "D43",
+      "airport_name": "F43",
+      "enplanements": "I43"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "SNA",
+    "published_rank": 42,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 44,
+    "cells": {
+      "locid": "D44",
+      "airport_name": "F44",
+      "enplanements": "I44"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "SAT",
+    "published_rank": 43,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 45,
+    "cells": {
+      "locid": "D45",
+      "airport_name": "F45",
+      "enplanements": "I45"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "CLE",
+    "published_rank": 44,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 46,
+    "cells": {
+      "locid": "D46",
+      "airport_name": "F46",
+      "enplanements": "I46"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "PIT",
+    "published_rank": 45,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 47,
+    "cells": {
+      "locid": "D47",
+      "airport_name": "F47",
+      "enplanements": "I47"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "IND",
+    "published_rank": 46,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 48,
+    "cells": {
+      "locid": "D48",
+      "airport_name": "F48",
+      "enplanements": "I48"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "RSW",
+    "published_rank": 47,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 49,
+    "cells": {
+      "locid": "D49",
+      "airport_name": "F49",
+      "enplanements": "I49"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "CVG",
+    "published_rank": 48,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 50,
+    "cells": {
+      "locid": "D50",
+      "airport_name": "F50",
+      "enplanements": "I50"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "SJU",
+    "published_rank": 49,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 51,
+    "cells": {
+      "locid": "D51",
+      "airport_name": "F51",
+      "enplanements": "I51"
+    }
+  },
+  {
+    "year": 2018,
+    "locid": "CMH",
+    "published_rank": 50,
+    "source_file": "snapshots/faa_2018.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 52,
+    "cells": {
+      "locid": "D52",
+      "airport_name": "F52",
+      "enplanements": "I52"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "ATL",
+    "published_rank": 1,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 2,
+    "cells": {
+      "locid": "D2",
+      "airport_name": "F2",
+      "enplanements": "I2"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "LAX",
+    "published_rank": 2,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 3,
+    "cells": {
+      "locid": "D3",
+      "airport_name": "F3",
+      "enplanements": "I3"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "ORD",
+    "published_rank": 3,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 4,
+    "cells": {
+      "locid": "D4",
+      "airport_name": "F4",
+      "enplanements": "I4"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "DFW",
+    "published_rank": 4,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 5,
+    "cells": {
+      "locid": "D5",
+      "airport_name": "F5",
+      "enplanements": "I5"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "DEN",
+    "published_rank": 5,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 6,
+    "cells": {
+      "locid": "D6",
+      "airport_name": "F6",
+      "enplanements": "I6"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "JFK",
+    "published_rank": 6,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 7,
+    "cells": {
+      "locid": "D7",
+      "airport_name": "F7",
+      "enplanements": "I7"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "SFO",
+    "published_rank": 7,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 8,
+    "cells": {
+      "locid": "D8",
+      "airport_name": "F8",
+      "enplanements": "I8"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "SEA",
+    "published_rank": 8,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 9,
+    "cells": {
+      "locid": "D9",
+      "airport_name": "F9",
+      "enplanements": "I9"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "LAS",
+    "published_rank": 9,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 10,
+    "cells": {
+      "locid": "D10",
+      "airport_name": "F10",
+      "enplanements": "I10"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "MCO",
+    "published_rank": 10,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 11,
+    "cells": {
+      "locid": "D11",
+      "airport_name": "F11",
+      "enplanements": "I11"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "CLT",
+    "published_rank": 11,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 12,
+    "cells": {
+      "locid": "D12",
+      "airport_name": "F12",
+      "enplanements": "I12"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "EWR",
+    "published_rank": 12,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 13,
+    "cells": {
+      "locid": "D13",
+      "airport_name": "F13",
+      "enplanements": "I13"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "PHX",
+    "published_rank": 13,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 14,
+    "cells": {
+      "locid": "D14",
+      "airport_name": "F14",
+      "enplanements": "I14"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "IAH",
+    "published_rank": 14,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 15,
+    "cells": {
+      "locid": "D15",
+      "airport_name": "F15",
+      "enplanements": "I15"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "MIA",
+    "published_rank": 15,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 16,
+    "cells": {
+      "locid": "D16",
+      "airport_name": "F16",
+      "enplanements": "I16"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "BOS",
+    "published_rank": 16,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 17,
+    "cells": {
+      "locid": "D17",
+      "airport_name": "F17",
+      "enplanements": "I17"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "MSP",
+    "published_rank": 17,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 18,
+    "cells": {
+      "locid": "D18",
+      "airport_name": "F18",
+      "enplanements": "I18"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "DTW",
+    "published_rank": 18,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 19,
+    "cells": {
+      "locid": "D19",
+      "airport_name": "F19",
+      "enplanements": "I19"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "FLL",
+    "published_rank": 19,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 20,
+    "cells": {
+      "locid": "D20",
+      "airport_name": "F20",
+      "enplanements": "I20"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "PHL",
+    "published_rank": 20,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 21,
+    "cells": {
+      "locid": "D21",
+      "airport_name": "F21",
+      "enplanements": "I21"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "LGA",
+    "published_rank": 21,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 22,
+    "cells": {
+      "locid": "D22",
+      "airport_name": "F22",
+      "enplanements": "I22"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "BWI",
+    "published_rank": 22,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 23,
+    "cells": {
+      "locid": "D23",
+      "airport_name": "F23",
+      "enplanements": "I23"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "SLC",
+    "published_rank": 23,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 24,
+    "cells": {
+      "locid": "D24",
+      "airport_name": "F24",
+      "enplanements": "I24"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "SAN",
+    "published_rank": 24,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 25,
+    "cells": {
+      "locid": "D25",
+      "airport_name": "F25",
+      "enplanements": "I25"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "IAD",
+    "published_rank": 25,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 26,
+    "cells": {
+      "locid": "D26",
+      "airport_name": "F26",
+      "enplanements": "I26"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "DCA",
+    "published_rank": 26,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 27,
+    "cells": {
+      "locid": "D27",
+      "airport_name": "F27",
+      "enplanements": "I27"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "TPA",
+    "published_rank": 27,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 28,
+    "cells": {
+      "locid": "D28",
+      "airport_name": "F28",
+      "enplanements": "I28"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "MDW",
+    "published_rank": 28,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 29,
+    "cells": {
+      "locid": "D29",
+      "airport_name": "F29",
+      "enplanements": "I29"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "HNL",
+    "published_rank": 29,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 30,
+    "cells": {
+      "locid": "D30",
+      "airport_name": "F30",
+      "enplanements": "I30"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "PDX",
+    "published_rank": 30,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 31,
+    "cells": {
+      "locid": "D31",
+      "airport_name": "F31",
+      "enplanements": "I31"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "BNA",
+    "published_rank": 31,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 33,
+    "cells": {
+      "locid": "D33",
+      "airport_name": "F33",
+      "enplanements": "I33"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "AUS",
+    "published_rank": 32,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 34,
+    "cells": {
+      "locid": "D34",
+      "airport_name": "F34",
+      "enplanements": "I34"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "DAL",
+    "published_rank": 33,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 35,
+    "cells": {
+      "locid": "D35",
+      "airport_name": "F35",
+      "enplanements": "I35"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "STL",
+    "published_rank": 34,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 36,
+    "cells": {
+      "locid": "D36",
+      "airport_name": "F36",
+      "enplanements": "I36"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "SJC",
+    "published_rank": 35,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 37,
+    "cells": {
+      "locid": "D37",
+      "airport_name": "F37",
+      "enplanements": "I37"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "HOU",
+    "published_rank": 36,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 38,
+    "cells": {
+      "locid": "D38",
+      "airport_name": "F38",
+      "enplanements": "I38"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "RDU",
+    "published_rank": 37,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 39,
+    "cells": {
+      "locid": "D39",
+      "airport_name": "F39",
+      "enplanements": "I39"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "MSY",
+    "published_rank": 38,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 40,
+    "cells": {
+      "locid": "D40",
+      "airport_name": "F40",
+      "enplanements": "I40"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "OAK",
+    "published_rank": 39,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 41,
+    "cells": {
+      "locid": "D41",
+      "airport_name": "F41",
+      "enplanements": "I41"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "SMF",
+    "published_rank": 40,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 42,
+    "cells": {
+      "locid": "D42",
+      "airport_name": "F42",
+      "enplanements": "I42"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "MCI",
+    "published_rank": 41,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 43,
+    "cells": {
+      "locid": "D43",
+      "airport_name": "F43",
+      "enplanements": "I43"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "SNA",
+    "published_rank": 42,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 44,
+    "cells": {
+      "locid": "D44",
+      "airport_name": "F44",
+      "enplanements": "I44"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "RSW",
+    "published_rank": 43,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 45,
+    "cells": {
+      "locid": "D45",
+      "airport_name": "F45",
+      "enplanements": "I45"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "SAT",
+    "published_rank": 44,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 46,
+    "cells": {
+      "locid": "D46",
+      "airport_name": "F46",
+      "enplanements": "I46"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "CLE",
+    "published_rank": 45,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 47,
+    "cells": {
+      "locid": "D47",
+      "airport_name": "F47",
+      "enplanements": "I47"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "PIT",
+    "published_rank": 46,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 48,
+    "cells": {
+      "locid": "D48",
+      "airport_name": "F48",
+      "enplanements": "I48"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "IND",
+    "published_rank": 47,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 49,
+    "cells": {
+      "locid": "D49",
+      "airport_name": "F49",
+      "enplanements": "I49"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "SJU",
+    "published_rank": 48,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 50,
+    "cells": {
+      "locid": "D50",
+      "airport_name": "F50",
+      "enplanements": "I50"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "CVG",
+    "published_rank": 49,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 51,
+    "cells": {
+      "locid": "D51",
+      "airport_name": "F51",
+      "enplanements": "I51"
+    }
+  },
+  {
+    "year": 2019,
+    "locid": "CMH",
+    "published_rank": 50,
+    "source_file": "snapshots/faa_2019.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan",
+    "excel_row": 52,
+    "cells": {
+      "locid": "D52",
+      "airport_name": "F52",
+      "enplanements": "I52"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "ATL",
+    "published_rank": 1,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 2,
+    "cells": {
+      "locid": "D2",
+      "airport_name": "F2",
+      "enplanements": "I2"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "DFW",
+    "published_rank": 2,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 3,
+    "cells": {
+      "locid": "D3",
+      "airport_name": "F3",
+      "enplanements": "I3"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "DEN",
+    "published_rank": 3,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 4,
+    "cells": {
+      "locid": "D4",
+      "airport_name": "F4",
+      "enplanements": "I4"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "ORD",
+    "published_rank": 4,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 5,
+    "cells": {
+      "locid": "D5",
+      "airport_name": "F5",
+      "enplanements": "I5"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "LAX",
+    "published_rank": 5,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 6,
+    "cells": {
+      "locid": "D6",
+      "airport_name": "F6",
+      "enplanements": "I6"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "CLT",
+    "published_rank": 6,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 7,
+    "cells": {
+      "locid": "D7",
+      "airport_name": "F7",
+      "enplanements": "I7"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "LAS",
+    "published_rank": 7,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 8,
+    "cells": {
+      "locid": "D8",
+      "airport_name": "F8",
+      "enplanements": "I8"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "PHX",
+    "published_rank": 8,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 9,
+    "cells": {
+      "locid": "D9",
+      "airport_name": "F9",
+      "enplanements": "I9"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "MCO",
+    "published_rank": 9,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 10,
+    "cells": {
+      "locid": "D10",
+      "airport_name": "F10",
+      "enplanements": "I10"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "SEA",
+    "published_rank": 10,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 11,
+    "cells": {
+      "locid": "D11",
+      "airport_name": "F11",
+      "enplanements": "I11"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "MIA",
+    "published_rank": 11,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 12,
+    "cells": {
+      "locid": "D12",
+      "airport_name": "F12",
+      "enplanements": "I12"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "IAH",
+    "published_rank": 12,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 13,
+    "cells": {
+      "locid": "D13",
+      "airport_name": "F13",
+      "enplanements": "I13"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "JFK",
+    "published_rank": 13,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 14,
+    "cells": {
+      "locid": "D14",
+      "airport_name": "F14",
+      "enplanements": "I14"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "FLL",
+    "published_rank": 14,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 15,
+    "cells": {
+      "locid": "D15",
+      "airport_name": "F15",
+      "enplanements": "I15"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "EWR",
+    "published_rank": 15,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 16,
+    "cells": {
+      "locid": "D16",
+      "airport_name": "F16",
+      "enplanements": "I16"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "SFO",
+    "published_rank": 16,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 17,
+    "cells": {
+      "locid": "D17",
+      "airport_name": "F17",
+      "enplanements": "I17"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "MSP",
+    "published_rank": 17,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 18,
+    "cells": {
+      "locid": "D18",
+      "airport_name": "F18",
+      "enplanements": "I18"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "DTW",
+    "published_rank": 18,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 19,
+    "cells": {
+      "locid": "D19",
+      "airport_name": "F19",
+      "enplanements": "I19"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "BOS",
+    "published_rank": 19,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 20,
+    "cells": {
+      "locid": "D20",
+      "airport_name": "F20",
+      "enplanements": "I20"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "SLC",
+    "published_rank": 20,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 21,
+    "cells": {
+      "locid": "D21",
+      "airport_name": "F21",
+      "enplanements": "I21"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "PHL",
+    "published_rank": 21,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 22,
+    "cells": {
+      "locid": "D22",
+      "airport_name": "F22",
+      "enplanements": "I22"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "BWI",
+    "published_rank": 22,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 23,
+    "cells": {
+      "locid": "D23",
+      "airport_name": "F23",
+      "enplanements": "I23"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "TPA",
+    "published_rank": 23,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 24,
+    "cells": {
+      "locid": "D24",
+      "airport_name": "F24",
+      "enplanements": "I24"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "SAN",
+    "published_rank": 24,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 25,
+    "cells": {
+      "locid": "D25",
+      "airport_name": "F25",
+      "enplanements": "I25"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "MDW",
+    "published_rank": 25,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 26,
+    "cells": {
+      "locid": "D26",
+      "airport_name": "F26",
+      "enplanements": "I26"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "LGA",
+    "published_rank": 26,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 27,
+    "cells": {
+      "locid": "D27",
+      "airport_name": "F27",
+      "enplanements": "I27"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "BNA",
+    "published_rank": 27,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 28,
+    "cells": {
+      "locid": "D28",
+      "airport_name": "F28",
+      "enplanements": "I28"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "IAD",
+    "published_rank": 28,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 29,
+    "cells": {
+      "locid": "D29",
+      "airport_name": "F29",
+      "enplanements": "I29"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "DAL",
+    "published_rank": 29,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 31,
+    "cells": {
+      "locid": "D31",
+      "airport_name": "F31",
+      "enplanements": "I31"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "DCA",
+    "published_rank": 30,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 32,
+    "cells": {
+      "locid": "D32",
+      "airport_name": "F32",
+      "enplanements": "I32"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "PDX",
+    "published_rank": 31,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 33,
+    "cells": {
+      "locid": "D33",
+      "airport_name": "F33",
+      "enplanements": "I33"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "AUS",
+    "published_rank": 32,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 34,
+    "cells": {
+      "locid": "D34",
+      "airport_name": "F34",
+      "enplanements": "I34"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "HOU",
+    "published_rank": 33,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 35,
+    "cells": {
+      "locid": "D35",
+      "airport_name": "F35",
+      "enplanements": "I35"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "HNL",
+    "published_rank": 34,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 36,
+    "cells": {
+      "locid": "D36",
+      "airport_name": "F36",
+      "enplanements": "I36"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "STL",
+    "published_rank": 35,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 37,
+    "cells": {
+      "locid": "D37",
+      "airport_name": "F37",
+      "enplanements": "I37"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "RSW",
+    "published_rank": 36,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 38,
+    "cells": {
+      "locid": "D38",
+      "airport_name": "F38",
+      "enplanements": "I38"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "SMF",
+    "published_rank": 37,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 39,
+    "cells": {
+      "locid": "D39",
+      "airport_name": "F39",
+      "enplanements": "I39"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "MSY",
+    "published_rank": 38,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 40,
+    "cells": {
+      "locid": "D40",
+      "airport_name": "F40",
+      "enplanements": "I40"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "SJU",
+    "published_rank": 39,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 41,
+    "cells": {
+      "locid": "D41",
+      "airport_name": "F41",
+      "enplanements": "I41"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "RDU",
+    "published_rank": 40,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 42,
+    "cells": {
+      "locid": "D42",
+      "airport_name": "F42",
+      "enplanements": "I42"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "SJC",
+    "published_rank": 41,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 43,
+    "cells": {
+      "locid": "D43",
+      "airport_name": "F43",
+      "enplanements": "I43"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "OAK",
+    "published_rank": 42,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 44,
+    "cells": {
+      "locid": "D44",
+      "airport_name": "F44",
+      "enplanements": "I44"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "MCI",
+    "published_rank": 43,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 45,
+    "cells": {
+      "locid": "D45",
+      "airport_name": "F45",
+      "enplanements": "I45"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "CLE",
+    "published_rank": 44,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 46,
+    "cells": {
+      "locid": "D46",
+      "airport_name": "F46",
+      "enplanements": "I46"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "IND",
+    "published_rank": 45,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 47,
+    "cells": {
+      "locid": "D47",
+      "airport_name": "F47",
+      "enplanements": "I47"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "SAT",
+    "published_rank": 46,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 48,
+    "cells": {
+      "locid": "D48",
+      "airport_name": "F48",
+      "enplanements": "I48"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "SNA",
+    "published_rank": 47,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 49,
+    "cells": {
+      "locid": "D49",
+      "airport_name": "F49",
+      "enplanements": "I49"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "PIT",
+    "published_rank": 48,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 50,
+    "cells": {
+      "locid": "D50",
+      "airport_name": "F50",
+      "enplanements": "I50"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "CVG",
+    "published_rank": 49,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 51,
+    "cells": {
+      "locid": "D51",
+      "airport_name": "F51",
+      "enplanements": "I51"
+    }
+  },
+  {
+    "year": 2020,
+    "locid": "CMH",
+    "published_rank": 50,
+    "source_file": "snapshots/faa_2020.xlsx",
+    "sheet": "CY 20 Enplanements",
+    "excel_row": 52,
+    "cells": {
+      "locid": "D52",
+      "airport_name": "F52",
+      "enplanements": "I52"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "ATL",
+    "published_rank": 1,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 2,
+    "cells": {
+      "locid": "D2",
+      "airport_name": "F2",
+      "enplanements": "I2"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "DFW",
+    "published_rank": 2,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 3,
+    "cells": {
+      "locid": "D3",
+      "airport_name": "F3",
+      "enplanements": "I3"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "DEN",
+    "published_rank": 3,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 4,
+    "cells": {
+      "locid": "D4",
+      "airport_name": "F4",
+      "enplanements": "I4"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "ORD",
+    "published_rank": 4,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 5,
+    "cells": {
+      "locid": "D5",
+      "airport_name": "F5",
+      "enplanements": "I5"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "LAX",
+    "published_rank": 5,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 6,
+    "cells": {
+      "locid": "D6",
+      "airport_name": "F6",
+      "enplanements": "I6"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "CLT",
+    "published_rank": 6,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 7,
+    "cells": {
+      "locid": "D7",
+      "airport_name": "F7",
+      "enplanements": "I7"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "MCO",
+    "published_rank": 7,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 8,
+    "cells": {
+      "locid": "D8",
+      "airport_name": "F8",
+      "enplanements": "I8"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "LAS",
+    "published_rank": 8,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 9,
+    "cells": {
+      "locid": "D9",
+      "airport_name": "F9",
+      "enplanements": "I9"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "PHX",
+    "published_rank": 9,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 10,
+    "cells": {
+      "locid": "D10",
+      "airport_name": "F10",
+      "enplanements": "I10"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "MIA",
+    "published_rank": 10,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 11,
+    "cells": {
+      "locid": "D11",
+      "airport_name": "F11",
+      "enplanements": "I11"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "SEA",
+    "published_rank": 11,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 12,
+    "cells": {
+      "locid": "D12",
+      "airport_name": "F12",
+      "enplanements": "I12"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "IAH",
+    "published_rank": 12,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 13,
+    "cells": {
+      "locid": "D13",
+      "airport_name": "F13",
+      "enplanements": "I13"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "JFK",
+    "published_rank": 13,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 14,
+    "cells": {
+      "locid": "D14",
+      "airport_name": "F14",
+      "enplanements": "I14"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "EWR",
+    "published_rank": 14,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 15,
+    "cells": {
+      "locid": "D15",
+      "airport_name": "F15",
+      "enplanements": "I15"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "FLL",
+    "published_rank": 15,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 16,
+    "cells": {
+      "locid": "D16",
+      "airport_name": "F16",
+      "enplanements": "I16"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "MSP",
+    "published_rank": 16,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 17,
+    "cells": {
+      "locid": "D17",
+      "airport_name": "F17",
+      "enplanements": "I17"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "SFO",
+    "published_rank": 17,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 18,
+    "cells": {
+      "locid": "D18",
+      "airport_name": "F18",
+      "enplanements": "I18"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "DTW",
+    "published_rank": 18,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 19,
+    "cells": {
+      "locid": "D19",
+      "airport_name": "F19",
+      "enplanements": "I19"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "BOS",
+    "published_rank": 19,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 20,
+    "cells": {
+      "locid": "D20",
+      "airport_name": "F20",
+      "enplanements": "I20"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "SLC",
+    "published_rank": 20,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 21,
+    "cells": {
+      "locid": "D21",
+      "airport_name": "F21",
+      "enplanements": "I21"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "PHL",
+    "published_rank": 21,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 22,
+    "cells": {
+      "locid": "D22",
+      "airport_name": "F22",
+      "enplanements": "I22"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "BWI",
+    "published_rank": 22,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 23,
+    "cells": {
+      "locid": "D23",
+      "airport_name": "F23",
+      "enplanements": "I23"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "TPA",
+    "published_rank": 23,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 24,
+    "cells": {
+      "locid": "D24",
+      "airport_name": "F24",
+      "enplanements": "I24"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "SAN",
+    "published_rank": 24,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 25,
+    "cells": {
+      "locid": "D25",
+      "airport_name": "F25",
+      "enplanements": "I25"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "LGA",
+    "published_rank": 25,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 26,
+    "cells": {
+      "locid": "D26",
+      "airport_name": "F26",
+      "enplanements": "I26"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "MDW",
+    "published_rank": 26,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 27,
+    "cells": {
+      "locid": "D27",
+      "airport_name": "F27",
+      "enplanements": "I27"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "BNA",
+    "published_rank": 27,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 28,
+    "cells": {
+      "locid": "D28",
+      "airport_name": "F28",
+      "enplanements": "I28"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "IAD",
+    "published_rank": 28,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 29,
+    "cells": {
+      "locid": "D29",
+      "airport_name": "F29",
+      "enplanements": "I29"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "DCA",
+    "published_rank": 29,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 30,
+    "cells": {
+      "locid": "D30",
+      "airport_name": "F30",
+      "enplanements": "I30"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "AUS",
+    "published_rank": 30,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 31,
+    "cells": {
+      "locid": "D31",
+      "airport_name": "F31",
+      "enplanements": "I31"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "DAL",
+    "published_rank": 31,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 33,
+    "cells": {
+      "locid": "D33",
+      "airport_name": "F33",
+      "enplanements": "I33"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "HNL",
+    "published_rank": 32,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 34,
+    "cells": {
+      "locid": "D34",
+      "airport_name": "F34",
+      "enplanements": "I34"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "PDX",
+    "published_rank": 33,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 35,
+    "cells": {
+      "locid": "D35",
+      "airport_name": "F35",
+      "enplanements": "I35"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "HOU",
+    "published_rank": 34,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 36,
+    "cells": {
+      "locid": "D36",
+      "airport_name": "F36",
+      "enplanements": "I36"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "RSW",
+    "published_rank": 35,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 37,
+    "cells": {
+      "locid": "D37",
+      "airport_name": "F37",
+      "enplanements": "I37"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "STL",
+    "published_rank": 36,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 38,
+    "cells": {
+      "locid": "D38",
+      "airport_name": "F38",
+      "enplanements": "I38"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "SMF",
+    "published_rank": 37,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 39,
+    "cells": {
+      "locid": "D39",
+      "airport_name": "F39",
+      "enplanements": "I39"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "SJU",
+    "published_rank": 38,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 40,
+    "cells": {
+      "locid": "D40",
+      "airport_name": "F40",
+      "enplanements": "I40"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "RDU",
+    "published_rank": 39,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 41,
+    "cells": {
+      "locid": "D41",
+      "airport_name": "F41",
+      "enplanements": "I41"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "MSY",
+    "published_rank": 40,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 42,
+    "cells": {
+      "locid": "D42",
+      "airport_name": "F42",
+      "enplanements": "I42"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "OAK",
+    "published_rank": 41,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 43,
+    "cells": {
+      "locid": "D43",
+      "airport_name": "F43",
+      "enplanements": "I43"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "SNA",
+    "published_rank": 42,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 44,
+    "cells": {
+      "locid": "D44",
+      "airport_name": "F44",
+      "enplanements": "I44"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "MCI",
+    "published_rank": 43,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 45,
+    "cells": {
+      "locid": "D45",
+      "airport_name": "F45",
+      "enplanements": "I45"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "SAT",
+    "published_rank": 44,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 46,
+    "cells": {
+      "locid": "D46",
+      "airport_name": "F46",
+      "enplanements": "I46"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "SJC",
+    "published_rank": 45,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 47,
+    "cells": {
+      "locid": "D47",
+      "airport_name": "F47",
+      "enplanements": "I47"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "CLE",
+    "published_rank": 46,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 48,
+    "cells": {
+      "locid": "D48",
+      "airport_name": "F48",
+      "enplanements": "I48"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "IND",
+    "published_rank": 47,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 49,
+    "cells": {
+      "locid": "D49",
+      "airport_name": "F49",
+      "enplanements": "I49"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "PIT",
+    "published_rank": 48,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 50,
+    "cells": {
+      "locid": "D50",
+      "airport_name": "F50",
+      "enplanements": "I50"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "CVG",
+    "published_rank": 49,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 51,
+    "cells": {
+      "locid": "D51",
+      "airport_name": "F51",
+      "enplanements": "I51"
+    }
+  },
+  {
+    "year": 2021,
+    "locid": "OGG",
+    "published_rank": 50,
+    "source_file": "snapshots/faa_2021.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 52,
+    "cells": {
+      "locid": "D52",
+      "airport_name": "F52",
+      "enplanements": "I52"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "ATL",
+    "published_rank": 1,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 2,
+    "cells": {
+      "locid": "D2",
+      "airport_name": "F2",
+      "enplanements": "I2"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "DFW",
+    "published_rank": 2,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 3,
+    "cells": {
+      "locid": "D3",
+      "airport_name": "F3",
+      "enplanements": "I3"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "DEN",
+    "published_rank": 3,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 4,
+    "cells": {
+      "locid": "D4",
+      "airport_name": "F4",
+      "enplanements": "I4"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "ORD",
+    "published_rank": 4,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 5,
+    "cells": {
+      "locid": "D5",
+      "airport_name": "F5",
+      "enplanements": "I5"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "LAX",
+    "published_rank": 5,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 6,
+    "cells": {
+      "locid": "D6",
+      "airport_name": "F6",
+      "enplanements": "I6"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "JFK",
+    "published_rank": 6,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 7,
+    "cells": {
+      "locid": "D7",
+      "airport_name": "F7",
+      "enplanements": "I7"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "LAS",
+    "published_rank": 7,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 8,
+    "cells": {
+      "locid": "D8",
+      "airport_name": "F8",
+      "enplanements": "I8"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "MCO",
+    "published_rank": 8,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 9,
+    "cells": {
+      "locid": "D9",
+      "airport_name": "F9",
+      "enplanements": "I9"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "MIA",
+    "published_rank": 9,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 10,
+    "cells": {
+      "locid": "D10",
+      "airport_name": "F10",
+      "enplanements": "I10"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "CLT",
+    "published_rank": 10,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 11,
+    "cells": {
+      "locid": "D11",
+      "airport_name": "F11",
+      "enplanements": "I11"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "SEA",
+    "published_rank": 11,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 12,
+    "cells": {
+      "locid": "D12",
+      "airport_name": "F12",
+      "enplanements": "I12"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "PHX",
+    "published_rank": 12,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 13,
+    "cells": {
+      "locid": "D13",
+      "airport_name": "F13",
+      "enplanements": "I13"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "EWR",
+    "published_rank": 13,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 14,
+    "cells": {
+      "locid": "D14",
+      "airport_name": "F14",
+      "enplanements": "I14"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "SFO",
+    "published_rank": 14,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 15,
+    "cells": {
+      "locid": "D15",
+      "airport_name": "F15",
+      "enplanements": "I15"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "IAH",
+    "published_rank": 15,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 16,
+    "cells": {
+      "locid": "D16",
+      "airport_name": "F16",
+      "enplanements": "I16"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "BOS",
+    "published_rank": 16,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 17,
+    "cells": {
+      "locid": "D17",
+      "airport_name": "F17",
+      "enplanements": "I17"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "FLL",
+    "published_rank": 17,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 18,
+    "cells": {
+      "locid": "D18",
+      "airport_name": "F18",
+      "enplanements": "I18"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "MSP",
+    "published_rank": 18,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 19,
+    "cells": {
+      "locid": "D19",
+      "airport_name": "F19",
+      "enplanements": "I19"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "LGA",
+    "published_rank": 19,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 20,
+    "cells": {
+      "locid": "D20",
+      "airport_name": "F20",
+      "enplanements": "I20"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "DTW",
+    "published_rank": 20,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 21,
+    "cells": {
+      "locid": "D21",
+      "airport_name": "F21",
+      "enplanements": "I21"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "PHL",
+    "published_rank": 21,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 22,
+    "cells": {
+      "locid": "D22",
+      "airport_name": "F22",
+      "enplanements": "I22"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "SLC",
+    "published_rank": 22,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 23,
+    "cells": {
+      "locid": "D23",
+      "airport_name": "F23",
+      "enplanements": "I23"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "DCA",
+    "published_rank": 23,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 24,
+    "cells": {
+      "locid": "D24",
+      "airport_name": "F24",
+      "enplanements": "I24"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "SAN",
+    "published_rank": 24,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 25,
+    "cells": {
+      "locid": "D25",
+      "airport_name": "F25",
+      "enplanements": "I25"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "BWI",
+    "published_rank": 25,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 26,
+    "cells": {
+      "locid": "D26",
+      "airport_name": "F26",
+      "enplanements": "I26"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "TPA",
+    "published_rank": 26,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 27,
+    "cells": {
+      "locid": "D27",
+      "airport_name": "F27",
+      "enplanements": "I27"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "AUS",
+    "published_rank": 27,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 28,
+    "cells": {
+      "locid": "D28",
+      "airport_name": "F28",
+      "enplanements": "I28"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "IAD",
+    "published_rank": 28,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 29,
+    "cells": {
+      "locid": "D29",
+      "airport_name": "F29",
+      "enplanements": "I29"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "BNA",
+    "published_rank": 29,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 30,
+    "cells": {
+      "locid": "D30",
+      "airport_name": "F30",
+      "enplanements": "I30"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "MDW",
+    "published_rank": 30,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 31,
+    "cells": {
+      "locid": "D31",
+      "airport_name": "F31",
+      "enplanements": "I31"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "HNL",
+    "published_rank": 31,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 32,
+    "cells": {
+      "locid": "D32",
+      "airport_name": "F32",
+      "enplanements": "I32"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "DAL",
+    "published_rank": 32,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 34,
+    "cells": {
+      "locid": "D34",
+      "airport_name": "F34",
+      "enplanements": "I34"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "PDX",
+    "published_rank": 33,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 35,
+    "cells": {
+      "locid": "D35",
+      "airport_name": "F35",
+      "enplanements": "I35"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "STL",
+    "published_rank": 34,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 36,
+    "cells": {
+      "locid": "D36",
+      "airport_name": "F36",
+      "enplanements": "I36"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "HOU",
+    "published_rank": 35,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 37,
+    "cells": {
+      "locid": "D37",
+      "airport_name": "F37",
+      "enplanements": "I37"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "SMF",
+    "published_rank": 36,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 38,
+    "cells": {
+      "locid": "D38",
+      "airport_name": "F38",
+      "enplanements": "I38"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "MSY",
+    "published_rank": 37,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 39,
+    "cells": {
+      "locid": "D39",
+      "airport_name": "F39",
+      "enplanements": "I39"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "RDU",
+    "published_rank": 38,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 40,
+    "cells": {
+      "locid": "D40",
+      "airport_name": "F40",
+      "enplanements": "I40"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "SJC",
+    "published_rank": 39,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 41,
+    "cells": {
+      "locid": "D41",
+      "airport_name": "F41",
+      "enplanements": "I41"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "SNA",
+    "published_rank": 40,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 42,
+    "cells": {
+      "locid": "D42",
+      "airport_name": "F42",
+      "enplanements": "I42"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "OAK",
+    "published_rank": 41,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 43,
+    "cells": {
+      "locid": "D43",
+      "airport_name": "F43",
+      "enplanements": "I43"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "RSW",
+    "published_rank": 42,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 44,
+    "cells": {
+      "locid": "D44",
+      "airport_name": "F44",
+      "enplanements": "I44"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "SJU",
+    "published_rank": 43,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 45,
+    "cells": {
+      "locid": "D45",
+      "airport_name": "F45",
+      "enplanements": "I45"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "MCI",
+    "published_rank": 44,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 46,
+    "cells": {
+      "locid": "D46",
+      "airport_name": "F46",
+      "enplanements": "I46"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "SAT",
+    "published_rank": 45,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 47,
+    "cells": {
+      "locid": "D47",
+      "airport_name": "F47",
+      "enplanements": "I47"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "CLE",
+    "published_rank": 46,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 48,
+    "cells": {
+      "locid": "D48",
+      "airport_name": "F48",
+      "enplanements": "I48"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "IND",
+    "published_rank": 47,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 49,
+    "cells": {
+      "locid": "D49",
+      "airport_name": "F49",
+      "enplanements": "I49"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "OGG",
+    "published_rank": 48,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 50,
+    "cells": {
+      "locid": "D50",
+      "airport_name": "F50",
+      "enplanements": "I50"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "PIT",
+    "published_rank": 49,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 51,
+    "cells": {
+      "locid": "D51",
+      "airport_name": "F51",
+      "enplanements": "I51"
+    }
+  },
+  {
+    "year": 2022,
+    "locid": "CVG",
+    "published_rank": 50,
+    "source_file": "snapshots/faa_2022.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 52,
+    "cells": {
+      "locid": "D52",
+      "airport_name": "F52",
+      "enplanements": "I52"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "ATL",
+    "published_rank": 1,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 2,
+    "cells": {
+      "locid": "D2",
+      "airport_name": "F2",
+      "enplanements": "I2"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "LAX",
+    "published_rank": 2,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 3,
+    "cells": {
+      "locid": "D3",
+      "airport_name": "F3",
+      "enplanements": "I3"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "DFW",
+    "published_rank": 3,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 4,
+    "cells": {
+      "locid": "D4",
+      "airport_name": "F4",
+      "enplanements": "I4"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "DEN",
+    "published_rank": 4,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 5,
+    "cells": {
+      "locid": "D5",
+      "airport_name": "F5",
+      "enplanements": "I5"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "ORD",
+    "published_rank": 5,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 6,
+    "cells": {
+      "locid": "D6",
+      "airport_name": "F6",
+      "enplanements": "I6"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "JFK",
+    "published_rank": 6,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 7,
+    "cells": {
+      "locid": "D7",
+      "airport_name": "F7",
+      "enplanements": "I7"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "MCO",
+    "published_rank": 7,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 8,
+    "cells": {
+      "locid": "D8",
+      "airport_name": "F8",
+      "enplanements": "I8"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "LAS",
+    "published_rank": 8,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 9,
+    "cells": {
+      "locid": "D9",
+      "airport_name": "F9",
+      "enplanements": "I9"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "CLT",
+    "published_rank": 9,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 10,
+    "cells": {
+      "locid": "D10",
+      "airport_name": "F10",
+      "enplanements": "I10"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "MIA",
+    "published_rank": 10,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 11,
+    "cells": {
+      "locid": "D11",
+      "airport_name": "F11",
+      "enplanements": "I11"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "SEA",
+    "published_rank": 11,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 12,
+    "cells": {
+      "locid": "D12",
+      "airport_name": "F12",
+      "enplanements": "I12"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "EWR",
+    "published_rank": 12,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 13,
+    "cells": {
+      "locid": "D13",
+      "airport_name": "F13",
+      "enplanements": "I13"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "SFO",
+    "published_rank": 13,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 14,
+    "cells": {
+      "locid": "D14",
+      "airport_name": "F14",
+      "enplanements": "I14"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "PHX",
+    "published_rank": 14,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 15,
+    "cells": {
+      "locid": "D15",
+      "airport_name": "F15",
+      "enplanements": "I15"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "IAH",
+    "published_rank": 15,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 16,
+    "cells": {
+      "locid": "D16",
+      "airport_name": "F16",
+      "enplanements": "I16"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "BOS",
+    "published_rank": 16,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 17,
+    "cells": {
+      "locid": "D17",
+      "airport_name": "F17",
+      "enplanements": "I17"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "FLL",
+    "published_rank": 17,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 18,
+    "cells": {
+      "locid": "D18",
+      "airport_name": "F18",
+      "enplanements": "I18"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "MSP",
+    "published_rank": 18,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 19,
+    "cells": {
+      "locid": "D19",
+      "airport_name": "F19",
+      "enplanements": "I19"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "LGA",
+    "published_rank": 19,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 20,
+    "cells": {
+      "locid": "D20",
+      "airport_name": "F20",
+      "enplanements": "I20"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "DTW",
+    "published_rank": 20,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 21,
+    "cells": {
+      "locid": "D21",
+      "airport_name": "F21",
+      "enplanements": "I21"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "PHL",
+    "published_rank": 21,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 22,
+    "cells": {
+      "locid": "D22",
+      "airport_name": "F22",
+      "enplanements": "I22"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "SLC",
+    "published_rank": 22,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 23,
+    "cells": {
+      "locid": "D23",
+      "airport_name": "F23",
+      "enplanements": "I23"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "BWI",
+    "published_rank": 23,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 24,
+    "cells": {
+      "locid": "D24",
+      "airport_name": "F24",
+      "enplanements": "I24"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "DCA",
+    "published_rank": 24,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 25,
+    "cells": {
+      "locid": "D25",
+      "airport_name": "F25",
+      "enplanements": "I25"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "SAN",
+    "published_rank": 25,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 26,
+    "cells": {
+      "locid": "D26",
+      "airport_name": "F26",
+      "enplanements": "I26"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "IAD",
+    "published_rank": 26,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 27,
+    "cells": {
+      "locid": "D27",
+      "airport_name": "F27",
+      "enplanements": "I27"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "TPA",
+    "published_rank": 27,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 28,
+    "cells": {
+      "locid": "D28",
+      "airport_name": "F28",
+      "enplanements": "I28"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "BNA",
+    "published_rank": 28,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 29,
+    "cells": {
+      "locid": "D29",
+      "airport_name": "F29",
+      "enplanements": "I29"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "AUS",
+    "published_rank": 29,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 30,
+    "cells": {
+      "locid": "D30",
+      "airport_name": "F30",
+      "enplanements": "I30"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "MDW",
+    "published_rank": 30,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 31,
+    "cells": {
+      "locid": "D31",
+      "airport_name": "F31",
+      "enplanements": "I31"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "HNL",
+    "published_rank": 31,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 32,
+    "cells": {
+      "locid": "D32",
+      "airport_name": "F32",
+      "enplanements": "I32"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "DAL",
+    "published_rank": 32,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 33,
+    "cells": {
+      "locid": "D33",
+      "airport_name": "F33",
+      "enplanements": "I33"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "PDX",
+    "published_rank": 33,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 34,
+    "cells": {
+      "locid": "D34",
+      "airport_name": "F34",
+      "enplanements": "I34"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "STL",
+    "published_rank": 34,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 35,
+    "cells": {
+      "locid": "D35",
+      "airport_name": "F35",
+      "enplanements": "I35"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "RDU",
+    "published_rank": 35,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 36,
+    "cells": {
+      "locid": "D36",
+      "airport_name": "F36",
+      "enplanements": "I36"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "HOU",
+    "published_rank": 36,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 37,
+    "cells": {
+      "locid": "D37",
+      "airport_name": "F37",
+      "enplanements": "I37"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "SMF",
+    "published_rank": 37,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 38,
+    "cells": {
+      "locid": "D38",
+      "airport_name": "F38",
+      "enplanements": "I38"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "MSY",
+    "published_rank": 38,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 39,
+    "cells": {
+      "locid": "D39",
+      "airport_name": "F39",
+      "enplanements": "I39"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "SJU",
+    "published_rank": 39,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 40,
+    "cells": {
+      "locid": "D40",
+      "airport_name": "F40",
+      "enplanements": "I40"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "SJC",
+    "published_rank": 40,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 41,
+    "cells": {
+      "locid": "D41",
+      "airport_name": "F41",
+      "enplanements": "I41"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "SNA",
+    "published_rank": 41,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 42,
+    "cells": {
+      "locid": "D42",
+      "airport_name": "F42",
+      "enplanements": "I42"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "MCI",
+    "published_rank": 42,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 43,
+    "cells": {
+      "locid": "D43",
+      "airport_name": "F43",
+      "enplanements": "I43"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "OAK",
+    "published_rank": 43,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 44,
+    "cells": {
+      "locid": "D44",
+      "airport_name": "F44",
+      "enplanements": "I44"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "SAT",
+    "published_rank": 44,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 45,
+    "cells": {
+      "locid": "D45",
+      "airport_name": "F45",
+      "enplanements": "I45"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "RSW",
+    "published_rank": 45,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 46,
+    "cells": {
+      "locid": "D46",
+      "airport_name": "F46",
+      "enplanements": "I46"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "CLE",
+    "published_rank": 46,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 47,
+    "cells": {
+      "locid": "D47",
+      "airport_name": "F47",
+      "enplanements": "I47"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "IND",
+    "published_rank": 47,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 48,
+    "cells": {
+      "locid": "D48",
+      "airport_name": "F48",
+      "enplanements": "I48"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "PIT",
+    "published_rank": 48,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 49,
+    "cells": {
+      "locid": "D49",
+      "airport_name": "F49",
+      "enplanements": "I49"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "CVG",
+    "published_rank": 49,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 50,
+    "cells": {
+      "locid": "D50",
+      "airport_name": "F50",
+      "enplanements": "I50"
+    }
+  },
+  {
+    "year": 2023,
+    "locid": "CMH",
+    "published_rank": 50,
+    "source_file": "snapshots/faa_2023.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 51,
+    "cells": {
+      "locid": "D51",
+      "airport_name": "F51",
+      "enplanements": "I51"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "ATL",
+    "published_rank": 1,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 2,
+    "cells": {
+      "locid": "D2",
+      "airport_name": "F2",
+      "enplanements": "I2"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "DFW",
+    "published_rank": 2,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 3,
+    "cells": {
+      "locid": "D3",
+      "airport_name": "F3",
+      "enplanements": "I3"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "DEN",
+    "published_rank": 3,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 4,
+    "cells": {
+      "locid": "D4",
+      "airport_name": "F4",
+      "enplanements": "I4"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "ORD",
+    "published_rank": 4,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 5,
+    "cells": {
+      "locid": "D5",
+      "airport_name": "F5",
+      "enplanements": "I5"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "LAX",
+    "published_rank": 5,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 6,
+    "cells": {
+      "locid": "D6",
+      "airport_name": "F6",
+      "enplanements": "I6"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "JFK",
+    "published_rank": 6,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 7,
+    "cells": {
+      "locid": "D7",
+      "airport_name": "F7",
+      "enplanements": "I7"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "CLT",
+    "published_rank": 7,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 8,
+    "cells": {
+      "locid": "D8",
+      "airport_name": "F8",
+      "enplanements": "I8"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "LAS",
+    "published_rank": 8,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 9,
+    "cells": {
+      "locid": "D9",
+      "airport_name": "F9",
+      "enplanements": "I9"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "MCO",
+    "published_rank": 9,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 10,
+    "cells": {
+      "locid": "D10",
+      "airport_name": "F10",
+      "enplanements": "I10"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "MIA",
+    "published_rank": 10,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 11,
+    "cells": {
+      "locid": "D11",
+      "airport_name": "F11",
+      "enplanements": "I11"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "PHX",
+    "published_rank": 11,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 12,
+    "cells": {
+      "locid": "D12",
+      "airport_name": "F12",
+      "enplanements": "I12"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "SEA",
+    "published_rank": 12,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 13,
+    "cells": {
+      "locid": "D13",
+      "airport_name": "F13",
+      "enplanements": "I13"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "SFO",
+    "published_rank": 13,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 14,
+    "cells": {
+      "locid": "D14",
+      "airport_name": "F14",
+      "enplanements": "I14"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "EWR",
+    "published_rank": 14,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 15,
+    "cells": {
+      "locid": "D15",
+      "airport_name": "F15",
+      "enplanements": "I15"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "IAH",
+    "published_rank": 15,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 16,
+    "cells": {
+      "locid": "D16",
+      "airport_name": "F16",
+      "enplanements": "I16"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "BOS",
+    "published_rank": 16,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 17,
+    "cells": {
+      "locid": "D17",
+      "airport_name": "F17",
+      "enplanements": "I17"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "MSP",
+    "published_rank": 17,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 18,
+    "cells": {
+      "locid": "D18",
+      "airport_name": "F18",
+      "enplanements": "I18"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "FLL",
+    "published_rank": 18,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 19,
+    "cells": {
+      "locid": "D19",
+      "airport_name": "F19",
+      "enplanements": "I19"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "LGA",
+    "published_rank": 19,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 20,
+    "cells": {
+      "locid": "D20",
+      "airport_name": "F20",
+      "enplanements": "I20"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "DTW",
+    "published_rank": 20,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 21,
+    "cells": {
+      "locid": "D21",
+      "airport_name": "F21",
+      "enplanements": "I21"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "PHL",
+    "published_rank": 21,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 22,
+    "cells": {
+      "locid": "D22",
+      "airport_name": "F22",
+      "enplanements": "I22"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "SLC",
+    "published_rank": 22,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 23,
+    "cells": {
+      "locid": "D23",
+      "airport_name": "F23",
+      "enplanements": "I23"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "BWI",
+    "published_rank": 23,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 24,
+    "cells": {
+      "locid": "D24",
+      "airport_name": "F24",
+      "enplanements": "I24"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "IAD",
+    "published_rank": 24,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 25,
+    "cells": {
+      "locid": "D25",
+      "airport_name": "F25",
+      "enplanements": "I25"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "SAN",
+    "published_rank": 25,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 26,
+    "cells": {
+      "locid": "D26",
+      "airport_name": "F26",
+      "enplanements": "I26"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "DCA",
+    "published_rank": 26,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 27,
+    "cells": {
+      "locid": "D27",
+      "airport_name": "F27",
+      "enplanements": "I27"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "TPA",
+    "published_rank": 27,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 28,
+    "cells": {
+      "locid": "D28",
+      "airport_name": "F28",
+      "enplanements": "I28"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "BNA",
+    "published_rank": 28,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 29,
+    "cells": {
+      "locid": "D29",
+      "airport_name": "F29",
+      "enplanements": "I29"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "AUS",
+    "published_rank": 29,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 30,
+    "cells": {
+      "locid": "D30",
+      "airport_name": "F30",
+      "enplanements": "I30"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "HNL",
+    "published_rank": 30,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 31,
+    "cells": {
+      "locid": "D31",
+      "airport_name": "F31",
+      "enplanements": "I31"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "MDW",
+    "published_rank": 31,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 32,
+    "cells": {
+      "locid": "D32",
+      "airport_name": "F32",
+      "enplanements": "I32"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "DAL",
+    "published_rank": 32,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 34,
+    "cells": {
+      "locid": "D34",
+      "airport_name": "F34",
+      "enplanements": "I34"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "PDX",
+    "published_rank": 33,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 35,
+    "cells": {
+      "locid": "D35",
+      "airport_name": "F35",
+      "enplanements": "I35"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "STL",
+    "published_rank": 34,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 36,
+    "cells": {
+      "locid": "D36",
+      "airport_name": "F36",
+      "enplanements": "I36"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "RDU",
+    "published_rank": 35,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 37,
+    "cells": {
+      "locid": "D37",
+      "airport_name": "F37",
+      "enplanements": "I37"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "HOU",
+    "published_rank": 36,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 38,
+    "cells": {
+      "locid": "D38",
+      "airport_name": "F38",
+      "enplanements": "I38"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "SMF",
+    "published_rank": 37,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 39,
+    "cells": {
+      "locid": "D39",
+      "airport_name": "F39",
+      "enplanements": "I39"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "MSY",
+    "published_rank": 38,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 40,
+    "cells": {
+      "locid": "D40",
+      "airport_name": "F40",
+      "enplanements": "I40"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "SJU",
+    "published_rank": 39,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 41,
+    "cells": {
+      "locid": "D41",
+      "airport_name": "F41",
+      "enplanements": "I41"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "MCI",
+    "published_rank": 40,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 42,
+    "cells": {
+      "locid": "D42",
+      "airport_name": "F42",
+      "enplanements": "I42"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "SJC",
+    "published_rank": 41,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 43,
+    "cells": {
+      "locid": "D43",
+      "airport_name": "F43",
+      "enplanements": "I43"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "SAT",
+    "published_rank": 42,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 44,
+    "cells": {
+      "locid": "D44",
+      "airport_name": "F44",
+      "enplanements": "I44"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "RSW",
+    "published_rank": 43,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 45,
+    "cells": {
+      "locid": "D45",
+      "airport_name": "F45",
+      "enplanements": "I45"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "SNA",
+    "published_rank": 44,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 46,
+    "cells": {
+      "locid": "D46",
+      "airport_name": "F46",
+      "enplanements": "I46"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "OAK",
+    "published_rank": 45,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 47,
+    "cells": {
+      "locid": "D47",
+      "airport_name": "F47",
+      "enplanements": "I47"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "IND",
+    "published_rank": 46,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 48,
+    "cells": {
+      "locid": "D48",
+      "airport_name": "F48",
+      "enplanements": "I48"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "CLE",
+    "published_rank": 47,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 49,
+    "cells": {
+      "locid": "D49",
+      "airport_name": "F49",
+      "enplanements": "I49"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "PIT",
+    "published_rank": 48,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 50,
+    "cells": {
+      "locid": "D50",
+      "airport_name": "F50",
+      "enplanements": "I50"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "CVG",
+    "published_rank": 49,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 51,
+    "cells": {
+      "locid": "D51",
+      "airport_name": "F51",
+      "enplanements": "I51"
+    }
+  },
+  {
+    "year": 2024,
+    "locid": "CMH",
+    "published_rank": 50,
+    "source_file": "snapshots/faa_2024.xlsx",
+    "sheet": "ChangeinRevenuePassengerEnplan ",
+    "excel_row": 52,
+    "cells": {
+      "locid": "D52",
+      "airport_name": "F52",
+      "enplanements": "I52"
+    }
+  }
+]

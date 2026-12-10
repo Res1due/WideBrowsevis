@@ -1,0 +1,104 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.agent
+#1 transferring dockerfile: 337B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/widevis-bv:local
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 456B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.41kB done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/widevis-bv:local@sha256:db51a5293faaf70cca7c9eb1d73b307bbc0aa2de8125a2494e1df1b6157b53ec
+#5 resolve docker.io/library/widevis-bv:local@sha256:db51a5293faaf70cca7c9eb1d73b307bbc0aa2de8125a2494e1df1b6157b53ec done
+#5 DONE 0.0s
+
+#6 [2/4] COPY evaluation/requirements-agent-worker.txt /tmp/requirements-agent-worker.txt
+#6 DONE 0.0s
+
+#7 [3/4] RUN pip install --no-cache-dir -r /tmp/requirements-agent-worker.txt
+#7 0.511 Collecting pypdf==6.12.0 (from -r /tmp/requirements-agent-worker.txt (line 1))
+#7 1.281   Downloading pypdf-6.12.0-py3-none-any.whl.metadata (7.2 kB)
+#7 1.407 Collecting pdfplumber==0.11.9 (from -r /tmp/requirements-agent-worker.txt (line 2))
+#7 1.551   Downloading pdfplumber-0.11.9-py3-none-any.whl.metadata (43 kB)
+#7 1.861      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.6/43.6 kB 128.9 kB/s eta 0:00:00
+#7 1.986 Collecting openpyxl==3.1.5 (from -r /tmp/requirements-agent-worker.txt (line 3))
+#7 2.189   Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+#7 2.316 Collecting beautifulsoup4==4.14.3 (from -r /tmp/requirements-agent-worker.txt (line 4))
+#7 2.490   Downloading beautifulsoup4-4.14.3-py3-none-any.whl.metadata (3.8 kB)
+#7 2.617 Collecting pdfminer.six==20251230 (from pdfplumber==0.11.9->-r /tmp/requirements-agent-worker.txt (line 2))
+#7 2.764   Downloading pdfminer_six-20251230-py3-none-any.whl.metadata (4.3 kB)
+#7 3.179 Collecting Pillow>=9.1 (from pdfplumber==0.11.9->-r /tmp/requirements-agent-worker.txt (line 2))
+#7 3.306   Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (9.1 kB)
+#7 3.505 Collecting pypdfium2>=4.18.0 (from pdfplumber==0.11.9->-r /tmp/requirements-agent-worker.txt (line 2))
+#7 3.852   Downloading pypdfium2-5.14.0-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (62 kB)
+#7 3.952      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.4/62.4 kB 624.4 kB/s eta 0:00:00
+#7 4.051 Collecting et-xmlfile (from openpyxl==3.1.5->-r /tmp/requirements-agent-worker.txt (line 3))
+#7 4.226   Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+#7 4.356 Collecting soupsieve>=1.6.1 (from beautifulsoup4==4.14.3->-r /tmp/requirements-agent-worker.txt (line 4))
+#7 4.491   Downloading soupsieve-3.0.4-py3-none-any.whl.metadata (4.4 kB)
+#7 4.494 Requirement already satisfied: typing-extensions>=4.0.0 in /usr/local/lib/python3.11/site-packages (from beautifulsoup4==4.14.3->-r /tmp/requirements-agent-worker.txt (line 4)) (4.16.0)
+#7 4.692 Collecting charset-normalizer>=2.0.0 (from pdfminer.six==20251230->pdfplumber==0.11.9->-r /tmp/requirements-agent-worker.txt (line 2))
+#7 4.818   Downloading charset_normalizer-3.5.2-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (46 kB)
+#7 4.851      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.4/46.4 kB 1.4 MB/s eta 0:00:00
+#7 5.098 Collecting cryptography>=36.0.0 (from pdfminer.six==20251230->pdfplumber==0.11.9->-r /tmp/requirements-agent-worker.txt (line 2))
+#7 5.229   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_aarch64.whl.metadata (4.4 kB)
+#7 5.422 Collecting cffi>=2.0.0 (from cryptography>=36.0.0->pdfminer.six==20251230->pdfplumber==0.11.9->-r /tmp/requirements-agent-worker.txt (line 2))
+#7 5.544   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (2.5 kB)
+#7 5.639 Collecting pycparser (from cffi>=2.0.0->cryptography>=36.0.0->pdfminer.six==20251230->pdfplumber==0.11.9->-r /tmp/requirements-agent-worker.txt (line 2))
+#7 5.810   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#7 5.942 Downloading pypdf-6.12.0-py3-none-any.whl (343 kB)
+#7 9.297    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.5/343.5 kB 99.5 kB/s eta 0:00:00
+#7 9.431 Downloading pdfplumber-0.11.9-py3-none-any.whl (60 kB)
+#7 9.623    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.0/60.0 kB 344.3 kB/s eta 0:00:00
+#7 9.826 Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+#7 13.69    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 250.9/250.9 kB 64.3 kB/s eta 0:00:00
+#7 13.89 Downloading beautifulsoup4-4.14.3-py3-none-any.whl (107 kB)
+#7 14.48    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 107.7/107.7 kB 223.4 kB/s eta 0:00:00
+#7 14.64 Downloading pdfminer_six-20251230-py3-none-any.whl (6.6 MB)
+#7 27.69    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 508.6 kB/s eta 0:00:00
+#7 28.01 Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (6.5 MB)
+#7 33.34    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.5/6.5 MB 1.2 MB/s eta 0:00:00
+#7 33.48 Downloading pypdfium2-5.14.0-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (3.7 MB)
+#7 37.25    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.7/3.7 MB 986.4 kB/s eta 0:00:00
+#7 37.38 Downloading soupsieve-3.0.4-py3-none-any.whl (42 kB)
+#7 37.53    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.5/42.5 kB 2.9 MB/s eta 0:00:00
+#7 37.65 Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+#7 37.93 Downloading charset_normalizer-3.5.2-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (259 kB)
+#7 38.29    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 259.3/259.3 kB 694.2 kB/s eta 0:00:00
+#7 38.50 Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_aarch64.whl (4.7 MB)
+#7 43.01    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 1.1 MB/s eta 0:00:00
+#7 43.13 Downloading cffi-2.1.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (218 kB)
+#7 43.26    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.7/218.7 kB 1.8 MB/s eta 0:00:00
+#7 43.41 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#7 43.46    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 1.5 MB/s eta 0:00:00
+#7 43.57 Installing collected packages: soupsieve, pypdfium2, pypdf, pycparser, Pillow, et-xmlfile, charset-normalizer, openpyxl, cffi, beautifulsoup4, cryptography, pdfminer.six, pdfplumber
+#7 44.14 Successfully installed Pillow-13.0.0 beautifulsoup4-4.14.3 cffi-2.1.1 charset-normalizer-3.5.2 cryptography-50.0.2 et-xmlfile-2.0.0 openpyxl-3.1.5 pdfminer.six-20251230 pdfplumber-0.11.9 pycparser-3.12 pypdf-6.12.0 pypdfium2-5.14.0 soupsieve-3.0.4
+#7 44.14 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#7 44.48 
+#7 44.48 [notice] A new release of pip is available: 24.0 -> 26.2.2
+#7 44.48 [notice] To update, run: pip install --upgrade pip
+#7 DONE 44.6s
+
+#8 [4/4] COPY evaluation/ /app/evaluation/
+#8 DONE 0.0s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.9s done
+#9 exporting manifest sha256:4cd5454f70598f6177203b8c2267de041c8a29bd465c9f7a4d66dc1db5424360 done
+#9 exporting config sha256:571a1f34e1b6addfa22ffc0bf0f43153cb077f0e2e258c15ebafca32959cd0ee done
+#9 exporting attestation manifest sha256:9966b287b23c99d2324ed05880eb17d790155a82a937867d8539afee5b1d0132 done
+#9 exporting manifest list sha256:f78e625ed5d1e72fc22e6399f518c13b164cd7287b0bef077bde206610a32505 done
+#9 naming to docker.io/library/widevis-agent:local done
+#9 unpacking to docker.io/library/widevis-agent:local
+#9 unpacking to docker.io/library/widevis-agent:local 0.2s done
+#9 DONE 1.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/e3ye58yzu7cnky99shftxam9p
