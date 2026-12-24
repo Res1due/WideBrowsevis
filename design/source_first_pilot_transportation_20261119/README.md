@@ -47,6 +47,6 @@
 - screening_checks.json：逐年初筛结果。
 - candidate_task.json：初筛后形成的候选问题与字段定义。
 - annual_aggregates.json：年度聚合及人为删行演示。
-- design_inspiration.json：已阅读WideSearch原题及固定版本出处。
+- design_inspiration.json：已阅读WideSearch原题及原始出处。
 
 未实施：独立人工逐条核验、Altair参考程序、离线渲染、正式评估和agent试跑。不要将该目录统计直接写作最终数据集规模。

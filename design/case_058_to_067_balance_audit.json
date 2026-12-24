@@ -3,7 +3,6 @@
   "case_001": {
    "query": "请搜集1995—2024年奥斯卡每届最佳影片、最佳导演、最佳女主角的全部提名影片（含获奖者），整理颁奖年份、奖项、对应影片、是否获得该目标奖项，以及影片在同届全部竞赛奖项中的提名数和获奖数。每个“颁奖年＋奖项＋影片”组合一行，同片跨奖项分别保留；获奖计入提名，同类别不同提名分别计数，单条多人署名计一次，荣誉及特别奖不计。\n\n基于表按三个奖项分别画散点图：x为影片提名数、y为影片获奖数，统一坐标范围并从0起，添加y=x和y=0.5x参考线。区分目标奖项获奖者与其他提名者；同坐标合并显示总条目数及获奖/未获该奖条目数，混合组明确标识，点击可查看每个成员的年份、影片、目标奖获奖状态及比例。标注提名至少10次且获奖比例低于50%的影片。保留影片零获奖记录，注明来源，交付数据表、离线交互图和基于该表的Python/Altair代码。\n",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "correlation",
     "secondary": [],
     "chart_type": "faceted nomination–win scatter plot with reference lines",
@@ -15,7 +14,6 @@
   "case_002": {
    "query": "按2023年名义GDP（WDI：NY.GDP.MKTP.CD，现价美元）选世界银行非汇总经济体前100名，排除HKG；原值降序，同值ISO3升序。整理ISO3、名称、世界银行 2025 年 7 月名单的地区和收入组（未分组记 Not classified）及10项指标：\n\n- WDI：上述GDP；2023年人均GDP PPP（NY.GDP.PCAP.PP.CD，现价国际元）、年中人口（SP.POP.TOTL，人）、城镇人口占比（SP.URB.TOTL.IN.ZS，%）；2022年互联网用户占比（IT.NET.USER.ZS，%）、电力可及率（EG.ELC.ACCS.ZS，%）、总和生育率（SP.DYN.TFRT.IN，每名妇女生育数）。\n- WHO GHO：2021年出生时预期寿命（WHOSIS_000001，岁，两性合计）和五岁以下死亡率（MDG_0000000007，每千名活产，两性合计、五岁以下、财富组总计），均取NumericValue点估计。\n- UN SDG/ITU：2022年至少4G网络人口覆盖率（IT_MOB_4GNTWK，%）。\n\nGDP用十亿美元；PPP和人口取整，生育率2位，其余数值1位小数，统一ROUND_HALF_UP。缺值记NA，不换年份或来源；可用官方API/批量下载。\n\n基于该表并排绘制：①气泡散点图，x=人均GDP PPP（对数）、y=寿命、面积与人口成比例、颜色=地区；②GDP前20名水平条形图，按排名排列，长度=占全部100行表内GDP总和的百分比，颜色=收入组，标注名称及占比。支持悬停、点击详情，全部经济体及指标均可查看，含缺坐标者，NA明确显示。注明年份、单位、图例及缺失情况。\n",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "correlation",
     "secondary": [
      "ranking",
@@ -30,7 +28,6 @@
   "case_003": {
    "query": "根据哈佛、耶鲁、达特茅斯、康奈尔、加州理工、卡内基梅隆、西北、莱斯、堪萨斯大学及加州大学圣迭戈分校的2010–11至2024–25版官方Common Data Set，搜集2010—2024各年秋季的新生申请、录取、入学人数（C1，含全日制及非全日制）、转学生申请、录取、入学人数（D2），以及全日制本科生总数（B1）。按各项公布范围取已填总计，缺总计时合计完整分项；未填模板和空白勿当0。整理数据表，用固定分面折线图比较十校趋势：分别展示新生和转学生申请人数，以及两类学生的录取率、入学率（入学人数/录取人数），以颜色区分学校。无需切换指标或联动，仅需悬停查看原始数值及来源；保留缺失断点，交付数据表、离线图和Python/Altair代码。\n",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "trend",
     "secondary": [
      "comparison"
@@ -44,7 +41,6 @@
   "case_004": {
    "query": "搜集2007—2024年布克奖全部长名单图书（含进入短名单及获奖者），每本记录奖项年、书名、作者、出版社、出版日期及当年最终阶段（获奖／短名单／仅长名单）。出版信息以对应奖项年的档案记录为准，不混用其他版本，缺失记NA。整理数据表，制作热力图：横轴为出版月份、纵轴为奖项年，颜色表示图书数量，缺失日期单列。支持下拉切换奖项年，联动更新该年的出版社数量条形图与书目明细，热力图保留全部年份；支持按最终阶段筛选全部视图，悬停查看计数或完整书目信息。交付数据表、离线交互图和Python/Altair代码。\n",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "distribution",
     "secondary": [
      "comparison"
@@ -58,7 +54,6 @@
   "case_005": {
    "query": "以2024年NCAA一级女子室内排球锦标赛参赛高校为范围（新罕布什尔大学除外），搜集各校官网2024秋季名单中同时列有场上位置与有效身高的球员，记录赛季、学校、球衣号、姓名、位置和身高（英寸；0英尺占位值无效）。位置优先按名单表格原文，无表格时按名单卡片，排除教练及工作人员。整理数据表，用交互箱线图比较各校身高分布，并可选校查看直方图及球员明细；交付数据表、离线图和Python/Altair代码。\n",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "distribution",
     "secondary": [
      "comparison"
@@ -83,7 +78,6 @@
      "ranking"
     ],
     "relationship_to_BV": "Category is a dataset design label. Local BV L1/L2/L3 does not itself prove task category or retrieval breadth.",
-    "taxonomy_version": "wbv-analysis-6-v1",
     "secondary": [],
     "chart_family": "Bar"
    },
@@ -96,7 +90,6 @@
     "chart_type": "100% stacked bar chart",
     "chart_family": "Bar",
     "reason": "每党以自身四种投票人数之和为分母，主要分析投票选择的部分与整体关系，并比较两党的构成；表决号排序是记录顺序，不是ranking。",
-    "taxonomy_version": "wbv-analysis-6-v1",
     "secondary": [
      "comparison"
     ]
@@ -110,7 +103,6 @@
     "chart_type": "ordered peak-wind lollipop chart",
     "chart_family": "Bar",
     "reason": "主体是以最大持续风速为唯一排序指标的有序气旋列表，query固定风速降序及编号破同分规则，参考图以sort_rank组织整个对象轴；在六类体系中将这种强度顺序分析归为ranking，风速数值差异比较保留为次目标。此决定结合完整单指标视图，不把任意sort操作都归入ranking。",
-    "taxonomy_version": "wbv-analysis-6-v1",
     "secondary": [
      "comparison"
     ]
@@ -123,7 +115,6 @@
     "primary": "trend",
     "chart_type": "annual logarithmic moment and event-count line charts",
     "chart_family": "Line",
-    "taxonomy_version": "wbv-analysis-6-v1",
     "secondary": [],
     "reason": "按年汇总同一事件集合的标量地震矩与次数，在固定完整历史时间轴上观察年度变化；两幅折线图服务于同一时间趋势问题。"
    },
@@ -135,7 +126,6 @@
     "primary": "composition",
     "chart_type": "100% stacked area chart",
     "chart_family": "Area",
-    "taxonomy_version": "wbv-analysis-6-v1",
     "secondary": [
      "trend"
     ],
@@ -150,7 +140,6 @@
     "chart_type": "faceted fixed-width creation-date histogram",
     "chart_family": "Histogram",
     "reason": "按objectEndDate进入25年等宽箱并统计频数，主要分析藏品创作年代的分布；Object ID前250件只限定样本，年代分箱也不是随时间观测同一指标的轨迹。",
-    "taxonomy_version": "wbv-analysis-6-v1",
     "secondary": []
    },
    "source_family": "The Metropolitan Museum of Art Open Access"
@@ -162,7 +151,6 @@
     "chart_type": "faceted bivariate city/highway consumption frequency heatmap",
     "chart_family": "Heatmap",
     "reason": "对齐每条车型记录的城市与高速电耗，以共同坐标和二维频数结构分析两个数值变量的关系；联合分布为次标签，不因热力图的颜色是计数就忽略变量关系目标。",
-    "taxonomy_version": "wbv-analysis-6-v1",
     "secondary": [
      "distribution"
     ]
@@ -176,7 +164,6 @@
     "chart_type": "annual min–max ribbon with overlaid mean line",
     "chart_family": "Range band",
     "reason": "主要观察两极年度均值和年内月均值包络随日历年的变化；区间带表示同年12个月均值的极差，而非概率分布或置信区间。",
-    "taxonomy_version": "wbv-analysis-6-v1",
     "secondary": []
    },
    "source_family": "NSIDC / NOAA at NSIDC Sea Ice Index G02135 v4, hemisphere-month CSV files"
@@ -254,7 +241,6 @@
   "case_019": {
    "query": "搜集2006年1月至2024年12月（含两端）美国国内航空客运与美加跨境货运的月度数据：从美国运输统计局（BTS）交通服务指数（TSI）月度数据中取美国国内航空定期客运航班登机人数（enplane_d，千人）、经季节调整的对应登机人数（enplane_d_d11，千人）、国内客座率（load_factor_d，%）和国内收入客英里（rpm_d，千客英里）；从BTS月度运输统计中取美加跨境货运货值（transborder_u_s_canada_freight，现价美元）和美加入境卡车通行次数（u_s_canada_incoming_truck_crossings，次）。逐月对齐同一日历月，登机人数、收入客英里、货运货值和卡车次数四舍五入取整数，国内客座率保留一位小数，缺失保留并注明。整理数据表，绘制连接散点图：x轴为美加跨境货运货值、y轴为国内登机人数，按时间顺序用线段连接各月数据点、点色表示年份，展示两者的共同变化轨迹，悬停查看年月及全部六项数值。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "correlation",
     "secondary": [],
     "chart_type": "connected scatter (trajectory scatter)",
@@ -266,7 +252,6 @@
   "case_020": {
    "query": "以剑桥市开放数据中『认证建筑』名单为范围，仅纳入至少有一项可定年到 2024 年或以前的认证、且没有任何 2025 年或以后 LEED 日期或 ENERGY STAR 认证年份的项目（所有认证时间未知的项目排除）（同一建筑ID的多条记录内容完全相同时只保留一条，内容不同的项目记录分别保留），逐栋匹配剑桥市2023年和2024年建筑能源披露（BEUDO）数据：建筑ID与两年各自的BEUDO中buildings_included恰好为一栋的记录精确匹配（去除首尾空白后比对），任一年无法按此规则唯一匹配的名单行排除并注明。整理匹配建筑的建筑ID、项目名称、LEED认证等级（未公布等级的记为Not LEED）、是否获得ENERGY STAR认证、披露年份、主要物业类型、总温室气体排放量（公吨CO2e）、天然气排放量（公吨CO2e）、自报建筑面积（平方英尺）和建成年份，披露指标取各年原值，每个项目每个披露年一行，认证标签为截至2024年的固定分组。在同一图中按年度上下排列克利夫兰点图，共用强度横轴：按LEED认证等级分组，组内按单位面积温室气体排放（总排放÷建筑面积）降序排列，每栋建筑一个点，颜色区分是否ENERGY STAR认证，标出各组中位数，悬停查看全部原始字段；建筑面积缺失的建筑不参与单位面积排序，在图内单独列出并注明。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "comparison",
     "secondary": [],
     "chart_type": "Cleveland dot plot grouped by LEED level",
@@ -288,7 +273,6 @@
   "case_023": {
    "query": "搜集埃德蒙顿市开放数据中2024年1月1日至12月31日全部气象站的逐日天气记录：站点ID、站点名称、日期（YYYY-MM-DD）、日最高气温（℃）、日最低气温（℃）、日平均气温（℃）、日总降水量（mm）和站点海拔（米），数值按来源原值；个别站点个别日子未记录降水量时该格留空并注明。整理数据表，绘制小提琴图：按站点海拔从低到高排列站点，每个站点一列，分别展示该站2024年日最高气温与日最低气温的分布（小提琴沿气温轴方向，中位数用刻度标出），悬停查看站点名称、海拔、记录天数及该站最高/最低气温的最小值、中位数、最大值。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "distribution",
     "secondary": [
      "comparison"
@@ -302,7 +286,6 @@
   "case_024": {
    "query": "搜集纽约市车队实际燃油经济性（NYC Real-World Fuel Efficiency）全部记录：年份、品牌、车型、是否混合动力、车型分类、车辆数、实际燃油经济性（mpg）、EPA预期油耗（加仑）、实际与EPA城市标定的偏差比值（按来源公布值，如-0.16表示比EPA城市标定低16%）及每英里燃料成本（美元，去掉货币符号），数值按来源原值。整理数据表，绘制发散条形图：y轴按偏差比值从高到低排列全部车型（同值按实际燃油经济性降序、再按车型名称升序），x轴为偏差比值、以0为基线，非负值用一种颜色、负值用另一种颜色，悬停查看全部字段。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "ranking",
     "secondary": [],
     "chart_type": "diverging bar chart of vehicles ordered by deviation from EPA city rating",
@@ -314,7 +297,6 @@
   "case_025": {
    "query": "搜集纽约市教育局2021—2022学年双语项目清单的全部记录：行政区、学区、学校编号、学校名称、学校类别、项目类型（Dual Language或Transitional Bilingual Education）、语言、语言中文译名和特殊教育模式（未注明的记Not Applicable），按来源原值。整理数据表，绘制矩形树图：按项目类型分两大组，组内每种语言一块矩形，面积与该语言记录数成比例，颜色区分语言，标注语言名称与记录数，悬停查看语言、项目类型、记录数、占全部记录的比例及各行政区数量明细。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "composition",
     "secondary": [],
     "chart_type": "squarified treemap of program × language record composition",
@@ -326,7 +308,6 @@
   "case_026": {
    "query": "搜集纽约州MTA乘客脉搏调查（MTA Pulse Survey）2025年1月至2025年12月（含两端）公开的全部月度记录，包括统计月份（YYYY-MM）、交通方式（Bus/Subway）、线路类型（Local/Express/SBS，未注明的记All）、时段（未注明的记All）、问题原文、类别、服务维度、回答档位、计分类型（Percent of Respondents或Average Score (1-10)）、得分和样本量，数值按来源原值。整理数据表，绘制交互折线图：下拉选择至少含一条 Total Satisfied 或 Average Score (1-10) 主指标记录的调查问题（数据表仍保留所有问题，默认展示最近一次公交出行总体满意度的细分问题），每个服务维度一个面板，x轴为月份，y轴为得分，折线按线路类型绘制：计分类型为Percent of Respondents时折线展示该维度『Total Satisfied』档位占比，为Average Score (1-10)时展示该档位平均分；同一线路类型在某月只有分时段记录时，各时段在该月单独成点、不跨时段连线；悬停查看该维度全部档位的得分与样本量，无记录的月份保留断点。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "trend",
     "secondary": [],
     "chart_type": "faceted line chart with question selector",
@@ -348,7 +329,6 @@
   "case_028": {
    "query": "搜集美国疾控中心（CDC）公开的餐厅食品安全文化实证测量调查（Development of an Empirically Derived Measure of Food Safety Culture in Restaurants）的全部受访记录：观测编号、调查地点（1-8）、问卷语言（English/Spanish），以及六道李克特五档问题的原始作答（q4 员工在该洗手时会洗手、q5 员工用裸手接触无需烹饪的食物、q6 员工呕吐或腹泻时仍带病工作、q13 因工作太多员工只能抄近路、q14 管理者鼓励员工遵守食品安全规则、q16 管理者鼓励员工报告食品安全问题；选项为 Strongly agree/Agree/Neither agree nor disagree/Disagree/Strongly disagree）。整理数据表，绘制散点矩阵图：将六个问题按五档作答映射为1-5分，两两展示得分关系，重点观察q4（洗手行为）与q14（管理者鼓励）的关联，点按调查地点着色，悬停查看观测编号、地点、语言及该两点问题的原始作答。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "correlation",
     "secondary": [],
     "chart_type": "scatter plot matrix of six Likert items",
@@ -360,7 +340,6 @@
   "case_029": {
    "query": "搜集纽约州MTA公交车乘客环境调查（MTA Bus Passenger Environment Survey: 2015-2019）公开的全部月度记录：统计月份（YYYY-MM）、行政区（Brooklyn/Bronx/Manhattan/Queens/Staten Island）、线路类型（EXP 快车或 LCL/LTD 慢车）以及外观、信息、设备三项乘车环境评分（0-1，来源原文标 None 的记缺失）。整理数据表，绘制分面折线图：外观、信息、设备三个评分各一个面板，x轴为月份，y轴为评分，按行政区着色、按线路类型区分线型（快车实线、慢车虚线），展示2015年1月至2019年5月各行政区乘车环境评分的变化，悬停查看该月三项评分与线路类型，缺失月份保留断点。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "trend",
     "secondary": [
      "comparison"
@@ -374,7 +353,6 @@
   "case_030": {
    "query": "搜集纽约市2012年SAT学校成绩（2012 SAT Results）的全部学校记录：学校编号（DBN）、学校名称、参加SAT考试人数、阅读平均分、数学平均分和写作平均分；来源以 's' 表示数据抑制的记缺失并保留该行。整理数据表，绘制排名条形图：对有成绩的学校按三科平均分的算术平均（阅读+数学+写作之和除以3，保留两位小数）从高到低排列，同分按学校编号升序，每个学校一条横条，长度表示该均值，悬停查看学校编号、名称、人数与三科分数；无成绩的57所学校不参与排序，在图内以文字单独列出。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "ranking",
     "secondary": [],
     "chart_type": "ranked horizontal bar chart of mean three-section score",
@@ -386,7 +364,6 @@
   "case_031": {
    "query": "搜集美国疾控中心（CDC）公开的食源性疾病暴发环境前因数据（2017—2019年，NORS）的全部记录：暴发编号、场所编号、年份和污染前因（按来源公布的前因原文）。整理数据表，绘制分布图：横条图按各前因类型的记录总数从高到低排列，条内按年份分段堆叠（2017/2018/2019不同颜色），悬停查看前因类型、各年份记录数及总数，标注前因总数与年份构成。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "distribution",
     "secondary": [
      "composition"
@@ -400,7 +377,6 @@
   "case_032": {
    "query": "从斯德哥尔摩国际和平研究所（SIPRI）军费数据库工作簿中，搜集按2024年军费（现价美元）最高的45个国家在2015年至2024年（含两端）每一年的数据：国家名称、年份、军费（现价百万美元）和军费占GDP比重（按来源公布值）。整理数据表，绘制斜率图：x轴只有2015和2024两个年份刻度，每个国家一条线段连接其2015年与2024年军费（y轴对数刻度），颜色区分2024年军费高于还是低于2015年，线段末端标注国家名称，悬停查看该国2015至2024年全部年份军费与GDP占比。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "comparison",
     "secondary": [
      "trend"
@@ -414,7 +390,6 @@
   "case_033": {
    "query": "搜集奥斯汀市开放数据中创意空间、演出场所、画廊与博物馆名录（2016年发布的静态名录）的全部记录：条目编号、场所名称、场所类型（assettype）、艺术门类（discipline）、议会选区（councildistrict，空值记0）和名录更新年份。整理数据表，绘制分面环形图：每个议会选区一个小环形，扇区面积与该选区各场所类型的记录数成比例，颜色区分场所类型，悬停查看场所类型、记录数、占该选区比例及各艺术门类数量明细；无选区信息的条目归入0号环。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "composition",
     "secondary": [],
     "chart_type": "faceted donut chart of asset type composition by council district",
@@ -426,7 +401,6 @@
   "case_034": {
    "query": "搜集蒙哥马利县公立学校（MCPS）FY2013 MSDE 学校参与指标全量数据：学校编号、学校名称、所属学群（cluster）、出勤率（%）、转入转出流动率（%）、毕业率（%，仅高中有值）和辍学率（%，仅高中有值），数值按来源原值（来源缺失记 null）。整理数据表，绘制散点图：x轴为出勤率、y轴为转入转出流动率，每个学校一个点，悬停查看学校编号、名称、学群、出勤率、流动率及毕业率/辍学率（如有）；出勤率或流动率缺失的学校不画点但在图中单独列出。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "correlation",
     "secondary": [],
     "chart_type": "scatter plot of attendance rate vs mobility rate",
@@ -438,7 +412,6 @@
   "case_035": {
    "query": "搜集纽约州MTA地铁站乘客环境调查（MTA Subway Station Passenger Environment Survey: 2015 to 2018）公开的全部月度记录：统计月份（YYYY-MM）、分组（BRONX/BROOKLYN/MANHATTAN/QUEENS 四个行政区及 SYSTEM 系统总体）以及外观、信息、设备三项乘车环境评分（0-1，保留来源精度）。整理数据表，绘制分面折线图：外观、信息、设备三个评分各一个面板，x轴为月份，y轴为评分，按分组着色，展示2015年1月至2018年12月各地铁分组环境评分的变化，悬停查看该月三项评分与分组。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "trend",
     "secondary": [],
     "chart_type": "faceted line chart of three condition scores",
@@ -450,7 +423,6 @@
   "case_036": {
    "query": "搜集加州州主计长 ByTheNumbers 中交通规划机构支出申报数据（fiscal_year 2015 至 2023、且行更新时间不晚于 2024-12-31 的历史记录）：对每个机构每个财年，将 type 为 Expenditures 或 Expenditures/Expenses 的全部行 value 求和得到该机构该财年支出总额（现价美元，四舍五入到整数美元），并记录其行数。整理数据表，绘制名次轨迹图（bump chart）：x轴为财年、y轴为该财年支出总额名次（1 为最高，同值按机构名称升序），每个机构一条线，标注各机构名称，悬停查看机构、财年、支出总额、名次与行数。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "ranking",
     "secondary": [
      "trend"
@@ -464,7 +436,6 @@
   "case_037": {
    "query": "搜集芝加哥公立学校进度报告卡（2011-2012，静态数据）的全部学校记录：学校编号、学校名称、学段（ES 小学/HS 高中/MS 初中）、安全评分（0-100，来源缺失记 null）、每百名学生违纪率、平均学生出勤率（%）、环境评分（0-100）和绩效政策等级（Level 1/2/3/Not Enough Data/NDA）。整理数据表，绘制对照图：按学段分组，两个面板分别展示平均出勤率与每百名学生违纪率，每个学校一个点、各组标注中位数，颜色区分学段，悬停查看学校编号、名称、学段、三项数值与绩效等级；安全或环境评分缺失不参与对照但在图中单独列出。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "comparison",
     "secondary": [
      "distribution"
@@ -478,7 +449,6 @@
   "case_038": {
    "query": "从世界卫生组织全球卫生观察站（WHO GHO）搜集2019年与2021年各国出生时预期寿命的男女值（WHOSIS_000001，按 SEX_FMLE 与 SEX_MLE 分别取值，保留一位小数）：国家 ISO3 代码、统计年份、女性出生时预期寿命（岁）和男性出生时预期寿命（岁）。整理数据表，绘制哑铃图：按2021年男女差距（女性减男性）最大的前50个国家排列，上下两幅分别展示2019年与2021年，每个国家一行、女性与男性两个点用线段连接，颜色区分性别；悬停查看国家代码、年份、男女值及差距。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "comparison",
     "secondary": [],
     "chart_type": "dumbbell chart of female vs male life expectancy by country and year",
@@ -490,7 +460,6 @@
   "case_039": {
    "query": "从世界银行公开数据搜集撒哈拉以南非洲（Sub-Saharan Africa 区域）48 个国家 2000 至 2024 年（含两端）的 GDP 年增长率（NY.GDP.MKTP.KD.ZG，%）：国家 ISO3 代码、年份和 GDP 年增长率（保留两位小数，来源无值记 null）。整理数据表，绘制趋势图：x轴为年份，y轴为 GDP 年增长率（%），每个国家一条淡色折线，另用深色折线标出每年 48 国的中位数，并用区间带标出每年最小值与最大值之间的范围；悬停查看国家、年份与增长率。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "trend",
     "secondary": [],
     "chart_type": "multi-line trend with median line and min-max band",
@@ -502,7 +471,6 @@
   "case_040": {
    "query": "从世界卫生组织全球卫生观察站搜集2019年与2021年各国的健康预期寿命（WHOSIS_000002，HALE，两性合计）与出生时预期寿命（WHOSIS_000001，两性合计）：国家 ISO3 代码、统计年份、健康预期寿命（岁）和出生时预期寿命（岁），均保留一位小数。整理数据表，绘制散点图：x轴为出生时预期寿命、y轴为健康预期寿命，每个国家-年份一个点，颜色区分年份，并画一条 y=x 参考线；悬停查看国家、年份与两项寿命。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "correlation",
     "secondary": [],
     "chart_type": "scatter plot with identity reference line",
@@ -514,7 +482,6 @@
   "case_041": {
    "query": "从 NOAA 国家环境信息中心（NCEI）GHCND 日值数据中搜集纽约中央公园站（USW00094728）2013年1月1日至2014年12月31日的逐日记录：日期、日最高气温（℃）和日最低气温（℃），均保留一位小数。整理数据表，绘制山脊线图：按日历月（1-12月）分组，每个月份一条密度脊线叠加展示该月日最高气温的分布（两年合并），脊线按月份从1月到12月自上而下排列，悬停查看月份、记录天数与该月最高/最低气温范围。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "distribution",
     "secondary": [],
     "chart_type": "ridgeline plot of daily maximum temperature by calendar month",
@@ -526,7 +493,6 @@
   "case_042": {
    "query": "从欧盟统计局（Eurostat）gov_10a_exp 数据集搜集政府支出按功能分类（COFOG）的数据：27 个欧盟国家 2021 与 2022 年的政府总支出（na_item=TE、sector=S13、unit=PC_GDP，占 GDP 百分比）按 10 个 COFOG 功能（GF01 一般公共服务至 GF10 社会保障）的份额。整理数据表，绘制 100% 堆叠条形图：每个国家一条横条、按 2021 年总占比排序，条内按功能分类分段，颜色区分功能，悬停查看国家、功能、年份与该功能占 GDP 百分比。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "composition",
     "secondary": [],
     "chart_type": "100% stacked bar chart of government expenditure by COFOG function",
@@ -538,7 +504,6 @@
   "case_043": {
    "query": "从欧盟统计局（Eurostat）sdg_08_10 数据集搜集 27 个欧盟国家 2000 至 2024 年（含两端）的实际 GDP 年度增长率（na_item=B1GQ、unit=CLV_PCH_PRE_HAB，%）：国家代码、年份和增长率（保留两位小数，来源无值记 null）。整理数据表，绘制趋势图：x轴为年份，y轴为增长率（%），每个国家一条淡色折线，另用深色折线标出每年 27 国的中位数；悬停查看国家与年份及增长率。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "trend",
     "secondary": [],
     "chart_type": "multi-line trend with annual median",
@@ -550,7 +515,6 @@
   "case_044": {
    "query": "从欧盟统计局（Eurostat）搜集 27 个欧盟国家 2000 至 2023 年（含两端）的温室气体人均排放量（sdg_13_10，unit=T_HAB，吨/人）与人均 GDP（sdg_08_10，unit=CLV20_EUR_HAB，2020 年不变价欧元）：国家代码、年份、人均温室气体排放量（吨/人）和人均 GDP（欧元）。整理数据表，绘制散点图：x轴为人均 GDP（对数刻度）、y轴为人均温室气体排放量，每个国家-年份一个点，颜色区分年份，悬停查看国家、年份与两项数值。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "correlation",
     "secondary": [],
     "chart_type": "scatter plot of per-capita emissions vs GDP",
@@ -562,7 +526,6 @@
   "case_045": {
    "query": "从世界银行公开数据搜集撒哈拉以南非洲（Sub-Saharan Africa 区域）48 个国家 2000 至 2024 年（含两端）的人均 GDP（NY.GDP.PCAP.CD，现价美元）：国家 ISO3 代码、年份和人均 GDP（保留一位小数，来源无值记 null）。整理数据表，绘制山脊线图：每条脊线对应一个年份（2000 至 2024 自上而下），展示该年 48 国人均 GDP 的分布（对数刻度），悬停查看年份、国家数与该年最小/中位/最大值。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "distribution",
     "secondary": [],
     "chart_type": "ridgeline plot of per-capita GDP by year",
@@ -574,7 +537,6 @@
   "case_046": {
    "query": "从欧盟统计局（Eurostat）nama_10r_2gdp 数据集搜集 NUTS 区域 2021 与 2022 年的人均 GDP（unit=EUR_HAB，欧元/人）：区域代码、年份和人均 GDP（四舍五入到整数欧元）。整理数据表，绘制排名条形图：按 2022 年人均 GDP 从高到低排列全部区域（同值按区域代码升序），每个区域一条横条，悬停查看区域代码、年份与人均 GDP。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "ranking",
     "secondary": [],
     "chart_type": "ranked horizontal bar chart of regional GDP per capita",
@@ -586,7 +548,6 @@
   "case_047": {
    "query": "从世界银行公开数据搜集撒哈拉以南非洲（Sub-Saharan Africa 区域）48 个国家 2010 至 2024 年（含两端）GDP 的部门构成：农业增加值占 GDP 比重（NV.AGR.TOTL.ZS，%）、工业增加值占 GDP 比重（NV.IND.TOTL.ZS，%）和服务业增加值占 GDP 比重（NV.SRV.TOTL.ZS，%），以及国家 ISO3 代码与年份；三项比重均保留两位小数，来源无值记 null。整理数据表，绘制 100% 堆叠条形图：取 2024 年（若无 2024 年值则取该国有值的最新一年）每个国家一条横条，按服务业份额从高到低排序，条内按农业、工业、服务业三段堆叠（归一化到 100%），颜色区分部门，悬停查看国家、年份与三项份额。交付数据表、离线交互图和Python/Altair代码。",
    "category": {
-    "taxonomy_version": "wbv-analysis-6-v1",
     "primary": "composition",
     "secondary": [],
     "chart_type": "100% stacked bar chart of GDP sector shares",

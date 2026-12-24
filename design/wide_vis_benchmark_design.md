@@ -1,4 +1,4 @@
-# WideSeekVis：以「宽」为第一轴的表格→可视化基准（讨论稿 v0.1）
+# WideSeekVis：以「宽」为第一轴的表格→可视化基准（讨论稿）
 
 > 历史研究记录，不作为当前运行规范。当前 L2 使用运行证据和单次裁决，见 [现行评估说明](../evaluation/docs/L2_L3_PLAN.md)。
 
@@ -43,7 +43,7 @@ R1/R2 是"形态"约束，R3/R4 是"选题与数据集卡"约束，R5 是"评估
 - **快照 + 哈希 + 离线重建**：每个条目锚定构建时网页文本，可复现。
 - **gold table / gold code / reference chart**：三层真值。
 - **L1–L3 三层评估**：数据保真、结构正确、感知质量。
-- **revision-aware**：官方修订不惩罚正确行为；白名单 + 版本滞后。
+- **revision-aware**：官方修订不惩罚正确行为；白名单 + 来源更新时差。
 - **人机分工**：LLM 生成，人工 gate。
 
 ### 2.2 必须改的三点
@@ -283,7 +283,6 @@ cases/wide_0007_fifa2022/
 ```json
 {
   "task_id": "wide_0007",
-  "version": "0.1.0",
   "domain": "sports",
   "nlq": {"canonical": "...", "colloquial": "..."},
   "scope": {"mode": "given", "entity_set": ["..."], "as_of": "2022-12-18"},
@@ -315,7 +314,7 @@ cases/wide_0007_fifa2022/
 
 **坏（现有 case 的发布形态）**：
 
-> 仅使用 Academy 官网 `https://www.oscars.org/...` 的典礼记录；本任务固定使用随任务发布的 `snapshots/` 文本版本……
+> 仅使用 Academy 官网 `https://www.oscars.org/...` 的典礼记录；本任务固定使用随任务发布的 `snapshots/` 文本快照……
 
 问题：来源直接给出，快照随任务发布，检索维度消失，剩下的是读文件 + 数数 + 画图。
 
@@ -329,7 +328,7 @@ cases/wide_0007_fifa2022/
 
 > 以 2024 年欧盟成员国为范围（成员国资格以 2024-01-01 为准），收集每个成员国 2015–2023 年的可再生能源消费占比、人均 GDP、人口，输出 27 行表……再画气泡图。
 
-这里"欧盟成员国"是判定标准，名单要自己找；需要在 gold 里冻结 2024 年版名单，并在评分时接受同版本名单。
+这里"欧盟成员国"是判定标准，名单要自己找；需要在 gold 里冻结 2024 年版名单，并在评分时接受同一统计期的名单。
 
 ---
 
@@ -422,7 +421,7 @@ L3 感知：附录F的20/10/20/20/20/10权重
 | D4 | P4 + 全部 gold 复核 + metrics |
 | D5 | 2 个 agent 试跑，出失败分类 |
 | D6 | 给 yfsong 评审，改定义 |
-| D7 | 定稿 v0.2，决定扩量配额 |
+| D7 | 定稿，决定扩量配额 |
 
 ---
 
@@ -437,7 +436,6 @@ L3 感知：附录F的20/10/20/20/20/10权重
   - 每个域 ≤15%，每个图族 ≥8%
 - **划分按域/实体集做**，不按行随机：同一实体集不能跨 train/test，否则泄漏。建议 60/20/20，并留 2–3 个完全 held-out 域。
 - 每个条目 1 条规范 NLQ + 1 条口语 NLQ（共享锚点），可选做改写鲁棒性。
-- 版本策略：`v0.1` 只发 pilot；`v1.0` 冻结 schema 与配额后再发全量。
 
 ---
 
@@ -449,7 +447,7 @@ L3 感知：附录F的20/10/20/20/20/10权重
 | 实体边界歧义 | gold 不可裁决 | scope 默认 given + 日期口径；discover 变体单独 gold 名单 |
 | 单一 API 捷径 | wide 不难 | C0/C1 优先；shortcut audit；C2 ≤10% |
 | 模型记忆 | 分数虚高 | memory audit；近 3 年/长尾实体；标注 memory_solvable |
-| 来源修订/下线 | 不可复现 | 快照 + 哈希 + 白名单 + 版本化 |
+| 来源修订/下线 | 不可复现 | 快照 + 白名单 + 变更记录 |
 | 表不评分导致"漂亮错图" | 效度 | V1 从图上抽值对 gold；oracle replay；perturbation |
 | 评分噪声（VLM） | 不稳定 | 固定 prompt + 双评 + 人工抽检；V3 权重不超过 30% |
 | schema 给得太死 | 退化成 spec 执行 | 只给语义/单位，命名自由；20% schema=infer |
@@ -481,7 +479,7 @@ L3 感知：附录F的20/10/20/20/20/10权重
 
 **需要修的地方**：
 
-1. **版本漂移**：`README.md`/`query.md`/`case_metadata.json` 还是 2015–2024、10 届、最佳影片；`build_case.py`/`gold_table.json` 已经是 1995–2024、30 届、3 个奖项（90 行）；`verify.py` 仍按旧字段 `best_picture`/`nominations` 断言，运行直接 `KeyError: 'best_picture'`；`manual_review.md` 的 80/40 计数也过期。**一个 case 必须是一套冻结版本**，这是当前最优先的工程修复。
+1. **材料不一致**：`README.md`/`query.md`/`case_metadata.json` 还是 2015–2024、10 届、最佳影片；`build_case.py`/`gold_table.json` 已经是 1995–2024、30 届、3 个奖项（90 行）；`verify.py` 仍按旧字段 `best_picture`/`nominations` 断言，运行直接 `KeyError: 'best_picture'`；`manual_review.md` 的 80/40 计数也过期。**一个 case 必须是一套冻结记录**，这是当前最优先的工程修复。
 2. **发布形态泄漏来源**：`query.md` 直接给 `oscars.org` 和 `snapshots/`，检索维度被移除；它实际上是"读文件 + 计数 + 画图"，不能用来主张 wide information seeking。建议改成 live 版 NLQ（见 7 的好例子），冻结版另标 `mode: frozen_control`。
 3. **单一来源、单一模板**：30 页同一结构，`n_schemas=1`、`n_domains=1`，C1/C2；模型记忆也可能覆盖。适合当对照，不适合当 wide 主例。
 4. **图表与文档不一致**：README 说堆叠柱 + 比例线，实际 `build_case.py` 生成的是 3×30 热力矩阵（90 格）。图本身是合理的"表形状决定图"，但文档必须同步，否则复核者会被误导。
@@ -493,7 +491,7 @@ L3 感知：附录F的20/10/20/20/20/10权重
 
 ## 15. 下一步可以直接做的事
 
-1. 修 `case_001` 的版本漂移，跑通 `verify.py`，把它降级为 `pilot_000_frozen_control`。
+1. 修 `case_001` 的材料不一致，跑通 `verify.py`，把它降级为 `pilot_000_frozen_control`。
 2. 落 `task.json` schema + `wide_metrics.py`（从 gold table / sources / code 自动算 W 向量与捷径标记）。
 3. 写评估骨架：completion、V1（图上抽值）、V2（spec 对比）、V3（VLM prompt）、coverage、oracle replay、perturbation。
 4. 手写 P1（世界杯 32 队）和 P2（世界遗产）作为第一批真正的 W2/W3 case。
