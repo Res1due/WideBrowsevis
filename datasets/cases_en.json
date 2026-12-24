@@ -1,0 +1,2024 @@
+[
+  {
+    "id": "case_001",
+    "query": "Collect all nominated films (including winners) for Best Picture, Best Director, and Best Actress at every Academy Awards ceremony from 1995 to 2024. Organize the ceremony year, award, corresponding film, whether it won that target award, and the film's total nominations and wins across all competitive awards at the same ceremony. Use one row per ceremony year + award + film combination, retaining the same film separately across awards; count wins as nominations; count different nominations in the same category separately; count a single multi-person credit once; exclude honorary and special awards.\n\nBased on the table, draw a scatter plot for each of the three awards: x is the film's nomination count, y is the film's win count, with a unified coordinate range starting at 0, and add y=x and y=0.5x reference lines. Distinguish winners of the target award from other nominees; merge entries at the same coordinates and show the total number of entries and the numbers of entries that won or did not win the target award, clearly identify mixed groups, and allow clicking to view each member's year, film, target-award win status, and ratio. Label films with at least 10 nominations and a win ratio below 50%. Retain zero-win film records, note the source, and deliver the data table, an offline interactive chart, and Python/Altair code based on the table.",
+    "language": "en",
+    "attributes": {
+      "ceremony_year": "Ceremony year",
+      "award": "Award, with fixed values: Best Picture, Directing, Actress in a Leading Role",
+      "film": "English film title from the official nomination page for that ceremony",
+      "is_winner": "Whether the film won that target award (Boolean)",
+      "film_nominations": "Total number of competitive-award nominations for the film at the same ceremony",
+      "film_wins": "Total number of competitive-award wins for the film at the same ceremony"
+    }
+  },
+  {
+    "id": "case_002",
+    "query": "Select the top 100 non-aggregate World Bank economies by 2023 nominal GDP (WDI: NY.GDP.MKTP.CD, current US dollars), excluding HKG; sort by original value descending, then ISO3 ascending for ties. Organize ISO3, name, the region and income group from the World Bank July 2024 list (record Not classified if ungrouped), and 10 indicators:\n\n- WDI: the GDP above; 2023 GDP per capita PPP (NY.GDP.PCAP.PP.CD, current international dollars), midyear population (SP.POP.TOTL, people), and urban population share (SP.URB.TOTL.IN.ZS, %); 2022 internet users share (IT.NET.USER.ZS, %), electricity access rate (EG.ELC.ACCS.ZS, %), and total fertility rate (SP.DYN.TFRT.IN, births per woman).\n- WHO GHO: 2021 life expectancy at birth (WHOSIS_000001, years, both sexes combined) and under-five mortality rate (MDG_0000000007, per 1,000 live births, both sexes combined, under age five, all wealth groups), using the NumericValue point estimate for both.\n- UN SDG/ITU: 2022 population coverage by at least 4G networks (IT_MOB_4GNTWK, %).\n\nExpress GDP in billions of US dollars; round PPP and population to integers, fertility to 2 decimal places, and all other values to 1 decimal place, using ROUND_HALF_UP throughout. Record missing values as NA without substituting years or sources; official APIs or bulk downloads may be used.\n\nBased on the table, draw side by side: ① a bubble scatter plot with x=GDP per capita PPP (log scale), y=life expectancy, area proportional to population, and color=region; ② a horizontal bar chart of the top 20 by GDP, ordered by rank, with length=percentage of the total GDP of all 100 rows in the table, color=income group, and labels showing name and percentage. Support hover and click-for-details, make all economies and indicators viewable, including those with missing coordinates, and display NA explicitly. Note years, units, legends, and missingness.",
+    "language": "en",
+    "attributes": {
+      "iso3": "Economy ISO3 code",
+      "country": "Economy English name",
+      "region": "Region published by the World Bank in July 2024 (English)",
+      "income_group": "Income group published by the World Bank in July 2024 (record Not classified if ungrouped)",
+      "gdp_nominal_2023_usd_bn": "2023 nominal GDP (billions of US dollars)",
+      "gdp_per_capita_ppp_2023_intl": "2023 GDP per capita PPP (current international dollars)",
+      "population_2023": "2023 population (people)",
+      "urban_share_2023_pct": "2023 urban population share (%)",
+      "internet_users_2022_pct": "2022 internet users share (%)",
+      "electricity_access_2022_pct": "2022 electricity access rate (%)",
+      "fertility_2022_births_per_woman": "2022 total fertility rate (births per woman)",
+      "life_expectancy_2021_years": "2021 life expectancy at birth (years)",
+      "under5_mortality_2021_per_1000": "2021 under-five mortality rate (per 1,000 live births)",
+      "mobile_4g_coverage_2022_pct": "2022 population coverage by at least 4G networks (%)"
+    }
+  },
+  {
+    "id": "case_003",
+    "query": "For all 27 EU member states as of end-2024 (per the official Eurostat country-code glossary), use the Eurostat gross domestic expenditure on R&D dataset (rd_e_gerdtot, unit MIO_EUR) to collect, for these member states and for 2014–2023 inclusive, annual R&D expenditure by performing sector (BES business enterprise, GOV government, HES higher education, PNP private non-profit) together with the matching official total R&D expenditure (sectperf=TOTAL). Round all amounts to three decimals and set source-missing values to null. Organize the table with one row per country-year containing country code, year, total R&D expenditure and the four sector expenditures. Compute each sector's share using the country-year's official total R&D expenditure as the denominator; keep null where a sector is not separately reported, do not impute zero and do not renormalize. Draw a stacked horizontal bar chart with a year selector (default 2023), sort countries by BES share descending (ties by country code ascending), and show country code, year, sector, expenditure and share on hover. Include missing sectors and the signed difference between the official total and the sum of reported sectors on hover. Do not plot this difference as a sector.",
+    "language": "en",
+    "attributes": {
+      "country_code": "Eurostat two-letter code for an EU member state (e.g. AT, DE, EL)",
+      "year": "Reference year (integer, 2014–2023)",
+      "total_gerd": "Official total gross domestic expenditure on R&D (million EUR, three decimals)",
+      "bes": "Business enterprise sector R&D expenditure (million EUR)",
+      "gov": "Government sector R&D expenditure (million EUR)",
+      "hes": "Higher education sector R&D expenditure (million EUR)",
+      "pnp": "Private non-profit sector R&D expenditure (million EUR; null when not separately reported)"
+    }
+  },
+  {
+    "id": "case_004",
+    "query": "Collect all books on the Booker Prize longlist from 2007 to 2024 (including those that reached the shortlist and winners). For each book, record the prize year, book title, author, publisher, publication date, and final stage for that year (Winner / Shortlisted / Longlisted only). Use the archival record for the corresponding prize year for publication information, do not mix in other editions, and record missing values as NA. Organize the data table and create a heatmap: the horizontal axis is publication month, the vertical axis is prize year, color represents the number of books, and missing dates are shown in a separate column. Support a dropdown to switch the prize year, updating the publisher-count bar chart and book-detail list for that year in a linked manner while the heatmap retains all years; support filtering all views by final stage, and hover to view counts or complete book information. Deliver the data table, an offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "prize_year": "Prize year",
+      "book_title": "Full English book title",
+      "author": "Full author credit",
+      "publisher": "Publisher of the corresponding edition",
+      "publication_date": "Publication date of the corresponding edition",
+      "recognition": "Final stage (Winner / Shortlisted / Longlisted)"
+    }
+  },
+  {
+    "id": "case_005",
+    "query": "Using the universities participating in the 2024 NCAA Division I Women's Indoor Volleyball Championship as the scope (excluding the University of New Hampshire), collect players from each university's official fall 2024 roster who have both a court position and a valid height listed. Record season, institution, jersey number, player name, position, and height (in inches; a 0-foot placeholder value is invalid). Prefer the original roster-table text for position, and use roster cards when no table is available; exclude coaches and staff. Organize the data table and use an interactive box plot to compare height distributions across institutions, with an optional institution selector to view a histogram and player details; deliver the data table, an offline chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "season": "Fall season year",
+      "institution": "Full English name of the university",
+      "jersey_number": "Jersey number (string)",
+      "player_name": "Full player name",
+      "position": "Court position as written in the roster",
+      "height_inches": "Height (total inches, integer)"
+    }
+  },
+  {
+    "id": "case_006",
+    "query": "Use all institutions listed in Exhibit 2a of the Duke University Academic Council report comparing the distribution of non-medical faculty ranks from 2005 to 2015, including Duke University. For the fall 2020–2024 Common Data Set I1 at each institution, collect the total number of full-time and part-time instructional faculty and, for each employment type, the number of women, the number of men, and the number holding a doctorate or other terminal degree. Retain null for cells not published in the report; do not impute zero or back-calculate. Preserve reported women, men and total values even when they disagree, without editing or deleting a school-year. For Columbia University use the Columbia College and Columbia Engineering undergraduate CDS; use the full institutional English names (e.g., Massachusetts Institute of Technology, Washington University in St. Louis). The following seven school-years are not required: Columbia University 2020, Johns Hopkins University 2020, Massachusetts Institute of Technology 2020, University of Chicago 2020, University of Rochester 2020, Washington University in St. Louis 2020, and Duke University 2022. Organize the data table and draw grouped horizontal bars comparing total instructional faculty by institution; allow only a year selector (default 2024), sort by full-time faculty total descending, distinguish full-time and part-time by color, label counts, and show all eight raw values and part-time share on hover (part-time total ÷ (full-time total + part-time total) × 100%, only when both totals are valid and the denominator is positive). Mark missing observations clearly and never show them as zero. Deliver the data table, offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "institution": "Full English institution name",
+      "fall_year": "Fall year of the I1 statistics (2020–2024)",
+      "full_time_faculty_total": "Full-time instructional faculty total (headcount; null when unpublished)",
+      "part_time_faculty_total": "Part-time instructional faculty total (headcount; null when unpublished)",
+      "full_time_women": "Full-time women instructional faculty (headcount; null when unpublished)",
+      "part_time_women": "Part-time women instructional faculty (headcount; null when unpublished)",
+      "full_time_men": "Full-time men instructional faculty (headcount; null when unpublished)",
+      "part_time_men": "Part-time men instructional faculty (headcount; null when unpublished)",
+      "full_time_doctorate_or_terminal": "Full-time instructional faculty with a doctorate or other terminal degree (headcount; null when unpublished)",
+      "part_time_doctorate_or_terminal": "Part-time instructional faculty with a doctorate or other terminal degree (headcount; null when unpublished)"
+    }
+  },
+  {
+    "id": "case_007",
+    "query": "Collect the first 150 non-Speaker-election roll-call votes in the 2023 U.S. House of Representatives ordered by roll number that used the Yea/Nay recorded-vote method, and record the roll number, date, measure number, vote question, result, and the numbers of Yea, Nay, Present, and Not Voting for Democrats and Republicans separately. Use party affiliation as recorded at the time of the vote, preserve English text verbatim, mark missing values as NA, and do not treat blanks as zero. Prepare a data table and a 100% stacked bar chart comparing the two parties' vote composition, using each party's own sum of the four categories as the denominator; support roll-number range filtering and ascending/descending sorting, and show raw counts and sources on hover. Deliver the data table, offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "roll_number": "2023 roll-call vote number (integer)",
+      "vote_date": "Vote date (YYYY-MM-DD, as originally recorded)",
+      "measure": "Measure number as originally written; NA if not listed",
+      "question": "Vote question in original English",
+      "result": "Vote result in original English",
+      "democratic_yea": "Number of Democrats voting Yea (persons)",
+      "democratic_nay": "Number of Democrats voting Nay (persons)",
+      "democratic_present": "Number of Democrats voting Present (persons)",
+      "democratic_not_voting": "Number of Democrats Not Voting (persons)",
+      "republican_yea": "Number of Republicans voting Yea (persons)",
+      "republican_nay": "Number of Republicans voting Nay (persons)",
+      "republican_present": "Number of Republicans voting Present (persons)",
+      "republican_not_voting": "Number of Republicans Not Voting (persons)"
+    }
+  },
+  {
+    "id": "case_008",
+    "query": "Collect all officially named tropical and subtropical cyclones in the Atlantic from 2010–2024, excluding unnamed systems and potential tropical cyclones. Record the cyclone ID, English name, season year, post-season peak category (HU/TS/SS, with HU including major hurricanes), tropical/subtropical stage start and end dates from the report cover, maximum sustained wind speed, and minimum central pressure. Use the final analysis in the corresponding post-season cyclone report; for systems crossing basins, use the full tropical/subtropical lifecycle in the same report; use UTC for dates, knots for wind speed, and hPa for pressure, and do not mix landfall winds, gusts, or non-tropical stages. Prepare a data table and a lollipop chart comparing maximum sustained wind speeds, support year and category filtering, sort by wind speed descending and ID ascending, and show all fields and sources on hover. Deliver the data table, offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "cyclone_id": "NHC cyclone ID (e.g., AL012010)",
+      "name": "Cyclone English name in the report",
+      "season": "Atlantic season year to which it belongs",
+      "peak_type": "Post-season peak category: HU hurricane, TS tropical storm, SS subtropical storm; HU includes major hurricanes",
+      "start_date": "Tropical/subtropical lifecycle start date from the report cover (UTC, YYYY-MM-DD)",
+      "end_date": "Tropical/subtropical lifecycle end date from the report cover (UTC, YYYY-MM-DD)",
+      "max_wind_kt": "Maximum sustained wind speed during that stage (knots, integer)",
+      "min_pressure_hpa": "Minimum central pressure during that stage (hPa, integer)"
+    }
+  },
+  {
+    "id": "case_009",
+    "query": "Collect global earthquakes with preferred magnitude ≥7.0 in the USGS ComCat catalog from 2000–2024, and record the event ID, UTC origin time, catalog magnitude and type, and the six components of the preferred moment-tensor solution. Select the solution with the highest preferredWeight and then the latest update time; if still tied, sort by source/code ascending. Include only events for which all six components of that solution have values; do not fall back to other solutions, and list exclusions with reasons. Express components in 10^18 N·m and round to 6 decimal places using ROUND_HALF_UP. Prepare a data table, calculate each event's scalar seismic moment as the Frobenius norm of the moment tensor divided by √2, and plot a line chart of annual totals (logarithmic y-axis) and a line chart of annual event counts over the same range. Only hover viewing of annual values is required; no switching or linking is required. Note that scalar moment is not radiated energy. Deliver the data table, offline chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "event_id": "The id field from the ComCat catalog GeoJSON; do not use ids aliases",
+      "origin_time_utc": "Catalog origin time, UTC, YYYY-MM-DDTHH:MM:SS.sssZ",
+      "catalog_magnitude": "Catalog preferred magnitude, 1 decimal place",
+      "magnitude_type": "Catalog magnitude type, preserve original text",
+      "mrr": "MRR component of the preferred moment-tensor solution, in 10^18 N·m, preserving sign and 6 decimal places",
+      "mtt": "MTT component of the preferred moment-tensor solution, in 10^18 N·m, preserving sign and 6 decimal places",
+      "mpp": "MPP component of the preferred moment-tensor solution, in 10^18 N·m, preserving sign and 6 decimal places",
+      "mrt": "MRT component of the preferred moment-tensor solution, in 10^18 N·m, preserving sign and 6 decimal places",
+      "mrp": "MRP component of the preferred moment-tensor solution, in 10^18 N·m, preserving sign and 6 decimal places",
+      "mtp": "MTP component of the preferred moment-tensor solution, in 10^18 N·m, preserving sign and 6 decimal places"
+    }
+  },
+  {
+    "id": "case_010",
+    "query": "Collect team statistics for all played games of the NBA Finals from 2005–2024, with one row per team per game, and record the Finals year, UTC game date, full English team and opponent names, field goals made (including three-pointers), three-pointers made, free throws made, and final score, all including all overtime periods; do not include conference finals or unplayed games. Prepare a data table and, for each year, combine both teams across all games: two-point points = 2 × (field goals made − three-pointers made), three-point points = 3 × three-pointers made, and free-throw points = free throws made. Use a 100% stacked area chart to show the proportions of the three scoring categories in all Finals scoring for that year, ordered by year ascending; aggregate points first and then calculate proportions, and do not average single-game percentages. Always display all years, and only hover viewing of points, proportions, and game counts is required. Deliver the data table, offline chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "finals_year": "Year of the Finals, 2005–2024",
+      "game_date_utc": "UTC date of the recorded game start, YYYY-MM-DD",
+      "team_name": "Full English team name, as recorded in that game's statistics",
+      "opponent_name": "Full English name of the opponent in that game",
+      "field_goals_made": "Total field goals made in the game, including three-pointers, integer",
+      "three_pointers_made": "Three-pointers made in the game, integer",
+      "free_throws_made": "Free throws made in the game, integer",
+      "total_points": "Final game score, including all overtime periods, integer"
+    }
+  },
+  {
+    "id": "case_011",
+    "query": "Using the records in the Metropolitan Museum of Art's Open Access CSV released on June 17, 2023, where Department is European Paintings, take the first 250 records in ascending numeric order of Object ID, without additional exclusions by object type, image availability, or fame. Record the declared fields for each object, using null for museum-provided empty values, and retain all fields from that historical release. Show the creation-date distribution with 25-year equal-width histograms: bin by Object End Date, with boundaries starting at 0 and left-closed/right-open intervals, facet by Object Name, share the horizontal axis across panels, and retain empty bins; count each object only once, and do not treat a date of 0 as year 0 AD. Always display all objects; on hover, show the date interval, count, and full list of titles; report the count of unknown dates separately. Deliver a data table, an offline chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "object_id": "Museum Object ID, string",
+      "object_type": "Object Name, original English text",
+      "title": "Object title in English",
+      "artist_name": "Artist Display Name, original text; null if empty",
+      "artist_nationality": "Artist Nationality, original text; null if empty",
+      "begin_year": "Object Begin Date, integer",
+      "end_year": "Object End Date, integer",
+      "accession_year": "Accession year, integer",
+      "medium": "Medium, original text",
+      "public_domain": "Is Public Domain, boolean"
+    }
+  },
+  {
+    "id": "case_012",
+    "query": "Collect all battery-electric vehicle records for model years 2020–2024 from Tesla, Rivian, Lucid, and Polestar in the U.S. FuelEconomy vehicle catalog; include only records with atvType=EV and fuelType1=Electricity, excluding plug-in hybrids. Keep separate records with different record IDs for the same model, and deduplicate by record ID rather than by product name. Record the declared fields; express energy consumption using cityE/highwayE/combE in kWh/100 miles, rounded to 4 decimal places with ROUND_HALF_UP; use range in miles as an integer, not MPGe or owner-measured values. Draw a two-dimensional frequency heatmap of city and highway energy consumption faceted by model year: the horizontal axis is city and the vertical axis is highway, both binned in 5 kWh/100-mile intervals starting at 0 and left-closed/right-open; color represents the number of vehicle records, with counts labeled in cells; all years share the coordinate ranges and color scale. Always display all years; on hover, show the intervals, count, and full list of manufacturer and model names. Deliver a data table, an offline chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "vehicle_id": "FuelEconomy vehicle record ID, string",
+      "model_year": "Model year, not release year",
+      "make": "Manufacturer, original English text",
+      "model": "Full model configuration name",
+      "drive": "Drive type, original text",
+      "vehicle_class": "VClass classification, original text",
+      "city_kwh_100mi": "cityE, kWh/100 miles, 4 decimal places",
+      "highway_kwh_100mi": "highwayE, same unit and precision",
+      "combined_kwh_100mi": "combE, same unit and precision",
+      "range_miles": "range, integer miles",
+      "motor": "evMotor, original text; do not split motor power",
+      "transmission": "trany transmission, original text"
+    }
+  },
+  {
+    "id": "case_013",
+    "query": "Collect all monthly average sea ice extent (extent, not area) from the Sea Ice Index version 4 for the Northern and Southern Hemispheres for 1979–2024, with one row per year, month, and hemisphere, using the two decimal places published in the official monthly CSV and units of million square kilometers; record -9999 as null and retain the corresponding row, without interpolation or zero filling. Based on this table, draw side-by-side annual range-band charts by hemisphere: the horizontal axis is calendar year, with a shared vertical axis starting at 0; the band's upper and lower bounds are the minimum and maximum of that year's 12 monthly average extents, overlaid with a line for the equal-weight average of the 12 months; these are not daily extremes or day-weighted annual averages. Compute annual statistics only when all 12 months have valid values; otherwise retain a break and mark the missing months. Always display all years; hover is needed only to view the number of valid months, the minimum and maximum values and their months (list all ties), the mean, the maximum-minus-minimum difference, and all raw monthly values. Deliver a structured data table, an offline interactive chart, and Python/Altair code based on that table.",
+    "language": "en",
+    "attributes": {
+      "year": "Calendar year, 1979–2024, integer",
+      "month": "Month, 1–12, integer",
+      "hemisphere": "N=Northern Hemisphere, S=Southern Hemisphere",
+      "extent_million_km2": "Sea Ice Index v4 monthly average sea ice extent, million square kilometers; retain the two decimal places published in the official monthly CSV; record -9999 as null"
+    }
+  },
+  {
+    "id": "case_014",
+    "query": "Use as a fixed list the 100 largest FDIC-insured commercial banks and savings institutions (excluding foreign bank branches) as of year-end 2023, ranked by total assets with ties broken by ascending CERT. Collect the specified fields for each December 31 from 2019–2023, using the year-end 2023 names uniformly, without merging predecessor institutions, and retaining null for originally missing values. Draw asset-rank trajectory charts: the horizontal axis is year, and the vertical axis is the asset rank within the fixed list for that year in descending order (rank 1 at the top, ties broken by ascending CERT); missing values are not ranked and break the line. Facet into groups of 25 by 2023 rank; each panel retains ranks across the full list and identifies institutions; on hover, show name, CERT, year, rank, and all metrics. Deliver a complete data table, an offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "cert": "FDIC institution certificate number CERT, integer",
+      "bank_name_2023": "FDIC NAME as of year-end 2023, original text with official spelling",
+      "year": "Calendar year of the year-end report",
+      "assets_thousand_usd": "ASSET, total assets, thousands of USD, integer",
+      "deposits_thousand_usd": "DEP, total deposits including foreign deposits, thousands of USD, integer",
+      "net_income_thousand_usd": "NETINC, cumulative net income for the full year, thousands of USD, integer",
+      "employees_fte": "NUMEMP, year-end full-time-equivalent employees, integer"
+    }
+  },
+  {
+    "id": "case_015",
+    "query": "Compare retail electricity prices for the Residential, Commercial, Industrial, and Transportation sectors across all states and the District of Columbia in the Northeast, Midwest, and South regions of the 2020 U.S. Census Bureau regions for 2019 and 2023. Collect the specified fields from Table 8 of the historical State Electricity Profiles for each statistical year (do not use revised values from newer editions; exclude Other and Total). Draw horizontal dumbbell charts faceted by sector: sort states by English name, with the two ends representing the 2019 and 2023 average electricity prices, sharing a price axis starting at 0; on hover, show all metrics for both years and the price difference (2023 minus 2019, cents/kWh). Preserve original zeros; record explicit missing values as null, mark the missing year, and do not draw that endpoint or fill it with 0. Deliver a complete data table, an offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "state": "Official English state name for the 50 states and the District of Columbia",
+      "year": "Report statistical year: 2019 or 2023",
+      "sector": "Residential, Commercial, Industrial, or Transportation",
+      "sales_mwh": "Table 8 retail sales, MWh, integer",
+      "revenue_thousand_usd": "Table 8 retail revenue, thousands of USD, 1 decimal place",
+      "customers": "Table 8 number of customers, integer",
+      "price_cents_per_kwh": "Table 8 average retail price, cents/kWh, 2 decimal places"
+    }
+  },
+  {
+    "id": "case_016",
+    "query": "Compare the speaking composition of oral arguments across the 2018–2022 U.S. Supreme Court terms: for each term, take the first 20 cases in ascending Oyez case ID order that have an argument date, a decision date, and available start and stop times for each turn in the first oral argument audio; count only the first item in the audio list (exclude if unavailable), classify each turn by the speaker's role on the argument date as sitting Justice, named counsel of record, or Other (prioritize Justice), and compute the number of turns and the sum of turn durations in seconds to two decimal places without merging overlaps. Create a term→case→role sunburst chart with angles allocated by turn count and hover showing ID, dates, and statistics for each category. Use New York local dates, define the transcript range by the earliest start and latest stop, retain zero counts, and do not count turns by text_blocks. Submit the complete table, an offline interactive chart, and code based on that table.",
+    "language": "en",
+    "attributes": {
+      "term": "Oyez term start year",
+      "oyez_id": "Oyez case integer ID",
+      "audio_id": "First oral argument audio integer ID",
+      "argued_date": "First argument date, YYYY-MM-DD",
+      "decided_date": "First decision date, YYYY-MM-DD",
+      "transcript_start_seconds": "Earliest turn start in the first transcript (seconds, 2 decimal places)",
+      "transcript_stop_seconds": "Latest turn stop in the first transcript (seconds, 2 decimal places)",
+      "justice_turns": "Number of turns by sitting Justices on the argument date",
+      "advocate_turns": "Number of turns by non-Justice named counsel of record",
+      "other_turns": "Number of turns by other or unidentified speakers",
+      "justice_seconds": "Sum of stop−start over Justice turns (seconds, 2 decimal places)",
+      "advocate_seconds": "Sum of durations over named counsel turns (seconds, 2 decimal places)",
+      "other_seconds": "Sum of durations over other turns (seconds, 2 decimal places)"
+    }
+  },
+  {
+    "id": "case_017",
+    "query": "For Public Law 118-1 through 118-100 of the 118th U.S. Congress, find each original bill and compare the time from introduction to enactment. Using the original BILLSTATUS records, count all action records up to and including the enactment date and the counts of the five action types IntroReferral, Committee, Floor, ResolvingDifferences, and President without deduplication; count cosponsors as distinct bioguideId values that had joined by that date, including those who later withdrew. Create a horizontal interval chart from introduction date to enactment date sorted by calendar duration descending (ties by law number ascending), with endpoint size representing total action count, color distinguishing bill type, and duration in days labeled; hover shows all statistics. Retain zero values and do not reclassify by action text. Submit the complete table, an offline chart, and code based on that table.",
+    "language": "en",
+    "attributes": {
+      "congress": "Congress number, 118",
+      "law_number": "Sequence number after Public Law 118-, 1–100",
+      "bill_type": "Original bill type enum: HR, S, HJRES, SJRES",
+      "bill_number": "Original bill integer number of that type",
+      "introduced_date": "Original bill introduction date, YYYY-MM-DD",
+      "enacted_date": "Date enacted as public law, YYYY-MM-DD",
+      "cosponsor_count": "Distinct cosponsor IDs that had joined on or before the enactment date",
+      "actions_total": "Total number of actions/item records on or before the enactment date",
+      "actions_intro_referral": "Number of actions with type=IntroReferral",
+      "actions_committee": "Number of actions with type=Committee",
+      "actions_floor": "Number of actions with type=Floor",
+      "actions_resolving_differences": "Number of actions with type=ResolvingDifferences",
+      "actions_president": "Number of actions with type=President"
+    }
+  },
+  {
+    "id": "case_018",
+    "query": "Compare the qualifying and race maximum speeds of the top 5 finishers in each of the first 9 actually held Formula 1 Grands Prix of the 2020–2024 seasons: use the four FIA measurement points Speed Trap, Finish Line, Intermediate 1, and Intermediate 2, each as the maximum speed in that session (km/h, 1 decimal place), and do not use practice, sprint, or average lap speeds. List the full table by season, round, and car number, leaving values blank only when the source explicitly has no record. Create three side-by-side heatmaps for qualifying, race, and race minus qualifying: rows by round then car number, columns by the four measurement points, with the two absolute-value charts sharing a color scale and the difference chart centered at 0; allow switching seasons, default 2024, and show both session values and the difference on hover. Submit the complete table, an offline interactive chart, and code based on that table.",
+    "language": "en",
+    "attributes": {
+      "season": "Season year",
+      "round": "Round number of the actually held Grand Prix in that season, 1–9",
+      "car_number": "Integer car number in that race",
+      "qual_speed_trap_kmh": "Qualifying Speed Trap maximum speed (km/h, 1 decimal place)",
+      "qual_finish_line_kmh": "Qualifying Finish Line maximum speed (km/h, 1 decimal place)",
+      "qual_intermediate1_kmh": "Qualifying Intermediate 1 maximum speed (km/h, 1 decimal place)",
+      "qual_intermediate2_kmh": "Qualifying Intermediate 2 maximum speed (km/h, 1 decimal place)",
+      "race_speed_trap_kmh": "Race Speed Trap maximum speed (km/h, 1 decimal place)",
+      "race_finish_line_kmh": "Race Finish Line maximum speed (km/h, 1 decimal place)",
+      "race_intermediate1_kmh": "Race Intermediate 1 maximum speed (km/h, 1 decimal place)",
+      "race_intermediate2_kmh": "Race Intermediate 2 maximum speed (km/h, 1 decimal place)"
+    }
+  },
+  {
+    "id": "case_019",
+    "query": "Collect monthly data from January 2006 through December 2024 inclusive on U.S. domestic air passenger service and U.S.–Canada cross-border freight: from the U.S. Bureau of Transportation Statistics (BTS) Transportation Services Index (TSI) monthly data, take U.S. domestic scheduled air passenger enplanements (enplane_d, thousands), seasonally adjusted corresponding enplanements (enplane_d_d11, thousands), domestic load factor (load_factor_d, %), and domestic revenue passenger miles (rpm_d, thousand passenger miles); from BTS monthly transportation statistics, take U.S.–Canada cross-border freight value (transborder_u_s_canada_freight, current U.S. dollars) and U.S.–Canada incoming truck crossings (u_s_canada_incoming_truck_crossings, count). Align by the same calendar month, round enplanements, revenue passenger miles, freight value, and truck crossings to integers, keep domestic load factor to one decimal place, and retain and note missing values. Prepare a data table and draw a connected scatter plot: x-axis is U.S.–Canada cross-border freight value, y-axis is domestic enplanements, connect monthly points in chronological order with line segments, color points by year, show their joint trajectory, and show year-month and all six values on hover. Deliver the data table, an offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "year": "Statistical year",
+      "month": "Statistical month (1-12)",
+      "enplane_d": "U.S. domestic scheduled air passenger enplanements (thousands)",
+      "enplane_d_d11": "Seasonally adjusted domestic enplanements (thousands)",
+      "load_factor_d": "Domestic load factor (%)",
+      "transborder_u_s_canada_freight": "U.S.–Canada cross-border freight value (current U.S. dollars)",
+      "u_s_canada_incoming_truck_crossings": "U.S.–Canada incoming truck crossings (count)",
+      "rpm_d": "Revenue passenger miles of U.S. domestic scheduled air passenger service (thousand passenger miles)"
+    }
+  },
+  {
+    "id": "case_020",
+    "query": "Using the City of Cambridge open data Certified Buildings list as the scope, include projects that had at least one verifiable LEED or ENERGY STAR certification on or before December 31, 2024. Determine project eligibility and certification labels only from certification records dated on or before the cutoff, ignoring later certifications; exclude projects whose certification dates are all unknown. When multiple records for the same building ID have identical content, keep only one, but retain project records with different content separately. Match each building to Cambridge 2023 and 2024 Building Energy Use Disclosure Ordinance (BEUDO) data: exact-match the building ID to records where buildings_included is exactly one building in each year's BEUDO after trimming leading and trailing whitespace; exclude and note any list row that cannot be uniquely matched by this rule in either year. Compile for matched buildings the building ID, project name, LEED certification level as of the cutoff (record as Not LEED when no level is published or no effective LEED certification exists by the cutoff), whether ENERGY STAR certified on or before the cutoff, disclosure year, primary property type, total greenhouse gas emissions (metric tons CO2e), natural gas emissions (metric tons CO2e), self-reported gross floor area (square feet), and year built; use original values for disclosure metrics, one row per project per disclosure year, and fixed certification labels as of December 31, 2024. In one chart, arrange Cleveland dot plots vertically by year with a shared intensity x-axis: group by LEED certification level, sort within groups by greenhouse gas emissions per unit area (total emissions ÷ floor area) descending, one point per building, color by ENERGY STAR certification, mark each group median, and show all original fields on hover; buildings with missing floor area do not participate in the per-area sorting and are listed separately in the chart with a note. Deliver the data table, an offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "building_id": "Building ID",
+      "project_name": "Project name",
+      "leed_level": "Verifiable LEED certification level as of December 31, 2024 (Not LEED when absent or no level published)",
+      "energy_star_certified": "Whether certified by ENERGY STAR on or before December 31, 2024",
+      "data_year": "Disclosure year",
+      "beudo_property_type": "Primary property type",
+      "total_ghg_emissions": "Total greenhouse gas emissions (metric tons CO2e)",
+      "natural_gas_emissions": "Natural gas emissions (metric tons CO2e)",
+      "property_gfa": "Self-reported gross floor area (square feet)",
+      "year_built": "Year built"
+    }
+  },
+  {
+    "id": "case_021",
+    "query": "Using the state split file of the NPS Visitor Use Statistics 2024 data package, select management units whose TRV records appear in at least two state codes during 2016–2024. For each unit, state, year, and month record with TRV, retain the management unit code, state code, year, month, TRV, CL, TT, TRVS, and BC; record null when a metric has no corresponding row. Also obtain each state's resident population for the year from FRED (state abbreviation plus POP, converted from thousands to persons). Use a unit dropdown selector (default GRSM) to switch between two monthly line charts, distinguished by state, showing recreation visits per 10,000 state residents and the sum of the four overnight categories (both charts are normalized per 10,000 people and do not represent visitors' residence; hover shows the original count and population); leave the total overnight count blank when missing.",
+    "language": "en",
+    "attributes": {
+      "unit": "UnitCode management unit code",
+      "state": "StateID state code",
+      "year": "Year",
+      "month": "Month",
+      "recreation_visits": "TRV recreation visits",
+      "concession_lodging_nights": "CL concessioner lodging nights",
+      "nps_tent_nights": "TT NPS tent camping nights",
+      "nps_rv_nights": "TRVS NPS RV camping nights",
+      "backcountry_nights": "BC backcountry nights",
+      "state_population": "State annual resident population (persons)"
+    }
+  },
+  {
+    "id": "case_022",
+    "query": "Collect filing records marked FY2016, FY2018, and FY2021 from the Texas HB 1378 public local government debt filing directory. Each row corresponds to one fiscal year and one Application ID; retain the year marker, application number, and the English Entity Type from the directory. Exclude records with a blank number or entity type, a mismatched marked fiscal year, or a number that appears multiple times within the same year's directory. By year, calculate the number of filings for each entity type and its share of all included records for that year, and draw a heatmap with percentage labels: years as columns, entity types as rows, color representing share, and hover showing the filing count and share for the same cell. Deliver the complete data table, an offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "fiscal_year": "Marked fiscal year of the filing directory",
+      "application_id": "Application ID of the filing record, string",
+      "entity_type": "Entity type, retaining the original English category"
+    }
+  },
+  {
+    "id": "case_023",
+    "query": "Collect all daily weather records from all weather stations in the City of Edmonton open data for January 1 to December 31, 2024: station ID, station name, date (YYYY-MM-DD), daily maximum temperature (℃), daily minimum temperature (℃), daily mean temperature (℃), daily total precipitation (mm), and station elevation (meters), using the source values as-is; when precipitation is not recorded for a particular station on a particular day, leave that cell blank and note it. Prepare a data table and draw a violin plot: order stations by station elevation from low to high, with one column per station, showing the distribution of that station's 2024 daily maximum and minimum temperatures (violins oriented along the temperature axis, with medians marked by ticks); hover shows station name, elevation, number of recorded days, and the minimum, median, and maximum of that station's maximum/minimum temperatures. Deliver the data table, an offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "station_id": "Weather station ID",
+      "station_name": "Weather station name",
+      "date": "Date (YYYY-MM-DD)",
+      "maximum_temperature_c": "Daily maximum temperature (℃)",
+      "minimum_temperature_c": "Daily minimum temperature (℃)",
+      "mean_temperature_c": "Daily mean temperature (℃)",
+      "total_precipitation_mm": "Daily total precipitation (mm)",
+      "station_elevation_m": "Station elevation (meters)"
+    }
+  },
+  {
+    "id": "case_024",
+    "query": "Collect all records from NYC Real-World Fuel Efficiency: year, make, model, hybrid/non-hybrid, standard type, vehicle count, actual fuel economy (mpg), EPA expected fuel (gallons), the deviation ratio between actual and EPA city rating (as published by the source, e.g., -0.16 means 16% below the EPA city rating), and fuel cost per mile (USD, with the currency symbol removed), using the source values as-is. Prepare a data table and draw a diverging bar chart: the y-axis orders all models by deviation ratio from high to low (ties by actual fuel economy descending, then model name ascending), the x-axis is the deviation ratio with a baseline at 0, non-negative values use one color and negative values another, and hover shows all fields. Deliver the data table, an offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "year": "Model year",
+      "make": "Make",
+      "model": "Model",
+      "hybrid_non_hybrid": "Hybrid/non-hybrid",
+      "standard_type": "Standard type",
+      "vehicle_count": "Vehicle count",
+      "actual_fuel_economy_geotab": "Actual fuel economy (mpg)",
+      "epa_expected_fuel": "EPA expected fuel (gallons)",
+      "percent_difference_actual": "Deviation ratio between actual and EPA city rating",
+      "fuel_costs_per_mile": "Fuel cost per mile (USD)"
+    }
+  },
+  {
+    "id": "case_025",
+    "query": "Collect all records from the New York City Department of Education 2021–2022 school year bilingual program list: borough, district, school number, school name, school category, program type (Dual Language or Transitional Bilingual Education), language (English name), and special education model (record Not Applicable when unspecified), using the source values as-is. Prepare a data table and draw a treemap: divide into two major groups by program type, with one rectangle per language within each group, area proportional to the number of records for that language, color distinguishing languages, labels showing language name and record count, and hover showing language, program type, record count, share of all records, and counts by borough. Deliver the data table, an offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "borough": "Borough",
+      "district": "District",
+      "school": "School number",
+      "school_name": "School name",
+      "school_category": "School category",
+      "program": "Program type",
+      "language": "Language",
+      "special_education_model": "Special education model"
+    }
+  },
+  {
+    "id": "case_026",
+    "query": "Collect monthly passenger journey performance data for New York City subway lines from January 2022 through December 2024, covering peak and off-peak periods. Record month, line, period, estimated passenger count, additional platform time, additional train time, and customer journey time performance. Round passenger counts to integers, additional platform and train times to three decimal places, and customer journey time performance to four decimal places (source proportion on a 0–1 scale), using ROUND_HALF_UP. Compare journey performance across lines and between peak and off-peak periods with a faceted line chart that supports line switching, showing additional platform time, additional train time, and customer journey time performance separately and using color for period. Default to line 1 and show month, period, passenger count, and the metric value on hover. Preserve gaps for months without records. Deliver the data table, an offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "month": "Statistical month (YYYY-MM)",
+      "line": "Subway line",
+      "period": "Service period (peak/offpeak)",
+      "num_passengers": "Estimated passengers",
+      "additional_platform_time": "Additional platform wait time (minutes)",
+      "additional_train_time": "Additional in-train time (minutes)",
+      "customer_journey_time": "Customer journey time performance (proportion 0–1)"
+    }
+  },
+  {
+    "id": "case_027",
+    "query": "Collect the Sports Fields directory published on June 25, 2021 from the City of Edmonton Open Data in Canada. Each row corresponds to one original table system row ID (:id); retain the English field type and the original length and width values without unit conversion. Include only records where the system row ID is non-empty and appears exactly once in the entire directory, type is non-empty, and length and width are both positive finite numbers. For field types with at least 30 records, calculate the larger dimension divided by the smaller dimension and draw an empirical cumulative distribution step chart colored by field type. The x-axis is the ratio, the y-axis is the within-group proportion not exceeding that value, identical ratios are merged into a single jump, and hover shows field type, ratio, cumulative proportion, and within-group sample size. The data table still retains all types that meet the inclusion rules. Deliver the data table, offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "field_id": "Socrata original table system row ID (:id)",
+      "field_type": "English type from the original published polygon layer",
+      "length": "Source table length value, original scale",
+      "width": "Source table width value, original scale"
+    }
+  },
+  {
+    "id": "case_028",
+    "query": "Collect all respondent records from the CDC publicly available Development of an Empirically Derived Measure of Food Safety Culture in Restaurants survey: observation ID, survey site (1-8), questionnaire language (English/Spanish), and raw responses to six five-point Likert questions (q4 employees wash hands when they should, q5 employees touch food that does not need cooking with bare hands, q6 employees work while vomiting or having diarrhea, q13 employees take shortcuts because there is too much work, q14 managers encourage employees to follow food safety rules, q16 managers encourage employees to report food safety problems; options are Strongly agree/Agree/Neither agree nor disagree/Disagree/Strongly disagree). Prepare a data table and draw a scatterplot matrix: map the five response levels of the six questions to scores 1-5, show pairwise score relationships, focus on the association between q4 (handwashing behavior) and q14 (manager encouragement), color points by survey site, and hover to view observation ID, site, language, and the raw responses for the two questions at that point. Deliver the data table, offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "observation": "Observation ID",
+      "site": "Survey site (1-8)",
+      "language": "Questionnaire language",
+      "q4": "Employees wash hands when they should (five-point Likert)",
+      "q5": "Employees touch food that does not need cooking with bare hands (five-point Likert)",
+      "q6": "Employees work while vomiting or having diarrhea (five-point Likert)",
+      "q13": "Employees take shortcuts because there is too much work (five-point Likert)",
+      "q14": "Managers encourage employees to follow food safety rules (five-point Likert)",
+      "q16": "Managers encourage employees to report food safety problems (five-point Likert)"
+    }
+  },
+  {
+    "id": "case_029",
+    "query": "Collect all publicly available monthly records from the New York State MTA Bus Passenger Environment Survey: 2015-2019: statistical month (YYYY-MM), borough (Brooklyn/Bronx/Manhattan/Queens/Staten Island), route type (EXP express or LCL/LTD local), and three onboard environment scores for appearance, information, and equipment (0-1; record as missing where the source text says None). Prepare a data table and draw a faceted line chart: one panel each for appearance, information, and equipment scores, x-axis as month, y-axis as score, colored by borough, line style by route type (solid for express, dashed for local), showing changes in each borough's onboard environment scores from January 2015 through May 2019, hover to view the three scores and route type for that month, and retain gaps for missing months. Deliver the data table, offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "month": "Statistical month (YYYY-MM)",
+      "borough": "Borough",
+      "trip_type": "Route type (EXP/LCL/LTD)",
+      "appearance_score": "Appearance score (0-1)",
+      "information_score": "Information score (0-1, missing recorded as null)",
+      "equipment_score": "Equipment score (0-1)"
+    }
+  },
+  {
+    "id": "case_030",
+    "query": "Collect all school records from the New York City 2012 SAT Results: school code (DBN), school name, number of SAT test takers, average critical reading score, average math score, and average writing score; where the source uses 's' to indicate data suppression, record it as missing and retain the row. Prepare a data table and draw a ranked bar chart: for schools with scores, sort by the arithmetic mean of the three subject averages ((reading + math + writing) divided by 3, rounded to two decimal places) from high to low, with ties ordered by school code ascending; one horizontal bar per school, with length representing that mean; hover to view school code, name, number of test takers, and the three subject scores; the 57 schools without scores do not participate in the ranking and are listed separately as text within the chart. Deliver the data table, offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "dbn": "School code (DBN)",
+      "school_name": "School name",
+      "num_of_sat_test_takers": "Number of SAT test takers",
+      "sat_critical_reading_avg_score": "Average critical reading score",
+      "sat_math_avg_score": "Average math score",
+      "sat_writing_avg_score": "Average writing score"
+    }
+  },
+  {
+    "id": "case_031",
+    "query": "Collect all records from the U.S. CDC public foodborne illness outbreak environmental antecedent data (2017–2019, NORS): outbreak ID, site ID, year, and contributing factor (original source text as published). Prepare a data table and draw a distribution chart: a horizontal bar chart sorted by total record count for each contributing factor type from high to low, with bars segmented and stacked by year (different colors for 2017/2018/2019), hover to view contributing factor type, record counts by year, and total; annotate total contributing factor count and year composition. Deliver the data table, offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "id": "Outbreak ID",
+      "siteid": "Site ID",
+      "year": "Year (2017-2019)",
+      "contributing_factor": "Contributing factor (original source text)"
+    }
+  },
+  {
+    "id": "case_032",
+    "query": "From the SIPRI military expenditure database workbook, collect data for each year from 2015 to 2024 inclusive for the top 45 countries by 2024 military expenditure (current USD): country name, year, military expenditure (current million USD), and military expenditure as a share of GDP (as published by the source). Prepare a data table and draw a slope chart: the x-axis has only two year ticks, 2015 and 2024; each country has a line segment connecting its 2015 and 2024 military expenditure (logarithmic y-axis); color distinguishes whether 2024 military expenditure is higher or lower than 2015; label country names at line endpoints; hover to view all years' military expenditure and GDP share for that country from 2015 to 2024. Deliver the data table, offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "country": "Country name (as in the SIPRI workbook)",
+      "year": "Year (2015-2024)",
+      "expenditure_million_current_usd": "Military expenditure (current million USD)",
+      "share_gdp": "Military expenditure as a share of GDP"
+    }
+  },
+  {
+    "id": "case_033",
+    "query": "Collect all records from the City of Austin open data creative spaces, performance venues, galleries, and museums directory (a static directory released in 2016): entry ID, venue name, venue type (assettype), art discipline (discipline), council district (councildistrict, with null values recorded as 0), and directory update year. Prepare a data table and draw a faceted donut chart: one small donut per council district, with sector area proportional to the record count for each venue type in that district, colors distinguishing venue types, and hover to view venue type, record count, share of that district, and counts by art discipline; entries without district information go into donut 0. Deliver the data table, offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "camp_id": "Entry ID",
+      "name_common": "Venue name",
+      "assettype": "Venue type",
+      "discipline": "Art discipline",
+      "councildistrict": "Council district (null recorded as 0)",
+      "year_updated": "Directory update year"
+    }
+  },
+  {
+    "id": "case_034",
+    "query": "Collect transportation planning agency expenditure reporting data from the California State Controller's ByTheNumbers (historical records with fiscal_year 2015 to 2023 and row update time no later than 2024-12-31): for each agency and each fiscal year, sum the value of all rows whose type is Expenditures or Expenditures/Expenses to obtain that agency's total expenditure for that fiscal year (current US dollars, rounded to the nearest whole dollar), and record its row count. Organize the data table and draw a bump chart: x-axis is fiscal year, y-axis is the agency's expenditure total rank for that fiscal year (1 is highest; ties sorted by agency name ascending), one line per agency, label each agency name, and hover to view agency, fiscal year, expenditure total, rank, and row count. Deliver the data table, offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "entity_name": "Transportation planning agency name",
+      "fiscal_year": "Fiscal year (2015-2023)",
+      "expenditures_sum": "Total expenditure for the agency in that fiscal year (current US dollars)",
+      "line_count": "Number of reporting rows for the agency in that fiscal year"
+    }
+  },
+  {
+    "id": "case_035",
+    "query": "Collect all school records from the Chicago Public Schools progress report card (2011-2012, static data): school ID, school name, school level (ES elementary/HS high school/MS middle school), safety score (0-100; record null if source missing), misconduct rate per 100 students, average student attendance (%), environment score (0-100), and performance policy level (Level 1/2/3/Not Enough Data/NDA). Organize the data table and draw a comparison chart: group by school level, with two panels showing average attendance and misconduct rate per 100 students respectively, one point per school, label the median for each group, use color to distinguish school levels, and hover to view school ID, name, school level, the three values, and performance level; schools missing safety or environment scores do not participate in the comparison but are listed separately in the chart. Deliver the data table, offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "school_id": "School ID",
+      "name_of_school": "School name",
+      "elementary_or_high_school": "School level (ES/HS/MS)",
+      "safety_score": "Safety score (0-100)",
+      "rate_of_misconducts_per_100_students_": "Misconduct rate per 100 students",
+      "average_student_attendance": "Average student attendance (%)",
+      "environment_score": "Environment score (0-100)",
+      "cps_performance_policy_level": "Performance policy level"
+    }
+  },
+  {
+    "id": "case_036",
+    "query": "Collect female and male life expectancy at birth in 2019 and 2021 from the WHO Global Health Observatory (WHO GHO) for all low- and middle-income economies (Low income, Lower middle income, and Upper middle income) in the July 2024 World Bank economy classification (WHOSIS_000001, taking values separately by SEX_FMLE and SEX_MLE, rounded to one decimal place): country ISO3 code, statistical year, female life expectancy at birth (years), and male life expectancy at birth (years). Organize the data table and draw a dumbbell chart: order by the top 50 countries with the largest female-minus-male gap in 2021, with upper and lower panels showing 2019 and 2021 respectively, one row per country, female and male points connected by a line segment, color distinguishing sex; hover to view country code, year, female and male values, and the gap. Deliver the data table, offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "country": "Country ISO3 code",
+      "year": "Statistical year (2019/2021)",
+      "female_life_expectancy": "Female life expectancy at birth (years)",
+      "male_life_expectancy": "Male life expectancy at birth (years)"
+    }
+  },
+  {
+    "id": "case_037",
+    "query": "Use the World Bank list of economies (July 2024) to identify all economies classified under Sub-Saharan Africa and their ISO3 codes. Keep this set fixed throughout 2000–2024. For each economy and year, collect annual GDP growth (NY.GDP.MKTP.KD.ZG, %) rounded to two decimal places from World Bank Open Data. Retain every economy-year pair and record missing values as null. Plot annual growth as a light line for each economy, leaving gaps for missing values. Overlay a dark line for the annual median and a band spanning the annual minimum and maximum. Show the economy, year and growth rate on hover. Compute annual statistics from available values only. Deliver the table, an offline interactive chart and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "iso3": "Economy ISO3 code",
+      "year": "Year (2000-2024)",
+      "gdp_growth": "GDP annual growth rate (%)"
+    }
+  },
+  {
+    "id": "case_038",
+    "query": "Collect healthy life expectancy (WHOSIS_000002, HALE, both sexes combined) and life expectancy at birth (WHOSIS_000001, both sexes combined) for countries in 2019 and 2021 from the WHO Global Health Observatory (by COUNTRY value, excluding PRI and PSE): country ISO3 code, statistical year, healthy life expectancy (years), and life expectancy at birth (years), all rounded to one decimal place. Also take the 2021 current health expenditure as a percentage of GDP from the WHO country overview as a unified grouping basis for both years; record null if the overview does not list that year's value. Draw a scatter plot: x-axis is life expectancy at birth, y-axis is healthy life expectancy, one point per country-year, color distinguishing year, point shape distinguishing spending share below 5%, at least 5%, or missing, and hover also lists the spending share. Draw a y=x reference line; hover to view country, year, and the two life expectancies. Deliver the data table, offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "country": "Country ISO3 code",
+      "year": "Statistical year (2019/2021)",
+      "healthy_life_expectancy": "Healthy life expectancy (years)",
+      "life_expectancy": "Life expectancy at birth (years)",
+      "health_spending_2021": "2021 current health expenditure as a percentage of GDP, using the original country overview value"
+    }
+  },
+  {
+    "id": "case_039",
+    "query": "Using the NOAA 1991–2020 U.S. Daily Climate Normals station inventory, identify all GSN stations with IDs beginning with USW in the contiguous United States east of 100°W. Collect daily maximum and minimum temperatures from GHCN-Daily for 2013–2014. Keep station-days with both measurements and blank quality flags for both. Report °C to one decimal place. Pool both years across stations and draw a density ridgeline plot of daily highs by calendar month from January at the top to December at the bottom. Show the month, station-day count, minimum daily low and maximum daily high on hover.",
+    "language": "en",
+    "attributes": {
+      "station": "GHCN-Daily station ID",
+      "date": "Date (YYYY-MM-DD)",
+      "tmax_c": "Daily maximum temperature (°C)",
+      "tmin_c": "Daily minimum temperature (°C)"
+    }
+  },
+  {
+    "id": "case_040",
+    "query": "Use the official Eurostat country-code glossary to identify the EU member states as of the end of 2024 and their country codes. For those codes, collect government expenditure by function (COFOG) data from the Eurostat gov_10a_exp dataset: in 2021 and 2022, total government expenditure (na_item=TE, sector=S13, unit=PC_GDP, percentage of GDP) broken down into shares for the 10 COFOG functions (GF01 general public services through GF10 social protection). Collect the start year listed in the EU Member State overview (for founding members, use the overview), and group countries into those with start year earlier than 2004 and the rest. Within each group, sort by the sum of the ten items in 2021 in descending order, with ties sorted by code ascending, and draw a two-year panel of 100% horizontal stacked bars, colored by function; on hover show country, membership start year, year, function, and original value.",
+    "language": "en",
+    "attributes": {
+      "geo": "Country code",
+      "cofog99": "COFOG function code",
+      "year": "Year (2021/2022)",
+      "value": "Expenditure on this function as % of GDP",
+      "eu_entry": "Start year listed in the EU Member State overview"
+    }
+  },
+  {
+    "id": "case_041",
+    "query": "Use the official Eurostat country-code glossary to identify the EU member states as of the end of 2024 and their country codes. For those codes, collect annual real GDP per capita growth rates from the Eurostat sdg_08_10 dataset from 2000 to 2024 inclusive (na_item=B1GQ, unit=CLV_PCH_PRE_HAB, %): country code, year, and growth rate (rounded to two decimal places; record null where the source has no value). Prepare a data table and draw a trend chart: x-axis is year, y-axis is growth rate (%), one pale line per country, with gaps for missing values. Collect the start year listed in the EU Member State overview (for founding members, use the overview), and mark the annual medians for countries that joined before 2004 and for the remaining countries with dark lines; on hover show country, year, and growth rate. Deliver the data table, an offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "geo": "Country code",
+      "year": "Year (2000-2024)",
+      "gdp_growth": "Annual real GDP per capita growth rate (%)",
+      "eu_entry": "Start year listed in the EU Member State overview"
+    }
+  },
+  {
+    "id": "case_042",
+    "query": "Use the official Eurostat country-code glossary to identify the EU member states as of the end of 2024 and their country codes. For those codes, collect greenhouse gas emissions per capita (sdg_13_10, src_crf=TOTXMEMO, unit=T_HAB, tonnes per person) and GDP per capita (sdg_08_10, unit=CLV20_EUR_HAB, euros at 2020 constant prices) from Eurostat from 2000 to 2023 inclusive: country code, year, greenhouse gas emissions per capita (tonnes per person), and GDP per capita (euros). Record null where the source is missing, and do not plot points for records missing a coordinate. Collect the start year listed in the EU Member State overview (for founding members, use the overview), distinguish point shapes by whether the observation year has reached the membership start year, and draw a scatter plot: x-axis is GDP per capita on a logarithmic scale, y-axis is greenhouse gas emissions per capita, one point per country-year, color distinguishes year, and on hover show country, year, membership start year, and both values. Deliver the data table, an offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "geo": "Country code",
+      "year": "Year (2000-2023)",
+      "ghg_per_capita_t": "Greenhouse gas emissions per capita (tonnes per person)",
+      "gdp_per_capita_eur": "GDP per capita (euros, constant prices)",
+      "eu_entry": "Start year listed in the EU Member State overview"
+    }
+  },
+  {
+    "id": "case_043",
+    "query": "Use the World Bank list of economies (July 2024) to identify all economies classified under Sub-Saharan Africa and their ISO3 codes. Keep this set fixed throughout 2000–2024. For each economy and year, collect GDP per capita (NY.GDP.PCAP.CD, current US dollars) rounded to one decimal place from World Bank Open Data. Retain every economy-year pair and record missing values as null. Draw a ridgeline plot of the annual distributions on a logarithmic GDP scale, ordered from 2000 at the top to 2024 at the bottom. On hover, show the year, number of economies with data, minimum, median and maximum. Compute annual statistics from available values only. Deliver the table, an offline interactive chart and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "iso3": "Economy ISO3 code",
+      "year": "Year (2000-2024)",
+      "gdp_per_capita_usd": "GDP per capita (current US dollars)"
+    }
+  },
+  {
+    "id": "case_044",
+    "query": "Collect per-capita GDP in 2021 and 2022 from the Eurostat nama_10r_2gdp dataset for all NUTS regions belonging to the 27 EU member states as of end-2024 (regions whose two-letter prefix matches an EU-27 code in the official Eurostat Country Codes glossary) (unit=EUR_HAB, euros per person): region code, year, and per-capita GDP rounded to whole euros. Prepare a data table and draw a ranked bar chart: sort all regions by 2022 per-capita GDP from high to low (ties by region code ascending), one horizontal bar per region, with hover showing region code, year, and per-capita GDP. Deliver the data table, an offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "geo": "Region code",
+      "year": "Year (2021/2022)",
+      "gdp_per_capita_eur": "GDP per capita (euros)"
+    }
+  },
+  {
+    "id": "case_045",
+    "query": "Use the World Bank list of economies published in July 2024 to identify every economy classified as Sub-Saharan Africa and its ISO3 code. Collect the sectoral composition of GDP for those ISO3 codes from World Bank Open Data for 2010 through 2024 inclusive: agriculture value added as a share of GDP (NV.AGR.TOTL.ZS, %), industry value added as a share of GDP (NV.IND.TOTL.ZS, %), and services value added as a share of GDP (NV.SRV.TOTL.ZS, %), along with country ISO3 code and year; keep all three shares to two decimal places and record missing source values as null. Prepare a data table and draw a 100% stacked bar chart: use 2024 for each country (or the latest year with a value if 2024 is unavailable), one horizontal bar per country, sorted by services share from high to low, with each bar stacked in the order agriculture, industry, services (normalized to 100%), colors distinguishing sectors, and hover showing country, year, and the three shares. Deliver the data table, an offline interactive chart, and Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "iso3": "Country ISO3 code",
+      "year": "Year (2010-2024)",
+      "agri_share_pct": "Agriculture value added as a share of GDP (%)",
+      "industry_share_pct": "Industry value added as a share of GDP (%)",
+      "services_share_pct": "Services value added as a share of GDP (%)"
+    }
+  },
+  {
+    "id": "case_046",
+    "query": "Collect from the Cambridge BEUDO 2023 reporting-year source table the ID, category, site energy intensity, and total greenhouse gas emissions for all reporting units, recording undisclosed values as null. Draw a bubble scatter plot comparing energy intensity and emissions, with site energy intensity on the horizontal axis and emissions on the vertical axis, colored by category, and point area encoded by self-reported building floor area; retain records missing coordinates in the table. Hover shows the original metrics. Deliver a wide table, an offline chart, and Altair code. Use ROUND_HALF_UP to three decimal places for numeric comparisons.",
+    "language": "en",
+    "attributes": {
+      "id": "Reporting unit ID",
+      "year": "Reporting year",
+      "category": "BEUDO category",
+      "eui": "Site energy intensity (kBtu/ft²)",
+      "emissions": "Total emissions (tCO₂e)",
+      "area": "Self-reported building floor area (ft²)"
+    }
+  },
+  {
+    "id": "case_047",
+    "query": "Collect from the New York City 2016–17 school-year licensed physical education teacher school-level table each school's DBN, borough, school level, enrolled students, full-time licensed PE teachers, and the source-published total full-time plus part-time teacher count. Facet by borough and, on a common scale, use a dot plot to compare the two teacher measures per 1,000 students for each school level, summing counts first and then dividing by total enrollment; hover shows numerator, denominator, and rate. Deliver a wide table, an offline chart, and Altair code.",
+    "language": "en",
+    "attributes": {
+      "dbn": "School DBN",
+      "borough": "Borough",
+      "level": "School level from the source table",
+      "enrollment": "Number of students",
+      "full_time": "Number of full-time licensed PE teachers",
+      "total_pe": "Source-table total of full-time and part-time teachers"
+    }
+  },
+  {
+    "id": "case_048",
+    "query": "Collect from the Bronx 2006–2011 school-level ELA results the All Students, grade 3 records, including school DBN, test year, number tested, mean scale score, and counts in the four performance levels. Record blank or suppressed source fields as null. For schools with a 2011 mean score, sort by mean score descending and by DBN ascending for ties, and draw a top-30 lollipop chart showing rank, with hover displaying the original metrics. Deliver a wide table, an offline chart, and Altair code.",
+    "language": "en",
+    "attributes": {
+      "dbn": "School DBN",
+      "year": "Test year",
+      "tested": "Number tested",
+      "mean_score": "Mean scale score",
+      "level1": "Number at Level 1",
+      "level2": "Number at Level 2",
+      "level3": "Number at Level 3",
+      "level4": "Number at Level 4"
+    }
+  },
+  {
+    "id": "case_049",
+    "query": "Collect jurisdiction abbreviations, dates, order codes, and original-table public-place requirement flags (Yes/No/NA, with NA kept as null) from the CDC state and territory public-place mask mandate daily table for January–March 2021 across all states and Washington, D.C. in the South and West regions of the 2020 U.S. Census Bureau regions. Draw a daily 100% stacked area chart colored by code, with the denominator equal to the number of jurisdictions present in the source on that day. On hover, show the date, code, and jurisdiction count. Also match by date and jurisdiction to the JHU CSSE US state-level daily report Confirmed cumulative cases, recording missing reports as null. On hover, also show the number of jurisdictions with reports and the sum of cumulative confirmed cases for each code group; leave the total blank when all are missing. Deliver a wide table, an offline chart, and Altair code.",
+    "language": "en",
+    "attributes": {
+      "jurisdiction": "Source jurisdiction abbreviation",
+      "day": "Date in ISO format",
+      "code": "Source order code",
+      "public_required": "Yes or No, with NA recorded as null",
+      "confirmed": "JHU CSSE daily report cumulative confirmed cases for that day, with missing reports recorded as null"
+    }
+  },
+  {
+    "id": "case_050",
+    "query": "Collect all county-day records for Alabama from April–June 2020 in the CDC county-level bar closure and reopening orders table, retaining the five-digit county FIPS, date, order code, and original-table action (NA recorded as null). Draw a daily county-count step line chart colored by order code, counting dates without that code as 0. On hover, show the date, code, and county count. Also match by date and jurisdiction to the JHU CSSE global county-level daily report Confirmed cumulative cases, recording missing reports as null. On hover, also show the number of counties with reports and the sum of cumulative confirmed cases for each code group; leave the total blank when all are missing. Deliver a wide table, an offline chart, and Altair code.",
+    "language": "en",
+    "attributes": {
+      "county": "Five-digit county FIPS",
+      "day": "Date in ISO format",
+      "code": "Original-table order code",
+      "action": "Source action label, with NA recorded as null",
+      "confirmed": "JHU CSSE daily report cumulative confirmed cases for that day, with missing reports recorded as null"
+    }
+  },
+  {
+    "id": "case_051",
+    "query": "Collect team-by-team final regular-season standings data for MLB from 1995–2024, recording season, numeric team ID, numeric league ID, wins, losses, runs scored, runs allowed, and source winning percentage. For each year and league, rank by source winning percentage descending, breaking ties by team ID ascending, and compare ranks with a year × team heatmap faceted by league; on hover, view wins, losses, runs scored, and runs allowed. Deliver a wide table, an offline chart, and Altair code. Use ROUND_HALF_UP to three decimal places for numeric comparisons.",
+    "language": "en",
+    "attributes": {
+      "season": "Regular-season year",
+      "team": "Numeric team ID",
+      "league": "Numeric league ID",
+      "wins": "Wins",
+      "losses": "Losses",
+      "runs_scored": "Runs scored",
+      "runs_allowed": "Runs allowed",
+      "pct": "Source winning percentage, 0 to 1"
+    }
+  },
+  {
+    "id": "case_052",
+    "query": "Using the NOAA 1991–2020 U.S. Daily Climate Normals station inventory, identify all GSN stations with IDs beginning with USW in the contiguous United States west of 100°W. Collect daily precipitation (PRCP) for 2024 from GHCN-Daily. Keep observations with blank quality flags, including zeros, in millimeters to one decimal place. Plot monthly box plots of daily precipitation in a separate panel for each station. Overlay daily observations with the date and precipitation on hover.",
+    "language": "en",
+    "attributes": {
+      "station": "GHCND station ID",
+      "day": "Date in ISO format",
+      "precip": "Daily precipitation in mm"
+    }
+  },
+  {
+    "id": "case_053",
+    "query": "Use the official Eurostat country-code glossary to identify the EU member states as of the end of 2024 and their country codes. For those codes, collect renewable-energy shares for 2004–2024 under Eurostat energy statistics for transport REN_TRA and electricity REN_ELC, retaining country code, year, sector, and percentage, with missing values recorded as null. Compare the 2023 gap between the two sectors for each country with a horizontal paired dot-line chart, ordered first by the EU entry year listed in the EU Member State overview (founding members use the overview) and then by country code ascending; set the horizontal axis from 0 to 100, and on hover show the member entry year, both sector shares, and the percentage-point difference. Deliver a wide table, an offline chart, and Altair code. Use ROUND_HALF_UP to three decimal places for numeric comparisons.",
+    "language": "en",
+    "attributes": {
+      "geo": "Eurostat country code",
+      "year": "Statistical year",
+      "sector": "REN_TRA or REN_ELC",
+      "share": "Renewable share %",
+      "eu_entry": "EU entry year listed in the EU Member State overview"
+    }
+  },
+  {
+    "id": "case_054",
+    "query": "Use the official Eurostat country-code glossary to identify the EU member states as of the end of 2024 and their country codes. For those codes, collect Eurostat national air transport passenger numbers (passengers carried, total transport, persons) for 2005 to 2024, distinguishing scheduled and non-scheduled flights, recording country code, year, schedule category, and passenger count, with missing values as null. Also obtain the Schengen membership start year from the EU country overview, with null for countries not joining by 2024. Sort by start year ascending (non-members last, then by country code for ties), facet by country and draw dual line charts to view long-term changes, color by schedule category, break lines for missing data, and show year, Schengen start year, and passenger count on hover. Deliver a wide table, an offline chart, and Altair code.",
+    "language": "en",
+    "attributes": {
+      "geo": "Eurostat country code",
+      "year": "Statistical year",
+      "schedule": "SCHED or NSCHED",
+      "passengers": "Passengers carried, persons",
+      "schengen_entry": "Schengen membership start year as of 2024, null if not a member"
+    }
+  },
+  {
+    "id": "case_055",
+    "query": "Use the official Eurostat country-code glossary to identify the EU member states as of the end of 2024 and their country codes. For those codes, collect Eurostat municipal waste treatment totals TRT, recycling RCY, and incineration with energy recovery DSP_I_RCV_E for 2004 to 2023, in thousand tonnes, retaining country, year, treatment code, and quantity, with null for unpublished values. Collect the start year listed in the EU country overview EU Member State (founding members as shown in the overview), and facet by whether the membership start year is earlier than 2004 versus the remaining countries. Using each country's 2023 total treatment quantity as the denominator, compare the three parts—recycling, incineration, and other treatment—in a 100% stacked bar chart; other treatment is the total minus the first two items, and countries with missing values or a negative remainder are not plotted as proportions but remain in the table. Show quantity and share on hover. Deliver a wide table, an offline chart, and Altair code. Use ROUND_HALF_UP to three decimal places for numerical comparisons.",
+    "language": "en",
+    "attributes": {
+      "geo": "Eurostat country code",
+      "year": "Statistical year",
+      "operation": "Treatment code TRT, RCY, DSP_I_RCV_E",
+      "quantity": "Quantity, thousand tonnes",
+      "eu_entry": "Start year listed in the EU country overview EU Member State"
+    }
+  },
+  {
+    "id": "case_056",
+    "query": "Using the New York City school-level Physical Education Instruction original tables for the 2016–17 and 2017–18 school years, collect all schools whose DBN first two digits are 01–32 among fifth-grade All Students for each of the two years, recording DBN, school year start year, average_frequency, and average_minutes, preserving original precision. Match the DBN first two digits to the NYSED fifth-grade enrollment for the same school year and district. Pair by DBN, draw a scatter plot of the two years' minutes with a y=x reference line, color by whether the district's fifth-grade enrollment increased, stayed the same, or decreased, and show both years' district enrollment, both years' minutes, and the minute difference on hover; retain single-year records in the table.",
+    "language": "en",
+    "attributes": {
+      "dbn": "School DBN",
+      "year": "School year start year",
+      "frequency": "Average physical education class frequency from the original table",
+      "minutes": "Average physical education minutes from the original table",
+      "district_grade5": "District fifth-grade enrollment"
+    }
+  },
+  {
+    "id": "case_057",
+    "query": "From the New York City Parks Summer Sports Experience 2017–2021 historical table, collect all records with week_start_date in 2017–2019, retaining the system row ID, borough, park, week start date, Sunday-through-Saturday attendance, and the original table's weekly total. Draw box plots of attendance arranged by day of week, switchable by borough, retaining zero attendance. Dates are based on the week start date.",
+    "language": "en",
+    "attributes": {
+      "record_id": "Socrata system row ID (:id)",
+      "borough": "Borough from the original table",
+      "park": "Park name from the original table",
+      "week_start": "Week start date YYYY-MM-DD",
+      "sunday": "Attendance count for that day of the week",
+      "monday": "Attendance count for that day of the week",
+      "tuesday": "Attendance count for that day of the week",
+      "wednesday": "Attendance count for that day of the week",
+      "thursday": "Attendance count for that day of the week",
+      "friday": "Attendance count for that day of the week",
+      "saturday": "Attendance count for that day of the week",
+      "total": "Attendance count from the original table attendance_sum"
+    }
+  },
+  {
+    "id": "case_058",
+    "query": "Using the New York City Public Design Commission Outdoor Public Art Inventory as the source, include only records where date_dedicated is a four-digit year between 1900 and 2024. Record the system row ID, artwork title, borough, dedication year, and original artwork_type2 classification. Use a heatmap to compare category shares within each borough, showing counts and shares on hover.",
+    "language": "en",
+    "attributes": {
+      "record_id": "Socrata system row ID (:id)",
+      "title": "Original title text from the inventory",
+      "borough": "Borough from the inventory",
+      "year": "date_dedicated in single-year format",
+      "art_type": "Original main classification from the inventory artwork_type2"
+    }
+  },
+  {
+    "id": "case_059",
+    "query": "Collect all municipalities in county codes 01–22 from the Pennsylvania 2018 Estimated Municipal Liquid Fuels Allocations Report, recording county code, municipality code, reported road miles, population, estimated gross allocation, and estimated net allocation in USD. Switch by county and draw a horizontal bar chart of the top 10 municipalities by net allocation within the county, sorted by net amount descending and by municipality code ascending for ties, with road miles and population shown on hover.",
+    "language": "en",
+    "attributes": {
+      "county": "Source two-digit county code county_code",
+      "municipality": "Source municipality code municipality_code",
+      "road_miles": "Reported miles (miles)",
+      "population": "Reported population (people)",
+      "gross_usd": "Estimated gross allocation (USD)",
+      "net_usd": "Estimated net allocation (USD)"
+    }
+  },
+  {
+    "id": "case_060",
+    "query": "Collect all teams for each regular season from 1997–98 through 2023–24, excluding the lockout 2004–05 season, from the NHL Stats Team Summary. Record season ID, team ID, games played, shots per game, goals for, power play percentage, and faceoff win percentage as proportions. Switch by season, defaulting to 2023–24, and draw a scatter plot with shots per game on the x-axis and goals for divided by games played on the y-axis, bubble size by faceoff win percentage, and team ID and metrics shown on hover. Keep shots per game to five decimal places and both proportions to six decimal places.",
+    "language": "en",
+    "attributes": {
+      "season": "NHL seasonId",
+      "team": "NHL teamId",
+      "games": "Games Played",
+      "shots_pg": "Shots For Per Game",
+      "goals": "Goals For",
+      "power_play": "Power Play Pct (0–1)",
+      "faceoff": "Faceoff Win Pct (0–1)"
+    }
+  },
+  {
+    "id": "case_061",
+    "query": "Using NOAA NDBC historical deployment records, select stations that on 1 January 2021 were located between 30°N (inclusive) and 40°N (exclusive) and between 70°W (inclusive) and 80°W (exclusive), belong to the NDBC Meteorological/Ocean program, have five-digit station IDs, and report meteorological observations; include only stations with Standard Meteorological annual archives for all of 2021–2024. For each station, collect the meteorological observation at 12:00 UTC on every Monday; do not add rows for dates without an observation. Keep station ID, UTC time, wind direction, wind speed, gust, sea-level pressure, air temperature, and water temperature. Treat official missing codes such as WDIR 999, WSPD/GST 99.0, PRES 9999.0, and ATMP/WTMP 999.0 as null. Pool the four years and draw a wind-speed histogram with a station selector (default: the smallest station ID), using fixed 2 m/s bins.",
+    "language": "en",
+    "attributes": {
+      "station": "NDBC buoy station ID",
+      "utc": "Selected UTC time",
+      "wind_dir": "WDIR degrees true",
+      "wind_speed": "WSPD (m/s)",
+      "gust": "GST (m/s)",
+      "pressure": "PRES (hPa)",
+      "air_temp": "ATMP (°C)",
+      "water_temp": "WTMP (°C)"
+    }
+  },
+  {
+    "id": "case_062",
+    "query": "Identify all national parks in the contiguous United States established by the end of 2021. Use the main article linked for each park in the English Wikipedia list of U.S. national parks. Collect monthly user pageviews from January 2022 through December 2024, one row per article and month. Sum views by year and rank all selected articles each year by descending total, breaking ties by ascending article key. Draw a bump chart showing all three annual ranks for every article that reached the top eight in any year.",
+    "language": "en",
+    "attributes": {
+      "article": "Title key after /wiki/ in the English article link, preserving case, underscores and disambiguation suffixes. Do not combine redirects.",
+      "month": "Statistical month in YYYY-MM format",
+      "views": "Total user pageviews for the article in that month across all access methods, excluding bots and other automated access"
+    }
+  },
+  {
+    "id": "case_063",
+    "query": "Using the USGS HCDN-2009 hydro-climatic monitoring network, select all stations with HUC02 hydrologic region code 02 and drainage area at least 500 and less than 1000 square kilometers. Collect approved daily mean discharge for 2024 at these stations, parameter 00060, statistic 00003, in ft³/s. Compute monthly means from the daily values and draw shared-scale site-faceted line charts; show the number of valid observations and the maximum daily mean flow for that month on hover.",
+    "language": "en",
+    "attributes": {
+      "site": "Monitoring location ID, keeping the USGS- prefix",
+      "date": "Date in YYYY-MM-DD",
+      "discharge": "Daily mean discharge in ft³/s"
+    }
+  },
+  {
+    "id": "case_064",
+    "query": "Collect the annual J-D, DJF, MAM, JJA, and SON values (℃, 1951–1980 baseline; follow NASA's year assignment for DJF) for the Global, Northern Hemisphere, and Southern Hemisphere from the NASA GISTEMP land-ocean temperature anomaly table for 1881–2024. Record region, year, and the five anomalies. Draw three trend lines sharing the same axes, allow switching between annual and seasonal values, and show the year and anomaly on hover.",
+    "language": "en",
+    "attributes": {
+      "region": "Global / Northern Hemisphere / Southern Hemisphere",
+      "year": "NASA original table Year",
+      "annual": "J-D ℃",
+      "djf": "DJF ℃",
+      "mam": "MAM ℃",
+      "jja": "JJA ℃",
+      "son": "SON ℃"
+    }
+  },
+  {
+    "id": "case_065",
+    "query": "Analyze all group-stage and knockout matches (including the third-place match) of the 2023 Women's World Cup. By StatsBomb match, team, and player ID, compile for each match, team, and player with at least one shot the tournament stage, number of shots, sum of xG (rounded to eight decimal places), number of goals, and number of shots on target. Exclude penalty shootouts and retain penalties taken during match time; count only Goal, Saved, and Saved to Post as on target. Draw a scatter plot comparing xG and goals, colored by stage, and show player ID, shots, and shots on target on hover.",
+    "language": "en",
+    "attributes": {
+      "match_id": "StatsBomb match ID",
+      "team_id": "StatsBomb team ID",
+      "player_id": "StatsBomb player ID",
+      "stage": "Tournament stage name from the source",
+      "shots": "Number of shot events",
+      "xg": "Sum of StatsBomb xG",
+      "goals": "Number of shots with outcome Goal",
+      "on_target": "Number of shots with outcome Goal, Saved, or Saved to Post"
+    }
+  },
+  {
+    "id": "case_066",
+    "query": "Use all events with EVENT_TYPE equal to Tornado in the NOAA Storm Events 2023 details table across all states and Washington, D.C. in the Midwest and South regions of the 2020 U.S. Census Bureau regions. By event ID, record the state, EF rating, path length (miles), path width (yards), and the number of records in the same-year locations table matching the event ID. Record 0 when there is no matching location and null when length or width is missing. Draw box plots of path width by EF rating, faceted into three groups by location record count: 0, 1–2, and 3+, with a common scale across panels.",
+    "language": "en",
+    "attributes": {
+      "event_id": "NCEI event ID",
+      "state": "Original STATE value from the event details",
+      "ef": "Original TOR_F_SCALE value, including EFU",
+      "length_mi": "TOR_LENGTH in miles",
+      "width_yd": "TOR_WIDTH in yards",
+      "location_records": "Number of rows in the locations table for that event ID"
+    }
+  },
+  {
+    "id": "case_067",
+    "query": "Use all records for Oregon in the FARS 2022 accident table, retaining ST_CASE, month, three-digit county code, and FATALS for each crash. Join the person table on the same ST_CASE, restrict to INJ_SEV=4, and count fatalities by PER_TYP for driver 1, passenger 2, pedestrian 5, cyclist 6 or 7, and all other types, recording 0 when none. Aggregate the counts for each category by months 1–12 and draw faceted line charts with a shared vertical axis.",
+    "language": "en",
+    "attributes": {
+      "crash_id": "FARS crash number ST_CASE",
+      "month": "Crash month number",
+      "county": "Three-digit FARS county code",
+      "fatalities": "Total FATALS in the accident table",
+      "driver": "Number of fatalities with PER_TYP 1",
+      "passenger": "Number of fatalities with PER_TYP 2",
+      "pedestrian": "Number of fatalities with PER_TYP 5",
+      "cyclist": "Number of fatalities with PER_TYP 6 or 7",
+      "other": "Number of fatalities with all other PER_TYP values"
+    }
+  },
+  {
+    "id": "case_068",
+    "query": "Using the OpenFlights historical route archive, select nonstop segments departing from Canada and arriving abroad where both endpoint IDs match the airport table. Record by origin and destination numeric IDs the destination country, the spherical distance between the two airports (6371 km radius, rounded), the number of distinct numeric carrier IDs, and the number of carriers verified as non-Canadian via the carrier table. Merge duplicate routes, including codeshare records; carriers whose country cannot be confirmed count only toward the total carrier count. Plot a scatter chart comparing distance and carrier count, with color representing the number of non-Canadian carriers.",
+    "language": "en",
+    "attributes": {
+      "origin": "OpenFlights origin airport numeric ID",
+      "destination": "Destination airport numeric ID",
+      "country": "Original country value from the destination airport table",
+      "distance_km": "Spherical distance between airport coordinates, radius 6371 km, rounded",
+      "carriers": "Number of distinct numeric carrier IDs in the route table",
+      "non_canadian_carriers": "Number of distinct carrier IDs verifiable in the carrier table whose country is not Canada"
+    }
+  },
+  {
+    "id": "case_069",
+    "query": "Using the Lahman database, count all teams in the Teams table with DivWin=Y in the AL and NL for seasons 1995–2024. For each team-season, record the league, division, wins, and from the Pitching table by team-season the playerID of the pitcher with the most outs, that pitcher's IPouts, and the total IPouts of all pitchers on the team. Merge multiple stints for the same pitcher, breaking ties by playerID ascending. Plot by league the mean trend across seasons of the division champion's top pitcher's share of outs, with hover showing sample size.",
+    "language": "en",
+    "attributes": {
+      "year": "Season yearID",
+      "team": "Lahman teamID",
+      "league": "League AL/NL",
+      "division": "Division divID",
+      "wins": "Teams wins W",
+      "pitcher_id": "playerID of the team leader in outs",
+      "leader_outs": "That pitcher's IPouts",
+      "team_outs": "Total IPouts of all pitchers on the team"
+    }
+  },
+  {
+    "id": "case_070",
+    "query": "From the official Nobel Prize archive, find all Physics laureates from 1901–2024, retaining each award by award year and laureate ID, and record the official prize share. Then look up the person profile's birth year, the English label of the country now containing the birthplace, and the original gender label, recording missing values as null. Define relative age as award year minus birth year, and draw a box plot by prize share, with box groups ordered from smallest to largest share.",
+    "language": "en",
+    "attributes": {
+      "year": "Award year",
+      "laureate_id": "Nobel Prize API person ID",
+      "portion": "Original fraction string of the award portion",
+      "birth_year": "Person profile birth.year",
+      "country_now": "Country now containing the birthplace, countryNow.en",
+      "gender": "Original gender label from the person profile"
+    }
+  },
+  {
+    "id": "case_071",
+    "query": "Using the current UNESCO World Heritage List, select sites belonging to low- and middle-income economies (Low income, Lower middle income, and Upper middle income) in the July 2024 World Bank economy classification that were first inscribed no later than 2024 and are associated with only one country ISO code. Match the inscribed country to World Bank WDI, and for the three cutoff years 2010, 2020, and 2024 count the cultural, natural, and mixed heritage sites inscribed by the end of that year (0 if none), recording that year's total population SP.POP.TOTL (missing as null; countries without a WDI ISO3 record are excluded). Switch by year a dot plot of the top 15 by heritage sites per million people, breaking ties by ISO3 ascending, defaulting to 2024.",
+    "language": "en",
+    "attributes": {
+      "country": "Joined via UNESCO ISO2, output WDI ISO3",
+      "year": "Statistical cutoff year",
+      "cultural": "Number of single-country cultural heritage sites inscribed by year-end",
+      "natural": "Number of single-country natural heritage sites",
+      "mixed": "Number of single-country mixed heritage sites",
+      "population": "WDI total population SP.POP.TOTL"
+    }
+  },
+  {
+    "id": "case_072",
+    "query": "Using the FEC 2024 candidate master table, take all records with office H and election year 2024 across all states and Washington, D.C. in the South and West regions of the 2020 U.S. Census Bureau regions, retaining by candidate ID the election state, district, party, and incumbency category. Join P/A records whose election year and cycle are both 2024, and count authorized filings by distinct committee ID; from the committee master table separately count committees whose registration state is non-null and differs from the election state. Record 0 when there is no link and null for blank fields in the master table. Using candidates with filings in each state as the denominator, compare with a grouped dot plot the proportions with at least one P/A committee and with at least one out-of-state P/A committee.",
+    "language": "en",
+    "attributes": {
+      "candidate_id": "FEC candidate ID",
+      "state": "Candidate election state",
+      "district": "Original two-digit district code",
+      "party": "Original candidate party code",
+      "incumbency": "Original incumbency/challenger/open-seat code",
+      "linked_committees": "Number of distinct P/A committees with 2024 election and cycle",
+      "out_of_state_committees": "Number of the above committees whose registration state is non-null and differs from the election state"
+    }
+  },
+  {
+    "id": "case_073",
+    "query": "Using New York City Local Law 84 disclosure tables for calendar years 2017 and 2018, restrict to records whose Portfolio Manager calculated use is Office. Match by numeric Property Id and include only properties with exactly one Office record in each year. Collect Site EUI and Weather Normalized Site EUI for each year, both in kBtu/ft², with unreported values as null. For each metric separately, calculate the median in each year for the same set of properties that have values in both years, compare the endpoints with a faceted slope chart, and show the paired sample size.",
+    "language": "en",
+    "attributes": {
+      "property_id": "Numeric Property Id as the original string",
+      "site_eui_2017": "2017 Site EUI (kBtu/ft²)",
+      "weather_eui_2017": "2017 Weather Normalized Site EUI (kBtu/ft²)",
+      "site_eui_2018": "2018 Site EUI (kBtu/ft²)",
+      "weather_eui_2018": "2018 Weather Normalized Site EUI (kBtu/ft²)"
+    }
+  },
+  {
+    "id": "case_074",
+    "query": "Using the New York City Department of Education school tables of licensed physical education teachers for school years 2016–17 and 2017–18, restrict to DBNs whose first two digits are 01–32. Match by DBN and include only schools with exactly one record in each year and consistent borough and school level. Record DBN, borough, school level, and enrollment and full-time licensed physical education teacher counts for both years. Match the first two digits of DBN to the NYSED district 2016–17 economically disadvantaged student percentage as published as an integer. Facet by borough, then group each school level by whether that percentage reaches 75%, and use a dumbbell chart to compare full-time licensed physical education teachers per 1,000 students in each school year for each group, calculated as the group total teachers divided by the group total students times 1000. Schools with null values or zero students are excluded from the denominators for both years.",
+    "language": "en",
+    "attributes": {
+      "dbn": "School-level DBN",
+      "borough": "Original borough name",
+      "school_level": "Original school level name, with outer whitespace removed",
+      "enrollment_2017": "2016–17 enrollment",
+      "full_time_pe_2017": "2016–17 full-time licensed physical education teachers",
+      "enrollment_2018": "2017–18 enrollment",
+      "full_time_pe_2018": "2017–18 full-time licensed physical education teachers",
+      "district_disadvantaged_pct": "2016–17 school district economically disadvantaged student percentage, as an integer percentage"
+    }
+  },
+  {
+    "id": "case_075",
+    "query": "Collect all responses in the Edmonton 2019 Parks and Open Spaces survey for Q1 where all six options are recorded as 0/1. Distinguish responses by the portal system row ID, and retain the survey form and whether each option is selected. Use a percentage heatmap to show, for each survey form, the composition of responses selecting 0 to 5 of the first five items, with the denominator being the number of responses for that form meeting the inclusion rule; the sixth item, None of the above, does not count toward the total. Show 0% for bins with no responses.",
+    "language": "en",
+    "attributes": {
+      "response_id": "Portal :id as the original string",
+      "survey_form": "Original Survey_Version category",
+      "used_and_raised_concern": "Used a municipal public space and raised a concern",
+      "picnic_booking_or_use": "Booked or used a small-group picnic facility",
+      "community_event_booking": "Booked a city venue for a community event",
+      "maintenance_agreement": "Has a seasonal site maintenance agreement",
+      "city_property_manager": "Manages a property covered by municipal operations and maintenance services",
+      "none_of_above": "Selected None of the above"
+    }
+  },
+  {
+    "id": "case_076",
+    "query": "Collect 2022 and 2023 data from the New York City 2013–2023 ELA results public tables where the reporting category is District and the student category is All Students, covering districts 1–32 and grades 3–8. Record district number, grade, year, number tested, and the count in each of the four levels, with public suppression recorded as null. Also obtain NYSED enrollment for the same district, grade, and test year ending in that year, represent it by point size, and list it on hover. For each district, calculate the proficiency rate as the number in levels 3 plus 4 divided by the number tested, and within each year's panel draw box plots and district points by grade. Do not interpret differences between the two years as individual academic progress.",
+    "language": "en",
+    "attributes": {
+      "district": "District code 1–32",
+      "grade": "Grade 3–8",
+      "year": "Test year",
+      "tested": "Number tested",
+      "level_1": "Number in level 1",
+      "level_2": "Number in level 2",
+      "level_3": "Number in level 3",
+      "level_4": "Number in level 4",
+      "district_enrollment": "NYSED enrollment for the same school year, district, and grade"
+    }
+  },
+  {
+    "id": "case_077",
+    "query": "Using the New York City Department of Investigation Policy and Procedure Recommendations Portal, obtain all recommendations that provide both an issue date and an implementation date, where the issue date is no later than the implementation date and the implementation date is no later than December 31, 2024. Keep the portal system row ID, agency code, and both dates for each row. Calculate elapsed calendar days as implementation date minus issue date. For agencies with at least 20 qualifying recommendations, sort by median elapsed time from longest to shortest, breaking ties by agency code in ascending order, and use an interval dot plot to show the 25th and 75th percentiles and the median.",
+    "language": "en",
+    "attributes": {
+      "record_id": "Portal :id as the original string",
+      "agency": "Original Agency code",
+      "issued": "Issue date YYYY-MM-DD",
+      "implemented": "Implementation date YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "case_078",
+    "query": "Collect all power plants with annual net generation greater than zero in the EPA eGRID 2020–2022 PLNT table across all states in the Northeast and Midwest regions of the 2020 U.S. Census Bureau regions, recording ORISPL, year, state abbreviation, primary fuel category PLFUELCT, and annual net generation (MWh). Within each state panel, draw a three-year percentage stacked bar chart whose denominator is the total annual net generation of the included plants in that state and year; list generation with unreported primary fuel separately, and do not substitute actual fuel consumption proportions for the primary fuel category. Also obtain annual state resident population from FRED (state abbreviation plus POP, converted from thousands to persons), and show on hover the net generation of that plant category and its per-capita MWh based on state population.",
+    "language": "en",
+    "attributes": {
+      "plant_id": "DOE/EIA ORISPL plant identifier",
+      "year": "Data year",
+      "state": "PSTATABB state abbreviation",
+      "fuel_category": "Original PLFUELCT code, null if unreported",
+      "generation_mwh": "PLNGENAN annual net generation in MWh",
+      "state_population": "Annual state resident population (persons)"
+    }
+  },
+  {
+    "id": "case_079",
+    "query": "Using the NASA Exoplanet Archive Planetary Systems table, filter planets discovered in 2009–2024 by Kepler, K2, or TESS via Transit; retain only parameter records whose releasedate and rowupdate are both no later than 2024-12-31, with period and radius positive after rounding to four decimal places. For each planet, keep the row with the latest release date, and for same-day ties the latest update time; exclude planets that remain tied and have conflicting original values to be delivered. Record planet, host, discovery year, discovery facility, orbital period (days), and radius (Earth radii), facet by facility, and display the joint distribution of the two variables with a heatmap using uniform logarithmic bins.",
+    "language": "en",
+    "attributes": {
+      "planet": "pl_name name",
+      "host": "hostname name",
+      "year": "disc_year year",
+      "facility": "Original disc_facility category",
+      "period_days": "pl_orbper in days, four decimal places",
+      "radius_earth": "pl_rade in Earth radii, four decimal places"
+    }
+  },
+  {
+    "id": "case_080",
+    "query": "Using the U.S. NTD 2023 Service by Mode and Time Period Annual Total and Metrics tables, restrict to all states and Washington, D.C. in the South and West regions of the 2020 U.S. Census Bureau regions, and match combinations that are marked Full Reporter in both tables and have exactly one record for each five-digit NTD ID, MB or CB mode, and service type. Take state, unlinked passenger trips, and actual vehicle revenue hours from Service, and total operating expenses (USD) from Metrics. Also obtain the 2023 all-items regional price parity for the state (state abbreviation plus RPPALL, U.S.=100) from FRED. Use a lollipop chart switchable by mode to rank combinations with at least 100000 trips, sort by adjusted cost in descending order, where adjusted cost equals total operating expenses divided by trips, multiplied by 100, and divided by price parity, take the top 20, break ties by NTD ID and service type in ascending order, and default to MB.",
+    "language": "en",
+    "attributes": {
+      "ntd_id": "Five-digit NTD ID, preserving leading zeros",
+      "mode": "MB or CB",
+      "service_type": "Original Type of Service code",
+      "state": "Original reporting agency state code",
+      "trips": "Annual Unlinked Passenger Trips",
+      "revenue_hours": "Annual actual Vehicle Revenue Hours",
+      "operating_expense": "Metrics Total Operating Expenses, USD",
+      "price_parity": "2023 state all-items regional price parity index, U.S.=100"
+    }
+  },
+  {
+    "id": "case_081",
+    "query": "Using the IMLS FY2022 Public Libraries Survey, collect all systems in the system table for all states in the East North Central division of the 2020 U.S. Census Bureau regions with C_FSCS=Y and RSTATUS=1, recording FSCSKEY, state, service-area population, and visits, and in the outlet table count distinct FSCS_SEQ for CE and BR by FSCSKEY, recording 0 if there is no match. Record negative sentinel values in the original table as null. Facet by state and draw a scatter plot of outlet count versus visits per service-area resident, plotting only systems with population greater than 0 and non-null visits, with hover showing system ID, population, and visits. Obtain 2022 state per-capita personal income from FRED (state abbreviation plus PCPI), order state panels by income descending and by state code ascending for ties, and show state income on hover.",
+    "language": "en",
+    "attributes": {
+      "system_id": "System FSCSKEY",
+      "state": "STABR state abbreviation",
+      "population": "POPU_LSA service-area population",
+      "visits": "VISITS visits, using the published value",
+      "physical_outlets": "Number of distinct FSCS_SEQ for CE/BR under the same FSCSKEY",
+      "personal_income": "2022 state per-capita personal income (USD)"
+    }
+  },
+  {
+    "id": "case_082",
+    "query": "Take the top 25 entries from the TOP500 June and November lists for each year from 2011–2024, recording for each period the original rank, core count, Rmax, and Rpeak (in GFlop/s according to the list XML, rounded to two decimal places). Use a dropdown to switch list periods, defaulting to 202411. Draw horizontal bars for the top ten by Rmax/Rpeak from high to low, listing the smaller original rank first when ratios are equal, label each bar with its percentage, identify systems by original rank, and show core count and both performance values on hover.",
+    "language": "en",
+    "attributes": {
+      "period": "List period YYYYMM string",
+      "rank": "Original list rank",
+      "cores": "number-of-processors core count",
+      "rmax": "r-max, GFlop/s",
+      "rpeak": "r-peak, GFlop/s"
+    }
+  },
+  {
+    "id": "case_083",
+    "query": "Query all proceedings volumes from ACL Anthology for 1998–2019 whose identifiers are P followed by a two-digit year, take all papers in volume 1 excluding front matter, and record for each paper its year, paper id within the volume, author count, and start and end pages. Group papers into five author-count groups: 1, 2, 3, 4, and 5+, and draw a heatmap by year, with color representing the group's total pages as a percentage of that year's valid total pages. Count both first and last pages; preserve reversed page numbers as-is but exclude them from page-count calculations. Fill empty groups with zero, and show page counts and percentages on hover.",
+    "language": "en",
+    "attributes": {
+      "year": "Proceedings year",
+      "paper": "Original string of the paper id within the volume",
+      "authors": "Number of direct child author elements",
+      "start_page": "Start page from pages",
+      "end_page": "End page from pages"
+    }
+  },
+  {
+    "id": "case_084",
+    "query": "Collect archived agendas for IETF meetings 92–121, taking only records where objtype is session, status is exactly sched, and group.type is wg or rg. For each record, retain the meeting number, agenda item id, group type, and duration in whole minutes. Draw two vertically stacked line charts by meeting number, showing total scheduled hours and session count respectively, with color distinguishing group type and values available on hover. Record zero when a meeting has no qualifying items of a given type, and count simultaneous sessions separately.",
+    "language": "en",
+    "attributes": {
+      "meeting": "Meeting number",
+      "slot_id": "Agenda item id converted to a string; not session_id",
+      "kind": "Original group.type code, wg or rg",
+      "minutes": "Duration converted to minutes"
+    }
+  },
+  {
+    "id": "case_085",
+    "query": "On PyPI, query astropy bottleneck contourpy cython h5py kiwisolver lxml matplotlib numexpr numpy orjson pandas pillow pyarrow pydantic-core pyproj pywavelets rasterio regex scikit-image scikit-learn scipy shapely statsmodels. For each file, take all records uploaded in UTC during 2024 whose filename ends with .whl and contains -cp312-cp312- immediately followed by manylinux, macosx, or win, including prereleases and yanked files that are still listed. Save the project, filename, byte size, and upload date. Draw a three-color dot plot with one row per project in alphabetical order, comparing median size in MiB for each platform, and connect the row's minimum and maximum with a line segment; show sample count and median on hover.",
+    "language": "en",
+    "attributes": {
+      "project": "Project name from the title column, lowercase, with hyphens unchanged",
+      "filename": "Exact filename",
+      "size_bytes": "File size size, in bytes",
+      "uploaded": "UTC date of upload_time in YYYY-MM-DD format"
+    }
+  },
+  {
+    "id": "case_086",
+    "query": "Use the 2020 U.S. Census regions to identify all states in the Midwest. Using the U.S. NCHS 2021 state life tables, collect remaining life expectancy for males and females at each single year of age from 0–99 for each selected state, taking the underlying workbook values rounded to three decimal places. Use one row per state per age. Draw faceted area charts by state showing female minus male difference, with age on the horizontal axis and years on the vertical axis, using a shared scale and marking the zero line; show the original male and female values and the difference on hover.",
+    "language": "en",
+    "attributes": {
+      "state": "State abbreviation",
+      "age": "Starting age of the age interval, in whole years",
+      "male": "Male remaining life expectancy eₓ, in years",
+      "female": "Female remaining life expectancy eₓ, in years"
+    }
+  },
+  {
+    "id": "case_087",
+    "query": "Using all responses from the Seattle 2018 Technology Access and Adoption Survey, record the response ID, council district code and corresponding name from the code table, total number of available device types q2ahavesum, and total number of owned device types q2bownsum. Provide a district dropdown filter, defaulting to 1, and retain Unknown. Draw two step cumulative proportion curves with 0–6 on the horizontal axis, fill gaps, and show proportions and response counts on hover. Compute only the unweighted sample distribution.",
+    "language": "en",
+    "attributes": {
+      "response": "Response ID as a string",
+      "district_code": "Original district code",
+      "district": "Name from the code table",
+      "have": "Number of available device types",
+      "own": "Number of owned device types"
+    }
+  },
+  {
+    "id": "case_088",
+    "query": "Take the Q319 total cycle counts from the CDC 2020–2023 Final Assisted Reproductive Technology Summary, recording the four age-group counts <35, 35–37, 38–40, and >40 for each clinic and year. Exclude the national aggregate clinicid=9999; keep asterisk-suppressed values as null and do not replace them with zero from data_value_num. For each year, include only clinics with all four groups present, sum the cycle counts, and draw a 100% stacked bar chart in the stated age order, with hover showing each group's cycle count, share, and the number of complete/all clinics.",
+    "language": "en",
+    "attributes": {
+      "year": "Report year",
+      "clinic": "Clinic ID string",
+      "under35": "Cycle count for <35",
+      "age35_37": "Cycle count for 35–37",
+      "age38_40": "Cycle count for 38–40",
+      "over40": "Cycle count for >40"
+    }
+  },
+  {
+    "id": "case_089",
+    "query": "Take CDC PRAMStat 2000–2011 QUO25 YES CHECKED (RES41), recording percent and sample_size by reporting site and age group. Include only AGE2 (18–24), AGE3 (25–29), and AGE4 (30–44), excluding PRAMS Total. Use three panels by age with a shared y-axis, and plot the unweighted median line and interquartile range of site percentages by year, using linear interpolation for quantiles. Hover shows the number of sites and the sum of original sample_size, not treated as a weighted denominator.",
+    "language": "en",
+    "attributes": {
+      "year": "Statistical year",
+      "site": "Reporting site code",
+      "age_code": "Age-group code",
+      "percent": "YES percentage",
+      "sample": "sample_size for this item"
+    }
+  },
+  {
+    "id": "case_090",
+    "query": "Use the U.S. Census Bureau’s 2020 regional classification to identify the state postal codes for all states and the District of Columbia in the South and West. For those states and the District of Columbia, use CDC Mental Health Care in the Last 4 Weeks By State, time_period 13–45, and the Needed Counseling or Therapy But Did Not Get It, Last 4 Weeks indicator. Record the period end date and percentage, leaving suppressed values blank. Join the seasonally adjusted unemployment rate for the corresponding state code plus UR from FRED by the month of the period end date. Draw faceted scatter plots by period-end year, with unemployment rate on the x-axis and unmet-need percentage on the y-axis; hover shows state, period number, and date, and missing values are not plotted. Describe association only.",
+    "language": "en",
+    "attributes": {
+      "state": "State postal code",
+      "period": "Survey period number",
+      "end_date": "Period-end ISO date",
+      "unmet": "Unmet-need percentage",
+      "unemployment": "Monthly seasonally adjusted unemployment rate percentage"
+    }
+  },
+  {
+    "id": "case_091",
+    "query": "Take all Oregon census tracts from the CDC PLACES 2024 GIS Friendly Census Tract data, recording county FIPS, tract FIPS, population aged 18+, and 2022 dental_crudeprev and checkup_crudeprev. Join the 2022 median household income (USD) from FRED MHIOR plus county FIPS plus A052NCEN by county FIPS. Weight the two rates by adult population and subtract them (checkup minus dental, in percentage points); draw a lollipop chart sorted by county gap descending, with ties by FIPS ascending. Color by high/low groups based on the median income across the 36 counties, assigning values equal to the median to the high group. Hover shows FIPS, income, adult population, and gap. This weighted result is derived for this question.",
+    "language": "en",
+    "attributes": {
+      "county": "County FIPS string",
+      "tract": "Census tract FIPS string",
+      "adults": "2020 adult population",
+      "dental": "2022 crude dental visit percentage",
+      "checkup": "2022 crude checkup percentage",
+      "income": "2022 median household income in USD"
+    }
+  },
+  {
+    "id": "case_092",
+    "query": "Check China’s Ministry of Transport port throughput tables for February through December of 2023 and 2024, taking the coastal portion for Shanghai, Xiamen, Tangshan, Dalian, Tianjin, Ningbo-Zhoushan, Guangzhou, Rizhao, Shantou, Yangpu, Haikou, Shenzhen, Wenzhou, Zhanjiang, Yantai, Zhuhai, Fuzhou, Qinhuangdao, Yingkou, Lianyungang, Qingdao, and Huanghua. For each port and period, take year-to-date cargo, foreign-trade cargo, and container throughput; February uses the January–February total and December uses the full year. By port, plot the distribution of foreign-trade cargo as a share of total cargo, marking the minimum-to-maximum range, interquartile range, and median with a thin line, thick bar, and tick respectively, using linear interpolation for quantiles. Hover shows the five-number summary, number of periods, and the median of TEU per thousand tons of cargo across periods.",
+    "language": "en",
+    "attributes": {
+      "period": "Period-end YYYYMM string",
+      "port": "Use the exact English port names listed in the query.",
+      "cargo": "Cumulative cargo in 10,000 tons",
+      "foreign": "Cumulative foreign-trade cargo in 10,000 tons",
+      "containers": "Cumulative containers in 10,000 TEU"
+    }
+  },
+  {
+    "id": "case_093",
+    "query": "Using China’s Ministry of Education 2023 and 2024 education statistics on basic conditions by region, record the 20 raw values listed in the attributes by year for the 31 provincial-level regions, excluding the national total. For primary school, junior secondary school, and regular senior secondary school, use the total category; combine vocational undergraduate and junior college. Use a dropdown to switch indicators, defaulting to primary school enrollment. Plot the top ten horizontal bars in descending order of the 2024-to-2023 growth rate; do not rank when the base-period value is zero; break ties by the region order listed in the attributes (original Chinese Unicode order). On hover, show region, rank, the raw values for both years, and the growth rate.",
+    "language": "en",
+    "attributes": {
+      "year": "Statistical year",
+      "region": "Use these region names in this tie-break order: Shanghai, Yunnan, Inner Mongolia, Beijing, Jilin, Sichuan, Tianjin, Ningxia, Anhui, Shandong, Shanxi, Guangdong, Guangxi, Xinjiang, Jiangsu, Jiangxi, Hebei, Henan, Zhejiang, Hainan, Hubei, Hunan, Gansu, Fujian, Xizang, Guizhou, Liaoning, Chongqing, Shaanxi, Qinghai, Heilongjiang",
+      "primary_graduates": "Number of primary school graduates",
+      "primary_entrants": "Number of primary school entrants",
+      "primary_students": "Number of primary school students",
+      "primary_girls": "Number of female primary school students",
+      "junior_schools": "Total number of junior secondary schools (schools)",
+      "junior_classes": "Total number of junior secondary school classes",
+      "junior_first": "Number of first-grade junior secondary school classes",
+      "junior_third": "Number of third-grade junior secondary school classes",
+      "senior_teachers": "Total number of full-time teachers in regular senior secondary schools (persons)",
+      "senior_women": "Of which, number of women",
+      "senior_masters": "Of which, number with a master's degree",
+      "senior_bachelors": "Of which, number with a bachelor's degree",
+      "undergrad_graduates": "Number of regular undergraduate graduates and completers",
+      "undergrad_entrants": "Number of regular undergraduate entrants",
+      "undergrad_students": "Number of regular undergraduate students",
+      "undergrad_women": "Number of female regular undergraduate students",
+      "voc_graduates": "Number of vocational undergraduate and junior college graduates and completers",
+      "voc_entrants": "Number of vocational undergraduate and junior college entrants",
+      "voc_students": "Number of vocational undergraduate and junior college students",
+      "voc_women": "Number of female vocational undergraduate and junior college students"
+    }
+  },
+  {
+    "id": "case_094",
+    "query": "Using the Hong Kong Observatory daily weather summary, record daily maximum temperature, minimum temperature, and mean relative humidity for July and August of each year from 1990 to 2024. Plot two scatter plots by month sharing the same scale, with humidity on the horizontal axis and maximum minus minimum temperature on the vertical axis. Bin humidity in 5-percentage-point intervals starting at 0, left-closed and right-open, with 100 placed separately in the bin beginning at 100. Connect the median temperature difference of each non-empty bin using the bin midpoint. On hover, show date, raw values, and temperature difference.",
+    "language": "en",
+    "attributes": {
+      "date": "Date YYYY-MM-DD",
+      "high": "Daily maximum temperature in degrees Celsius",
+      "low": "Daily minimum temperature in degrees Celsius",
+      "humidity": "Daily mean relative humidity in percent"
+    }
+  },
+  {
+    "id": "case_095",
+    "query": "For each period, check the top ten entries on the official TOP500 list for June and November of each year from 2008 to 2024, and record the raw Cores, Rmax, and Rpeak values shown on the webpage without unit conversion. Define efficiency as each machine's Rmax divided by the Rpeak in the same table, and plot two time-series lines: the arithmetic mean efficiency of the ten machines in that period and the mean weighted by core count. On hover, show period, mean type, efficiency, and total cores of the ten machines.",
+    "language": "en",
+    "attributes": {
+      "period": "List period YYYYMM",
+      "rank": "Rank in the period",
+      "cores": "Cores",
+      "rmax": "Raw Rmax value shown on the page",
+      "rpeak": "Raw Rpeak value shown on the page"
+    }
+  },
+  {
+    "id": "case_096",
+    "query": "Take the top 50 entries of the Box Office Mojo Domestic annual list for each calendar year from 2001 to 2024, and record the original Release text and that year's Gross (not Total Gross) for each rank. For each year, use the sum of Gross across these 50 entries as the denominator and draw a 100% stacked bar chart, ordered from bottom to top as the revenue shares of ranks 1–5, 6–15, and 16–50. On hover, show year, rank segment, title of the first film in the segment, segment revenue, and share.",
+    "language": "en",
+    "attributes": {
+      "year": "Calendar year",
+      "rank": "List rank",
+      "release": "Original Release text",
+      "gross": "That year's box office in integer US dollars"
+    }
+  },
+  {
+    "id": "case_097",
+    "query": "Use the 2020 U.S. Census regions to identify all states in the Midwest and West. Using the EIA 2024 State Electricity Profiles, collect annual residential and commercial electricity sales for each selected state from 2000 to 2024. Divide residential sales by commercial sales, group the years into consecutive five-year periods starting in 2000, and weight each state-year equally. Overlay five empirical cumulative distribution step lines, with the vertical axis showing the proportion not exceeding the horizontal-axis ratio, merging equal values, and on hover show period, ratio, and cumulative proportion.",
+    "language": "en",
+    "attributes": {
+      "state": "Two-letter state code",
+      "year": "Year",
+      "residential": "Residential electricity sales in MWh",
+      "commercial": "Commercial electricity sales in MWh"
+    }
+  },
+  {
+    "id": "case_098",
+    "query": "Retrieve daily HKD exchange rates and daily banking system liquidity figures from the Hong Kong Monetary Authority for 2020–2024, keeping only dates present in both tables. Record HKD per USD, overnight HIBOR, and one-month HIBOR fixing, each to five decimal places. Plot daily scatter points with exchange rate on the x-axis and the one-month minus overnight spread in basis points on the y-axis, colored by year. On hover, show the date, the three original values, and the spread.",
+    "language": "en",
+    "attributes": {
+      "date": "Common date YYYY-MM-DD",
+      "usd": "HKD per USD",
+      "overnight": "Overnight HIBOR, %",
+      "month_rate": "One-month HIBOR fixing, %"
+    }
+  },
+  {
+    "id": "case_099",
+    "query": "Retrieve the inland-river portion of China’s Ministry of Transport port throughput tables for February through December in 2023 and 2024, for Nanjing, Zhenjiang, Suzhou, Wuxi, Huai’an, Hangzhou, Jiaxing Inland, Huzhou, Ma’anshan, Wuhu, Anqing, Hefei, Bengbu, Nanchang, Jiujiang, Wuhan, Huangshi, Jingzhou, Yichang, Changsha, Yueyang, Foshan, Zhaoqing, Qingyuan, Guigang, Wuzhou, Chongqing, Luzhou, and Yibin. For each port and period, take year-to-date cargo throughput and foreign-trade cargo throughput; February covers January–February and December covers the full year. Define non-foreign-trade volume as cargo minus foreign-trade cargo. Plot a heatmap with ports as rows and months as columns, using a two-color scale centered at zero to compare the 2024 non-foreign-trade volume minus the same period of the previous year. On hover, show the port name, month, both periods' non-foreign-trade volumes, and the difference.",
+    "language": "en",
+    "attributes": {
+      "period": "Cumulative period end YYYYMM",
+      "port": "Use the exact English port names listed in the query.",
+      "cargo": "Cumulative cargo, 10,000 tonnes",
+      "foreign": "Cumulative foreign-trade cargo, 10,000 tonnes"
+    }
+  },
+  {
+    "id": "case_100",
+    "query": "Collect US Treasury daily par yields for 3 months, 2 years and 10 years in 2000–2024. Keep dates with all three values. Use paired horizontal bars by year to compare the percentages of retained days when the 10-year yield was strictly below the 3-month and the 2-year yield respectively. Add end ticks even at zero. Show year, pair, days retained, percentage and the first share minus the second in percentage points on hover.",
+    "language": "en",
+    "attributes": {
+      "date": "Date YYYY-MM-DD",
+      "m3": "3-month yield (%)",
+      "y2": "2-year yield (%)",
+      "y10": "10-year yield (%)"
+    }
+  },
+  {
+    "id": "case_101",
+    "query": "Use Hong Kong Jockey Club results for Sha Tin races 1–10 on each of 8, 15 and 29 December 2024. Include runners with a numeric placing and finish time. Keep the posted number for ties. Draw one point per runner per race, faceted by meeting date with shared scales. Plot carried weight as a percentage of declared horse weight against percentage time above the fastest finisher in the same race. Show all source fields and both percentages on hover.",
+    "language": "en",
+    "attributes": {
+      "date": "Meeting date YYYY-MM-DD",
+      "race": "Race number",
+      "horse": "Horse No.",
+      "place": "Numeric placing",
+      "carried": "Act. Wt. (lb)",
+      "body": "Declar. Horse Wt. (lb)",
+      "finish": "Finish time M:SS.ss"
+    }
+  },
+  {
+    "id": "case_102",
+    "query": "Collect ranks 1–50 of Billboard Year-End Hot 100 Songs for each year from 2012 through 2024. Copy titles and full artist credits, collapsing whitespace only. Sum 51 minus rank by identical credit without splitting collaborations. Plot the top 15 as horizontal bars labeled with points, descending by score, then ascending by Unicode credit. On hover show position, credit, points, entries, distinct years, best annual rank and its song (earliest year on ties).",
+    "language": "en",
+    "attributes": {
+      "year": "Chart year",
+      "rank": "Year-end rank",
+      "song": "Song title as displayed",
+      "credit": "Full artist credit as displayed"
+    }
+  },
+  {
+    "id": "case_103",
+    "query": "Collect all T, T+ and T- events in years 1–2000 CE from NASA’s Five Millennium Catalog of Lunar Eclipses. Record the catalog number, year, type and durations in the Par. and Total columns. Switch between years 1–1000 (default) and 1001–2000 with a dropdown. Facet histograms of 100 × Total / Par. by type with shared scales. Use left-closed, right-open 5-point bins from 0 to 100, including empty bins. Show shares within each period and type. Hover for period, type, bounds, count, group size and share.",
+    "language": "en",
+    "attributes": {
+      "catalog": "Five-digit catalog number as text with leading zeros",
+      "year": "Catalog year as integer",
+      "kind": "Exact type code T, T+ or T-",
+      "partial": "Par. column in minutes",
+      "total": "Total column in minutes"
+    }
+  },
+  {
+    "id": "case_104",
+    "query": "Use the 2020 U.S. Census regions to identify all states in the Northeast and South (excluding the District of Columbia). Use EIA’s 2024 State Electricity Profiles for these states. Collect annual total electric industry net generation and total sulfur dioxide and nitrogen oxide emissions by state for 2000–2024. Compute lb/MWh for each state using 2,000 lb per short ton. In two pollutant panels with a shared y-scale, plot the annual unweighted median across the selected states with a 25th–75th percentile band. Use linear interpolation. Hover for year, pollutant, state count and all three quantiles.",
+    "language": "en",
+    "attributes": {
+      "state": "Two-letter state code",
+      "year": "Year",
+      "mwh": "Net generation (MWh)",
+      "so2": "Total SO2 (short tons)",
+      "nox": "Total NOx (short tons)"
+    }
+  },
+  {
+    "id": "case_105",
+    "query": "Collect daily maximum and minimum temperatures at Hong Kong Observatory Headquarters for May through October each year from 1995 through 2024. Show the trend in hot days with warm nights as a heatmap with years across and months down. Count days when the high reached at least 33°C and the low at least 28°C on the same day. Include zeros. Show year, month, observed days and qualifying days on hover.",
+    "language": "en",
+    "attributes": {
+      "date": "Local date YYYY-MM-DD",
+      "high": "Daily maximum °C",
+      "low": "Daily minimum °C"
+    }
+  },
+  {
+    "id": "case_106",
+    "query": "Collect every English Premier League match from 2000/01 through 2023/24 using Football-Data.co.uk team names and half-time and full-time goals for both teams. Average combined full-time goals minus combined half-time goals per match within each season. Starting in 2001/02, plot the current mean minus the previous mean without intermediate rounding. Use chronological vertical bars from zero, color by sign and show the starting year, both means and change on hover.",
+    "language": "en",
+    "attributes": {
+      "season": "Season starting year",
+      "hometeam": "Exact home team name",
+      "awayteam": "Exact away team name",
+      "hthg": "Home goals at half-time",
+      "htag": "Away goals at half-time",
+      "fthg": "Home goals at full-time",
+      "ftag": "Away goals at full-time"
+    }
+  },
+  {
+    "id": "case_107",
+    "query": "Collect all US Treasury daily par real yield observations with 5-, 10- and 20-year rates available in 2005–2024. Within each calendar year, difference consecutive observations in ascending date order. Compute Pearson correlations of changes for 5Y versus 10Y and 10Y versus 20Y. Show the coefficients in a horizontal dumbbell plot with one row per year and two differently colored dots joined by a thin line. Show year, number of differences and both coefficients on hover.",
+    "language": "en",
+    "attributes": {
+      "date": "Observation date YYYY-MM-DD",
+      "real5": "5-year real yield in percent",
+      "real10": "10-year real yield in percent",
+      "real20": "20-year real yield in percent"
+    }
+  },
+  {
+    "id": "case_108",
+    "query": "Use the 2020 U.S. Census regions to identify all states in the Northeast and South (excluding the District of Columbia). Using the EIA 2024 State Electricity Profiles, collect annual residential, commercial and industrial electricity sales for each selected state from 2005 through 2024. Show the mix as a horizontal dot plot with one row per state and three colored dots on a shared percentage axis. Divide by the sum of these three sectors only. Add a year selector defaulting to 2024. Show state, year, sector, sales, three-sector total and share on hover.",
+    "language": "en",
+    "attributes": {
+      "state": "Two-letter US state code",
+      "year": "Calendar year",
+      "residential": "Residential MWh",
+      "commercial": "Commercial MWh",
+      "industrial": "Industrial MWh"
+    }
+  },
+  {
+    "id": "case_109",
+    "query": "Using NOAA NDBC historical deployment records, select stations that on 1 January 2018 were located between 32°N (inclusive) and 42°N (exclusive) and between 117°W (inclusive) and 126°W (exclusive), belong to the NDBC Meteorological/Ocean program, have five-digit station IDs, and report meteorological observations; include only stations with Standard Meteorological annual archives for all of 2018–2020. Compare air and water temperatures at these stations. For each station and each UTC day from 2018 to 2020, take the earliest observation between 12:00 and 12:59 with both temperatures valid; exclude 999.0 missing values and skip days without a pair. Pool the three years per station and draw side-by-side horizontal box plots on a shared temperature axis, with whiskers to the minimum and maximum and linearly interpolated quartiles. Show station, medium, pair count, the five-number summary, and the water median minus the air median on hover.",
+    "language": "en",
+    "attributes": {
+      "station": "Station ID as text",
+      "utc": "Selected UTC timestamp YYYY-MM-DD HH:MM",
+      "air": "Air temperature °C",
+      "water": "Water temperature °C"
+    }
+  },
+  {
+    "id": "case_110",
+    "query": "Compare fiscal year 2024 R01 funding across the grantee institutions associated with NCI-designated clinical cancer centers. Use the December 27, 2024 Internet Archive capture of the NCI-Designated Cancer Centers directory to identify all 8 centers listed as Clinical under Center Type. Match each Grantee Institution to its organization in NIH RePORTER and collect all R01 projects funded at that organization in fiscal year 2024, one row per project. Plot the institutional totals by center in a horizontal bar chart, sorted from highest to lowest and colored by state. On hover, show the center, state, grantee institution, project count, and total funding. Submit the data table, an offline interactive chart, and the Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "center": "NCI center name",
+      "institution": "Grantee Institution in the NCI directory",
+      "state": "Two-letter state of the center",
+      "project_num": "NIH project number",
+      "fiscal_year": "NIH fiscal year (2024)",
+      "activity_code": "NIH activity code (R01)",
+      "award_amount": "Award amount (USD)"
+    }
+  },
+  {
+    "id": "case_111",
+    "query": "Compare the distributions of prenatal care estimates across maternal age groups in Arkansas from 2001 through 2010. In the 2001 Arkansas CDC PRAMStat data, identify all question IDs (questionid) with class set to Prenatal Care, break_out_category set to Maternal Age (4 Levels), and nonempty values for both age group (break_out) and response. Apply the same filters each year and collect records for those IDs only. Use one row per year, question ID, age group, and response. Retain the 2001 indicator names and record missing values as null. Plot the estimates (%) by year as box plots colored by age group, with whiskers spanning each group’s full range. Overlay individual nonmissing estimates and show the indicator, age group, response, estimate, and sample size on hover. Submit the data table, an offline interactive chart, and the Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "year": "Survey year",
+      "questionid": "PRAMStat question identifier",
+      "question": "English indicator name as listed in 2001",
+      "break_out": "Age group",
+      "response": "Response category",
+      "data_value": "Indicator percentage estimate",
+      "sample_size": "Sample size"
+    }
+  },
+  {
+    "id": "case_112",
+    "query": "Compare 2022 live-birth rates following frozen embryo transfers across California clinics. Identify all clinic IDs (clinicid) in the 2020 California CDC ART data with questionid Q030, breakout Frozen embryos, and filter No filter. Collect matching California records for those clinics from 2020 through 2022, ignoring capitalization in the breakout label. Keep one row per reported clinic and year, with null for missing cycle counts. Plot only clinics with a numeric 2022 rate as horizontal bars in descending order of that rate, colored by 2022 clinic status. On hover, show available annual rates for 2020–2022 along with the 2022 cycle count and clinic status. Submit the data table, an offline interactive chart, and the Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "year": "Result year",
+      "clinicid": "CDC ART clinic ID",
+      "facilityname": "Clinic name",
+      "city": "City",
+      "clinic_status": "Clinic status",
+      "data_value_num": "Frozen-embryo success-rate value",
+      "cycle_count": "Cycle count"
+    }
+  },
+  {
+    "id": "case_113",
+    "query": "Examine the relationship between building electricity use and direct greenhouse gas emissions intensity in Montgomery County, Maryland. Fix the cohort at the 494 building IDs in Group 2 of the county’s 2022 Energy Benchmarking All Sites dataset. Preserve leading zeros and match IDs in the 2023 and 2024 datasets even if a building changed groups. Exclude records with reporting_year_start_date later than 2024. Keep one row per reported building and dataset year, using null for missing values. Plot electricity use on the horizontal axis against direct emissions intensity on the vertical axis for records with both values, coloring points by year. On hover, show the building ID, property type, floor area, electricity use, ENERGY STAR score, and direct emissions intensity. Submit the data table, an offline interactive chart, and the Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "year": "Dataset year (2023 or 2024)",
+      "building_id": "Montgomery County building ID (keep leading zeros)",
+      "property_type": "EPA property type",
+      "gross_floor": "Reported gross floor area (ft²)",
+      "electricity_kwh": "Electricity use (kWh)",
+      "energy_star_score": "ENERGY STAR score",
+      "direct_ghg_emissions_intensity": "Direct GHG emissions intensity (kgCO2e/ft²)"
+    }
+  },
+  {
+    "id": "case_114",
+    "query": "Compare the distributions of Texas local hotel occupancy tax allocations to the arts in 2023 and 2024. Identify reporting entities by all distinct name and type pairs in the 2022 Texas Local Hotel Occupancy Tax Reporting data. Collect records matching both fields in 2023 and 2024, one row per reporting entity and year with a record. Keep zero allocations in the table and report artsamount in US dollars to two decimal places. Plot only positive allocations as annual box plots on a logarithmic vertical axis, with whiskers spanning the full positive range for each year. Overlay individual points and show the entity name, type, year, and allocation on hover. Submit the data table, an offline interactive chart, and the Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "year": "Reporting year (2023 or 2024)",
+      "name": "Local entity name",
+      "type": "Entity type (city/county)",
+      "artsamount": "Arts allocation (USD)"
+    }
+  },
+  {
+    "id": "case_115",
+    "query": "Rank S&P 100 companies by the number of Form 8-K filings they submitted to the SEC in 2024. Use the 101 tickers listed as of March 18, 2024 in the November 30, 2024 revision of the Wikipedia S&P 100 article. Match tickers to CIKs using the SEC mapping dated December 7, 2024. Deduplicate by CIK, representing GOOG and GOOGL as GOOG and retaining historical tickers such as BK and XOM. Collect every 2024 Form 8-K filing for all eligible companies, excluding 8-K/A amendments, with one row per accession number. Rank companies by descending filing count, breaking ties alphabetically by company name. Plot the top 30 as horizontal bars colored by sector. On hover, show the company, sector, CIK, filing count, and latest 8-K filing date in 2024. Submit the data table, an offline interactive chart, and the Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "filing_year": "Filing year (2024)",
+      "company": "S&P 100 company",
+      "ticker": "S&P 100 ticker",
+      "cik": "SEC CIK (10 digits)",
+      "sector": "S&P sector",
+      "accession": "SEC accession number",
+      "filing_date": "Filing date",
+      "items": "8-K item codes"
+    }
+  },
+  {
+    "id": "case_116",
+    "query": "Compare the distributions of estimated full-time equivalent enrollment (est_fte) at U.S. members of the Association of American Universities (AAU) each fall from 2020 through 2024. Identify the 69 U.S. members in the December 12, 2024 revision of the Wikipedia article on the AAU and match them to UnitIDs in the IPEDS 2022 Directory. Use Pennsylvania State University’s Main Campus (214777) throughout. Collect undergraduate and graduate estimates from IPEDS Fall Enrollment (level_of_study 1 and 2, respectively). Keep one row for every institution, year, and level, setting est_fte to null for absent records or negative estimates. Draw separate panels for the two levels, with box plots grouped by year and institutional control and whiskers spanning each group’s nonmissing range. On hover, show the institution, control, year, level, and estimate. Submit the data table, an offline interactive chart, and the Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "institution": "AAU member institution",
+      "state": "State",
+      "control": "AAU control (Public/Private/Quasi-public)",
+      "unitid": "IPEDS UnitID",
+      "year": "Academic year",
+      "level": "Undergraduate or Graduate",
+      "est_fte": "IPEDS estimated FTE"
+    }
+  },
+  {
+    "id": "case_117",
+    "query": "Track annual GBIF occurrence totals across the United States from 2020 through 2024 for the 284 species in the October 10, 2024 revision of Wikipedia’s List of birds of Yellowstone National Park. Use each scientific name as listed for two independent GBIF queries, one for the usageKey from species/match and one for occurrence counts by year. Restrict occurrences to country=US and 2020–2024 before grouping by year. Keep one row for every species and year, setting the count to null for years without records. Sum the counts across species each year and plot the annual totals as a line chart. On hover, show the year, total count, and number of species with records. Submit the data table, an offline interactive chart, and the Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "common_name": "English common name",
+      "scientific_name": "Scientific name",
+      "status": "Yellowstone checklist status code",
+      "gbif_key": "GBIF usageKey",
+      "year": "Year",
+      "occurrences": "GBIF occurrence record count in the US"
+    }
+  },
+  {
+    "id": "case_118",
+    "query": "Compare county-level distributions of adult obesity, diagnosed diabetes, and physical inactivity during leisure time in Texas in 2022. Identify all 254 Texas counties in the 2023 release of CDC PLACES County Data, then match them to the 2024 release using locationid as the county FIPS code. Extract the Crude prevalence estimate (%) and total population for each measure for observation year 2022. Keep one row per county and measure. Draw a box plot for each measure with whiskers extending to its minimum and maximum, and overlay individual county points. On hover, show the county, FIPS code, measure, estimate, and total population. Submit the data table, an offline interactive chart, and the Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "county": "County",
+      "fips": "County FIPS",
+      "state": "State abbreviation",
+      "year": "Data year (2022)",
+      "measure": "PLACES measure",
+      "data_value": "Crude prevalence (%)",
+      "totalpopulation": "Total population"
+    }
+  },
+  {
+    "id": "case_119",
+    "query": "Compare fall admissions trends from 2010 through 2024 for California Institute of Technology, Carnegie Mellon University, Cornell University, Dartmouth College, Harvard University, University of Kansas, Northwestern University, Rice University, University of California San Diego, Yale University. Use one row per institution and fall year, preserving the names above. From each Common Data Set starting in that fall, collect applicants, admits and enrollments (full- and part-time combined) for first-time first-year students (C1) and transfers (D2), plus total full-time undergraduates (B1). Follow the reporting scope of each section. Prefer valid published totals, otherwise sum all reported mutually exclusive components without double-counting subtotals. Use null for an entirely unreported measure. Draw a two-by-three grid of line charts with first-year students and transfers in separate rows. Show applicants, admission rate (admits divided by applicants) and yield (enrolled divided by admits) in successive columns. Use fall year on the horizontal axis, percentage scales for rates and consistent colors across panels for each institution. Break lines at missing values or zero denominators. On hover show institution, year, cohort counts, both rates and full-time undergraduate enrollment.",
+    "language": "en",
+    "attributes": {
+      "institution": "Institution as listed",
+      "fall_year": "Fall year",
+      "first_year_applicants": "C1 first-year applicants",
+      "first_year_admitted": "C1 first-year admits",
+      "first_year_enrolled": "C1 first-year enrolled students",
+      "transfer_applicants": "D2 transfer applicants",
+      "transfer_admitted": "D2 transfer admits",
+      "transfer_enrolled": "D2 transfer enrolled students",
+      "full_time_undergraduates": "B1 full-time undergraduate headcount"
+    }
+  },
+  {
+    "id": "case_120",
+    "query": "Examine the relationship between drainage area and the 7-day recession ratio after peak streamflow. Select all USGS HCDN-2009 stations with HUC02 recorded as 05 or 5 and a drainage area (DRAIN_SQKM) of 100–1000 km² inclusive. For each station, identify the largest numeric peak discharge (peak_va) in water years 2015–2024 (2014-10-01 through 2024-09-30), taking the latest peak date (peak_dt) in a tie. Collect mean daily discharge (parameter 00060) for 8 consecutive days from the peak date (day 0) through day 7. Report all flows in cubic feet per second. Keep only stations with valid nonnegative daily means on all 8 days and a positive day 0 mean, with one row per station per day. Plot drainage area on the horizontal axis and the day 7 mean divided by the day 0 mean on the vertical axis. Color points by state. On hover, show station ID, name, state, drainage area, peak date, peak discharge, and recession ratio. Submit the data table, an offline interactive chart, and the Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "site_no": "8-digit USGS station ID",
+      "station_name": "USGS station name",
+      "state": "Two-letter US state abbreviation",
+      "drain_sqkm": "Drainage area (km^2)",
+      "peak_dt": "Date of maximum peak streamflow (YYYY-MM-DD)",
+      "peak_va_cfs": "Maximum peak streamflow (cfs)",
+      "day_offset": "Day offset from peak date (0 to 7)",
+      "obs_date": "Daily observation date (YYYY-MM-DD)",
+      "daily_discharge_cfs": "Mean daily discharge (cfs)"
+    }
+  },
+  {
+    "id": "case_121",
+    "query": "Compare regular-season and World Series earned run averages (ERA) for MLB World Series starters from 2015 through 2024. Deduplicate games by gamePk, using the completed fixture for postponed games. For every completed game, collect the pitching line of the first pitcher to appear for each team, one row per game and starter. Include each pitcher’s regular-season ERA, WHIP, and innings pitched for the same season, using season totals for players who pitched for multiple teams. Convert innings to decimal form rounded to two places (one-third of an inning is 0.33). Aggregate World Series starts by pitcher and season. Include only pitcher–season pairs with at least 15 outs (5 innings) in the chart. Compute World Series ERA as 27 × total earned runs divided by total outs across those starts. Compare the two ERAs in a horizontal dumbbell chart sorted by ascending World Series ERA. On hover, show the pitcher, season, team, regular-season ERA and WHIP, and total innings, earned runs, and strikeouts across World Series starts. Submit the data table, an offline interactive chart, and the Python/Altair code.",
+    "language": "en",
+    "attributes": {
+      "season": "Season year (2015-2024)",
+      "game_pk": "MLB gamePk identifier",
+      "game_date": "Game date (YYYY-MM-DD)",
+      "team": "Team full name",
+      "player_id": "MLB player numeric ID",
+      "player_name": "Starting pitcher full name",
+      "ws_outs": "World Series game outs recorded",
+      "ws_earned_runs": "World Series game earned runs allowed",
+      "ws_strikeouts": "World Series game strikeouts",
+      "reg_era": "Same-season regular-season ERA",
+      "reg_whip": "Same-season regular-season WHIP",
+      "reg_innings_pitched": "Same-season regular-season innings pitched (decimal)"
+    }
+  },
+  {
+    "id": "case_122",
+    "query": "Identify all bills first introduced in the UK Parliament’s 2019–21 session from its bill register. Inspect each bill’s stage sittings. Record one row per bill with the earliest dated sitting in that session for each of the four specified stages (exact stage names) in the originating House and Royal Assent in any House. Use null for absent dates. Assign the highest dated milestone in the listed order, with a separate group for none. Plot a horizontal 100% stacked bar per bill type with readable type labels and a filter for originating House. Default to all. Show group, category, count, group total and share on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "bill_id": "Bill ID",
+      "title": "Official short title",
+      "house": "Originating House (Commons or Lords)",
+      "bill_type": "Bill type ID",
+      "first": "1st reading (YYYY-MM-DD)",
+      "second": "2nd reading (YYYY-MM-DD)",
+      "committee": "Committee stage (YYYY-MM-DD)",
+      "third": "3rd reading (YYYY-MM-DD)",
+      "assent": "Royal Assent (YYYY-MM-DD)"
+    }
+  },
+  {
+    "id": "case_123",
+    "query": "Identify all near-Earth asteroid encounters with Earth in calendar year 2024 at nominal distances up to 0.01 au in the NASA/JPL close-approach catalogue as of 18 December 2026. Look up the orbit class and first observation by designation. Keep one row per encounter for objects first observed by 31 December 2024. Subtract the first observation date from the listed approach calendar date, retaining negative values. Draw box plots by orbit class with all observations overlaid on a symmetric log axis with a zero line. Show designation, both dates, signed days, distance, speed and absolute magnitude on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "designation": "Catalogue designation",
+      "approach": "Catalogue close approach time (YYYY-Mon-DD HH:MM, TDB)",
+      "distance": "Nominal distance in au, 9 decimal places",
+      "speed": "Relative velocity in km/s, 5 decimals",
+      "magnitude": "Absolute magnitude H",
+      "orbit_class": "Orbit class code",
+      "first_obs": "First observation YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "case_124",
+    "query": "Identify all series lasting at least six games in the 2024 NHL playoff bracket. Find their schedules and collect one row per goal from each game’s play-by-play. Classify goals against a team without a goalie as empty-net goals first. Otherwise compare the scoring team’s skater count with its opponent’s (equal, advantage or short-handed). Plot a horizontal 100% stacked bar per series showing the goal mix, with matchup abbreviations, series letters and a round filter. Default to all. Show group, category, count, group total and share on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "series": "Uppercase series letter",
+      "round": "Playoff round number",
+      "top": "Bracket topSeedTeam abbreviation",
+      "bottom": "Bracket bottomSeedTeam abbreviation",
+      "game_id": "Game ID",
+      "home_id": "Home team ID",
+      "date": "Game date YYYY-MM-DD",
+      "event_id": "Event ID",
+      "period": "Period number",
+      "clock": "Time in period MM:SS",
+      "team_id": "Scoring team ID",
+      "scorer": "Scoring player ID",
+      "situation": "Four digits in order: away goalie, away skaters, home skaters, home goalie",
+      "shot": "Original shotType or null"
+    }
+  },
+  {
+    "id": "case_125",
+    "query": "Find all titles containing Corvallis (case-insensitive) in the Historic Oregon Newspapers catalogue with digitized issues in both 1904 and 1905. Follow each title’s holdings to retrieve every issue in those years, one row per edition per issue. Compare monthly digitized page totals for the two titles in a horizontal dumbbell chart. Order months chronologically from top to bottom, color by title, and provide a year selector defaulting to 1905. On hover show both titles’ edition counts, page totals and mean pages per edition (two decimals) for that month. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "lccn": "Library of Congress control number as listed",
+      "title": "Full catalogue title including punctuation",
+      "issue_date": "Issue date YYYY-MM-DD",
+      "volume": "Volume as a source string",
+      "issue_number": "Issue number as a source string",
+      "edition": "Edition number",
+      "page_count": "Count of listed page records for the edition, not the last printed page number"
+    }
+  },
+  {
+    "id": "case_126",
+    "query": "Identify every package listed under New Software Packages in the Bioconductor 3.16 release announcement. Retrieve each package’s official monthly statistics from January 2023 through December 2024, one row per package and month, excluding annual totals. Select the ten highest cumulative download counts over the two years, breaking ties by ascending case-sensitive ASCII package name. Plot monthly lines in ranked panels sharing a vertical scale. Switch from downloads (default) to monthly distinct IP counts without changing the selection or order. Show package, month, year and both counts on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "package": "Package name as released, case-sensitive",
+      "year": "Four-digit year",
+      "month": "Integer month from 1 to 12",
+      "downloads": "Monthly download count",
+      "distinct_ips": "Monthly distinct IP count, not cumulative"
+    }
+  },
+  {
+    "id": "case_127",
+    "query": "Identify all makes winning a 2020 IIHS Top Safety Pick or Pick+ award. For each make, find the NHTSA recall model list for model year 2020. Query recallsByVehicle for each distinct model exactly as listed, without aliases. Use null for missing boolean flags. Keep only returned campaigns reported through 2024, one row per make, model and campaign. Count each campaign once per make. Group by the component text before the first colon. Keep the six most frequent groups across make–campaign pairs (alphabetical ties), combining the rest as Other. Plot horizontal 100% stacked bars for makes with records. Filter by make (default all) and show make, group, count, make total and share on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "make": "Make as listed",
+      "model": "Exact model",
+      "campaign_id": "NHTSA campaign number",
+      "manufacturer": "Manufacturer as reported",
+      "report_date": "Report received date YYYY-MM-DD from DD/MM/YYYY",
+      "component": "Full component string",
+      "park_it": "parkIt boolean",
+      "park_outside": "parkOutSide boolean",
+      "ota_update": "overTheAirUpdate boolean"
+    }
+  },
+  {
+    "id": "case_128",
+    "query": "Find all 2016–2024 Nobel literature laureates and the actual announcement dates from Nobel records. Follow each laureate ID to the English Wikipedia article key in the official profile. Collect daily Wikimedia user pageviews (UTC, all access, no redirect aggregation) for the 30 days before and after each announcement plus the day itself. Return one row per laureate and day. Plot daily views divided by the mean of the preceding 30 pre-announcement days against days from announcement. Mark day zero and ratio one. Show all lines initially and allow highlighting one author. On hover show author, date, relative day, views and ratio. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "award_year": "Award year",
+      "laureate_id": "Numeric laureate ID",
+      "name": "Official knownName.en",
+      "announcement": "dateAwarded YYYY-MM-DD",
+      "article": "Decoded English article slug with underscores",
+      "date": "UTC date YYYY-MM-DD",
+      "views": "Daily user views"
+    }
+  },
+  {
+    "id": "case_129",
+    "query": "Use the March 18, 2024 S&P 100 constituents and sectors in the November 30, 2024 English Wikipedia revision. Resolve tickers using the December 7, 2024 SEC mapping, deduplicate by CIK and omit predecessors. For each issuer identify original 8-K filings submitted in 2024 containing Item 5.07 (exclude amendments). Inspect each filing for annual meeting director elections reporting both For and Against. Collect one row per filing and nominee, excluding Withheld or Withhold elections. Plot sector box plots of nominee opposition rates with all points overlaid. Divide Against by For plus Against. Show company, nominee, vote counts and rate on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "company": "Roster company name",
+      "cik": "Ten-digit CIK string",
+      "sector": "Roster sector",
+      "accession": "Hyphenated accession number",
+      "meeting_date": "Actual meeting date YYYY-MM-DD",
+      "nominee": "Reported nominee name without list labels, footnote markers or election status, spaces collapsed",
+      "votes_for": "Votes for",
+      "votes_against": "Votes against",
+      "abstentions": "Abstentions or null if absent",
+      "broker_non_votes": "Broker non-votes or null if absent"
+    }
+  },
+  {
+    "id": "case_130",
+    "query": "Examine the relationship between polymer size and resolution for PDB entries first released January 1–11, 2023 inclusive. Include entries with X-RAY DIFFRACTION as the sole experimental method and exactly one positive resolution value. Record each polymer entity once per entry, counting chain instances in the deposited structure. For each entry, sum the product of sample sequence length and instance count over its entities. Plot one point per entry with total length on a logarithmic x-axis and resolution (Å) on a linear y-axis. Color by initial release date. On hover, show accession, release date, entity count, total instances, total length and resolution. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "entry": "Uppercase PDB accession",
+      "entity": "Entity ID within entry (string)",
+      "released": "Initial release date YYYY-MM-DD",
+      "resolution": "Sole resolution_combined value in Å, original precision",
+      "polymer_type": "Original rcsb_entity_polymer_type label",
+      "length": "Reported rcsb_sample_sequence_length",
+      "copies": "Number of asym_ids for this entity"
+    }
+  },
+  {
+    "id": "case_131",
+    "query": "Compare changes in motor traffic on major and minor roads in Cardiff from 2019 through 2024. Identify Cardiff in the UK Department for Transport local authority directory and select all points marked Counted in its 2019 two-way annual average daily flow (AADF) records. Keep one row per available point and year, including subsequent Estimated observations. Retain published motor vehicle totals even if they differ from the sum of components. For the chart, include only points observed in all six years with positive 2019 totals. Group by 2019 road type. Index each annual total to its own 2019 value (2019 = 100). Plot annual group medians with interquartile bands using linear interpolation and a reference line at 100. Show road type, year, point count, number marked Counted that year and all three quartiles on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "count_point_id": "Count point ID",
+      "year": "Flow year",
+      "road_type": "Annual road type, Major or Minor",
+      "estimation_method": "Annual estimation method, Counted or Estimated",
+      "two_wheeled_motor_vehicles": "Two-wheeled motor vehicles per day",
+      "cars_and_taxis": "Cars and taxis per day",
+      "buses_and_coaches": "Buses and coaches per day",
+      "lgvs": "Light goods vehicles per day",
+      "all_hgvs": "All heavy goods vehicles per day",
+      "all_motor_vehicles": "Published motor vehicle total per day"
+    }
+  },
+  {
+    "id": "case_132",
+    "query": "Which Welsh constituencies had the closest contests in the UK general election of July 4, 2024 (Parliament election ID 422)? Use the parliamentary constituency directory and actual election results to collect electorate, turnout and candidate results for every Welsh seat, one row per candidate. Divide the difference in votes between the winner and runner-up by the sum of votes for all candidates in that constituency. Rank by ascending unrounded margin, breaking ties alphabetically by constituency name. Display the 30 closest seats in a horizontal lollipop chart with a percentage x-axis, colored by winning party. On hover, show constituency, rank, both leading candidates and their respective vote counts, total valid votes and percentage margin. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "seat_id": "Parliament constituency ID",
+      "constituency": "Constituency name as listed",
+      "electorate": "Constituency electorate",
+      "turnout": "Published turnout count",
+      "rank": "Official candidate rankOrder within constituency",
+      "candidate": "Candidate name as published by Parliament",
+      "party": "Full party name as published",
+      "votes": "Candidate votes"
+    }
+  },
+  {
+    "id": "case_133",
+    "query": "How closely does monthly attendance track online interest at the 16 state museums listed in the Spanish Ministry of Culture visitor statistics for 2024? For each museum and month from January 2022 through December 2024 collect visits and Spanish Wikipedia user views for its main article across all access methods without adding redirects. Preserve closed months with null attendance and keep reported zeros. Plot views against attendance in independently scaled museum facets, colouring by year. Use complete pairs only. Show museum, month, both measures and the within-museum Spearman correlation on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "museum": "Spanish museum label as published",
+      "month": "Calendar month YYYY-MM",
+      "visits": "Monthly visits or null",
+      "article": "Spanish article key with underscores",
+      "views": "Monthly user views"
+    }
+  },
+  {
+    "id": "case_134",
+    "query": "Compare surplus margins for recipients of the Arts Council England National Portfolio Organisations scheme. In #Awards of the UK 2021/22 Government Grants Register, sum GBP awards under G2-SCH-2022-08-11655 by recipient ID matching GB-CHC- followed by digits. Require exactly one Charity Commission annual return period ending in each of 2021 and 2024 with positive income and reported expenditure in both. Take the top 50 by total awards, breaking ties by ascending numeric charity number. Retain one row per charity and end year from 2021 through 2024, using the latest period ending that year and nulls for missing returns. Plot paired dots for 2021 and 2024 coloured by year, ordered by descending 2024 margin (income minus expenditure divided by income). Show charity name and number, grant total, year, income, expenditure and margin on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "charity": "Digits following GB-CHC-",
+      "name": "Recipient name on lexicographically first award ID",
+      "award_gbp": "Recipient total GBP for the scheme",
+      "year": "Period end year",
+      "start": "Period start YYYY-MM-DD",
+      "end": "Period end YYYY-MM-DD",
+      "income": "Total gross income GBP",
+      "expense": "Total gross expenditure GBP"
+    }
+  },
+  {
+    "id": "case_135",
+    "query": "For the PVOutput sample with system IDs 10000–10099 in the OEDI PVDAQ CSV archive, examine installed capacity versus 2023 specific yield. Select systems started before 2023 with positive System.power and one inverter AC energy channel in metadata. Keep only systems whose annual AC file has exactly one valid nonnegative daily energy observation on every day of 2023. Report monthly energy totals and peak AC power, one row per system and month. Plot capacity against annual energy divided by capacity, coloured by climate type. Show ID, capacity, annual energy, specific yield and peak power on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "system": "System ID as text",
+      "kw": "System.power in kW",
+      "climate": "Site.climate_type",
+      "channel": "AC energy metric key",
+      "month": "Month 1–12",
+      "energy": "Sum of daily energy in kWh to six decimals",
+      "peak": "Maximum daily peak in kW to six decimals"
+    }
+  },
+  {
+    "id": "case_136",
+    "query": "Compare total receipts and operating expenditures of principal US presidential campaign committees in the 2012, 2016, 2020 and 2024 cycles. For each cycle join the FEC candidate master for that presidential election, candidate–committee linkage and committee summary on candidate and committee IDs. Require linkage election and file years equal to the cycle and committee type and designation both P in the linkage and summary. Use summaries with coverage ending by December 31 of the cycle year. Keep one row per committee per cycle, combining candidate links without adding duplicate amounts. Preserve missing values as null. Plot only positive receipt and operating expenditure pairs on log–log axes, faceted and coloured by cycle on shared scales. Show cycle, committee ID and name, candidate IDs, coverage end and all financial measures on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "cycle": "Cycle year",
+      "committee": "CMTE_ID",
+      "name": "CMTE_NM as reported",
+      "candidates": "Matched unique CAND_IDs sorted ascending, comma-separated without spaces",
+      "end": "Coverage end YYYY-MM-DD",
+      "receipts": "TTL_RECEIPTS USD",
+      "operating": "OP_EXP USD",
+      "individual": "INDV_CONTB USD",
+      "cash": "COH_COP USD"
+    }
+  },
+  {
+    "id": "case_137",
+    "query": "Across major US domestic markets, how does the share of low-visibility hours relate to arrival delay rates? In DOT Table 1a multiply 2023 quarterly passengers by calendar days in the quarter and sum by unordered airport pair. Take all endpoints of the top 50 pairs, breaking ties by the sorted code pair ascending. Match ISD stations with ICAO equal to K plus the airport code and record spans covering all of 2024. Collect monthly NOAA observations and BTS Reporting Carrier arrivals per airport in 2024. Plot the fraction of low-visibility hours against the delayed arrival fraction. Size bubbles by eligible arrivals, colour by Northern Hemisphere meteorological season and show airport, station, month, counts and rates on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "airport": "Three-letter airport code",
+      "station": "USAF-WBAN including leading zeros",
+      "month": "Calendar month 1–12",
+      "hours": "Distinct UTC hourly bins per month with FM-15 visibility quality 1 or 5 and value other than 999999",
+      "low": "Eligible hours with minimum valid visibility below 1600 m",
+      "arrivals": "BTS monthly destination records excluding cancellations, diversions and missing ArrDel15",
+      "delayed": "Eligible arrivals with ArrDel15 equal to 1"
+    }
+  },
+  {
+    "id": "case_138",
+    "query": "For NYC schools offering Chinese programs in the 2021–22 bilingual program roster, compare the rating mix across ten Quality Review indicators. Use the latest ten-indicator report listed by each school from 2016–17 through 2021–22. Exclude schools without an eligible report. Facet percentage-stacked bars by school category, with one bar per indicator and counts and shares on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "dbn": "Full school DBN",
+      "level": "Roster school category verbatim",
+      "review_year": "Ending year of review school year",
+      "indicator": "Indicator code as printed, including decimal point",
+      "rating": "English rating as printed"
+    }
+  },
+  {
+    "id": "case_139",
+    "query": "Which subjects account for the most distinct papers among Crossref journal articles published on 1–7 September 2023 under the EPSRC funder filter? Extract standard grant numbers from all funding entries. Keep exact UKRI matches funded by EPSRC with SubjectArea classifications, one row per paper, grant and subject. Rank the top 20 subjects by distinct papers in a horizontal bar chart, breaking ties alphabetically. Show distinct paper, grant and lead institution counts on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "doi": "Lowercase article DOI",
+      "grant": "Grant matching EP/[A-Z][A-Z0-9]{6}/[0-9]",
+      "institution": "UKRI lead organisation name",
+      "subject": "SubjectArea label",
+      "percent": "Funding percentage of this subject, 0–100"
+    }
+  },
+  {
+    "id": "case_140",
+    "query": "Cover all REF 2021 Education submissions. Extract complete DOIs explicitly printed in section 3 of public impact cases. Deduplicate within each institution and retain Crossref matches with a published year through 2020. Compare publication types in percentage-stacked bars by institution, sorted by descending output count. Omit institutions without eligible works. Show institution, type, count and share on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "ukprn": "REF UKPRN as text",
+      "institution": "Full REF submitting institution name",
+      "doi": "Lowercase DOI without trailing punctuation",
+      "year": "Crossref published year",
+      "kind": "Crossref type verbatim"
+    }
+  },
+  {
+    "id": "case_141",
+    "query": "For the first institution in the default REF 2021 Computer Science and Informatics list, collect DOI-bearing outputs and their DOI-linked Crossref references. Keep distinct ordered DOI pairs with both Crossref published years available and cited year ≤ citing year ≤ 2020. Plot citation age frequencies by cited publication type in faceted histograms with five-year bins starting at zero, left-inclusive. Show the interval and pair count on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "paper": "Lowercase citing DOI",
+      "year": "Citing publication year",
+      "cited": "Lowercase cited DOI",
+      "cited_year": "Cited publication year",
+      "kind": "Crossref type of the cited work"
+    }
+  },
+  {
+    "id": "case_142",
+    "query": "Select the two most frequent carrier codes by row count in the 2024 US DOT domestic airfare report Table 5. For 2015–2024 collect every positive-count aircraft type in each carrier’s year-end 10-K mainline fleet table. Follow reported totals, including parked columns within the table but excluding separately noted aircraft, regional fleets and orders. Combine all lease categories. Facet annual percentage-stacked bars by carrier showing owned and leased shares, with year, tenure, aircraft count and share on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "carrier": "Table 5 carrier code",
+      "year": "Year end",
+      "model": "Reported model without footnote numbers",
+      "owned": "Owned count, dash means zero",
+      "leased": "Combined leased count, dash means zero",
+      "total": "Reported type total"
+    }
+  },
+  {
+    "id": "case_143",
+    "query": "How did local deposit shares compare with branch shares for FDIC failures in 2008–2014? Match each FAILURE by original CERT to the previous calendar year’s June Summary of Deposits. Report every bank–county pair with a branch. Use all county SOD records, including zero-deposit offices. Exclude unmatched banks and markets with zero total deposits. Select each bank’s largest county by its deposits (lowest county code on ties), then the top 20 banks by those deposits (ascending numeric CERT on ties). Compare both shares in a paired dot plot. Show bank, county code, failure year, shares and percentage-point gap on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "cert": "FDIC CERT as text",
+      "bank": "Failure record NAME verbatim",
+      "failure_year": "Failure year",
+      "county": "Five-digit STCNTYBR string",
+      "branches": "Bank offices in county",
+      "deposits": "Bank county deposits, USD thousands",
+      "market_branches": "All county offices",
+      "market_deposits": "All county deposits, USD thousands"
+    }
+  },
+  {
+    "id": "case_144",
+    "query": "Which Spanish sports federations saw the largest gains in female licence share? Use the CSD 2007–2025 historical series by sex. Collect annual counts for federations with at least 10,000 licences in 2014 and positive totals every year from 2014 through 2024. Divide female licences by total licences. Plot the top 15 in descending order of percentage-point change from 2014 to 2024 in horizontal bars, breaking ties by original name ascending. Show endpoint shares, change and peak annual share on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "federation": "Spanish federation label, preserving capitals and accents",
+      "year": "Calendar year",
+      "men": "Male licences",
+      "women": "Female licences",
+      "total": "Total licences"
+    }
+  },
+  {
+    "id": "case_145",
+    "query": "How did the energy mix change in UK local authorities with high industrial, commercial and other consumption? Use the DESNZ 2005–2024 local final energy workbook. Require a continuous authority code, four numeric measures and positive sector and overall totals throughout 2014–2024. Take the top 20 by unrounded 2014 industrial, commercial and other share of total consumption, breaking ties by code ascending. Collect annual data. Plot gas and electricity shares of sector consumption as lines by year in small multiples by authority with a shared percentage axis. Show authority, year, fuel, consumption and share on hover. Report energy in ktoe rounded to three decimals. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "code": "Local authority code",
+      "authority": "Authority label as printed",
+      "year": "Year",
+      "total": "Total final consumption",
+      "sector": "Industrial, commercial and other consumption",
+      "gas": "Sector gas",
+      "electricity": "Sector electricity"
+    }
+  },
+  {
+    "id": "case_146",
+    "query": "How do neighbourhood household incomes vary across creation periods in the City of Austin Public Art Collection? Use dated works through 2024 with coordinates. Match original coordinates to a unique 2020 Census tract and exclude ambiguous locations or unavailable income estimates or margins. Use ACS 2024 five-year estimates throughout. Plot tract median household income by artwork period (before 1990, 1990s, 2000s, 2010 onward) in box plots with one jittered dot per work. Show title, artist, year, tract, population, income and margin on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "title": "Original artwork title",
+      "year": "Year of artwork_date",
+      "artist": "Artist as listed, collapsing whitespace",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "tract": "11-digit tract GEOID",
+      "income": "B19013 median household income in USD",
+      "margin": "Income margin of error in USD",
+      "population": "B01003 population"
+    }
+  },
+  {
+    "id": "case_147",
+    "query": "Compare citation trajectories of registered result papers from completed trials with a UK site. Search ClinicalTrials.gov for heart failure in the condition field, requiring a United Kingdom site, COMPLETED status and completion in 2005–2020. Take RESULT PMIDs published from the completion year through 2021. Use Europe PMC pubYear on both sides. For each trial and paper, list distinct MED citing PMIDs in calendar years 1–3 after publication, excluding the same PMID. Retain one row if none qualify. Plot mean new citations per distinct paper by relative year, including zeros, for publication cohorts through 2014, 2015–2019 and 2020–2021. Show cohort, year, paper count and mean on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "trial": "NCT ID",
+      "completed": "Completion year",
+      "pmid": "Result PMID as text",
+      "published": "Result publication year",
+      "citing": "Citing PMID as text or NONE",
+      "citing_year": "Citing year or null"
+    }
+  },
+  {
+    "id": "case_148",
+    "query": "Compare two-way hourly motor traffic during wet and dry hours by Scottish road category. Use DfT raw counts for Scotland in June 2024. Retain station-days with two distinct directions at every local starting hour from 07 through 18. Sum motor vehicles across directions and match each station coordinate to ERA5 precipitation accumulated over the same hour. Draw grouped box plots by road category, colouring positive versus zero rainfall. Show category, rain group, sample size and median on hover. Submit the table, offline interactive chart and Altair code.",
+    "language": "en",
+    "attributes": {
+      "station": "Count point ID as text",
+      "date": "Survey date YYYY-MM-DD",
+      "hour": "BST starting hour",
+      "category": "Road category code",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "vehicles": "Sum of all_motor_vehicles",
+      "rain": "Hourly precipitation in mm timestamped at interval end"
+    }
+  }
+]

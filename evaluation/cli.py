@@ -15,8 +15,8 @@ def build_parser():
     selection.add_argument('--batch', type=int, help='Run the first N cases')
     selection.add_argument('--last', type=int, help='Run the last N cases')
     selection.add_argument('--cases', help='Case IDs or inclusive ranges, e.g. case_003,case_139-case_148')
-    parser.add_argument('--case', type=Path, default=common.CASE / 'case.json',
-                        help='Path to case.json; evaluation references are read from gold/ beside it')
+    parser.add_argument('--case', default=common.CASE_ID,
+                        help='Case ID (e.g. case_001); public task is read from the active route in datasets/ and references from reference/<lang>/<id>/gold/')
     parser.add_argument('--submission', type=Path, help='Evaluate an existing Appendix F JSON submission instead of generating one')
     parser.add_argument('--provider', default='deepseek',
                         help='A top-level providers configuration name or alias; GPT evaluation stays fixed')

@@ -6,7 +6,9 @@
 
 ```text
 bv_config.json
-├── cases_root            批量实例根目录
+├── language              当前启用的语言路线：zh / en
+├── cases_root            公开汇总文件根目录（默认 datasets）
+├── reference_root        评测参考目录根路径（默认 reference）
 ├── providers             厂商连接：prefix / api_base / api_key_env
 ├── generation_defaults   公共工具选择，不固定推理强度
 ├── provider_overrides    必要推理开关与SDK许可
@@ -30,13 +32,15 @@ bv_config.json
 
 ## 运行范围
 
-`bv_config.json` 的 `cases_root` 指定批量实例根目录，本仓库配置为：
+`bv_config.json` 通过 `language`、`cases_root`、`reference_root` 三项自动组合中英文两条路线，单实例与批量运行共用同一套配置：
 
 ```json
-"cases_root": "/Users/resii/Desktop/widebrowse-vis/cases"
+"language": "en",
+"cases_root": "datasets",
+"reference_root": "reference"
 ```
 
-相对路径从项目根目录解析，也可填写绝对路径。`--run-mode batch --batch N` 按 `case_NNN` 的 ID 顺序取前 N 个实例，N 必须为正整数，实例不足时提前报错。默认 `--run-mode single` 沿用 `--case` 入口，不能带 `--batch`；批量不能带 `--case`、`--submission` 或 `--reevaluate-l2`。`--mode` 仍独立选择三种生成方式，厂商、模型与 Agent 限制适用于本批每个实例。
+代码中自动按 `<cases_root>/cases_<language>.json` 定位公开汇总文件，按 `<reference_root>/<language>` 定位参考目录（支持相对项目根目录的路径或绝对路径）。只需将 `"language"` 在 `"zh"` 和 `"en"` 之间切换，即可同时切换 `datasets/cases_zh.json` + `reference/zh` 与 `datasets/cases_en.json` + `reference/en`。单实例默认 `--run-mode single`，通过 `--case case_NNN` 指定实例 ID；`--run-mode batch --batch N` 按 `case_NNN` 的 ID 顺序取前 N 个实例，N 必须为正整数，实例不足时提前报错。批量不能带 `--case`、`--submission` 或 `--reevaluate-l2`。`--mode` 仍独立选择三种生成方式，厂商、模型与 Agent 限制适用于本批每个实例。
 
 批量顺序执行，每完成一个实例刷新 `<模型安全名>_<mode>_scores.csv`，并在 `case_NNN/` 下保存实际生成的表、代码、提取日志及 HTML/PNG 图。得分统一为百分制，缺失分数留空；普通失败继续，余额不足停止，未运行实例在 CSV 标记 `not_run`。请求日志、参考图和调试证据不发布到批量结果目录；具体命令、产物和退出码见[运行说明](README-bv.md#批量运行)。
 

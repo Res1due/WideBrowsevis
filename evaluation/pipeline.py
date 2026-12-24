@@ -23,10 +23,10 @@ def new_run_directory():
 def run_case(args, run):
     """Execute one case, retaining the existing retry rules in a caller-owned directory."""
     run.mkdir(parents=True, exist_ok=True)
-    case_file = args.case.expanduser().resolve()
+    case_id = str(args.case)
     attempt = 1
     while True:
-        scores, metadata = run_once(args, run, case_file, attempt=attempt)
+        scores, metadata = run_once(args, run, case_id, attempt=attempt)
         max_retries = metadata.get('retry', {}).get('max_retries', 0)
         if (metadata.get('retryable') is False or
                 scores['status'] not in {'completion_failed', 'evaluation_incomplete'} or attempt > max_retries):
@@ -67,13 +67,12 @@ def _compact_l1(l1):
     }
 
 
-def run_once(args, run, case_file, *, attempt):
+def run_once(args, run, case_id, *, attempt):
     """One complete attempt; retries are supervised outside the scoring pipeline."""
-    case = case_file.parent
-    metadata = {'case_file': str(case_file), 'started_at': datetime.now(timezone.utc).isoformat(),
+    metadata = {'case_id': case_id, 'started_at': datetime.now(timezone.utc).isoformat(),
                 'submission_mode': 'file' if args.submission else {'search': 'native_search', 'no_browse': 'no_browse', 'agent': 'tool_calling_agent'}[args.mode],
                 'generation_mode': None if args.submission else args.mode}
-    scores = {'case_id': None, 'provider': args.provider, 'model': args.model,
+    scores = {'case_id': case_id, 'provider': args.provider, 'model': args.model,
               'mode': None if args.submission else args.mode,
               'status': 'running', 'completion': None, 'overall': None,
               'L1': None, 'L2': None, 'L3': None}
@@ -81,18 +80,22 @@ def run_once(args, run, case_file, *, attempt):
     with tempfile.TemporaryDirectory(prefix='widevis-run-') as temp:
         scratch = Path(temp)
         try:
-            description = contracts.load_case_description(case_file)
+            configuration.load_environment()
+            config = configuration.load_config()
+            cases_file, reference_dir = configuration.resolve_route(config)
+            metadata['cases_file'] = str(cases_file)
+            metadata['reference_root'] = str(reference_dir)
+            description = contracts.load_case_description(case_id, cases_file=cases_file)
+            case = reference_dir / description['id']
             metadata['case_id'] = description['id']
             scores['case_id'] = description['id']
-            data_rules = load_data_rules(case_file, description)
+            data_rules = load_data_rules(case, description)
             scoring.l1_rules(data_rules)
             accepted_sources = common.strict_json((case / 'gold/accepted_sources.json').read_text())
             scoring.accepted_source_urls(accepted_sources)
             for relative in ['gold/gold_table.json', 'gold/chart.py']:
                 if not (case / relative).is_file():
                     raise common.SetupError('Missing case reference file: ' + str(case / relative))
-            configuration.load_environment()
-            config = configuration.load_config()
             agent_limits = None
             if args.mode == 'agent' and not args.submission:
                 agent_limits = configuration.resolve_limits(config, max_steps=args.agent_max_steps, timeout=args.agent_timeout)
@@ -192,32 +195,32 @@ def run_once(args, run, case_file, *, attempt):
     return scores, metadata
 
 
-def load_data_rules(case_file, description):
-    policy = common.strict_json((case_file.parent / 'gold/policy.json').read_text())
+def load_data_rules(case_dir, description):
+    policy = common.strict_json((Path(case_dir) / 'gold/policy.json').read_text())
     # L1 author metadata stays independent of visualization evaluation.
     return {**policy, 'columns': list(description['attributes'])}
 
 
-def reevaluate_l2(run, case_file=None):
+def reevaluate_l2(run, case_id=None):
     """Re-run L2 from saved submission artifacts and update scores.json."""
     run = run.expanduser().resolve()
     try:
         scores_file = run / 'scores.json'
         scores = common.strict_json(scores_file.read_text()) if scores_file.exists() else {}
-        if case_file is None:
+        if case_id is None:
             case_id = scores.get('case_id')
             if not case_id:
                 raise common.SetupError('Specify --case when case_id is not recorded in scores.json')
-            case_file = common.ROOT / 'cases' / case_id / 'case.json'
-        description = contracts.load_case_description(case_file.expanduser().resolve())
+        configuration.load_environment()
+        config = configuration.load_config()
+        cases_file, _ = configuration.resolve_route(config)
+        description = contracts.load_case_description(case_id, cases_file=cases_file)
         submission = {
             'data_table': common.strict_json((run / 'data_table.json').read_text()),
             'chart_code': (run / 'chart_code.py').read_text(encoding='utf-8'),
             'sources': common.strict_json((run / 'sources.json').read_text()),
         }
         contracts.validate_submission(submission)
-        configuration.load_environment()
-        config = configuration.load_config()
         rendering.check_docker(config['docker_image'])
         with tempfile.TemporaryDirectory(prefix='widevis-reval-') as temp:
             spec = rendering.render(submission['chart_code'], submission['data_table'], Path(temp), image=config['docker_image'], spec_only=True)

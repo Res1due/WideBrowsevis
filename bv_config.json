@@ -1,5 +1,7 @@
 {
-  "cases_root": "cases_en",
+  "language": "en",
+  "cases_root": "datasets",
+  "reference_root": "reference",
   "providers": {
     "openai": {
       "prefix": "openai",

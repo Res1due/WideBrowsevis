@@ -2,6 +2,7 @@
 from __future__ import annotations
 import copy
 import math
+from pathlib import Path
 import re
 from urllib.parse import urlsplit
 from . import common
@@ -32,11 +33,16 @@ def load_prompts():
 def load_config():
     config = common.strict_json((common.ROOT / 'bv_config.json').read_text(encoding='utf-8'))
     required = {'docker_image', 'judge_model', 'providers'}
-    if not isinstance(config, dict) or not required <= set(config) or set(config) - required - {'agent', 'generation_defaults', 'provider_overrides', 'model_overrides', 'search', 'l2', 'cases_root'}:
+    optional = {'language', 'cases_root', 'reference_root', 'agent', 'generation_defaults', 'provider_overrides', 'model_overrides', 'search', 'l2'}
+    if not isinstance(config, dict) or not required <= set(config) or set(config) - required - optional:
         raise common.SetupError('bv_config.json requires docker_image, judge_model and top-level providers; agent is optional')
-    cases_root = config.get('cases_root', 'cases')
-    if not isinstance(cases_root, str) or not cases_root.strip() or cases_root != cases_root.strip():
-        raise common.SetupError('cases_root must be a nonempty directory path without surrounding whitespace')
+    for key, default in (('cases_root', 'datasets'), ('reference_root', 'reference')):
+        value = config.get(key, default)
+        if not isinstance(value, str) or not value.strip() or value != value.strip():
+            raise common.SetupError(f'{key} must be a nonempty directory path without surrounding whitespace')
+    language = config.get('language', 'en')
+    if not isinstance(language, str) or language not in {'zh', 'en'}:
+        raise common.SetupError('language must be "zh" or "en"')
     if not all(isinstance(config[k], str) and config[k].strip() for k in ['docker_image', 'judge_model']):
         raise common.SetupError('docker_image and judge_model must be nonempty strings')
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._/:@-]*', config['docker_image']):
@@ -55,6 +61,32 @@ def load_config():
     for provider in config['providers']:
         resolve_model_config(config, provider)
     return config
+
+
+def _resolve_root_dir(value, name):
+    if not isinstance(value, str) or not value.strip() or value != value.strip():
+        raise common.SetupError(f'{name} must be a nonempty directory path')
+    root = Path(value).expanduser()
+    root = (root if root.is_absolute() else common.ROOT / root).resolve()
+    if not root.is_dir():
+        raise common.SetupError(f'{name} is not a directory: {root}')
+    return root
+
+
+def resolve_route(config):
+    """Compose active (cases_file, reference_dir) from language, cases_root and reference_root."""
+    cases_root = _resolve_root_dir(config.get('cases_root', 'datasets'), 'cases_root')
+    reference_base = _resolve_root_dir(config.get('reference_root', 'reference'), 'reference_root')
+    language = config.get('language', 'en')
+    if not isinstance(language, str) or language not in {'zh', 'en'}:
+        raise common.SetupError('language must be "zh" or "en"')
+    cases_file = (cases_root / f'cases_{language}.json').resolve()
+    if not cases_file.is_file():
+        raise common.SetupError('Missing cases file: ' + str(cases_file))
+    reference_dir = (reference_base / language).resolve()
+    if not reference_dir.is_dir():
+        raise common.SetupError('reference_root is not a directory: ' + str(reference_dir))
+    return cases_file, reference_dir
 
 
 def resolve_limits(config, *, max_steps=None, timeout=None):

@@ -1,0 +1,2024 @@
+[
+  {
+    "id": "case_001",
+    "query": "请搜集1995—2024年奥斯卡每届最佳影片、最佳导演、最佳女主角的全部提名影片（含获奖者），整理颁奖年份、奖项、对应影片、是否获得该目标奖项，以及影片在同届全部竞赛奖项中的提名数和获奖数。每个“颁奖年＋奖项＋影片”组合一行，同片跨奖项分别保留；获奖计入提名，同类别不同提名分别计数，单条多人署名计一次，荣誉及特别奖不计。\n\n基于表按三个奖项分别画散点图：x为影片提名数、y为影片获奖数，统一坐标范围并从0起，添加y=x和y=0.5x参考线。区分目标奖项获奖者与其他提名者；同坐标合并显示总条目数及获奖/未获该奖条目数，混合组明确标识，点击可查看每个成员的年份、影片、目标奖获奖状态及比例。标注提名至少10次且获奖比例低于50%的影片。保留影片零获奖记录，注明来源，交付数据表、离线交互图和基于该表的Python/Altair代码。\n",
+    "language": "zh-CN",
+    "attributes": {
+      "ceremony_year": "颁奖年份",
+      "award": "奖项固定取值：Best Picture、Directing、Actress in a Leading Role",
+      "film": "颁奖当届官方提名页中的影片英文标题",
+      "is_winner": "是否获该目标奖项（布尔值）",
+      "film_nominations": "影片同届竞赛奖项提名总数",
+      "film_wins": "影片同届竞赛奖项获奖总数"
+    }
+  },
+  {
+    "id": "case_002",
+    "query": "按2023年名义GDP（WDI：NY.GDP.MKTP.CD，现价美元）选世界银行非汇总经济体前100名，排除HKG；原值降序，同值ISO3升序。整理ISO3、名称、世界银行 2024 年 7 月名单的地区和收入组（未分组记 Not classified）及10项指标：\n\n- WDI：上述GDP；2023年人均GDP PPP（NY.GDP.PCAP.PP.CD，现价国际元）、年中人口（SP.POP.TOTL，人）、城镇人口占比（SP.URB.TOTL.IN.ZS，%）；2022年互联网用户占比（IT.NET.USER.ZS，%）、电力可及率（EG.ELC.ACCS.ZS，%）、总和生育率（SP.DYN.TFRT.IN，每名妇女生育数）。\n- WHO GHO：2021年出生时预期寿命（WHOSIS_000001，岁，两性合计）和五岁以下死亡率（MDG_0000000007，每千名活产，两性合计、五岁以下、财富组总计），均取NumericValue点估计。\n- UN SDG/ITU：2022年至少4G网络人口覆盖率（IT_MOB_4GNTWK，%）。\n\nGDP用十亿美元；PPP和人口取整，生育率2位，其余数值1位小数，统一ROUND_HALF_UP。缺值记NA，不换年份或来源；可用官方API/批量下载。\n\n基于该表并排绘制：①气泡散点图，x=人均GDP PPP（对数）、y=寿命、面积与人口成比例、颜色=地区；②GDP前20名水平条形图，按排名排列，长度=占全部100行表内GDP总和的百分比，颜色=收入组，标注名称及占比。支持悬停、点击详情，全部经济体及指标均可查看，含缺坐标者，NA明确显示。注明年份、单位、图例及缺失情况。\n",
+    "language": "zh-CN",
+    "attributes": {
+      "iso3": "经济体ISO3代码",
+      "country": "经济体英文名称",
+      "region": "世界银行 2024 年 7 月公布的地区（英文）",
+      "income_group": "世界银行 2024 年 7 月公布的收入组（未分组记 Not classified）",
+      "gdp_nominal_2023_usd_bn": "2023年名义GDP（十亿美元）",
+      "gdp_per_capita_ppp_2023_intl": "2023年人均GDP PPP（现价国际元）",
+      "population_2023": "2023年人口（人）",
+      "urban_share_2023_pct": "2023年城镇人口占比（%）",
+      "internet_users_2022_pct": "2022年互联网用户占比（%）",
+      "electricity_access_2022_pct": "2022年电力可及率（%）",
+      "fertility_2022_births_per_woman": "2022年总和生育率（每名妇女生育数）",
+      "life_expectancy_2021_years": "2021年出生时预期寿命（岁）",
+      "under5_mortality_2021_per_1000": "2021年五岁以下死亡率（每千名活产）",
+      "mobile_4g_coverage_2022_pct": "2022年至少4G网络人口覆盖率（%）"
+    }
+  },
+  {
+    "id": "case_003",
+    "query": "以欧盟统计局（Eurostat）官方国家代码名录中截至2024年底的全部27个欧盟成员国为范围，从Eurostat研发总支出数据集（rd_e_gerdtot，单位百万欧元 MIO_EUR）搜集这些成员国2014至2023年（含两端）按执行部门（BES企业部门、GOV政府部门、HES高等教育部门、PNP非营利私营部门）划分的年度研发支出，并同时取得同年同口径的研发总支出（sectperf=TOTAL）。所有金额保留三位小数，来源缺失记null。整理为每国每年一行，字段为国家代码、年份、研发总支出及四个部门支出。以各国当年公布的研发总支出为分母计算各部门占比；未单独报告的部门记null，不补零、不重新归一化。绘制水平堆叠条形图，支持切换年份（默认2023年），按企业部门（BES）占比降序排列国家（同值按国家代码升序），悬停显示国家代码、年份、部门、研发支出及其占比，并列出缺失部门及官方总额减去已报告部门合计的有符号差额。差额不作为部门绘制。",
+    "language": "zh-CN",
+    "attributes": {
+      "country_code": "欧盟成员国 Eurostat 两字母标准代码（如 AT、DE、EL）",
+      "year": "统计年份（2014–2023 整数）",
+      "total_gerd": "官方研发总支出（百万欧元，保留三位小数）",
+      "bes": "企业部门研发支出（百万欧元）",
+      "gov": "政府部门研发支出（百万欧元）",
+      "hes": "高等教育部门研发支出（百万欧元）",
+      "pnp": "非营利私营部门研发支出（百万欧元；未单独报告为 null）"
+    }
+  },
+  {
+    "id": "case_004",
+    "query": "搜集2007—2024年布克奖全部长名单图书（含进入短名单及获奖者），每本记录奖项年、书名、作者、出版社、出版日期及当年最终阶段（获奖／短名单／仅长名单）。出版信息以对应奖项年的档案记录为准，不混用其他版本，缺失记NA。整理数据表，制作热力图：横轴为出版月份、纵轴为奖项年，颜色表示图书数量，缺失日期单列。支持下拉切换奖项年，联动更新该年的出版社数量条形图与书目明细，热力图保留全部年份；支持按最终阶段筛选全部视图，悬停查看计数或完整书目信息。交付数据表、离线交互图和Python/Altair代码。\n",
+    "language": "zh-CN",
+    "attributes": {
+      "prize_year": "奖项年份",
+      "book_title": "图书完整英文书名",
+      "author": "作者完整署名",
+      "publisher": "对应版本的出版社",
+      "publication_date": "对应版本的出版日期",
+      "recognition": "最终阶段（Winner／Shortlisted／Longlisted）"
+    }
+  },
+  {
+    "id": "case_005",
+    "query": "以2024年NCAA一级女子室内排球锦标赛参赛高校为范围（新罕布什尔大学除外），搜集各校官网2024秋季名单中同时列有场上位置与有效身高的球员，记录赛季、学校、球衣号、姓名、位置和身高（英寸；0英尺占位值无效）。位置优先按名单表格原文，无表格时按名单卡片，排除教练及工作人员。整理数据表，用交互箱线图比较各校身高分布，并可选校查看直方图及球员明细；交付数据表、离线图和Python/Altair代码。\n",
+    "language": "zh-CN",
+    "attributes": {
+      "season": "秋季赛季年份",
+      "institution": "高校完整英文名称",
+      "jersey_number": "球衣号（字符串）",
+      "player_name": "球员完整姓名",
+      "position": "名单原文场上位置",
+      "height_inches": "身高（总英寸，整数）"
+    }
+  },
+  {
+    "id": "case_006",
+    "query": "以杜克大学学术委员会教师职级研究报告中比较2005—2015年非医学教师职级分布的 Exhibit 2a 所列全部高校为研究对象，包含杜克大学。根据各校2020—2024年秋季对应的官方 Common Data Set I1，分别搜集全职和兼职教学教师的总人数、女性人数、男性人数及具有博士或其他终结学位的人数。对报告中未公布的字段保留 null，不补零、不反推；报告内部女性、男性与总人数的加总差异保留原值，不修改、不删除学校年度。哥伦比亚大学使用 Columbia College 与 Columbia Engineering 的本科 CDS 口径；校名统一为常用英文全称（如 Massachusetts Institute of Technology、Washington University in St. Louis）。不要求搜集以下7个学校年度：Columbia University 2020、Johns Hopkins University 2020、Massachusetts Institute of Technology 2020、University of Chicago 2020、University of Rochester 2020、Washington University in St. Louis 2020、Duke University 2022。整理数据表，制作分组横向条形图，固定比较各校教学教师总人数，仅支持切换年份（默认2024年），按全职教师总人数降序排列，颜色区分全职／兼职，标明人数，悬停查看八项原始值及兼职教师占比（兼职总人数÷（全职总人数＋兼职总人数）×100%，仅在两个总人数均有效且分母大于零时计算）；缺失观测明确标识，不显示为零。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "institution": "学校完整英文名称",
+      "fall_year": "I1统计的秋季年份（2020—2024）",
+      "full_time_faculty_total": "全职教学教师总人数（人；未公布为null）",
+      "part_time_faculty_total": "兼职教学教师总人数（人；未公布为null）",
+      "full_time_women": "全职女性教学教师人数（人；未公布为null）",
+      "part_time_women": "兼职女性教学教师人数（人；未公布为null）",
+      "full_time_men": "全职男性教学教师人数（人；未公布为null）",
+      "part_time_men": "兼职男性教学教师人数（人；未公布为null）",
+      "full_time_doctorate_or_terminal": "全职具有博士或其他终结学位的教学教师人数（人；未公布为null）",
+      "part_time_doctorate_or_terminal": "兼职具有博士或其他终结学位的教学教师人数（人；未公布为null）"
+    }
+  },
+  {
+    "id": "case_007",
+    "query": "搜集2023年美国众议院按表决号排序的前150次非议长选举、采用赞成／反对记名方式的表决，记录表决号、日期、议案编号、表决问题、结果，以及民主党和共和党各自的赞成、反对、出席但不表态、未投票人数。按表决当时记录的党籍统计，文字保留英文原文，缺失记NA，不把空白当零。整理数据表，用100%堆叠条形图比较两党投票构成，每党以自身四类人数之和为分母；支持表决号区间筛选及升降序排序，悬停查看原始人数和来源。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "roll_number": "2023年表决号（整数）",
+      "vote_date": "表决日期（YYYY-MM-DD，记录原日期）",
+      "measure": "议案编号原文；未列则NA",
+      "question": "表决问题英文原文",
+      "result": "表决结果英文原文",
+      "democratic_yea": "民主党赞成人数（人）",
+      "democratic_nay": "民主党反对人数（人）",
+      "democratic_present": "民主党出席但不表态人数（人）",
+      "democratic_not_voting": "民主党未投票人数（人）",
+      "republican_yea": "共和党赞成人数（人）",
+      "republican_nay": "共和党反对人数（人）",
+      "republican_present": "共和党出席但不表态人数（人）",
+      "republican_not_voting": "共和党未投票人数（人）"
+    }
+  },
+  {
+    "id": "case_008",
+    "query": "搜集2010—2024年大西洋全部正式命名的热带及亚热带气旋，排除未命名系统和潜在热带气旋。记录气旋编号、英文名称、季节年份、季后认定的最高类别（HU／TS／SS，HU含大型飓风）、报告封面的热带／亚热带阶段起止日期、最大持续风速和最低中心气压。按对应季后气旋报告的最终分析口径，跨海盆者取同一报告的完整热带／亚热带生命周期；日期用UTC，风速用节、气压用hPa，不混用登陆风速、阵风或非热带阶段。整理数据表，用棒棒糖图比较最大持续风速，支持年份和类别筛选，按风速降序、编号升序排列，悬停查看全部字段及来源。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "cyclone_id": "NHC气旋编号（如AL012010）",
+      "name": "报告中的气旋英文名称",
+      "season": "所属大西洋季节年份",
+      "peak_type": "季后认定最高类别：HU飓风、TS热带风暴、SS副热带风暴；HU含大型飓风",
+      "start_date": "报告封面热带／亚热带生命周期起日（UTC，YYYY-MM-DD）",
+      "end_date": "报告封面热带／亚热带生命周期止日（UTC，YYYY-MM-DD）",
+      "max_wind_kt": "该阶段最大持续风速（节，整数）",
+      "min_pressure_hpa": "该阶段最低中心气压（hPa，整数）"
+    }
+  },
+  {
+    "id": "case_009",
+    "query": "搜集2000—2024年全球USGS ComCat目录首选震级≥7.0的地震，记录事件编号、UTC发震时间、目录震级及类型、首选moment-tensor解的六个分量。解按preferredWeight最高、更新时间最新选择，仍同分按source/code升序；仅纳入该解六分量均有值的事件，不回退其他解，排除项附原因。分量用10^18 N·m，ROUND_HALF_UP保留6位小数。整理数据表，按矩张量Frobenius范数除以√2计算各事件标量地震矩，绘制年度总和折线图（纵轴对数）及同范围年度事件数折线图。仅需悬停查看年度值，不要求切换或联动；注明标量矩不等于辐射能量，交付数据表、离线图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "event_id": "ComCat目录GeoJSON的id字段，不使用ids别名",
+      "origin_time_utc": "目录发震时间，UTC，YYYY-MM-DDTHH:MM:SS.sssZ",
+      "catalog_magnitude": "目录首选震级，1位小数",
+      "magnitude_type": "目录震级类型，保留原文",
+      "mrr": "首选moment-tensor的MRR分量，单位10^18 N·m，保留符号和6位小数",
+      "mtt": "首选moment-tensor的MTT分量，单位10^18 N·m，保留符号和6位小数",
+      "mpp": "首选moment-tensor的MPP分量，单位10^18 N·m，保留符号和6位小数",
+      "mrt": "首选moment-tensor的MRT分量，单位10^18 N·m，保留符号和6位小数",
+      "mrp": "首选moment-tensor的MRP分量，单位10^18 N·m，保留符号和6位小数",
+      "mtp": "首选moment-tensor的MTP分量，单位10^18 N·m，保留符号和6位小数"
+    }
+  },
+  {
+    "id": "case_010",
+    "query": "搜集2005—2024年NBA总决赛全部已进行比赛的两队技术统计，每场每队一行，记录总决赛年份、UTC比赛日期、球队及对手英文全称、投篮命中数（含三分）、三分命中数、罚球命中数和最终得分，均含全部加时，不纳入分区决赛或未进行的场次。整理数据表，按年合并双方全部比赛：两分得分=2×（投篮命中−三分命中），三分得分=3×三分命中，罚球得分=罚球命中。用100%堆叠面积图展示三类得分占该年总决赛全部得分的比例，按年份升序；先汇总得分再求比例，不平均单场百分比。固定展示全部年份，仅需悬停查看得分、占比和场次数，交付数据表、离线图及Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "finals_year": "总决赛所属年份，2005—2024",
+      "game_date_utc": "比赛开赛记录的UTC日期，YYYY-MM-DD",
+      "team_name": "球队英文全称，按该场统计记录",
+      "opponent_name": "该场对手英文全称",
+      "field_goals_made": "全场投篮命中总数，包含三分命中，整数",
+      "three_pointers_made": "全场三分球命中数，整数",
+      "free_throws_made": "全场罚球命中数，整数",
+      "total_points": "全场最终得分，含全部加时，整数"
+    }
+  },
+  {
+    "id": "case_011",
+    "query": "以大都会艺术博物馆2023年6月17日发布的 Open Access CSV 中 Department 为 European Paintings 的记录为范围，按Object ID数值升序取前250件，不按对象类型、图像有无或知名度额外排除。逐件记录声明字段，馆方空值记null，全部字段沿用该次历史发布。用25年等宽直方图展示创作年代分布：以Object End Date入箱，边界从0起、左闭右开，按Object Name分面，各面板共享横轴并保留空箱；同一藏品只计一次，0日期不作公元0年。固定显示全部藏品，悬停显示年代区间、件数及完整标题清单；未知日期另报件数，交付数据表、离线图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "object_id": "馆藏Object ID，字符串",
+      "object_type": "Object Name 英文原文",
+      "title": "作品英文标题",
+      "artist_name": "Artist Display Name 原文，空为 null",
+      "artist_nationality": "Artist Nationality 原文，空为 null",
+      "begin_year": "Object Begin Date 整数",
+      "end_year": "Object End Date 整数",
+      "accession_year": "入藏年份，整数",
+      "medium": "medium材料原文",
+      "public_domain": "Is Public Domain 布尔值"
+    }
+  },
+  {
+    "id": "case_012",
+    "query": "搜集2020—2024车型年Tesla、Rivian、Lucid和Polestar在美国FuelEconomy车型目录中的全部纯电动车记录；仅纳入atvType=EV且fuelType1=Electricity，不含插混。同型号不同记录ID分别保留，按记录ID而非商品名去重。记录声明字段，电耗采用cityE/highwayE/combE的kWh/100英里口径，ROUND_HALF_UP保留4位小数，续航用range英里整数，不用MPGe或车主实测。按车型年分面绘制城市电耗与高速电耗的二维频数热力图：横轴城市、纵轴高速，双轴均按从0起的5 kWh/100英里左闭右开分箱，颜色为车型记录数，格内标注数量，各年共享坐标范围和色标；固定展示全部年份，悬停显示区间、计数及完整厂商车型清单，交付数据表、离线图及Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "vehicle_id": "FuelEconomy车辆记录ID，字符串",
+      "model_year": "车型年，非上市年",
+      "make": "厂商英文原文",
+      "model": "完整车型配置名称",
+      "drive": "驱动方式原文",
+      "vehicle_class": "VClass分类原文",
+      "city_kwh_100mi": "cityE，kWh/100英里，4位小数",
+      "highway_kwh_100mi": "highwayE，同单位与精度",
+      "combined_kwh_100mi": "combE，同单位与精度",
+      "range_miles": "range，英里整数",
+      "motor": "evMotor原文，不拆分电机功率",
+      "transmission": "trany变速器原文"
+    }
+  },
+  {
+    "id": "case_013",
+    "query": "搜集1979—2024年北半球和南半球Sea Ice Index第4版的全部月平均海冰范围（extent，不是area），每个年份、月份、半球一行，以官方月度CSV公布的两位小数为口径，单位为百万平方公里；-9999记null并保留对应行，不插值、不补零。基于该表按半球并排绘制年度区间带图：横轴为日历年，共享从0起的纵轴；色带上下界分别为该年12个月平均范围的最小值与最大值，叠加12个月等权平均的折线；这些不是日极值或按天数加权的年均值。仅在12个月都有有效值时计算年度统计，否则保留断点并标记缺失月份。固定展示全部年份，仅需悬停查看有效月份数、最小和最大值及其月份（并列全部列出）、均值、最大最小差和全部月度原始值，交付结构化数据表、离线交互图和基于该表的Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "year": "日历年，1979—2024，整数",
+      "month": "月份，1—12，整数",
+      "hemisphere": "N=北半球，S=南半球",
+      "extent_million_km2": "Sea Ice Index v4月平均海冰范围extent，百万平方公里；保留官方月度CSV公布的两位小数，-9999记null"
+    }
+  },
+  {
+    "id": "case_014",
+    "query": "以2023年末FDIC受保商业银行及储蓄机构（不含外国银行分行）中总资产最大的100家为固定名单（同值按CERT升序），搜集其2019—2023年各12月31日的指定字段，统一用2023年末名称，不拼接前身机构，原缺失保留null。绘制资产名次轨迹图：横轴年份、纵轴为固定名单内当年资产降序名次（第1名在上，同值按CERT升序），缺失不排名且断线；按2023年名次每25家分面，面板保留全名单名次，标明机构身份，悬停展示名称、CERT、年份、名次和全部指标。交付完整数据表、离线交互图及Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "cert": "FDIC机构证书号CERT（整数）",
+      "bank_name_2023": "2023年末FDIC NAME原文，保留官方拼写",
+      "year": "年末报告所属公历年",
+      "assets_thousand_usd": "ASSET，总资产，千美元，整数",
+      "deposits_thousand_usd": "DEP，总存款（含境外），千美元，整数",
+      "net_income_thousand_usd": "NETINC，全年累计净利润，千美元，整数",
+      "employees_fte": "NUMEMP，年末全时当量雇员数，整数"
+    }
+  },
+  {
+    "id": "case_015",
+    "query": "比较美国人口普查局2020年分区中Northeast、Midwest与South三区（含哥伦比亚特区）在2019与2023年Residential、Commercial、Industrial、Transportation四部门的零售电价，搜集各统计年对应历史State Electricity Profiles的Table 8指定字段（不用新版回溯值；不含Other与Total）。按部门分面绘制水平哑铃图：各州按英文名排序，两端分别为2019、2023平均电价，共用从0开始的电价轴；悬停展示两年全部指标及电价差（2023减2019，美分/kWh）。保留原文0；明确缺失记null、标注缺失年份且不画该端点，不将其填0。交付完整数据表、离线交互图及Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "state": "50州及District of Columbia的官方英文州名",
+      "year": "报告统计年：2019或2023",
+      "sector": "Residential、Commercial、Industrial或Transportation",
+      "sales_mwh": "Table 8零售电量，MWh，整数",
+      "revenue_thousand_usd": "Table 8零售收入，千美元，1位小数",
+      "customers": "Table 8客户数，整数",
+      "price_cents_per_kwh": "Table 8平均零售电价，美分/kWh，2位小数"
+    }
+  },
+  {
+    "id": "case_016",
+    "query": "比较美国最高法院2018—2022各任期口头辩论的发言构成：按Oyez案件ID升序，各取前20件同时有辩论日、裁决日和可用首份辩论音频逐轮起止时间的案件；仅统计音频列表第一项（不可用则排除），按辩论当日身份将每轮分为在任大法官、案件列名出庭律师、其他（优先判为大法官），分别求轮数与逐轮时长之和（秒，保留两位，不合并重叠）。制作任期→案件→身份的旭日图，角度按轮数分配，悬停显示ID、日期及各类统计。日期用纽约当地日期，转录范围用最早start和最晚stop；保留零计数，不以text_blocks计轮。提交完整表、离线交互图和基于该表的代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "term": "Oyez任期起始年份",
+      "oyez_id": "Oyez案件整数ID",
+      "audio_id": "首份辩论音频整数ID",
+      "argued_date": "首次辩论日，YYYY-MM-DD",
+      "decided_date": "首次裁决日，YYYY-MM-DD",
+      "transcript_start_seconds": "首份转录中最早轮次start（秒，2位）",
+      "transcript_stop_seconds": "首份转录中最晚轮次stop（秒，2位）",
+      "justice_turns": "辩论当日在任大法官轮数",
+      "advocate_turns": "非大法官的案件列名出庭律师轮数",
+      "other_turns": "其他或未识别发言人轮数",
+      "justice_seconds": "大法官各轮stop−start之和（秒，2位）",
+      "advocate_seconds": "列名出庭律师各轮时长之和（秒，2位）",
+      "other_seconds": "其他各轮时长之和（秒，2位）"
+    }
+  },
+  {
+    "id": "case_017",
+    "query": "对美国第118届国会Public Law 118-1至118-100，找到各自原始法案，比较从提出到成法的耗时。依据BILLSTATUS原始记录，统计截至成法日（含当日）的全部action记录及IntroReferral、Committee、Floor、ResolvingDifferences、President五类记录数，不去重；共同提案人数按截至该日曾加入的不同bioguideId计，含后来撤回者。制作按日历耗时降序排列的提出日→成法日水平区间图（并列按法律号升序），终点大小表示全部action数、颜色区分法案类型，标出耗时天数；悬停展示各项统计。保留零值，不按动作文字另行分类；提交完整表、离线图和基于该表的代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "congress": "国会届次，118",
+      "law_number": "Public Law 118-后的序号，1—100",
+      "bill_type": "原始法案类型枚举：HR、S、HJRES、SJRES",
+      "bill_number": "该类型的原始法案整数编号",
+      "introduced_date": "原始法案提出日，YYYY-MM-DD",
+      "enacted_date": "成为公共法律之日，YYYY-MM-DD",
+      "cosponsor_count": "成法日及以前曾加入的共同提案人ID去重数",
+      "actions_total": "成法日及以前的全部actions/item条数",
+      "actions_intro_referral": "type=IntroReferral的action条数",
+      "actions_committee": "type=Committee的action条数",
+      "actions_floor": "type=Floor的action条数",
+      "actions_resolving_differences": "type=ResolvingDifferences的action条数",
+      "actions_president": "type=President的action条数"
+    }
+  },
+  {
+    "id": "case_018",
+    "query": "比较2020—2024各赛季实际举行的前9场F1大奖赛中，每场正赛最终名次前5位车手的排位赛与正赛最高测速：采用FIA的Speed Trap、Finish Line、Intermediate 1、Intermediate 2四测点，均为该场次该阶段最高速度（km/h，1位），不使用练习赛、冲刺赛或圈均速。按赛季、站次、车号列全表，来源明确无记录才留空。制作并排的排位赛、正赛和正赛减排位赛三张热力图：行按站次再车号、列为四测点，两张绝对值图共用色域，差值图以0为中心；可切换赛季，默认2024，悬停显示两阶段值与差值。提交完整表、离线交互图及基于该表的代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "season": "赛季年份",
+      "round": "该赛季实际举行的大奖赛站次，1—9",
+      "car_number": "该场赛车整数号码",
+      "qual_speed_trap_kmh": "排位赛 Speed Trap最高速度（km/h，1位）",
+      "qual_finish_line_kmh": "排位赛 Finish Line最高速度（km/h，1位）",
+      "qual_intermediate1_kmh": "排位赛 Intermediate 1最高速度（km/h，1位）",
+      "qual_intermediate2_kmh": "排位赛 Intermediate 2最高速度（km/h，1位）",
+      "race_speed_trap_kmh": "正赛 Speed Trap最高速度（km/h，1位）",
+      "race_finish_line_kmh": "正赛 Finish Line最高速度（km/h，1位）",
+      "race_intermediate1_kmh": "正赛 Intermediate 1最高速度（km/h，1位）",
+      "race_intermediate2_kmh": "正赛 Intermediate 2最高速度（km/h，1位）"
+    }
+  },
+  {
+    "id": "case_019",
+    "query": "搜集2006年1月至2024年12月（含两端）美国国内航空客运与美加跨境货运的月度数据：从美国运输统计局（BTS）交通服务指数（TSI）月度数据中取美国国内航空定期客运航班登机人数（enplane_d，千人）、经季节调整的对应登机人数（enplane_d_d11，千人）、国内客座率（load_factor_d，%）和国内收入客英里（rpm_d，千客英里）；从BTS月度运输统计中取美加跨境货运货值（transborder_u_s_canada_freight，现价美元）和美加入境卡车通行次数（u_s_canada_incoming_truck_crossings，次）。逐月对齐同一日历月，登机人数、收入客英里、货运货值和卡车次数四舍五入取整数，国内客座率保留一位小数，缺失保留并注明。整理数据表，绘制连接散点图：x轴为美加跨境货运货值、y轴为国内登机人数，按时间顺序用线段连接各月数据点、点色表示年份，展示两者的共同变化轨迹，悬停查看年月及全部六项数值。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "year": "统计年份",
+      "month": "统计月份(1-12)",
+      "enplane_d": "美国国内航空定期客运航班登机人数(千人)",
+      "enplane_d_d11": "经季节调整的国内登机人数(千人)",
+      "load_factor_d": "国内客座率(%)",
+      "transborder_u_s_canada_freight": "美加跨境货运货值(现价美元)",
+      "u_s_canada_incoming_truck_crossings": "美加入境卡车通行次数(次)",
+      "rpm_d": "美国国内定期客运航班的收入客英里（千客英里）"
+    }
+  },
+  {
+    "id": "case_020",
+    "query": "以剑桥市开放数据中的 Certified Buildings 名录为依据，选取截至2024年12月31日至少获得过一项可核验的 LEED 或 ENERGY STAR 认证的建筑项目。仅根据截止日期前的认证记录确定项目资格及认证标签，忽略此后获得的认证。所有认证时间均无法确定的项目予以排除（同一建筑ID的多条记录内容完全相同时只保留一条，内容不同的项目记录分别保留），逐栋匹配剑桥市2023年和2024年建筑能源披露（BEUDO）数据：建筑ID与两年各自的BEUDO中buildings_included恰好为一栋的记录精确匹配（去除首尾空白后比对），任一年无法按此规则唯一匹配的名单行排除并注明。整理匹配建筑的建筑ID、项目名称、LEED认证等级（未公布等级或截至截止日无有效LEED认证的记为Not LEED）、是否在截止日前获得ENERGY STAR认证、披露年份、主要物业类型、总温室气体排放量（公吨CO2e）、天然气排放量（公吨CO2e）、自报建筑面积（平方英尺）和建成年份，披露指标取各年原值，每个项目每个披露年一行，认证标签为截至2024年12月31日的固定分组。在同一图中按年度上下排列克利夫兰点图，共用强度横轴：按LEED认证等级分组，组内按单位面积温室气体排放（总排放÷建筑面积）降序排列，每栋建筑一个点，颜色区分是否ENERGY STAR认证，标出各组中位数，悬停查看全部原始字段；建筑面积缺失的建筑不参与单位面积排序，在图内单独列出并注明。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "building_id": "建筑ID",
+      "project_name": "项目名称",
+      "leed_level": "截至2024年12月31日可核验的LEED认证等级（无有效认证或未公布等级记Not LEED）",
+      "energy_star_certified": "截至2024年12月31日是否获得过ENERGY STAR认证",
+      "data_year": "披露年份",
+      "beudo_property_type": "主要物业类型",
+      "total_ghg_emissions": "总温室气体排放量(公吨CO2e)",
+      "natural_gas_emissions": "天然气排放量(公吨CO2e)",
+      "property_gfa": "自报建筑面积(平方英尺)",
+      "year_built": "建成年份"
+    }
+  },
+  {
+    "id": "case_021",
+    "query": "用 NPS Visitor Use Statistics 2024 数据包的州拆分文件，选择 2016–2024 年间 TRV 记录见于至少两个州代码的管理单元。每条有 TRV 的单元、州、年月记录保留管理单元代码、州代码、年份、月份、TRV、CL、TT、TRVS 和 BC；某指标无对应行时记 null。另取 FRED 各州当年居民人口（州缩写加 POP，千人换算为人）。用单元下拉选择器（默认 GRSM）切换两幅月度折线图，按州区分每万名州居民对应的游憩访问次数及四类过夜数之和（两图均按每万人折算，不代表游客居住地，悬停显示原数及人口）；有缺失的过夜总数留空。",
+    "language": "zh-CN",
+    "attributes": {
+      "unit": "UnitCode 管理单元代码",
+      "state": "StateID 州代码",
+      "year": "Year 年",
+      "month": "Month 月",
+      "recreation_visits": "TRV 游憩访问次数",
+      "concession_lodging_nights": "CL 特许经营住宿过夜数",
+      "nps_tent_nights": "TT NPS 帐篷露营过夜数",
+      "nps_rv_nights": "TRVS NPS 房车露营过夜数",
+      "backcountry_nights": "BC 野外过夜数",
+      "state_population": "州年居民数（人）"
+    }
+  },
+  {
+    "id": "case_022",
+    "query": "收集得州 HB 1378 地方政府债务申报公开名录中标记为 FY2016、FY2018 和 FY2021 的申报记录。每行对应一个财政年度与一个 Application ID，保留当年标记、申请编号及名录中的英文 Entity Type。排除编号或机构类型为空、标记财年不符、或同一年度名录内编号出现多次的记录。按年度计算各机构类型的申报数及占该年全部纳入记录的比例，绘制带百分比标注的热力图，年度为列、机构类型为行、颜色表示占比，悬停显示同一单元格的申报数和占比。交付完整数据表、离线交互图和 Python/Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "fiscal_year": "申报名录的标记财年",
+      "application_id": "申报记录的 Application ID，字符串",
+      "entity_type": "机构类型，保留原始英文类别"
+    }
+  },
+  {
+    "id": "case_023",
+    "query": "搜集埃德蒙顿市开放数据中2024年1月1日至12月31日全部气象站的逐日天气记录：站点ID、站点名称、日期（YYYY-MM-DD）、日最高气温（℃）、日最低气温（℃）、日平均气温（℃）、日总降水量（mm）和站点海拔（米），数值按来源原值；个别站点个别日子未记录降水量时该格留空并注明。整理数据表，绘制小提琴图：按站点海拔从低到高排列站点，每个站点一列，分别展示该站2024年日最高气温与日最低气温的分布（小提琴沿气温轴方向，中位数用刻度标出），悬停查看站点名称、海拔、记录天数及该站最高/最低气温的最小值、中位数、最大值。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "station_id": "气象站ID",
+      "station_name": "气象站名称",
+      "date": "日期(YYYY-MM-DD)",
+      "maximum_temperature_c": "日最高气温(℃)",
+      "minimum_temperature_c": "日最低气温(℃)",
+      "mean_temperature_c": "日平均气温(℃)",
+      "total_precipitation_mm": "日总降水量(mm)",
+      "station_elevation_m": "站点海拔(米)"
+    }
+  },
+  {
+    "id": "case_024",
+    "query": "搜集纽约市车队实际燃油经济性（NYC Real-World Fuel Efficiency）全部记录：年份、品牌、车型、是否混合动力、车型分类、车辆数、实际燃油经济性（mpg）、EPA预期油耗（加仑）、实际与EPA城市标定的偏差比值（按来源公布值，如-0.16表示比EPA城市标定低16%）及每英里燃料成本（美元，去掉货币符号），数值按来源原值。整理数据表，绘制发散条形图：y轴按偏差比值从高到低排列全部车型（同值按实际燃油经济性降序、再按车型名称升序），x轴为偏差比值、以0为基线，非负值用一种颜色、负值用另一种颜色，悬停查看全部字段。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "year": "车型年份",
+      "make": "品牌",
+      "model": "车型",
+      "hybrid_non_hybrid": "是否混合动力",
+      "standard_type": "车型分类",
+      "vehicle_count": "车辆数",
+      "actual_fuel_economy_geotab": "实际燃油经济性(mpg)",
+      "epa_expected_fuel": "EPA预期油耗(加仑)",
+      "percent_difference_actual": "实际与EPA城市标定偏差比值",
+      "fuel_costs_per_mile": "每英里燃料成本(美元)"
+    }
+  },
+  {
+    "id": "case_025",
+    "query": "搜集纽约市教育局2021—2022学年双语项目清单的全部记录：行政区、学区、学校编号、学校名称、学校类别、项目类型（Dual Language或Transitional Bilingual Education）、语言和特殊教育模式（未注明的记Not Applicable），按来源原值。整理数据表，绘制矩形树图：按项目类型分两大组，组内每种语言一块矩形，面积与该语言记录数成比例，颜色区分语言，标注语言名称与记录数，悬停查看语言、项目类型、记录数、占全部记录的比例及各行政区数量明细。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "borough": "行政区",
+      "district": "学区",
+      "school": "学校编号",
+      "school_name": "学校名称",
+      "school_category": "学校类别",
+      "program": "项目类型",
+      "language": "语言",
+      "special_education_model": "特殊教育模式"
+    }
+  },
+  {
+    "id": "case_026",
+    "query": "搜集纽约地铁2022年1月至2024年12月各线路高峰与非高峰时段的月度乘客出行表现数据，记录月份、线路、时段、乘客数量估计值、额外站台等待时间、额外车内运行时间及乘客旅程时间达标率。乘客数量取整，额外站台等待时间与额外车内运行时间保留三位小数，旅程时间达标率保留四位小数（来源0–1比例），均按 ROUND_HALF_UP。比较不同线路在高峰和非高峰时段的出行表现变化，绘制支持线路切换的分面折线图，分别展示额外站台等待时间、额外车内运行时间及旅程时间达标率，以颜色区分时段。默认展示1号线，悬停显示月份、时段、乘客数量及对应指标值。缺失月份保留断点。交付数据表、离线交互图和 Python/Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "month": "统计月份(YYYY-MM)",
+      "line": "地铁线路",
+      "period": "时段(peak/offpeak)",
+      "num_passengers": "估计乘客数量(人)",
+      "additional_platform_time": "额外站台等待时间(分钟)",
+      "additional_train_time": "额外车内运行时间(分钟)",
+      "customer_journey_time": "乘客旅程时间达标率(0–1比例)"
+    }
+  },
+  {
+    "id": "case_027",
+    "query": "搜集加拿大埃德蒙顿市开放数据中的2021 年 6 月 25 日发布的 Sports Fields 名录。每行对应一个原表系统行 ID（:id），保留英文场地类型以及 length、width 原始数值，不转换单位。只纳入系统行 ID 非空且在全名录中恰好出现一次、type 非空、length 和 width 均为正有限数的记录。对每类至少 30 条的场地，计算较大尺寸除以较小尺寸，画按场地类型分色的经验累积分布阶梯图。横轴为比值，纵轴为不超过该值的组内比例，相同比值合并成一次跳跃，悬停显示场地类型、比值、累计比例和组内样本数。数据表仍保留所有符合纳入规则的类型。交付数据表、离线交互图和 Python/Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "field_id": "Socrata 原表系统行 ID（:id）",
+      "field_type": "原发布面图层的英文 type",
+      "length": "源表 length 数值，原刻度",
+      "width": "源表 width 数值，原刻度"
+    }
+  },
+  {
+    "id": "case_028",
+    "query": "搜集美国疾控中心（CDC）公开的餐厅食品安全文化实证测量调查（Development of an Empirically Derived Measure of Food Safety Culture in Restaurants）的全部受访记录：观测编号、调查地点（1-8）、问卷语言（English/Spanish），以及六道李克特五档问题的原始作答（q4 员工在该洗手时会洗手、q5 员工用裸手接触无需烹饪的食物、q6 员工呕吐或腹泻时仍带病工作、q13 因工作太多员工只能抄近路、q14 管理者鼓励员工遵守食品安全规则、q16 管理者鼓励员工报告食品安全问题；选项为 Strongly agree/Agree/Neither agree nor disagree/Disagree/Strongly disagree）。整理数据表，绘制散点矩阵图：将六个问题按五档作答映射为1-5分，两两展示得分关系，重点观察q4（洗手行为）与q14（管理者鼓励）的关联，点按调查地点着色，悬停查看观测编号、地点、语言及该两点问题的原始作答。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "observation": "观测编号",
+      "site": "调查地点(1-8)",
+      "language": "问卷语言",
+      "q4": "员工在该洗手时会洗手(李克特五档)",
+      "q5": "员工用裸手接触无需烹饪的食物(李克特五档)",
+      "q6": "员工呕吐或腹泻时仍带病工作(李克特五档)",
+      "q13": "因工作太多员工只能抄近路(李克特五档)",
+      "q14": "管理者鼓励员工遵守食品安全规则(李克特五档)",
+      "q16": "管理者鼓励员工报告食品安全问题(李克特五档)"
+    }
+  },
+  {
+    "id": "case_029",
+    "query": "搜集纽约州MTA公交车乘客环境调查（MTA Bus Passenger Environment Survey: 2015-2019）公开的全部月度记录：统计月份（YYYY-MM）、行政区（Brooklyn/Bronx/Manhattan/Queens/Staten Island）、线路类型（EXP 快车或 LCL/LTD 慢车）以及外观、信息、设备三项乘车环境评分（0-1，来源原文标 None 的记缺失）。整理数据表，绘制分面折线图：外观、信息、设备三个评分各一个面板，x轴为月份，y轴为评分，按行政区着色、按线路类型区分线型（快车实线、慢车虚线），展示2015年1月至2019年5月各行政区乘车环境评分的变化，悬停查看该月三项评分与线路类型，缺失月份保留断点。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "month": "统计月份(YYYY-MM)",
+      "borough": "行政区",
+      "trip_type": "线路类型(EXP/LCL/LTD)",
+      "appearance_score": "外观评分(0-1)",
+      "information_score": "信息评分(0-1，缺失记null)",
+      "equipment_score": "设备评分(0-1)"
+    }
+  },
+  {
+    "id": "case_030",
+    "query": "搜集纽约市2012年SAT学校成绩（2012 SAT Results）的全部学校记录：学校编号（DBN）、学校名称、参加SAT考试人数、阅读平均分、数学平均分和写作平均分；来源以 's' 表示数据抑制的记缺失并保留该行。整理数据表，绘制排名条形图：对有成绩的学校按三科平均分的算术平均（阅读+数学+写作之和除以3，保留两位小数）从高到低排列，同分按学校编号升序，每个学校一条横条，长度表示该均值，悬停查看学校编号、名称、人数与三科分数；无成绩的57所学校不参与排序，在图内以文字单独列出。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "dbn": "学校编号(DBN)",
+      "school_name": "学校名称",
+      "num_of_sat_test_takers": "参加SAT考试人数",
+      "sat_critical_reading_avg_score": "阅读平均分",
+      "sat_math_avg_score": "数学平均分",
+      "sat_writing_avg_score": "写作平均分"
+    }
+  },
+  {
+    "id": "case_031",
+    "query": "搜集美国疾控中心（CDC）公开的食源性疾病暴发环境前因数据（2017—2019年，NORS）的全部记录：暴发编号、场所编号、年份和污染前因（按来源公布的前因原文）。整理数据表，绘制分布图：横条图按各前因类型的记录总数从高到低排列，条内按年份分段堆叠（2017/2018/2019不同颜色），悬停查看前因类型、各年份记录数及总数，标注前因总数与年份构成。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "id": "暴发编号",
+      "siteid": "场所编号",
+      "year": "年份(2017-2019)",
+      "contributing_factor": "污染前因（来源原文）"
+    }
+  },
+  {
+    "id": "case_032",
+    "query": "从斯德哥尔摩国际和平研究所（SIPRI）军费数据库工作簿中，搜集按2024年军费（现价美元）最高的45个国家在2015年至2024年（含两端）每一年的数据：国家名称、年份、军费（现价百万美元）和军费占GDP比重（按来源公布值）。整理数据表，绘制斜率图：x轴只有2015和2024两个年份刻度，每个国家一条线段连接其2015年与2024年军费（y轴对数刻度），颜色区分2024年军费高于还是低于2015年，线段末端标注国家名称，悬停查看该国2015至2024年全部年份军费与GDP占比。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "country": "国家名称（按SIPRI工作簿原文）",
+      "year": "年份(2015-2024)",
+      "expenditure_million_current_usd": "军费(现价百万美元)",
+      "share_gdp": "军费占GDP比重"
+    }
+  },
+  {
+    "id": "case_033",
+    "query": "搜集奥斯汀市开放数据中创意空间、演出场所、画廊与博物馆名录（2016年发布的静态名录）的全部记录：条目编号、场所名称、场所类型（assettype）、艺术门类（discipline）、议会选区（councildistrict，空值记0）和名录更新年份。整理数据表，绘制分面环形图：每个议会选区一个小环形，扇区面积与该选区各场所类型的记录数成比例，颜色区分场所类型，悬停查看场所类型、记录数、占该选区比例及各艺术门类数量明细；无选区信息的条目归入0号环。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "camp_id": "条目编号",
+      "name_common": "场所名称",
+      "assettype": "场所类型",
+      "discipline": "艺术门类",
+      "councildistrict": "议会选区(空值记0)",
+      "year_updated": "名录更新年份"
+    }
+  },
+  {
+    "id": "case_034",
+    "query": "搜集加州州主计长 ByTheNumbers 中交通规划机构支出申报数据（fiscal_year 2015 至 2023、且行更新时间不晚于 2024-12-31 的历史记录）：对每个机构每个财年，将 type 为 Expenditures 或 Expenditures/Expenses 的全部行 value 求和得到该机构该财年支出总额（现价美元，四舍五入到整数美元），并记录其行数。整理数据表，绘制名次轨迹图（bump chart）：x轴为财年、y轴为该财年支出总额名次（1 为最高，同值按机构名称升序），每个机构一条线，标注各机构名称，悬停查看机构、财年、支出总额、名次与行数。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "entity_name": "交通规划机构名称",
+      "fiscal_year": "财年(2015-2023)",
+      "expenditures_sum": "该机构该财年支出总额(现价美元)",
+      "line_count": "该机构该财年申报行数"
+    }
+  },
+  {
+    "id": "case_035",
+    "query": "搜集芝加哥公立学校进度报告卡（2011-2012，静态数据）的全部学校记录：学校编号、学校名称、学段（ES 小学/HS 高中/MS 初中）、安全评分（0-100，来源缺失记 null）、每百名学生违纪率、平均学生出勤率（%）、环境评分（0-100）和绩效政策等级（Level 1/2/3/Not Enough Data/NDA）。整理数据表，绘制对照图：按学段分组，两个面板分别展示平均出勤率与每百名学生违纪率，每个学校一个点、各组标注中位数，颜色区分学段，悬停查看学校编号、名称、学段、三项数值与绩效等级；安全或环境评分缺失不参与对照但在图中单独列出。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "school_id": "学校编号",
+      "name_of_school": "学校名称",
+      "elementary_or_high_school": "学段(ES/HS/MS)",
+      "safety_score": "安全评分(0-100)",
+      "rate_of_misconducts_per_100_students_": "每百名学生违纪率",
+      "average_student_attendance": "平均学生出勤率(%)",
+      "environment_score": "环境评分(0-100)",
+      "cps_performance_policy_level": "绩效政策等级"
+    }
+  },
+  {
+    "id": "case_036",
+    "query": "从世界卫生组织全球卫生观察站（WHO GHO）搜集世界银行2024年7月官方经济体分类表中全部中低收入经济体（Low income、Lower middle income 与 Upper middle income）2019年与2021年出生时预期寿命的男女值（WHOSIS_000001，按 SEX_FMLE 与 SEX_MLE 分别取值，保留一位小数）：国家 ISO3 代码、统计年份、女性出生时预期寿命（岁）和男性出生时预期寿命（岁）。整理数据表，绘制哑铃图：按2021年男女差距（女性减男性）最大的前50个国家排列，上下两幅分别展示2019年与2021年，每个国家一行、女性与男性两个点用线段连接，颜色区分性别；悬停查看国家代码、年份、男女值及差距。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "country": "国家ISO3代码",
+      "year": "统计年份(2019/2021)",
+      "female_life_expectancy": "女性出生时预期寿命(岁)",
+      "male_life_expectancy": "男性出生时预期寿命(岁)"
+    }
+  },
+  {
+    "id": "case_037",
+    "query": "根据世界银行 2024 年 7 月发布的经济体名单（World Bank list of economies），找出地区归为 Sub-Saharan Africa 的全部经济体及其 ISO3 代码。固定使用这份名单，从世界银行公开数据中逐年搜集各经济体 2000–2024 年的GDP 年增长率（NY.GDP.MKTP.KD.ZG，%，保留两位小数）。每个经济体每年保留一行，缺失值记为 null，年度统计仅使用当年有值的记录。以年份为横轴、GDP 年增长率为纵轴，为各经济体绘制浅色折线，缺失处断开。用深色折线标出年度中位数，用区间带展示各年最小值至最大值的范围。悬停显示经济体、年份与增长率。交付数据表、离线交互图和 Python/Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "iso3": "经济体 ISO3 代码",
+      "year": "年份(2000-2024)",
+      "gdp_growth": "GDP年增长率(%)"
+    }
+  },
+  {
+    "id": "case_038",
+    "query": "从世界卫生组织全球卫生观察站搜集2019年与2021年各国（按 COUNTRY 取值，排除 PRI、PSE）的健康预期寿命（WHOSIS_000002，HALE，两性合计）与出生时预期寿命（WHOSIS_000001，两性合计）：国家 ISO3 代码、统计年份、健康预期寿命（岁）和出生时预期寿命（岁），均保留一位小数。另取 WHO 国别概览中 2021 年经常性卫生支出占 GDP 百分比，作为两年的统一分组依据；概览未列该年值记 null。绘制散点图：x轴为出生时预期寿命、y轴为健康预期寿命，每个国家-年份一个点，颜色区分年份，按支出占比低于 5%、至少 5% 或缺失区分点形，悬停同时列出支出占比。画一条 y=x 参考线；悬停查看国家、年份与两项寿命。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "country": "国家ISO3代码",
+      "year": "统计年份(2019/2021)",
+      "healthy_life_expectancy": "健康预期寿命(岁)",
+      "life_expectancy": "出生时预期寿命(岁)",
+      "health_spending_2021": "2021 年经常性卫生支出占 GDP 百分比，按国别概览原值"
+    }
+  },
+  {
+    "id": "case_039",
+    "query": "以 NOAA 1991–2020 年美国逐日气候常值站点名录为准，选取美国本土连续 48 州中位于西经 100° 以东、站号以 USW 开头且标有 GSN 的全部站点。从 GHCN-Daily 搜集各站 2013–2014 年的日最高和最低气温，仅保留两项均有观测且质量标记均为空的站日，换算为摄氏度并保留一位小数。合并各站两年观测，按 1 至 12 月自上而下画日最高气温密度山脊图，悬停显示月份、站日数、最低气温最小值和最高气温最大值。",
+    "language": "zh-CN",
+    "attributes": {
+      "station": "GHCN-Daily 站号",
+      "date": "日期(YYYY-MM-DD)",
+      "tmax_c": "日最高气温(℃)",
+      "tmin_c": "日最低气温(℃)"
+    }
+  },
+  {
+    "id": "case_040",
+    "query": "针对欧盟统计局（Eurostat）官方国家代码名录中截至 2024 年底的全部欧盟成员国，从 Eurostat gov_10a_exp 数据集搜集政府支出按功能分类（COFOG）的数据：27 个欧盟国家 2021 与 2022 年的政府总支出（na_item=TE、sector=S13、unit=PC_GDP，占 GDP 百分比）按 10 个 COFOG 功能（GF01 一般公共服务至 GF10 社会保障）的份额。收集欧盟国别概览 EU Member State 所列起始年（创始成员按概览），按起始年早于 2004 和其余国家分组。每组按 2021 年十项合计降序、同值按代码升序排列，分两年面板画 100% 横向堆叠条，按功能分色，悬停看国别、成员起始年、年份、功能和原值。",
+    "language": "zh-CN",
+    "attributes": {
+      "geo": "国家代码",
+      "cofog99": "COFOG功能代码",
+      "year": "年份(2021/2022)",
+      "value": "该功能支出占GDP(%)",
+      "eu_entry": "欧盟国别概览 EU Member State 所列起始年"
+    }
+  },
+  {
+    "id": "case_041",
+    "query": "针对欧盟统计局（Eurostat）官方国家代码名录中截至 2024 年底的全部欧盟成员国，从 Eurostat sdg_08_10 数据集搜集 27 个欧盟国家 2000 至 2024 年（含两端）的实际人均 GDP 年度增长率（na_item=B1GQ、unit=CLV_PCH_PRE_HAB，%）：国家代码、年份和增长率（保留两位小数，来源无值记 null）。整理数据表，绘制趋势图：x轴为年份，y轴为增长率（%），每个国家一条淡色折线，缺失断线。收集欧盟国别概览 EU Member State 所列起始年（创始成员按概览），以深色折线分别标出 2004 年前加入和其余国家的年度中位数；悬停查看国家与年份及增长率。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "geo": "国家代码",
+      "year": "年份(2000-2024)",
+      "gdp_growth": "实际人均 GDP 年增长率（%）",
+      "eu_entry": "欧盟国别概览 EU Member State 所列起始年"
+    }
+  },
+  {
+    "id": "case_042",
+    "query": "针对欧盟统计局（Eurostat）官方国家代码名录中截至 2024 年底的全部欧盟成员国，从 Eurostat 搜集 27 个欧盟国家 2000 至 2023 年（含两端）的温室气体人均排放量（sdg_13_10，src_crf=TOTXMEMO、unit=T_HAB，吨/人）与人均 GDP（sdg_08_10，unit=CLV20_EUR_HAB，2020 年不变价欧元）：国家代码、年份、人均温室气体排放量（吨/人）和人均 GDP（欧元）。来源缺失记 null，缺坐标的记录不画点。收集欧盟国别概览 EU Member State 所列起始年（创始成员按概览），按观测年是否已到成员起始年区分点形，绘制散点图：x轴为人均 GDP（对数刻度）、y轴为人均温室气体排放量，每个国家-年份一个点，颜色区分年份，悬停查看国家、年份与成员起始年与两项数值。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "geo": "国家代码",
+      "year": "年份(2000-2023)",
+      "ghg_per_capita_t": "人均温室气体排放(吨/人)",
+      "gdp_per_capita_eur": "人均GDP(欧元,不变价)",
+      "eu_entry": "欧盟国别概览 EU Member State 所列起始年"
+    }
+  },
+  {
+    "id": "case_043",
+    "query": "根据世界银行 2024 年 7 月发布的经济体名单（World Bank list of economies），找出地区归为 Sub-Saharan Africa 的全部经济体及其 ISO3 代码。固定使用这份名单，从世界银行公开数据中逐年搜集各经济体 2000–2024 年的人均 GDP（NY.GDP.PCAP.CD，现价美元，保留一位小数）。每个经济体每年保留一行，缺失值记为 null，年度统计仅使用当年有值的记录。绘制山脊图，从上到下按 2000–2024 年排列，以对数刻度展示各年人均 GDP 分布。悬停显示年份、有数据的经济体数量及当年最小值、中位数和最大值。交付数据表、离线交互图和 Python/Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "iso3": "经济体 ISO3 代码",
+      "year": "年份(2000-2024)",
+      "gdp_per_capita_usd": "人均GDP(现价美元)"
+    }
+  },
+  {
+    "id": "case_044",
+    "query": "从 Eurostat nama_10r_2gdp 数据集搜集归属欧盟27个成员国（按欧盟统计局官方国家代码名录截至2024年底的两位成员国代码前缀界定）的全部 NUTS 区域 2021 与 2022 年人均 GDP（unit=EUR_HAB，欧元/人）：区域代码、年份和人均 GDP（四舍五入到整数欧元）。整理数据表，绘制排名条形图：按 2022 年人均 GDP 从高到低排列全部区域（同值按区域代码升序），每个区域一条横条，悬停查看区域代码、年份与人均 GDP。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "geo": "区域代码",
+      "year": "年份(2021/2022)",
+      "gdp_per_capita_eur": "人均GDP(欧元)"
+    }
+  },
+  {
+    "id": "case_045",
+    "query": "根据世界银行 2024 年 7 月发布的经济体名单（World Bank list of economies），找出地区归为 Sub-Saharan Africa 的全部经济体及其 ISO3 代码。固定使用这份名单，从世界银行公开数据搜集这些经济体 2010 至 2024 年（含两端）GDP 的部门构成：农业增加值占 GDP 比重（NV.AGR.TOTL.ZS，%）、工业增加值占 GDP 比重（NV.IND.TOTL.ZS，%）和服务业增加值占 GDP 比重（NV.SRV.TOTL.ZS，%），以及国家 ISO3 代码与年份；三项比重均保留两位小数，来源无值记 null。整理数据表，绘制 100% 堆叠条形图：取 2024 年（若无 2024 年值则取该国有值的最新一年）每个国家一条横条，按服务业份额从高到低排序，条内按农业、工业、服务业三段堆叠（归一化到 100%），颜色区分部门，悬停查看国家、年份与三项份额。交付数据表、离线交互图和Python/Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "iso3": "国家ISO3代码",
+      "year": "年份(2010-2024)",
+      "agri_share_pct": "农业增加值占GDP(%)",
+      "industry_share_pct": "工业增加值占GDP(%)",
+      "services_share_pct": "服务业增加值占GDP(%)"
+    }
+  },
+  {
+    "id": "case_046",
+    "query": "搜集剑桥市BEUDO中2023统计年原表全部申报单元的编号、类别、现场能源强度与温室气体总排放，未公开值记null。画气泡散点图比较能源强度与排放的关系，横轴为现场能耗强度，纵轴为排放，按类别着色，以自报建筑面积编码点面积；缺少坐标的记录保留在表中。悬停显示原始指标，交付宽表、离线图及Altair代码。数值比较采用ROUND_HALF_UP保留三位小数。",
+    "language": "zh-CN",
+    "attributes": {
+      "id": "申报编号",
+      "year": "统计年",
+      "category": "BEUDO类别",
+      "eui": "现场能源强度 kBtu/ft²",
+      "emissions": "总排放 tCO₂e",
+      "area": "自报建筑面积 ft²"
+    }
+  },
+  {
+    "id": "case_047",
+    "query": "搜集纽约市2016–17学年持证体育教师校级表中每校的DBN、行政区、学段、注册学生数、全职持证体育教师及来源发布的全兼职合计教师数。按行政区分面，在同一尺度用点图对照各学段每千名学生的两种教师口径，先合计人数再除以合计注册人数，悬停展示分子分母和比率。交付宽表、离线图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "dbn": "学校DBN",
+      "borough": "行政区",
+      "level": "原表学段",
+      "enrollment": "学生数",
+      "full_time": "全职持证体育教师数",
+      "total_pe": "原表全兼职教师合计"
+    }
+  },
+  {
+    "id": "case_048",
+    "query": "搜集布朗克斯区2006—2011年ELA校级成绩中All Students、三年级记录，记录学校DBN、考试年、参试人数、平均量尺分和四等级人数。原表空值或压制字段记null。对2011年平均分有值的学校按平均分降序、同分按DBN升序，画前30名棒棒糖图，显示名次，悬停查看原始指标。交付宽表、离线图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "dbn": "学校DBN",
+      "year": "考试年",
+      "tested": "参试人数",
+      "mean_score": "平均量尺分",
+      "level1": "等级1人数",
+      "level2": "等级2人数",
+      "level3": "等级3人数",
+      "level4": "等级4人数"
+    }
+  },
+  {
+    "id": "case_049",
+    "query": "搜集CDC州及领地公共场所口罩令按日表中美国人口普查局2020年分区South与West两区（含华盛顿特区）2021年1—3月各辖区的简称、日期、命令代码及公共场所要求原表标志（Yes/No/NA，NA保留为null）。绘制按日的100%堆叠面积图，以代码分色，分母为当日来源中的辖区数。悬停显示日期、代码和辖区数。同时按日期和辖区匹配 JHU CSSE 美国州级日报的 Confirmed 累计确诊数，缺报记 null。悬停同时展示各代码组有报告的辖区数及累计确诊数之和，全缺失时合计留空。交付宽表、离线图及 Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "jurisdiction": "来源辖区简称",
+      "day": "日期 ISO",
+      "code": "来源命令代码",
+      "public_required": "Yes或No，NA记null",
+      "confirmed": "当日 JHU CSSE 日报累计确诊数，缺报记 null"
+    }
+  },
+  {
+    "id": "case_050",
+    "query": "搜集CDC县级酒吧停业与重开命令表中阿拉巴马州2020年4—6月全部县日记录，保留五位县FIPS、日期、命令代码及原表行动（NA记null）。按命令代码分色画每日县数阶梯折线，没有该代码的日期按0计。悬停显示日期、代码和县数。同时按日期和辖区匹配 JHU CSSE 全球县级日报的 Confirmed 累计确诊数，缺报记 null。悬停同时展示各代码组有报告的县数及累计确诊数之和，全缺失时合计留空。交付宽表、离线图及 Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "county": "五位县FIPS",
+      "day": "日期 ISO",
+      "code": "原表命令代码",
+      "action": "来源行动标签，NA记null",
+      "confirmed": "当日 JHU CSSE 日报累计确诊数，缺报记 null"
+    }
+  },
+  {
+    "id": "case_051",
+    "query": "搜集MLB 1995—2024年常规赛最终积分榜逐队数据，记录赛季、球队数字ID、所属联盟数字ID、胜负场数、得失分及来源胜率。各年各联盟按来源胜率降序、同值按球队ID升序排名，以年度×球队热力图对比名次，按联盟分面，悬停查看胜负场与得失分。交付宽表、离线图及Altair代码。数值比较采用ROUND_HALF_UP保留三位小数。",
+    "language": "zh-CN",
+    "attributes": {
+      "season": "常规赛年份",
+      "team": "球队数字ID",
+      "league": "联盟数字ID",
+      "wins": "胜场",
+      "losses": "负场",
+      "runs_scored": "得分",
+      "runs_allowed": "失分",
+      "pct": "来源胜率，0至1"
+    }
+  },
+  {
+    "id": "case_052",
+    "query": "以 NOAA 1991–2020 年美国逐日气候常值站点名录为准，选取美国本土连续 48 州中位于西经 100° 以西、站号以 USW 开头且标有 GSN 的全部站点。搜集各站 2024 年 GHCN-Daily 逐日降水量（PRCP）。仅保留质量标记为空的观测，包括零值，以毫米为单位保留一位小数。按站分面绘制逐月日降水量箱线图，叠加日值散点，悬停显示日期和降水量。",
+    "language": "zh-CN",
+    "attributes": {
+      "station": "GHCND站号",
+      "day": "日期 ISO",
+      "precip": "日降水 mm"
+    }
+  },
+  {
+    "id": "case_053",
+    "query": "以欧盟统计局（Eurostat）官方国家代码名录中截至 2024 年底的全部欧盟成员国为范围，搜集欧盟27国2004—2024年按Eurostat能源统计口径的交通REN_TRA与电力REN_ELC可再生能源份额，保留国家代码、年度、部门及百分比，缺失记null。对照2023年各国两部门差距，画横向配对点线图，收集欧盟国别概览 EU Member State 所列起始年（创始成员按概览），先按起始年再按国家代码升序，横轴0至100，悬停查看成员起始年、两部门份额与百分点差。交付宽表、离线图及Altair代码。数值比较采用ROUND_HALF_UP保留三位小数。",
+    "language": "zh-CN",
+    "attributes": {
+      "geo": "Eurostat国家代码",
+      "year": "统计年",
+      "sector": "REN_TRA或REN_ELC",
+      "share": "可再生份额 %",
+      "eu_entry": "欧盟国别概览 EU Member State 所列起始年"
+    }
+  },
+  {
+    "id": "case_054",
+    "query": "以欧盟统计局（Eurostat）官方国家代码名录中截至 2024 年底的全部欧盟成员国为范围，搜集欧盟27国2005—2024年Eurostat全国航空运输旅客数（载运旅客、总运输范围、人数），区分定期与非定期航班，记录国家代码、年度、班次类别及旅客数，缺失记null。另取欧盟国别概览的申根成员起始年，截至 2024 年未加入记 null。按起始年升序（未加入最后，同年按国码），按国家分面画双折线查看长期变化，按班次类分色，缺测断线，悬停展示年度、申根起始年与人数。交付宽表、离线图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "geo": "Eurostat国家代码",
+      "year": "统计年",
+      "schedule": "SCHED或NSCHED",
+      "passengers": "载运旅客 人",
+      "schengen_entry": "截至 2024 年申根成员起始年，未加入记 null"
+    }
+  },
+  {
+    "id": "case_055",
+    "query": "以欧盟统计局（Eurostat）官方国家代码名录中截至 2024 年底的全部欧盟成员国为范围，搜集欧盟27国2004—2023年Eurostat市政废物处理总量TRT、回收量RCY和焚烧（含能源回收）量DSP_I_RCV_E，单位千吨，保留国家、年份、处理代码和数量，未发布记null。收集欧盟国别概览 EU Member State 所列起始年（创始成员按概览），按成员起始年早于 2004 和其余国家分面。以2023年各国处理总量为分母，比较回收、焚烧、其余处理三部分的100%堆叠条形图；其余为总量扣除前两项，有缺值或余量为负的国家不绘制比例、仍保留在表。悬停显示数量与份额。交付宽表、离线图及Altair代码。数值比较采用ROUND_HALF_UP保留三位小数。",
+    "language": "zh-CN",
+    "attributes": {
+      "geo": "Eurostat国家代码",
+      "year": "统计年",
+      "operation": "处理代码 TRT、RCY、DSP_I_RCV_E",
+      "quantity": "数量 千吨",
+      "eu_entry": "欧盟国别概览 EU Member State 所列起始年"
+    }
+  },
+  {
+    "id": "case_056",
+    "query": "用纽约市2016–17及2017–18学年校级 Physical Education Instruction 原表，汇集两年各自五年级 All Students 中 DBN 前两位为 01–32 的全部学校，记录DBN、学年起始年、average_frequency 和 average_minutes，保留原精度。以 DBN 前两位匹配 NYSED 同学年学区五年级注册人数。按DBN配对，以两年分钟数作等比例散点图和 y=x 参考线，按所在学区五年级注册人数上升、持平或下降分色，悬停显示两年学区人数、两年分钟数及分钟数差值；单年记录保留在表中。",
+    "language": "zh-CN",
+    "attributes": {
+      "dbn": "学校DBN",
+      "year": "学年起始年",
+      "frequency": "原表平均体育课频次",
+      "minutes": "原表平均体育课分钟数",
+      "district_grade5": "学区五年级注册人数"
+    }
+  },
+  {
+    "id": "case_057",
+    "query": "从纽约市 Parks 的 Summer Sports Experience 2017–2021 历史表搜集 week_start_date 在2017—2019年的全部记录，保留系统行 ID、行政区、公园、周开始日、周日到周六的出勤及原表周合计。画按星期排列的出勤箱线图，可按行政区切换，保留零出勤。日期以周开始日为准。",
+    "language": "zh-CN",
+    "attributes": {
+      "record_id": "Socrata系统行ID（:id）",
+      "borough": "原表行政区",
+      "park": "原表公园名称",
+      "week_start": "周开始日 YYYY-MM-DD",
+      "sunday": "该星期几出勤人次",
+      "monday": "该星期几出勤人次",
+      "tuesday": "该星期几出勤人次",
+      "wednesday": "该星期几出勤人次",
+      "thursday": "该星期几出勤人次",
+      "friday": "该星期几出勤人次",
+      "saturday": "该星期几出勤人次",
+      "total": "原表 attendance_sum 出勤人次"
+    }
+  },
+  {
+    "id": "case_058",
+    "query": "以纽约市 Public Design Commission 的 Outdoor Public Art Inventory 为准，只收录 date_dedicated 是一个四位年份且介于1900—2024年的记录。记录系统行ID、作品标题、行政区、题献年及 artwork_type2 原分类。用热力图比较各行政区内部的类别占比，悬停给出件数和占比。",
+    "language": "zh-CN",
+    "attributes": {
+      "record_id": "Socrata系统行ID（:id）",
+      "title": "名录 title 原文",
+      "borough": "名录行政区",
+      "year": "单一年份格式的 date_dedicated",
+      "art_type": "名录 artwork_type2 主分类原文"
+    }
+  },
+  {
+    "id": "case_059",
+    "query": "搜集宾州2018 Estimated Municipal Liquid Fuels Allocations Report 中县代码01—22的全部市镇，记录县代码、市镇代码、报告道路英里数、人口、预计总拨款及净拨款（美元）。按县切换，画县内净拨款前10的横条图，净额降序，同值按市镇代码升序，悬停显示道路英里数与人口。",
+    "language": "zh-CN",
+    "attributes": {
+      "county": "来源两位县代码 county_code",
+      "municipality": "来源市镇代码 municipality_code",
+      "road_miles": "报告 miles（英里）",
+      "population": "报告 population（人）",
+      "gross_usd": "预计总拨款（美元）",
+      "net_usd": "预计净拨款（美元）"
+    }
+  },
+  {
+    "id": "case_060",
+    "query": "收集 NHL Stats Team Summary 从1997–98到2023–24（不含停摆的2004–05赛季）每季常规赛的全部球队，记录赛季ID、球队ID、场次、场均射门、进球数、强打进球率及争球胜率（比例）。按赛季切换（默认2023–24）散点图，横轴场均射门、纵轴用进球数除以场次，气泡按争球胜率大小，悬停显示球队ID及指标。场均射门保留五位小数，两项比例保留六位小数。",
+    "language": "zh-CN",
+    "attributes": {
+      "season": "NHL seasonId",
+      "team": "NHL teamId",
+      "games": "Games Played",
+      "shots_pg": "Shots For Per Game",
+      "goals": "Goals For",
+      "power_play": "Power Play Pct（0—1）",
+      "faceoff": "Faceoff Win Pct（0—1）"
+    }
+  },
+  {
+    "id": "case_061",
+    "query": "根据 NOAA NDBC 的历史部署记录，选取2021年1月1日位于北纬30°（含）至40°（不含）、西经70°（含）至80°（不含）范围内，属于 NDBC Meteorological/Ocean 项目、具有五位数字站号且提供气象观测的站点，仅纳入2021—2024年均有 Standard Meteorological 年度档案的站点。搜集各站每周一 UTC 12:00 的气象观测记录，未观测当天不补行。保留站号、UTC时刻、风向、风速、阵风、海平面气压、气温和水温，WDIR 999、WSPD/GST 99.0、PRES 9999.0、ATMP/WTMP 999.0 等官方缺测码记null。合并四年，按站点切换（默认站号最小）画风速直方图，固定2 m/s分箱。",
+    "language": "zh-CN",
+    "attributes": {
+      "station": "NDBC浮标号",
+      "utc": "YYYY-MM-DDT12:00Z",
+      "wind_dir": "WDIR 真北角度",
+      "wind_speed": "WSPD（m/s）",
+      "gust": "GST（m/s）",
+      "pressure": "PRES（hPa）",
+      "air_temp": "ATMP（℃）",
+      "water_temp": "WTMP（℃）"
+    }
+  },
+  {
+    "id": "case_062",
+    "query": "以 2021 年底已设立、位于美国本土连续 48 州的全部国家公园为范围，按英文维基百科美国国家公园列表中的公园主条目链接，搜集 2022 年 1 月至 2024 年 12 月各条目的逐月用户浏览量。每个条目每月一行。按年汇总浏览量，每年对全部入选条目按浏览量降序排名，同值按条目键升序。用排名折线图展示任一年进入前 8 名的条目在三年中的名次变化。",
+    "language": "zh-CN",
+    "attributes": {
+      "article": "英文维基百科主条目链接中 /wiki/ 后的标题键，保留大小写、下划线及消歧后缀，不合并重定向。",
+      "month": "统计月份，格式为 YYYY-MM",
+      "views": "该条目当月所有访问方式合计的用户浏览次数，排除机器人及其他自动访问"
+    }
+  },
+  {
+    "id": "case_063",
+    "query": "在 USGS HCDN-2009 水文气候监测网络中，选取 HUC02 水文区域代码为02、流域面积不低于500且小于1000平方公里的全部站点。搜集这些站点2024年已审核的逐日平均流量，参数00060、统计00003，单位为 ft³/s。以日均值计算各站每月的平均流量，绘制共用尺度的站点分面折线图，悬停显示有效观测日数及当月最大日均流量。",
+    "language": "zh-CN",
+    "attributes": {
+      "site": "监测位置ID，保留USGS-前缀",
+      "date": "日期 YYYY-MM-DD",
+      "discharge": "日均流量 ft³/s"
+    }
+  },
+  {
+    "id": "case_064",
+    "query": "搜集NASA GISTEMP陆海合并温度距平表中全球、北半球与南半球1881—2024年逐年的 J-D、DJF、MAM、JJA、SON 值（℃，1951—1980基准；沿用NASA对DJF的年份归属）。记录区域、年份及五项距平。画三条共用坐标轴的趋势线，可切换年度与四季，悬停显示年度和距平。",
+    "language": "zh-CN",
+    "attributes": {
+      "region": "Global / Northern Hemisphere / Southern Hemisphere",
+      "year": "NASA原表 Year",
+      "annual": "J-D ℃",
+      "djf": "DJF ℃",
+      "mam": "MAM ℃",
+      "jja": "JJA ℃",
+      "son": "SON ℃"
+    }
+  },
+  {
+    "id": "case_065",
+    "query": "分析2023年女足世界杯全部小组赛和淘汰赛（含三四名赛），按StatsBomb比赛、球队和球员ID，为每场每队每位至少有一次射门的球员整理赛事阶段、射门数、xG之和（四舍五入至八位小数）、进球数与射正数。排除点球大战，保留比赛时间内的点球；射正仅计Goal、Saved和Saved to Post。画散点图对比xG和进球数，按阶段着色，悬停显示球员ID及射门、射正数。",
+    "language": "zh-CN",
+    "attributes": {
+      "match_id": "StatsBomb比赛ID",
+      "team_id": "StatsBomb球队ID",
+      "player_id": "StatsBomb球员ID",
+      "stage": "来源的赛事阶段名称",
+      "shots": "射门事件数",
+      "xg": "StatsBomb xG之和",
+      "goals": "结果为Goal的射门数",
+      "on_target": "结果为Goal、Saved、Saved to Post的射门数"
+    }
+  },
+  {
+    "id": "case_066",
+    "query": "用NOAA Storm Events 2023年详情表中美国人口普查局2020年分区Midwest与South两区（含华盛顿特区）内EVENT_TYPE为Tornado的全部事件，按事件ID记录州、EF等级、路径长度（英里）、路径宽度（码）及同年地点表中匹配事件ID的记录数。没有匹配地点记0，长度或宽度缺失记null。按EF等级绘制路径宽度箱线图，按地点记录数分为0、1–2、3+三个分面，各面板用共同比例。",
+    "language": "zh-CN",
+    "attributes": {
+      "event_id": "NCEI事件ID",
+      "state": "事件详情STATE原值",
+      "ef": "TOR_F_SCALE原值含EFU",
+      "length_mi": "TOR_LENGTH英里",
+      "width_yd": "TOR_WIDTH码",
+      "location_records": "地点表中该事件ID的行数"
+    }
+  },
+  {
+    "id": "case_067",
+    "query": "用FARS 2022年事故表中俄勒冈州全部记录，每起保留ST_CASE、月份、三位县代码及FATALS。关联同一ST_CASE的人员表，限INJ_SEV=4，按PER_TYP统计驾驶员1、乘客2、行人5、骑行者6或7、其余类型的死亡人数，无人记0。汇总1—12月各类人数，画统一纵轴的分面折线图。",
+    "language": "zh-CN",
+    "attributes": {
+      "crash_id": "FARS事故编号 ST_CASE",
+      "month": "事故月份数字",
+      "county": "三位FARS县代码",
+      "fatalities": "事故表FATALS总数",
+      "driver": "PER_TYP 1死亡人数",
+      "passenger": "PER_TYP 2死亡人数",
+      "pedestrian": "PER_TYP 5死亡人数",
+      "cyclist": "PER_TYP 6或7死亡人数",
+      "other": "其余PER_TYP死亡人数"
+    }
+  },
+  {
+    "id": "case_068",
+    "query": "用OpenFlights历史航线档案，选取零经停且两端ID都能匹配机场表的加拿大出发、境外到达航段。按起点和终点数字ID记录目的国、两机场球面距离（6371 km半径，取整）、不同数字航司ID数及经航司表核实为非加拿大的航司数。合并重复航线，包含代码共享记录；未能确认航司国家的只计入总航司数。散点图对比距离和航司数，颜色表示非加拿大航司数。",
+    "language": "zh-CN",
+    "attributes": {
+      "origin": "OpenFlights 起点机场数字ID",
+      "destination": "终点机场数字ID",
+      "country": "终点机场表的国家原值",
+      "distance_km": "机场坐标球面距离，半径6371 km，取整",
+      "carriers": "航线表不同数值航司ID数",
+      "non_canadian_carriers": "可在航司表核实且国家非Canada的不同航司ID数"
+    }
+  },
+  {
+    "id": "case_069",
+    "query": "用Lahman数据库统计1995—2024赛季、AL和NL中Teams表DivWin=Y的全部球队。每个球队赛季记录联盟、分区、胜场，以及从Pitching表按球队赛季找到的出局数首位投手ID、该投手IPouts、队内全部投手IPouts总数。同一投手多段先合并，并列按playerID升序。按联盟画每季各分区冠军头号投手出局占比的均值趋势，悬停显示样本数。",
+    "language": "zh-CN",
+    "attributes": {
+      "year": "赛季 yearID",
+      "team": "Lahman teamID",
+      "league": "联盟 AL/NL",
+      "division": "分区 divID",
+      "wins": "Teams 的胜场 W",
+      "pitcher_id": "队内出局数首位的 playerID",
+      "leader_outs": "该投手 IPouts",
+      "team_outs": "球队全部投手 IPouts 合计"
+    }
+  },
+  {
+    "id": "case_070",
+    "query": "从诺贝尔奖官方档案找出1901—2024年物理学奖全部获奖者，按获奖年份及获奖者ID保留每次获奖，记录官方分奖份额，再查人物档案的出生年、出生地现属国家英文标签和性别原标签，缺失记null。以获奖年份减出生年定义相对年龄，按分奖份额画箱线图，箱组按份额从小到大。",
+    "language": "zh-CN",
+    "attributes": {
+      "year": "获奖年份",
+      "laureate_id": "诺贝尔奖 API 人物 ID",
+      "portion": "奖项部分 portion 原分数字符串",
+      "birth_year": "人物档案 birth.year",
+      "country_now": "出生地现属国家 countryNow.en",
+      "gender": "人物档案 gender 原标签"
+    }
+  },
+  {
+    "id": "case_071",
+    "query": "用当前UNESCO《世界遗产名录》，取归属世界银行2024年7月官方经济体分类表中中低收入经济体（Low income、Lower middle income 与 Upper middle income）、首次列入不晚于2024且仅关联一个国家ISO码的遗产。按入选国与世界银行WDI匹配，在2010、2020、2024三个截止年分别统计截至当年入选的文化、自然、混合遗产数（无则0），记录当年总人口SP.POP.TOTL（缺失记null，无WDI ISO3记录不入表）。按年份切换每百万人遗产数前15的点图，同值按ISO3升序，默认2024。",
+    "language": "zh-CN",
+    "attributes": {
+      "country": "按UNESCO ISO2联接，输出WDI ISO3",
+      "year": "统计截止年",
+      "cultural": "当年年底前列入的单国文化遗产数",
+      "natural": "单国自然遗产数",
+      "mixed": "单国混合遗产数",
+      "population": "WDI总人口 SP.POP.TOTL"
+    }
+  },
+  {
+    "id": "case_072",
+    "query": "用FEC 2024候选人主表，取美国人口普查局2020年分区South与West两区（含华盛顿特区）内职位H且选举年2024的全部记录，按候选人ID保留竞选州、选区、党派和在任类别。连接选举年与周期均为2024的P/A记录，按不同委员会ID统计授权备案数；从委员会主表另计登记州非空且异于竞选州的委员会数。无链接记0，主表空白字段记null。以各州备案候选人为分母，用分组点图对比至少一家P/A委员会与至少一家州外P/A委员会的比例。",
+    "language": "zh-CN",
+    "attributes": {
+      "candidate_id": "FEC候选人ID",
+      "state": "候选人竞选州",
+      "district": "两位选区原代码",
+      "party": "候选人党派原代码",
+      "incumbency": "在任／挑战者／开放席位原代码",
+      "linked_committees": "2024选举与周期、P/A不同委员会数",
+      "out_of_state_committees": "上述中委员会登记州非空且与竞选州不同的委员会数"
+    }
+  },
+  {
+    "id": "case_073",
+    "query": "用纽约市 Local Law 84 的 2017 和 2018 日历年披露表，以 Portfolio Manager 计算用途为 Office 的记录为范围。按数字 Property Id 匹配，仅纳入在两年各恰有一条 Office 记录的物业，收集各年现场 EUI 与天气归一化现场 EUI，均为 kBtu/ft²，未报告记 null。对每个指标分别计算两年均有值的同一组物业在两年的中位数，用分面斜率图对照端点并显示配对样本量。",
+    "language": "zh-CN",
+    "attributes": {
+      "property_id": "数字 Property Id 原字符串",
+      "site_eui_2017": "2017 年 Site EUI（kBtu/ft²）",
+      "weather_eui_2017": "2017 年 Weather Normalized Site EUI（kBtu/ft²）",
+      "site_eui_2018": "2018 年 Site EUI（kBtu/ft²）",
+      "weather_eui_2018": "2018 年 Weather Normalized Site EUI（kBtu/ft²）"
+    }
+  },
+  {
+    "id": "case_074",
+    "query": "用纽约市教育局 2016–17、2017–18 学年持证体育教师学校表，限 DBN 前两位为 01–32，按 DBN 匹配两年各恰有一条且行政区、学段一致的学校，记录 DBN、区、学段和两年注册学生及全职持证体育教师数。用 DBN 前两位匹配 NYSED 学区 2016–17 年经济困难学生百分比（按公布的整数）。按行政区分面，每个学段再按该比例是否达到 75% 分组，用哑铃图对比各学段两年的每千名学生全职持证体育教师数，即组内教师合计除以同组学生合计乘 1000；空值或学生数为零的学校从两年分母中共同排除。",
+    "language": "zh-CN",
+    "attributes": {
+      "dbn": "校级 DBN",
+      "borough": "行政区原名",
+      "school_level": "学段原名，去外部空白",
+      "enrollment_2017": "2016–17 注册学生数",
+      "full_time_pe_2017": "2016–17 全职持证体育教师数",
+      "enrollment_2018": "2017–18 注册学生数",
+      "full_time_pe_2018": "2017–18 全职持证体育教师数",
+      "district_disadvantaged_pct": "2016–17 学年学区经济困难学生比例，整百分数"
+    }
+  },
+  {
+    "id": "case_075",
+    "query": "收集埃德蒙顿 2019 年 Parks and Open Spaces 调查中 Q1 六个选项均记录为 0/1 的所有答卷。用门户系统行 ID 区分答卷，保留问卷形式和每个选项是否选中。用百分比热力图显示每种问卷形式下选中前五项中 0 至 5 项的答卷构成，分母为该形式符合纳入规则的答卷数，第六项 None of the above 不参与计数；没有答卷落入的档位显示 0%。",
+    "language": "zh-CN",
+    "attributes": {
+      "response_id": "门户 :id 原字符串",
+      "survey_form": "Survey_Version 原类别",
+      "used_and_raised_concern": "曾使用市立公共场地且提出问题",
+      "picnic_booking_or_use": "曾预订或使用小团体野餐设施",
+      "community_event_booking": "曾预订城市场地举行社区活动",
+      "maintenance_agreement": "拥有季节性场地维护协议",
+      "city_property_manager": "管理由市政运维服务覆盖的物业",
+      "none_of_above": "选择 None of the above"
+    }
+  },
+  {
+    "id": "case_076",
+    "query": "搜集纽约市 2013–2023 ELA 成绩公开表中报告类别为 District、学生类别为 All Students 的 2022 和 2023 年数据，覆盖学区 1–32、3–8 年级。记录学区号、年级、年份、参试人数与四个等级的各自人数，公开压制记 null。另取 NYSED 同一学区、同年级、以测验年为结束年的注册人数，用点大小表示并在悬停中列出。逐学区以等级 3 加 4 的人数除以参试人数算达标率，在两年各自的面板内按年级绘制箱线图和学区点，不将两年差异解释为个体学业进步。",
+    "language": "zh-CN",
+    "attributes": {
+      "district": "学区代码 1–32",
+      "grade": "年级 3–8",
+      "year": "测验年",
+      "tested": "参试人数",
+      "level_1": "等级 1 人数",
+      "level_2": "等级 2 人数",
+      "level_3": "等级 3 人数",
+      "level_4": "等级 4 人数",
+      "district_enrollment": "同学年同学区同年级 NYSED 注册人数"
+    }
+  },
+  {
+    "id": "case_077",
+    "query": "用纽约市调查局 Policy and Procedure Recommendations Portal，获取其中同时给出发布日和实施日、且发布日不晚于实施日、实施日不晚于 2024 年 12 月 31 日的全部建议。每行保留门户系统行 ID、机构代码及两日期。用实施日减发布日得自然日，对至少 20 条符合条件建议的机构按耗时中位数从长到短排序，同值按代码升序，用区间点图显示第 25、75 百分位和中位数。",
+    "language": "zh-CN",
+    "attributes": {
+      "record_id": "门户 :id 原字符串",
+      "agency": "Agency 原代码",
+      "issued": "发布日 YYYY-MM-DD",
+      "implemented": "实施日 YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "case_078",
+    "query": "搜集 EPA eGRID 2020–2022 年 PLNT 表中美国人口普查局 2020 年分区 Northeast 与 Midwest 两区各州年净发电量大于零的所有电厂，记录 ORISPL、年份、州缩写、主燃料类别 PLFUELCT 和年净发电量（MWh）。在州面板内画三年的百分比堆叠条，分母是该州该年纳入电厂的年度净发电量合计；主燃料未报告的发电单列，不用燃料实际耗用比例替代主燃料类别。同时取 FRED 各州年度居民人口（州缩写加 POP，千人换算为人），悬停展示该类电厂净发电量及其按州人口折算的人均 MWh。",
+    "language": "zh-CN",
+    "attributes": {
+      "plant_id": "DOE/EIA ORISPL 电厂标识",
+      "year": "数据年",
+      "state": "PSTATABB 州缩写",
+      "fuel_category": "PLFUELCT 原代码，未报告 null",
+      "generation_mwh": "PLNGENAN 年净发电 MWh",
+      "state_population": "州年居民数（人）"
+    }
+  },
+  {
+    "id": "case_079",
+    "query": "用 NASA Exoplanet Archive 的 Planetary Systems 表，筛出 2009–2024 年由 Kepler、K2 或 TESS 以 Transit 发现的行星；仅保留 releasedate 与 rowupdate 均不晚于2024年12月31日的参数记录，周期和半径取四位小数后均为正。每颗行星保留发布日期最新的一行，同日取更新时间最新；仍并列且待交付原值冲突的行星排除。记录行星、宿主、发现年、发现设施、公转周期（天）及半径（地球半径），按设施分面，用统一对数分箱热力图展示两变量的联合分布。",
+    "language": "zh-CN",
+    "attributes": {
+      "planet": "pl_name 名称",
+      "host": "hostname 名称",
+      "year": "disc_year 年",
+      "facility": "disc_facility 原类别",
+      "period_days": "pl_orbper 天，四位小数",
+      "radius_earth": "pl_rade 地球半径，四位小数"
+    }
+  },
+  {
+    "id": "case_080",
+    "query": "用美国 NTD 2023 年 Service by Mode and Time Period 的 Annual Total 与 Metrics 表，限美国人口普查局 2020 年分区 South 与 West 两区（含华盛顿特区）的全部州与特区，匹配两个表均标 Full Reporter 且按五位 NTD ID、MB 或 CB 模式、服务类型各恰有一条的组合。从 Service 取州、非联程乘车次数和实际营业车辆小时，从 Metrics 取总运营支出（美元）。另取 FRED 2023 年所在州全部项目区域价格平价（州缩写加 RPPALL，美国=100）。用可按模式切换的棒棒糖图排序乘车次数至少 100000 的组合，按总运营支出除以乘车次数再乘 100 除以价格平价所得的调整成本降序取前 20，同值按 NTD ID、服务类型升序，默认 MB。",
+    "language": "zh-CN",
+    "attributes": {
+      "ntd_id": "五位 NTD ID，保留前导零",
+      "mode": "MB 或 CB",
+      "service_type": "Type of Service 原代码",
+      "state": "报告机构州原代码",
+      "trips": "年度 Unlinked Passenger Trips",
+      "revenue_hours": "年度实际 Vehicle Revenue Hours",
+      "operating_expense": "Metrics Total Operating Expenses，美元",
+      "price_parity": "2023 年州综合区域价格平价指数，美国=100"
+    }
+  },
+  {
+    "id": "case_081",
+    "query": "用 IMLS FY2022 Public Libraries Survey，搜集美国人口普查局 2020 年分区 East North Central 分区各州系统表中 C_FSCS=Y、RSTATUS=1 的全部系统，记录 FSCSKEY、州、服务区人口和到馆次数，并在网点表按 FSCSKEY 数 CE、BR 两类的不同 FSCS_SEQ，没匹配记 0。原表负值哨兵记 null。按州分面绘制网点数与每服务区居民到馆次数的散点图，只画人口大于 0 且到馆数非空的系统，悬停可查系统 ID、人口及到馆次数。取 FRED 2022 年州人均个人收入（州缩写加 PCPI），按收入降序排列州面板，同值按州代码升序，悬停显示州收入。",
+    "language": "zh-CN",
+    "attributes": {
+      "system_id": "系统 FSCSKEY",
+      "state": "STABR 州缩写",
+      "population": "POPU_LSA 服务区人口",
+      "visits": "VISITS 到馆次数，使用公布值",
+      "physical_outlets": "同 FSCSKEY 下 CE/BR 的不同 FSCS_SEQ 数",
+      "personal_income": "2022 州人均个人收入（美元）"
+    }
+  },
+  {
+    "id": "case_082",
+    "query": "取 TOP500 2011–2024 年各年六月和十一月榜的前 25 名，逐期记录原排名、核心数、Rmax 和 Rpeak（按榜单 XML 的 GFlop/s，保留两位小数）。用下拉框切换榜期，默认 202411。按 Rmax/Rpeak 从高到低画前十的横条，比例相同先列原名次较小者，条旁标百分比，以原名次标识系统，悬停显示核心数和两项性能。",
+    "language": "zh-CN",
+    "attributes": {
+      "period": "榜期 YYYYMM 字符串",
+      "rank": "原榜名次",
+      "cores": "number-of-processors 核心数",
+      "rmax": "r-max，GFlop/s",
+      "rpeak": "r-peak，GFlop/s"
+    }
+  },
+  {
+    "id": "case_083",
+    "query": "查 ACL Anthology 1998–2019 年 P 加两位年份的各论文集，取卷号 1 全部 paper（不含前言），逐篇记年份、卷内 paper id、作者人数和起止页。按作者数分 1、2、3、4、5+ 人五组，按年画热力图，颜色为该组总页数占该年有效总页数的百分比。首尾页均计入，倒序页码原样保留但不参与页数计算。空组补零，悬停显示页数及占比。",
+    "language": "zh-CN",
+    "attributes": {
+      "year": "论文集年份",
+      "paper": "卷内 paper 的 id 原字符串",
+      "authors": "直接子元素 author 个数",
+      "start_page": "pages 起页",
+      "end_page": "pages 止页"
+    }
+  },
+  {
+    "id": "case_084",
+    "query": "汇集 IETF 第 92–121 届的归档议程，只取 objtype 为 session、status 恰为 sched 且 group.type 是 wg 或 rg 的记录。逐条保留届次、议程项 id、组类型和时长（整分钟）。按届次画上下两幅折线图，分别呈现总排期小时数与场次数，以颜色区分组类型，悬停可查数值。某届某类无符合项记零，同时段不同场次分别计入。",
+    "language": "zh-CN",
+    "attributes": {
+      "meeting": "会议届次",
+      "slot_id": "议程项 id 转字符串，并非 session_id",
+      "kind": "group.type 原码 wg 或 rg",
+      "minutes": "duration 换算的分钟数"
+    }
+  },
+  {
+    "id": "case_085",
+    "query": "在 PyPI 上查 astropy bottleneck contourpy cython h5py kiwisolver lxml matplotlib numexpr numpy orjson pandas pillow pyarrow pydantic-core pyproj pywavelets rasterio regex scikit-image scikit-learn scipy shapely statsmodels。逐文件取 UTC 上传于 2024 年、文件名以 .whl 结尾且含 -cp312-cp312- 后紧接 manylinux、macosx 或 win 的所有记录，包含预发布和撤回但仍列出的文件。保存项目、文件名、字节数与上传日。按项目字母序逐行画三色点图，比较各平台大小中位数（MiB），用线段连接该行最小和最大值，悬停显示样本量与中位数。",
+    "language": "zh-CN",
+    "attributes": {
+      "project": "题列项目名，小写，连字符不变",
+      "filename": "精确文件名",
+      "size_bytes": "文件大小 size，字节",
+      "uploaded": "upload_time 的 UTC 日期 YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "case_086",
+    "query": "按美国人口普查局 2020 年分区，选取中西部的全部州。按美国 NCHS 2021 年州生命表，收集各州整岁 0–99 岁男女各自的剩余期望寿命，取工作簿底层值四舍五入到小数点后三位。每州每岁一行。按州分面画女减男的差值面积图，横轴为年龄，纵轴为年，共用尺度并标零线；悬停显示男女原值与差值。",
+    "language": "zh-CN",
+    "attributes": {
+      "state": "州缩写",
+      "age": "年龄区间起点，整岁",
+      "male": "男性剩余期望寿命 eₓ，年",
+      "female": "女性剩余期望寿命 eₓ，年"
+    }
+  },
+  {
+    "id": "case_087",
+    "query": "用西雅图 2018 Technology Access and Adoption Survey 的全部响应，记录响应 ID、议会选区代码和代码表对应名称、家庭可用设备种类总数 q2ahavesum 和自有设备种类总数 q2bownsum。按选区下拉筛选，默认 1，保留 Unknown。以 0–6 为横轴，画两条阶梯累计比例曲线，空档补齐，悬停显示比例及响应数。仅计算未加权样本分布。",
+    "language": "zh-CN",
+    "attributes": {
+      "response": "响应 ID 字符串",
+      "district_code": "原选区代码",
+      "district": "代码表名称",
+      "have": "可用设备种类数",
+      "own": "自有设备种类数"
+    }
+  },
+  {
+    "id": "case_088",
+    "query": "取 CDC 2020–2023 年 Final Assisted Reproductive Technology Summary 的 Q319 周期总数，逐机构逐年记录 <35、35–37、38–40、>40 四个年龄组数。排除全国汇总 clinicid=9999，星号抑制保留空值，不以 data_value_num 的零替代。按年仅纳入四组齐全的机构，汇总周期数后画百分比堆叠条，按上述年龄顺序，悬停显示各组周期数、占比及完整/全部机构数。",
+    "language": "zh-CN",
+    "attributes": {
+      "year": "报告年",
+      "clinic": "机构 ID 字符串",
+      "under35": "<35 周期数",
+      "age35_37": "35–37 周期数",
+      "age38_40": "38–40 周期数",
+      "over40": ">40 周期数"
+    }
+  },
+  {
+    "id": "case_089",
+    "query": "取 CDC PRAMStat 2000–2011 年 QUO25 的 YES CHECKED（RES41），按报告站点与年龄组记录百分比和 sample_size。仅取 AGE2（18–24）、AGE3（25–29）、AGE4（30–44），排除 PRAMS Total。按年龄分三面板，共用纵轴，画各年站点百分比的未加权中位数折线与四分位区间，分位数采用线性插值。悬停显示站点数和原 sample_size 之和，不把它当作加权分母。",
+    "language": "zh-CN",
+    "attributes": {
+      "year": "统计年",
+      "site": "报告站点代码",
+      "age_code": "年龄组代码",
+      "percent": "YES 百分比",
+      "sample": "该项 sample_size"
+    }
+  },
+  {
+    "id": "case_090",
+    "query": "按美国人口普查局 2020 年分区，选取南部和西部的全部州及哥伦比亚特区，取 CDC Mental Health Care in the Last 4 Weeks 的 By State、time_period 13–45，以及 Needed Counseling or Therapy But Did Not Get It, Last 4 Weeks 指标。记录期末日期及百分比，抑制值留空。按期末所在月份连接 FRED 对应州代码加 UR 的季调失业率。按期末年份分面散点图，横轴失业率，纵轴未满足需求百分比，悬停显示州、期号与日期，缺值不绘点。仅描述关联。",
+    "language": "zh-CN",
+    "attributes": {
+      "state": "州邮政代码",
+      "period": "调查期号",
+      "end_date": "期末 ISO 日期",
+      "unmet": "未满足需求百分比",
+      "unemployment": "月度季调失业率百分比"
+    }
+  },
+  {
+    "id": "case_091",
+    "query": "取 CDC PLACES 2024 GIS Friendly Census Tract 数据中俄勒冈全部 census tract，记录县 FIPS、普查区 FIPS、18 岁以上人口、2022 年 dental_crudeprev 与 checkup_crudeprev。按县 FIPS 连接 FRED MHIOR加县FIPS加A052NCEN 的 2022 年家庭收入中位数（美元）。用成年人口加权两项比例后相减（体检减牙科，百分点），按县差距降序画棒棒糖图，同值按 FIPS 升序。按 36 县收入中位数分高低两组着色，等于中位数归高组。悬停显示 FIPS、收入、成年人口及差距。该加权结果是本题派生量。",
+    "language": "zh-CN",
+    "attributes": {
+      "county": "县 FIPS 字符串",
+      "tract": "普查区 FIPS 字符串",
+      "adults": "2020 成年人口",
+      "dental": "2022 牙科就诊粗比例",
+      "checkup": "2022 体检粗比例",
+      "income": "2022 家庭收入中位数美元"
+    }
+  },
+  {
+    "id": "case_092",
+    "query": "查交通运输部2023、2024年各年2至12月末的港口吞吐量表，取沿海部分的上海 厦门 唐山 大连 天津 宁波舟山 广州 日照 汕头 洋浦 海口 深圳 温州 湛江 烟台 珠海 福州 秦皇岛 营口 连云港 青岛 黄骅。每港每期取年初累计货物、外贸货物及集装箱吞吐量，2月用1–2月合计，12月用全年。按港画外贸货物占货物总量比例的分布，用细线、粗条和刻度分别标最小至最大、四分位区间和中位数，分位数线性插值。悬停显示五数、期数及逐期每千吨货物对应TEU数的中位数。",
+    "language": "zh-CN",
+    "attributes": {
+      "period": "期末YYYYMM字符串",
+      "port": "港名中文去空格",
+      "cargo": "累计货物万吨",
+      "foreign": "累计外贸货物万吨",
+      "containers": "累计集装箱万TEU"
+    }
+  },
+  {
+    "id": "case_093",
+    "query": "用教育部2023、2024年教育统计数据各地基本情况，按31个省级地区逐年汇集属性所列20项原数，排除全国总计。小学、初中和普通高中均取总计口径，职业本专科合计。用下拉框切换指标，默认小学在校生数。按2024年比2023年的增长率降序画前十横条，基期为零不排名，同率按地区中文名Unicode升序。悬停显示地区、名次、两年原数及增幅。",
+    "language": "zh-CN",
+    "attributes": {
+      "year": "统计年",
+      "region": "表内地区中文简称去空格",
+      "primary_graduates": "小学毕业生人数",
+      "primary_entrants": "小学招生人数",
+      "primary_students": "小学在校生人数",
+      "primary_girls": "小学在校女生人数",
+      "junior_schools": "初中学校总数（所）",
+      "junior_classes": "初中班数合计",
+      "junior_first": "初中一年级班数",
+      "junior_third": "初中三年级班数",
+      "senior_teachers": "普通高中专任教师合计（人）",
+      "senior_women": "其中女性人数",
+      "senior_masters": "其中硕士研究生学历人数",
+      "senior_bachelors": "其中本科毕业学历人数",
+      "undergrad_graduates": "普通本科毕结业人数",
+      "undergrad_entrants": "普通本科招生人数",
+      "undergrad_students": "普通本科在校人数",
+      "undergrad_women": "普通本科在校女生人数",
+      "voc_graduates": "职业本专科毕结业人数",
+      "voc_entrants": "职业本专科招生人数",
+      "voc_students": "职业本专科在校人数",
+      "voc_women": "职业本专科在校女生人数"
+    }
+  },
+  {
+    "id": "case_094",
+    "query": "用香港天文台每日气象摘要，逐日记录1990–2024年每年7月和8月的最高气温、最低气温和平均相对湿度。按月分两幅共用尺度的散点图，横轴湿度，纵轴最高减最低气温。按湿度每5个百分点分箱（从0起左闭右开，100单独落入以100开头的箱），以箱中点连接各非空箱温差中位数。悬停查看日期、原值与温差。",
+    "language": "zh-CN",
+    "attributes": {
+      "date": "日期YYYY-MM-DD",
+      "high": "日最高气温摄氏度",
+      "low": "日最低气温摄氏度",
+      "humidity": "日平均相对湿度百分数"
+    }
+  },
+  {
+    "id": "case_095",
+    "query": "逐期查2008–2024年每年6月和11月TOP500官网榜单前十名，记录网页所示核心数、Rmax和Rpeak原数，不换算单位。以每台Rmax除以同表Rpeak为效率，按时间画两条折线，分别是当期十台效率的算术均值与按核心数加权的均值。悬停看期次、均值类型、效率及十台核心总数。",
+    "language": "zh-CN",
+    "attributes": {
+      "period": "榜期YYYYMM",
+      "rank": "当期名次",
+      "cores": "Cores",
+      "rmax": "页面Rmax原数",
+      "rpeak": "页面Rpeak原数"
+    }
+  },
+  {
+    "id": "case_096",
+    "query": "取Box Office Mojo 2001–2024年各自然年Domestic年度榜前50名，逐名记录Release原文及当年Gross（非Total Gross）。每年以这50项的Gross之和为分母，画百分比堆叠柱，由下至上为第1–5、6–15、16–50名的收入占比。悬停看年份、名次段、段内首名片名、段收入和占比。",
+    "language": "zh-CN",
+    "attributes": {
+      "year": "自然年",
+      "rank": "榜单名次",
+      "release": "Release原文",
+      "gross": "当年票房美元整数"
+    }
+  },
+  {
+    "id": "case_097",
+    "query": "按美国人口普查局 2020 年分区，选取中西部和西部的全部州。据 EIA 2024 State Electricity Profiles，收集各州 2000–2024年逐年住宅和商业售电量。以住宅量除以商业量，按2000年起连续五年一组，每个州年等权。叠画五组经验累积分布阶梯线，纵轴为不超过横轴比值的比例，同值合并，悬停看时期、比值与累计比例。",
+    "language": "zh-CN",
+    "attributes": {
+      "state": "州两字母代码",
+      "year": "年份",
+      "residential": "Residential售电量MWh",
+      "commercial": "Commercial售电量MWh"
+    }
+  },
+  {
+    "id": "case_098",
+    "query": "查香港金管局2020–2024年每日港元汇率及银行同业流动资金每日数字，只取两表均有记录的日期，记录每美元港元数、隔夜HIBOR及一个月HIBOR定盘息，各保留五位小数。画每日散点，横轴为汇率，纵轴为一个月减隔夜的利差（基点），按年份着色。悬停显示日期、三项原数和利差。",
+    "language": "zh-CN",
+    "attributes": {
+      "date": "共同日期YYYY-MM-DD",
+      "usd": "港元/美元",
+      "overnight": "隔夜HIBOR，%",
+      "month_rate": "一个月HIBOR fixing，%"
+    }
+  },
+  {
+    "id": "case_099",
+    "query": "查交通运输部2023和2024年各年2至12月末港口吞吐量表内河部分，取南京 镇江 苏州 无锡 淮安 杭州 嘉兴内河 湖州 马鞍山 芜湖 安庆 合肥 蚌埠 南昌 九江 武汉 黄石 荆州 宜昌 长沙 岳阳 佛山 肇庆 清远 贵港 梧州 重庆 泸州 宜宾。逐港逐期取年初累计货物、外贸货物吞吐量，2月取1–2月，12月取全年。以货物减外贸货物为非外贸量，画港口为行、月份为列的热图，用以零为中点的双色标尺比较2024年减上年同期的非外贸量。悬停看港名、月份、两期非外贸量和差额。",
+    "language": "zh-CN",
+    "attributes": {
+      "period": "累计截止期YYYYMM",
+      "port": "港名去空格",
+      "cargo": "累计货物万吨",
+      "foreign": "累计外贸货物万吨"
+    }
+  },
+  {
+    "id": "case_100",
+    "query": "取美国财政部2000–2024年每日国债票面收益率曲线，逐日记录3个月、2年及10年期收益率，仅留三者都有数值的日期。逐年画并列横条，比较10年期严格低于3个月和严格低于2年期各占当年入选日的百分比。条末加刻度显示零值，悬停显示年份、期限对、入选天数、占比和前一占比减后一占比的百分点差。",
+    "language": "zh-CN",
+    "attributes": {
+      "date": "日期 YYYY-MM-DD",
+      "m3": "3个月收益率 %",
+      "y2": "2年收益率 %",
+      "y10": "10年收益率 %"
+    }
+  },
+  {
+    "id": "case_101",
+    "query": "查香港赛马会2024年12月8、15、29日沙田各日第1至10场正式赛果。逐匹取有数字名次和完赛时间者，并列取公布名次数字。按赛日分面、共用坐标画散点，每匹每场一点。横轴为实际负磅除以公布马重的百分比，纵轴为比该场最快用时多出的百分比。悬停显示全部原值和两项百分比。",
+    "language": "zh-CN",
+    "attributes": {
+      "date": "赛日 YYYY-MM-DD",
+      "race": "场次",
+      "horse": "马号 Horse No.",
+      "place": "名次数字",
+      "carried": "实际负磅，磅",
+      "body": "公布马重，磅",
+      "finish": "完赛时间 M:SS.ss"
+    }
+  },
+  {
+    "id": "case_102",
+    "query": "取Billboard 2012–2024年各年Year-End Hot 100 Songs第1–50名，逐项抄录歌名和完整艺人署名，只合并连续空白。每项得51减名次的分数，按完全相同的署名累计，不拆合作署名。用标注积分的横条图展示前15名，积分降序，同分按署名Unicode升序。悬停看名次、署名、积分、入榜项数、涉及年数、最佳单项名次及对应歌名（同名次取最早年份）。",
+    "language": "zh-CN",
+    "attributes": {
+      "year": "榜年",
+      "rank": "年榜名次",
+      "song": "榜单歌名原文",
+      "credit": "完整艺人署名"
+    }
+  },
+  {
+    "id": "case_103",
+    "query": "查NASA五千年月食目录公元1–2000年所有类型为T、T+、T-的记录，取目录编号、目录年份、类型及Par.、Total两列时长。用下拉框切换1–1000年（默认）和1001–2000年。按类型分面共用坐标，画Total除以Par.的百分比分布直方图。从0至100每5个百分点一箱，左闭右开，空箱补零，纵轴为该时期该类型内占比。悬停显示时期、类型、箱界、箱内数、组总数和占比。",
+    "language": "zh-CN",
+    "attributes": {
+      "catalog": "五位目录编号字符串，保留前导零",
+      "year": "目录年份整数",
+      "kind": "类型原码 T、T+ 或 T-",
+      "partial": "Par. 列分钟数",
+      "total": "Total 列分钟数"
+    }
+  },
+  {
+    "id": "case_104",
+    "query": "按美国人口普查局 2020 年分区，选取东北部和南部的全部州（不含华盛顿特区）。按美国 EIA 2024 State Electricity Profiles，整理各州 2000–2024年逐年的全电力行业净发电量与二氧化硫、氮氧化物排放总量。按每短吨2000磅计算各州每兆瓦时排放磅数。按污染物分两图，共用纵轴，画每年各州等权中位数折线和第25至75百分位带，分位数线性插值。悬停看年份、污染物、州数和三个分位数。",
+    "language": "zh-CN",
+    "attributes": {
+      "state": "州两字母码",
+      "year": "年份",
+      "mwh": "净发电量 MWh",
+      "so2": "二氧化硫总量，短吨",
+      "nox": "氮氧化物总量，短吨"
+    }
+  },
+  {
+    "id": "case_105",
+    "query": "取香港天文台总部1995至2024年每年5至10月逐日最高、最低气温。用热力图展示各月炎热昼夜的长期变化，横轴为年份，纵轴为月份，颜色表示最高温至少33°C且最低温至少28°C的同日天数。保留零值，悬停显示年月、观测天数和达标天数。",
+    "language": "zh-CN",
+    "attributes": {
+      "date": "Local date YYYY-MM-DD",
+      "high": "Daily maximum °C",
+      "low": "Daily minimum °C"
+    }
+  },
+  {
+    "id": "case_106",
+    "query": "按Football-Data.co.uk记录，整理英超2000/01至2023/24赛季每场主客队原名和半场、全场进球数。用全场总进球减半场总进球求下半场进球，按赛季取场均值。自2001/02起按时间画零基线竖柱，显示本季场均值减上季场均值，计算前不舍入。用颜色区分增减，悬停显示赛季起始年、两季均值及变化量。",
+    "language": "zh-CN",
+    "attributes": {
+      "season": "Season starting year",
+      "hometeam": "Exact home team name",
+      "awayteam": "Exact away team name",
+      "hthg": "Home goals at half-time",
+      "htag": "Away goals at half-time",
+      "fthg": "Home goals at full-time",
+      "ftag": "Away goals at full-time"
+    }
+  },
+  {
+    "id": "case_107",
+    "query": "收集美国财政部2005至2024年每日实际国债票面收益率曲线中5、10和20年期均有值的观测。逐年按日期升序计算相邻观测日的收益率差分，不跨年。分别计算5年与10年、10年与20年差分的皮尔逊相关系数。用横向哑铃图展示相关性，每年一行，两色圆点用细线相连。悬停显示年份、差分样本数和两个系数。",
+    "language": "zh-CN",
+    "attributes": {
+      "date": "Observation date YYYY-MM-DD",
+      "real5": "5-year real yield in percent",
+      "real10": "10-year real yield in percent",
+      "real20": "20-year real yield in percent"
+    }
+  },
+  {
+    "id": "case_108",
+    "query": "按美国人口普查局 2020 年分区，选取东北部和南部的全部州（不含华盛顿特区）。按美国 EIA 2024 State Electricity Profiles，整理各州 2005至2024年各年的居民、商业和工业售电量。仅以这三类之和为分母，用横向点图显示售电构成，每州一行，三个彩色点共用百分比轴。年份下拉框默认2024年，悬停显示州、年份、部门、售电量、三类合计及占比。",
+    "language": "zh-CN",
+    "attributes": {
+      "state": "Two-letter US state code",
+      "year": "Calendar year",
+      "residential": "Residential MWh",
+      "commercial": "Commercial MWh",
+      "industrial": "Industrial MWh"
+    }
+  },
+  {
+    "id": "case_109",
+    "query": "根据 NOAA NDBC 的历史部署记录，选取2018年1月1日位于北纬32°（含）至42°（不含）、西经117°（含）至126°（不含）范围内，属于 NDBC Meteorological/Ocean 项目、具有五位数字站号且提供气象观测的站点，仅纳入2018—2020年均有标准气象年度档案的站点。比较各站气温与水温，2018至2020年每站每天取UTC 12:00至12:59气温与水温均有效的最早一条记录，排除999.0缺测值，无配对则跳过。每站合并三年，画并列横向箱线图，共用温度轴，须线到最小和最大值，四分位数用线性插值。悬停显示站号、介质、配对数、五数概括及水温中位数减气温中位数。",
+    "language": "zh-CN",
+    "attributes": {
+      "station": "Station ID as text",
+      "utc": "Selected UTC timestamp YYYY-MM-DD HH:MM",
+      "air": "Air temperature °C",
+      "water": "Water temperature °C"
+    }
+  },
+  {
+    "id": "case_110",
+    "query": "比较美国国家癌症研究所（NCI）指定的临床癌症中心所对应的受资助机构在 2024 财年获得的 R01 资助总额。以 Internet Archive 于 2024 年 12 月 27 日保存的 NCI-Designated Cancer Centers 目录为准，选取 Center Type 为 Clinical 的全部 8 个中心。根据目录中的 Grantee Institution 在 NIH RePORTER 中匹配各机构，搜集该机构当财年的全部 R01 项目，每个项目一行。按中心汇总对应机构的资助金额，绘制按总额降序排列的横向条形图，以颜色区分州。悬停显示中心、州、受资助机构、项目数和资助总额。 提交数据表、离线交互图和 Python/Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "center": "NCI中心名称",
+      "institution": "目录中的Grantee Institution",
+      "state": "中心所在州（两字母）",
+      "project_num": "NIH项目编号",
+      "fiscal_year": "NIH财年（2024）",
+      "activity_code": "NIH活动代码（R01）",
+      "award_amount": "资助金额（美元）"
+    }
+  },
+  {
+    "id": "case_111",
+    "query": "比较 2001–2010 年阿肯色州各孕产妇年龄组的产前保健指标估计值分布。先在 CDC PRAMStat 的 2001 年阿肯色州数据中筛选 class 为 Prenatal Care、break_out_category 为 Maternal Age (4 Levels) 且年龄组（break_out）和应答类别（response）均非空的记录，确定指标编号（questionid）集合。逐年按相同条件搜集这些指标的记录，每个年份、指标、年龄组和应答类别组合一行。指标名称沿用 2001 年的名称，缺失值记为 null。按年份绘制估计值（%）的箱线图，以颜色区分年龄组，须线延伸至组内最小值和最大值。叠加各条有效估计值的散点，悬停显示指标、年龄组、应答类别、估计值和样本量。 提交数据表、离线交互图和 Python/Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "year": "调查年份",
+      "questionid": "PRAMStat指标代码",
+      "question": "2001年该指标的英文名称",
+      "break_out": "年龄组",
+      "response": "应答类别",
+      "data_value": "指标百分比估计值",
+      "sample_size": "样本量"
+    }
+  },
+  {
+    "id": "case_112",
+    "query": "比较加州各诊所 2022 年冷冻胚胎移植的活产率。在 CDC ART 的 2020 年加州数据中，选取 questionid 为 Q030、breakout 为 Frozen embryos、filter 为 No filter 的全部诊所，按 clinicid 确定名单。按相同条件搜集这些诊所 2020–2022 年的加州记录，匹配 breakout 时忽略大小写。每家诊所每个有记录的年份一行，缺失的周期数记为 null。仅对 2022 年有活产率数值的诊所绘制横向条形图，按当年活产率降序排列，以颜色区分当年诊所状态。悬停显示该诊所 2020–2022 年各年可用的活产率，以及 2022 年的周期数和诊所状态。 提交数据表、离线交互图和 Python/Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "year": "结果年份",
+      "clinicid": "CDC ART诊所ID",
+      "facilityname": "诊所名称",
+      "city": "城市",
+      "clinic_status": "诊所状态",
+      "data_value_num": "Frozen embryos 成功率数值",
+      "cycle_count": "周期数"
+    }
+  },
+  {
+    "id": "case_113",
+    "query": "分析马里兰州蒙哥马利县建筑用电量与直接温室气体排放强度的关系。以该县 2022 年 Energy Benchmarking All Sites 数据中 Group 2 的全部 494 个建筑 ID 为固定名单，保留前导零。按 ID 搜集 2023 和 2024 年度数据中的记录，即使建筑后来转组也保留，排除 reporting_year_start_date 晚于 2024 年的记录。每栋建筑每个有记录的年度一行，缺失值记为 null。以用电量为横轴、直接温室气体排放强度为纵轴绘制散点图，仅绘制两项均有数值的记录，按年度着色。悬停显示建筑 ID、物业类型、建筑面积、用电量、ENERGY STAR 评分和直接排放强度。 提交数据表、离线交互图和 Python/Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "year": "数据集年度（2023或2024）",
+      "building_id": "Montgomery County建筑ID（保留前导零）",
+      "property_type": "EPA物业类型",
+      "gross_floor": "自报建筑面积（平方英尺）",
+      "electricity_kwh": "用电量（kWh）",
+      "energy_star_score": "ENERGY STAR评分",
+      "direct_ghg_emissions_intensity": "直接GHG排放强度（kgCO2e/ft²）"
+    }
+  },
+  {
+    "id": "case_114",
+    "query": "比较德克萨斯州地方政府在 2023 和 2024 年从酒店住宿税中分配给艺术项目的金额分布。以 2022 年 Texas Local Hotel Occupancy Tax Reporting 中出现的全部名称与类型组合（name、type）确定报告主体。搜集后两年名称和类型均匹配的记录，每个主体每个有记录的年份一行。表中保留零值，艺术项目分配金额（artsamount）以美元计，保留两位小数。仅用正金额按年份绘制箱线图，纵轴使用对数刻度，须线延伸至各年正金额的最小值和最大值。叠加散点，悬停显示主体名称、类型、年份和金额。 提交数据表、离线交互图和 Python/Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "year": "报告年度（2023或2024）",
+      "name": "地方实体名称",
+      "type": "实体类型（city/county）",
+      "artsamount": "艺术项目分配金额（美元）"
+    }
+  },
+  {
+    "id": "case_115",
+    "query": "按 2024 年向美国证券交易委员会（SEC）提交的 8-K 报告数量，对标普 100 指数成分公司进行排名。以维基百科 S&P 100 条目 2024 年 11 月 30 日修订版中截至 2024 年 3 月 18 日的 101 条股票代码为准，使用 SEC 2024 年 12 月 7 日的代码映射表匹配 CIK。按 CIK 去重，GOOG 和 GOOGL 合并为 GOOG，BK、XOM 等沿用当时的代码。搜集所有入选公司在 2024 年提交的全部 8-K 报告，不含 8-K/A，每个申报编号（accession）一行。按申报数量降序、同数按公司名称升序取前 30 家，绘制横向条形图，颜色区分行业。悬停显示公司、行业、CIK、申报数量及当年最后一次 8-K 申报日期。 提交数据表、离线交互图和 Python/Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "filing_year": "申报年份（2024）",
+      "company": "S&P 100公司名称",
+      "ticker": "S&P 100 ticker",
+      "cik": "SEC CIK（10位）",
+      "sector": "S&P sector",
+      "accession": "SEC accession number",
+      "filing_date": "申报日期",
+      "items": "8-K item codes"
+    }
+  },
+  {
+    "id": "case_116",
+    "query": "比较美国大学协会（AAU）在美成员高校 2020–2024 年秋季全日制当量学生数（est_fte）的分布。以维基百科 Association of American Universities 条目 2024 年 12 月 12 日修订版中的 69 所美国成员高校为准，通过 IPEDS 2022 Directory 匹配 UnitID。宾夕法尼亚州立大学各年均采用主校区（214777）。从 IPEDS Fall Enrollment 搜集各校每年本科和研究生两个学段的数据（level_of_study 分别为 1 和 2）。每所学校每年每个学段一行，缺少记录或估计值为负时保留该行并将 est_fte 记为 null。按学段分面，按年份和办学性质（control）分组绘制箱线图，须线延伸至组内有效值的最小值和最大值。悬停显示学校、办学性质、年份、学段和估计值。 提交数据表、离线交互图和 Python/Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "institution": "AAU成员高校名称",
+      "state": "州",
+      "control": "AAU control（Public/Private/Quasi-public）",
+      "unitid": "IPEDS UnitID",
+      "year": "学年年份",
+      "level": "Undergraduate或Graduate",
+      "est_fte": "IPEDS估计FTE"
+    }
+  },
+  {
+    "id": "case_117",
+    "query": "分析 2020–2024 年黄石国家公园鸟类名录所列物种在全美的 GBIF 记录总数变化。以维基百科 List of birds of Yellowstone National Park 条目 2024 年 10 月 10 日修订版中的 284 个物种为准。对每个物种，使用名录中的学名分别查询 GBIF species/match 的 usageKey 和 occurrence 的年度记录数。统计记录数时，先限定 country=US 和 2020–2024 年，再按年份汇总。每个物种每年一行，没有记录的年份保留该行并将记录数记为 null。按年加总各物种的记录数并绘制折线图，悬停显示年份、总记录数和有记录的物种数。 提交数据表、离线交互图和 Python/Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "common_name": "英文通名",
+      "scientific_name": "学名",
+      "status": "Yellowstone清单状态代码",
+      "gbif_key": "GBIF usageKey",
+      "year": "年份",
+      "occurrences": "GBIF美国occurrence记录数"
+    }
+  },
+  {
+    "id": "case_118",
+    "query": "比较德克萨斯州各县 2022 年成年人肥胖、已确诊糖尿病和缺乏闲暇时间身体活动三项指标的粗率分布。从 CDC PLACES County Data 的 2023 年发布版确定该州全部 254 个县，以 locationid 作为县级 FIPS 代码，在 2024 年发布版中匹配各县。提取观测年份为 2022 年、统计口径为 Crude prevalence 的三项估计值（%）及对应总人口，每县每项指标一行。按指标绘制箱线图，须线延伸至各指标的最小值和最大值，叠加各县散点。悬停显示县名、FIPS 代码、指标、估计值和总人口。 提交数据表、离线交互图和 Python/Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "county": "县名",
+      "fips": "县FIPS代码",
+      "state": "州缩写",
+      "year": "数据年份（2022）",
+      "measure": "PLACES指标名称",
+      "data_value": "Crude prevalence（%）",
+      "totalpopulation": "总人口"
+    }
+  },
+  {
+    "id": "case_119",
+    "query": "比较以下十所高校2010—2024年每年秋季的新生与转学生招生趋势：California Institute of Technology、Carnegie Mellon University、Cornell University、Dartmouth College、Harvard University、University of Kansas、Northwestern University、Rice University、University of California San Diego、Yale University。按上述英文校名和秋季年份各列一行。依据各校相应学年（以秋季年份为起始年）的 Common Data Set，分别搜集 C1 首次入学一年级学生和 D2 转学生的申请、录取及实际入学人数（含全职和兼职），另取 B1 全日制本科生总数。各项沿用该校对应章节的统计范围，优先采用有效总计；无有效总计时汇总所有已报告的互斥分项，不重复计入小计。全项缺失记 null。绘制两行三列折线图，行区分新生与转学生，列依次展示申请人数、录取率（录取人数除以申请人数）和入学率（实际入学人数除以录取人数）。横轴为秋季年份，比例用百分数，学校配色跨图一致。缺失或分母为零时断线。悬停显示学校、年份、该组原始人数、两项比率和全日制本科生总数。",
+    "language": "zh-CN",
+    "attributes": {
+      "institution": "题列英文校名",
+      "fall_year": "秋季年份",
+      "first_year_applicants": "C1 新生申请人数",
+      "first_year_admitted": "C1 新生录取人数",
+      "first_year_enrolled": "C1 新生实际入学人数",
+      "transfer_applicants": "D2 转学生申请人数",
+      "transfer_admitted": "D2 转学生录取人数",
+      "transfer_enrolled": "D2 转学生实际入学人数",
+      "full_time_undergraduates": "B1 全日制本科生总人数"
+    }
+  },
+  {
+    "id": "case_120",
+    "query": "分析流域面积与洪峰后 7 日退水比的关系。从 USGS HCDN-2009 名录中选取 HUC02 为 05（含记作 5 的记录）、流域面积（DRAIN_SQKM）为 100–1000 平方公里（含两端）的全部水文站。在 2015–2024 水年（2014-10-01 至 2024-09-30）内，按各站最大的有效洪峰流量（peak_va）确定洪峰日期（peak_dt），并列时取最晚日期。以洪峰日为第 0 天，搜集至第 7 天共 8 天的日均流量（参数 00060），流量均以立方英尺/秒计。仅保留这 8 天均有有效非负日均流量且第 0 天日均流量大于零的站点，每站每天一行。以流域面积为横轴、第 7 天与第 0 天日均流量之比为纵轴绘制散点图，按州着色。悬停显示站号、站名、州、流域面积、洪峰日期、洪峰流量和退水比。 提交数据表、离线交互图和 Python/Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "site_no": "8位USGS水文站编号",
+      "station_name": "站点名称",
+      "state": "两位美国州缩写",
+      "drain_sqkm": "流域面积（平方公里）",
+      "peak_dt": "最大洪峰发生日期（YYYY-MM-DD）",
+      "peak_va_cfs": "最大洪峰流量（立方英尺/秒）",
+      "day_offset": "距洪峰日天数偏移（0至7）",
+      "obs_date": "逐日观测日期（YYYY-MM-DD）",
+      "daily_discharge_cfs": "日均流量（立方英尺/秒）"
+    }
+  },
+  {
+    "id": "case_121",
+    "query": "比较 2015–2024 年 MLB 世界大赛先发投手在常规赛和世界大赛中的自责分率（ERA）。按比赛编号（gamePk）去重，延期比赛以实际完赛的场次为准。搜集全部已完赛场次中双方首位登板投手的单场表现，每场每位先发投手一行。补充各投手同赛季常规赛的 ERA、WHIP 和投球局数，效力多队时取赛季合计。投球局数换算为十进制并保留两位小数（如三分之一局记为 0.33）。按投手和赛季汇总世界大赛先发场次的表现，仅将累计出局数至少为 15（5 局）的组合纳入图表。世界大赛 ERA 按 27 × 累计自责分 ÷ 累计出局数计算。绘制水平哑铃图对比两项 ERA，按世界大赛 ERA 升序排列。悬停显示投手姓名、赛季、球队、常规赛 ERA 和 WHIP，以及世界大赛先发场次累计投球局数、自责分和三振数。 提交数据表、离线交互图和 Python/Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "season": "赛季年份（2015–2024）",
+      "game_pk": "MLB比赛编号",
+      "game_date": "比赛日期（YYYY-MM-DD）",
+      "team": "所属球队英文全称",
+      "player_id": "MLB球员数字ID",
+      "player_name": "先发投手姓名",
+      "ws_outs": "该场世界大赛制造出局数",
+      "ws_earned_runs": "该场世界大赛自责分",
+      "ws_strikeouts": "该场世界大赛三振数",
+      "reg_era": "同赛季常规赛自责分率（ERA）",
+      "reg_whip": "同赛季常规赛每局被上垒率（WHIP）",
+      "reg_innings_pitched": "同赛季常规赛投球局数（十进制）"
+    }
+  },
+  {
+    "id": "case_122",
+    "query": "从英国议会2019–21会期法案名录中找出首次在该会期提出的全部法案，逐案查阅审议记录。每案一行，记录提出议院的一读、二读、委员会阶段、三读及不限议院的御准日期。各取本会期对应阶段（英文名称严格匹配）的最早会议日期，无日期记 null。按上述顺序取最高有日期的里程碑，全部缺失则单列。用水平百分比堆叠条形图展示各法案类型内部的里程碑构成，类型使用可读名称，支持按提出议院筛选。默认显示全部，悬停显示分组、类别、数量、组内总数和占比。提交数据表、离线交互图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "bill_id": "法案编号",
+      "title": "英文短标题",
+      "house": "提出议院",
+      "bill_type": "法案类型编号",
+      "first": "一读日期（1st reading，YYYY-MM-DD）",
+      "second": "二读日期（2nd reading，YYYY-MM-DD）",
+      "committee": "委员会日期（Committee stage，YYYY-MM-DD）",
+      "third": "三读日期（3rd reading，YYYY-MM-DD）",
+      "assent": "御准日期（Royal Assent，YYYY-MM-DD）"
+    }
+  },
+  {
+    "id": "case_123",
+    "query": "从NASA/JPL近距离接近目录中找出2024年全年与地球名义距离不超过0.01 au的全部近地小行星接近事件（采用2026年12月18日数据快照），按天体编号查询轨道类别和首次观测日期。仅纳入截至2024年12月31日已有首次观测记录的天体，每次接近一行。用目录接近日历日减去首次观测日，保留负值，按轨道类别绘制箱线图并叠加所有散点，纵轴为对称对数尺度并标出零线。悬停显示编号、两日期、相差天数、距离、速度和绝对星等。提交数据表、离线交互图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "designation": "目录天体编号",
+      "approach": "目录接近时间原文（TDB）",
+      "distance": "名义距离，au，9位小数",
+      "speed": "相对速度，km/s，5位小数",
+      "magnitude": "绝对星等",
+      "orbit_class": "轨道类别代码",
+      "first_obs": "首次观测日期"
+    }
+  },
+  {
+    "id": "case_124",
+    "query": "从2024年NHL季后赛对阵结果中选出实际打满至少六场的系列赛，逐系列查找赛程，再逐场搜集全部进球事件，每球一行。若防守方无门将，优先归为空门进球；其余按进球方与对方非门将人数分为人数相等、占优或劣势。用水平百分比堆叠条形图展示各系列赛内部的进球构成，标明系列赛字母及双方缩写，支持按轮次筛选。默认显示全部，悬停显示分组、类别、数量、组内总数和占比。提交数据表、离线交互图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "series": "系列赛大写字母",
+      "round": "轮次",
+      "top": "对阵表上方球队缩写",
+      "bottom": "对阵表下方球队缩写",
+      "game_id": "比赛编号",
+      "home_id": "主队编号",
+      "date": "官方比赛日期",
+      "event_id": "事件编号",
+      "period": "节次",
+      "clock": "节内已用时间",
+      "team_id": "进球队编号",
+      "scorer": "进球球员编号",
+      "situation": "四位字符串，依次为客队门将、客队非门将、主队非门将、主队门将人数",
+      "shot": "射门类型原码，缺失填null"
+    }
+  },
+  {
+    "id": "case_125",
+    "query": "在俄勒冈大学历史报刊总目录中查找刊名含 Corvallis（不区分大小写）且1904年和1905年均有数字化馆藏的报刊。按各刊馆藏目录逐期查阅这两年的所有版本，每期每版一行。用水平哑铃图按月份比较两刊的馆藏总页数，月份从上到下按时间排序，以颜色区分刊名。提供年份选择，默认1905年。悬停展示同月两刊各自的期版数、总页数和每期版平均页数（两位小数）。提交数据表、离线交互图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "lccn": "美国国会图书馆控制号原文",
+      "title": "完整刊名，保留标点",
+      "issue_date": "馆藏日期 YYYY-MM-DD",
+      "volume": "目录卷号原文字符串",
+      "issue_number": "目录期号原文字符串",
+      "edition": "版本序号",
+      "page_count": "该版档案列出的页面数量（不按末页页码推算）"
+    }
+  },
+  {
+    "id": "case_126",
+    "query": "根据 Bioconductor 3.16 发布公告的 New Software Packages 名单，逐包搜集2023年1月至2024年12月的官方下载统计，每包每月一行，不含年度汇总行。按两年累计下载量降序取前十，同分按包名区分大小写的 ASCII 升序排列。按排名顺序绘制共享纵轴的分面月度折线图，默认展示下载量，可切换为月度独立 IP 数，保持入选名单及顺序不变。悬停显示包名、年月及两项数值。提交数据表、离线交互图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "package": "公告列出的软件包名，保留大小写",
+      "year": "四位年份",
+      "month": "月份整数1至12",
+      "downloads": "当月下载次数",
+      "distinct_ips": "当月独立 IP 数，不跨月累加"
+    }
+  },
+  {
+    "id": "case_127",
+    "query": "从 IIHS 2020 年度 Top Safety Pick 及 Pick+ 获奖名单确定全部品牌。逐品牌查 NHTSA 召回车型目录（2020 车型年），用去重后的车型原名逐一查 recallsByVehicle，不扩展别名。三个布尔字段缺失时填 null。仅保留该接口返回且截至2024年底已收到报告的记录，每品牌、车型、召回编号一行。按品牌内召回编号去重，以部件首个冒号前的文本分类。全体品牌合计次数最多的六类单列，其余合并为 Other，同频按类别英文升序。用水平百分比堆叠条形图展示有记录品牌的召回构成，支持品牌筛选（默认全部），悬停显示品牌、类别、次数、品牌总次数和占比。提交数据表、离线交互图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "make": "品牌原码",
+      "model": "车型原码",
+      "campaign_id": "召回编号",
+      "manufacturer": "制造商原文",
+      "report_date": "报告接收日期 YYYY-MM-DD，原格式日/月/年",
+      "component": "完整部件原文",
+      "park_it": "禁止驾驶标志（布尔）",
+      "park_outside": "室外停车标志（布尔）",
+      "ota_update": "远程更新标志（布尔）"
+    }
+  },
+  {
+    "id": "case_128",
+    "query": "查诺贝尔奖官方档案中2016—2024各年度文学奖得主及其实际公布日期，按获奖者编号从个人档案取得英文维基百科条目键。按键搜集公布日前后各30天及当日的每日用户浏览量（UTC、全访问方式、不合并重定向），每人每天一行。以公布前30天日均值为基准，绘制每日浏览量与基准之比的多系列折线图，横轴为相对公布日的天数。标出第0天与比值1，默认展示全部，支持突出单人，悬停显示人名、日期、相对日、浏览量和比值。提交数据表、离线交互图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "award_year": "奖项年度",
+      "laureate_id": "获奖者数字编号",
+      "name": "官方英文常用名 knownName.en",
+      "announcement": "实际公布日期 YYYY-MM-DD",
+      "article": "英文条目键，解码并保留下划线",
+      "date": "观测日 YYYY-MM-DD",
+      "views": "当日浏览量"
+    }
+  },
+  {
+    "id": "case_129",
+    "query": "按英文维基百科 S&P 100 在2024年11月30日修订中列出的3月18日成分名单及行业，用2024年12月7日 SEC 股票代码映射按 CIK 去重，不追溯前身。逐公司找出2024年提交且含 Item 5.07 的原始 8-K（不含修订），逐份提取年度股东大会董事选举中明确披露 For 和 Against 的全部候选人票数。每份申报每人一行，排除仅披露 Withheld 或 Withhold 的选举。按行业绘制候选人反对率箱线图，叠加全部散点。反对率为反对票除以赞成与反对票之和，悬停显示公司、候选人、各类票数及反对率。提交数据表、离线交互图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "company": "名单中的公司名",
+      "cik": "十位CIK字符串",
+      "sector": "名单行业原文",
+      "accession": "含连字符的申报编号",
+      "meeting_date": "实际大会日期 YYYY-MM-DD",
+      "nominee": "选票表姓名原文，去掉序号、脚注及选举状态，合并空白",
+      "votes_for": "赞成票",
+      "votes_against": "反对票",
+      "abstentions": "弃权票，未披露填null",
+      "broker_non_votes": "经纪人未投票数，未披露填null"
+    }
+  },
+  {
+    "id": "case_130",
+    "query": "研究 2023 年 1 月 1–11 日（含首尾）首次发布的 PDB 结构中，聚合物规模与分辨率的关系。仅纳入实验方法只有 X-RAY DIFFRACTION 且只有一个正分辨率值的条目。每个条目内的聚合物实体一行，使用存档结构中的链实例数。按条目汇总各实体样本序列长度与其实例数的乘积之和。以该总长度为对数横轴、分辨率（Å）为线性纵轴绘制散点图，每个条目一个点，按首次发布日期着色。悬停显示条目编号、发布日期、实体数、总实例数、总长度和分辨率。提交数据表、离线交互图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "entry": "PDB 大写编号",
+      "entity": "条目内实体编号（字符串）",
+      "released": "首次发布日期 YYYY-MM-DD",
+      "resolution": "resolution_combined 中的唯一值，Å，原精度",
+      "polymer_type": "rcsb_entity_polymer_type 原标签",
+      "length": "rcsb_sample_sequence_length 原值",
+      "copies": "该实体 asym_ids 个数"
+    }
+  },
+  {
+    "id": "case_131",
+    "query": "比较卡迪夫主干路与次要道路在 2019–2024 年间的机动车流量变化。按英国交通部地方行政区名录确定 Cardiff，在其 2019 年双向合计年平均日流量（AADF）记录中选出估算方式为 Counted 的全部监测点。每点每个有记录的年份一行，保留后续 Estimated 记录及来源公布的机动车总量，不用分项之和替代。图中仅使用六年均有数据、2019 年总量为正的监测点。按 2019 年道路类型分组，逐点以当年公布总量除以该点 2019 年总量再乘 100。按年绘制两组指数中位数折线和四分位区间带，分位数用线性插值，标出基准线 100。悬停显示道路类型、年份、点位数、实测点位数及三个分位数。提交数据表、离线交互图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "count_point_id": "监测点编号",
+      "year": "流量年份",
+      "road_type": "当年道路类型 Major 或 Minor",
+      "estimation_method": "当年估算方式 Counted 或 Estimated",
+      "two_wheeled_motor_vehicles": "两轮机动车（辆/日）",
+      "cars_and_taxis": "轿车和出租车（辆/日）",
+      "buses_and_coaches": "公共汽车和长途客车（辆/日）",
+      "lgvs": "轻型货车（辆/日）",
+      "all_hgvs": "全部重型货车（辆/日）",
+      "all_motor_vehicles": "官方机动车合计（辆/日）"
+    }
+  },
+  {
+    "id": "case_132",
+    "query": "英国 2024 年 7 月 4 日大选（英国议会选举编号 422）中，威尔士哪些选区的胜负最接近？根据议会选区名录和该次实际选举结果，搜集威尔士全部选区的选民人数、投票数及每位候选人的得票情况，每位候选人一行。以第一名与第二名的票差除以该选区全部候选人得票之和，按未舍入比例升序排名，同值按选区英文名升序。用横向棒棒糖图展示差距最小的 30 个选区，以百分比标示横轴，颜色区分获胜政党。悬停显示选区、名次、前两名候选人及各自票数、有效票总数和票差比例。提交数据表、离线交互图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "seat_id": "议会选区编号",
+      "constituency": "议会名录选区原名",
+      "electorate": "选区登记选民人数",
+      "turnout": "来源公布的 turnout 人数",
+      "rank": "选区内官方候选人名次 rankOrder",
+      "candidate": "议会公布的候选人姓名",
+      "party": "候选人所属政党全名，沿用官方标签",
+      "votes": "候选人票数"
+    }
+  },
+  {
+    "id": "case_133",
+    "query": "西班牙文化部2024年直属博物馆月度客流与线上关注度有何关系？取该部访客统计中2024年列出的16馆，搜集2022年1月至2024年12月各馆每月参观人数和西语维基百科对应主条目的用户浏览量（全平台，按主标题，不合并重定向）。每馆每月一行，闭馆保留空客流，零值照录。按馆分面绘制散点图，横轴浏览量、纵轴参观人数，按年份着色，各面板独立定标。仅用两项均有值的月份，悬停显示馆名、年月、两项数值及该馆的 Spearman 相关系数。提交数据表、离线交互图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "museum": "文化部表中西语馆名",
+      "month": "年月 YYYY-MM",
+      "visits": "月参观人次或空",
+      "article": "西语主条目键，下划线代空格",
+      "views": "月用户浏览次数"
+    }
+  },
+  {
+    "id": "case_134",
+    "query": "比较英格兰艺术委员会管理的 National Portfolio Organisations 项目受资助机构的收支结余率。用英国政府 2021/22 Grants Register 的 #Awards 表中 G2-SCH-2022-08-11655 项下 GB-CHC- 加纯数字的受款人，按登记号汇总英镑金额。仅保留在慈善委员会年度申报历史中，2021 和 2024 各恰有一期结束、两期收入均为正且支出已披露的机构。按资助总额降序取前50，同额按登记号数值升序。每机构每年一行，覆盖2021–2024，以财期结束年份为准，年内多期取最晚，缺报保留空值。以（收入−支出）/收入为结余率，按2024年结余率降序绘制2021和2024年配对点图，按年着色，悬停显示机构、登记号、资助额、财年、收支与结余率。提交数据表、离线交互图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "charity": "GB-CHC-后的数字串",
+      "name": "最小拨款ID对应的受款人原名",
+      "award_gbp": "该机构该项目总额（英镑）",
+      "year": "财期结束年",
+      "start": "财期起日 YYYY-MM-DD",
+      "end": "财期末日 YYYY-MM-DD",
+      "income": "申报总收入，英镑",
+      "expense": "申报总支出，英镑"
+    }
+  },
+  {
+    "id": "case_135",
+    "query": "在 OEDI PVDAQ 的 CSV 档案中，研究系统编号10000–10099的 PVOutput 样本里，额定容量与2023年单位容量发电量的关系。按系统元数据选择2023年前启用、System.power 为正且只有一个逆变器交流电能通道的系统。仅保留年度 AC 文件中365天各有一条非负有效日发电量记录的系统。每系统每月一行，汇总原始日发电量及当月最高交流功率。以容量为横轴、全年总发电量除以容量为纵轴绘制散点图，按气候类型着色。悬停显示编号、容量、全年发电量、单位容量发电量和峰值功率。提交数据表、离线交互图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "system": "系统编号字符串",
+      "kw": "System.power，kW",
+      "climate": "Site.climate_type",
+      "channel": "交流电能通道键",
+      "month": "月份1–12",
+      "energy": "日发电量之和，kWh，保留六位小数",
+      "peak": "日最大功率的月最大值，kW，六位小数"
+    }
+  },
+  {
+    "id": "case_136",
+    "query": "比较美国2012、2016、2020和2024选举周期总统竞选主要委员会的总收入与运营支出。对每周期，将 FEC 候选人主表中当届总统候选人、候选人委员会关联表及委员会财务摘要按候选人和委员会ID连接。关联表的选举年和文件年均须等于该周期，关联表和摘要的委员会类型与指定角色均为P，仅用覆盖结束日不晚于当年末的摘要。每周期每委员会一行，合并重复候选人关联，不累加重复财务额。缺失保留空值。仅对收入和运营支出均为正的记录绘制双对数散点图，按周期分面着色，共用坐标尺度，悬停显示周期、委员会ID与名称、候选人ID、报告截止日及各项财务额。提交数据表、离线交互图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "cycle": "选举周期年份",
+      "committee": "委员会编号",
+      "name": "摘要原名",
+      "candidates": "匹配的候选人编号去重升序，英文逗号分隔无空格",
+      "end": "摘要截止日 YYYY-MM-DD",
+      "receipts": "TTL_RECEIPTS 美元",
+      "operating": "OP_EXP 美元",
+      "individual": "INDV_CONTB 美元",
+      "cash": "COH_COP 美元"
+    }
+  },
+  {
+    "id": "case_137",
+    "query": "美国主要国内航空市场中，机场低能见度时段占比与到达延误率有何关系？用 DOT Table 1a 的2023年各季 passengers 乘该季天数，按无向机场对求和，取前50对的全部端点机场（同值按排序后的代码对升序）。匹配 ICAO 为 K 加机场代码且记录期覆盖2024全年的 ISD 站点。按机场和月搜集2024年 NOAA 观测与 BTS Reporting Carrier 到达记录。以低能见度小时占比为横轴、延误航班占比为纵轴绘制气泡图，面积表示有效到达架次，按北半球气象季节着色，悬停显示机场、站号、月份、原始计数和两个比例。提交数据表、离线交互图及Altair代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "airport": "机场三字码",
+      "station": "USAF-WBAN 保留前导零",
+      "month": "月份1–12",
+      "hours": "按UTC月，至少一个 ISD FM-15 能见度质量码1或5且数值非999999的整点小时数，同小时去重",
+      "low": "上述小时内最低有效能见度小于1600米的小时数",
+      "arrivals": "BTS当月目的机场记录中非取消、非备降且ArrDel15非空的航班数",
+      "delayed": "其中ArrDel15为1的航班数"
+    }
+  },
+  {
+    "id": "case_138",
+    "query": "纽约市2021–22学年双语项目名录中，设有中文项目的学校在十项质量评审指标上的等级构成有何差异？每校取学校档案列出的2016–17至2021–22学年最近一份十项 Quality Review，排除无符合报告者。按学校类别分面，用百分比堆叠条形图展示各指标的评级分布，悬停显示学校数和占比。 提交数据表、离线交互图及 Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "dbn": "学校完整DBN",
+      "level": "名录学校类别原文",
+      "review_year": "评审学年结束年份",
+      "indicator": "报告指标编号，保留小数点",
+      "rating": "原始英文评级"
+    }
+  },
+  {
+    "id": "case_139",
+    "query": "在 Crossref 按出版日期和资助方检索的2023年9月1日至7日 EPSRC 期刊论文中，哪些资助学科关联的论文最多？从各论文全部资助记录取规范项目号，仅保留 UKRI 中编号完全匹配、资助机构为 EPSRC 且有 SubjectArea 的项目。每篇论文、项目、学科一行。按学科统计去重论文数，降序绘制前20名水平条形图，同数按学科英文名升序，悬停显示论文数、项目数和牵头机构数。 提交数据表、离线交互图及 Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "doi": "论文DOI小写",
+      "grant": "EP/加一位大写字母及六位字母数字，再加斜线和一位数字",
+      "institution": "UKRI牵头机构名",
+      "subject": "SubjectArea原名",
+      "percent": "该学科的项目资助百分数，0–100"
+    }
+  },
+  {
+    "id": "case_140",
+    "query": "覆盖 REF 2021 教育学科全部提交机构。提取公开影响案例第3节直接写出的完整 DOI，按机构去重，仅保留 Crossref 可匹配且 published 年份不晚于2020年的成果。用百分比堆叠条形图比较各校的出版类型构成，按成果总数降序，仅显示有合格成果的学校，悬停显示机构、类型、数量及占比。 提交数据表、离线交互图及 Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "ukprn": "REF机构UKPRN字符串",
+      "institution": "REF提交机构完整名称",
+      "doi": "小写DOI，去掉尾部标点",
+      "year": "Crossref published年份",
+      "kind": "Crossref type原值"
+    }
+  },
+  {
+    "id": "case_141",
+    "query": "对 REF 2021 计算机科学与信息学官方列表中首家提交机构，搜集其列出 DOI 的成果与 Crossref 参考文献中含 DOI 的引用关系。两端均须能匹配 Crossref published 年份，被引年份不晚于施引年份，施引年份不晚于2020。每对 DOI 去重。按被引出版类型分面，以5年等宽区间（从0起，左闭右开）绘制引用年龄频数直方图，悬停展示区间和引用对数。 提交数据表、离线交互图及 Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "paper": "施引成果DOI小写",
+      "year": "施引发表年",
+      "cited": "被引DOI小写",
+      "cited_year": "被引发表年",
+      "kind": "被引成果Crossref type原值"
+    }
+  },
+  {
+    "id": "case_142",
+    "query": "按美国交通部2024年国内票价报告 Table 5 中各航司的全年记录条数取前两名。搜集两家航司2015–2024年每年末10-K主线机队表中总数大于零的各机型。以表内总计范围为准，包含表内临时停放列，排除表外停放、支线及订单。合并各类租赁。按航司分面，用年度百分比堆叠条形图展示自有与租赁构成，悬停显示年份、持有方式、架数和占比。 提交数据表、离线交互图及 Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "carrier": "Table 5 航司代码",
+      "year": "年末年份",
+      "model": "年报机型原文去脚注编号",
+      "owned": "自有架数，横线为零",
+      "leased": "各类租赁合计架数，横线为零",
+      "total": "该机型表内总架数"
+    }
+  },
+  {
+    "id": "case_143",
+    "query": "2008至2014年 FDIC 记录的倒闭银行在当地的存款份额和网点份额有多大差别？按 FAILURE 事件的原 CERT 匹配倒闭前一日历年6月末 Summary of Deposits。每家银行在每个有网点的县各一行，市场包括该县当期全部 SOD 记录，保留零存款网点，排除无匹配记录和市场存款总额为零的县。每家银行取存款最多的县（并列取县码最小者），按该县内本行存款降序取前20家（同值按CERT数值升序）。绘制配对点图比较两种份额，悬停显示银行、县码、倒闭年、份额及百分点差。 提交数据表、离线交互图及 Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "cert": "FDIC证书号字符串",
+      "bank": "倒闭名录NAME原文",
+      "failure_year": "倒闭年",
+      "county": "STCNTYBR五位字符串",
+      "branches": "本行网点记录数",
+      "deposits": "本行县内存款，千美元",
+      "market_branches": "县内全部网点记录数",
+      "market_deposits": "县内全部存款，千美元"
+    }
+  },
+  {
+    "id": "case_144",
+    "query": "西班牙哪些体育联合会的女性注册执照占比提升最大？按 CSD 2007–2025 分性别执照历史汇编，取2014年执照总数至少一万且2014至2024每年总数均为正的联合会，逐年搜集数据。以女性执照数除以总数，按2024相对2014的百分点变化降序画前15名水平条形图，并列按联合会原名升序。悬停显示首尾占比、变化值和期间最高占比。 提交数据表、离线交互图及 Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "federation": "汇编所列西班牙语联合会名，保留大写重音",
+      "year": "统计年",
+      "men": "男性执照数",
+      "women": "女性执照数",
+      "total": "执照总数"
+    }
+  },
+  {
+    "id": "case_145",
+    "query": "英国工商业及其他部门用能占比较高的地区，其用能结构如何演变？按 DESNZ 2005–2024 地方终端能耗工作簿，限2014至2024年代码连续、四项能耗均为数字且部门与全地区总量为正的地方行政区。按2014年该部门占全地区终端能耗比例原始值降序取前20，平局按代码升序，逐年取数。以地区分面、共用百分比纵轴，画天然气和电力各占部门用能比重的年度折线，悬停显示地区、年份、燃料、用量与占比。 能耗以千吨油当量计，表中四舍五入至三位小数。 提交数据表、离线交互图及 Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "code": "地方行政区代码",
+      "authority": "工作簿地区原名",
+      "year": "统计年",
+      "total": "全地区终端能耗",
+      "sector": "工商业及其他部门总能耗",
+      "gas": "该部门天然气",
+      "electricity": "该部门电力"
+    }
+  },
+  {
+    "id": "case_146",
+    "query": "奥斯汀市公共艺术收藏中，不同创作年代的作品所在社区的家庭收入分布有何差异？收集市公共艺术名录中截至2024年有日期和经纬度的作品，以原始坐标唯一匹配2020年人口普查区，排除多重匹配及没有有效收入估计或误差的记录。统一采用 ACS 2024 五年期数据，每件作品一行。按1990年前、1990年代、2000年代、2010年及以后绘制箱线图叠加抖动散点，纵轴为家庭收入中位数，悬停显示作品、艺术家、年份、普查区、人口、收入及误差。 提交数据表、离线交互图及 Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "title": "名录作品原名",
+      "year": "artwork_date年份",
+      "artist": "原艺术家名，连续空白合并",
+      "latitude": "纬度",
+      "longitude": "经度",
+      "tract": "11位普查区GEOID",
+      "income": "B19013家庭收入中位数（美元）",
+      "margin": "收入估计误差范围（美元）",
+      "population": "B01003总人口"
+    }
+  },
+  {
+    "id": "case_147",
+    "query": "比较有英国研究点的心力衰竭试验所登记结果论文在发表后三个完整日历年内的年均被引轨迹。用 ClinicalTrials.gov 疾病搜索 heart failure，限英国设点、2005至2020年完成且状态为 COMPLETED 的研究。取 RESULT 参考中的 PMID，保留 Europe PMC 发表年在完成当年至2021年之间的论文。两端统一用 pubYear。逐试验和结果论文列出随后第1至3年的 MED 引用 PMID，去重并排除与原文同号者。三年均无引用时保留一行。按发表年分为2014及以前、2015–2019、2020–2021三组，折线图展示各相对年份每篇结果论文平均新增引用数，包含零引用，悬停显示组别、年份、论文数和均值。 提交数据表、离线交互图及 Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "trial": "NCT编号",
+      "completed": "完成年",
+      "pmid": "结果论文PMID字符串",
+      "published": "结果论文出版年",
+      "citing": "引用PMID字符串，无则NONE",
+      "citing_year": "引用论文出版年，无则null"
+    }
+  },
+  {
+    "id": "case_148",
+    "query": "比较苏格兰不同道路类别在有降水和无降水时段的双向机动车小时流量。取英国交通部2024年6月苏格兰原始计数，限当地7至18时每个起始整点均有两个不同方向记录的站日。逐小时合计两方向机动车数，按站点坐标匹配 ERA5 对应一小时累计降水。按道路类别绘制分组箱线图，按降水是否大于零着色；悬停显示类别、降水组、样本数及中位数。 提交数据表、离线交互图及 Altair 代码。",
+    "language": "zh-CN",
+    "attributes": {
+      "station": "计数点编号字符串",
+      "date": "观测日期YYYY-MM-DD",
+      "hour": "英国夏令时起始小时",
+      "category": "道路分类码",
+      "latitude": "纬度",
+      "longitude": "经度",
+      "vehicles": "双向all_motor_vehicles合计",
+      "rain": "小时累计降水毫米，按结束时间取值"
+    }
+  }
+]

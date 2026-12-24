@@ -29,29 +29,15 @@ MEANS_HEADER = ['provider', 'model', 'mode', 'cases', 'scored', 'completion_rate
 
 
 def discover_cases(config, count=None, *, last=None, cases=None):
-    """Select requested cases in case ID order before any paid requests."""
+    """Select requested cases from the active route's cases file in case ID order before any paid requests."""
     if sum(value is not None for value in (count, last, cases)) != 1:
         raise common.SetupError('Select exactly one of --batch, --last or --cases')
     size = count if count is not None else last
     if size is not None and (type(size) is not int or size <= 0):
         raise common.SetupError('Batch case count must be a positive integer')
-    value = config.get('cases_root', 'cases')
-    if not isinstance(value, str) or not value.strip() or value != value.strip():
-        raise common.SetupError('cases_root must be a nonempty directory path')
-    root = Path(value).expanduser()
-    root = (root if root.is_absolute() else common.ROOT / root).resolve()
-    if not root.is_dir():
-        raise common.SetupError('cases_root is not a directory: ' + str(root))
-    files = []
-    for folder in sorted(root.iterdir()):
-        if not folder.is_dir() or not (folder.name.startswith('case_') or (folder / 'case.json').is_file()):
-            continue
-        if not re.fullmatch(r'case_\d{3}', folder.name):
-            raise common.SetupError('Case directory must use case_NNN: ' + str(folder))
-        path = folder / 'case.json'
-        if not path.is_file():
-            raise common.SetupError('Missing case.json: ' + str(folder))
-        files.append(path)
+    cases_file, reference_dir = configuration.resolve_route(config)
+    catalog = contracts.load_cases(cases_file)
+    case_ids = sorted(catalog)
     if cases is not None:
         wanted = set()
         for part in cases.split(','):
@@ -63,18 +49,17 @@ def discover_cases(config, count=None, *, last=None, cases=None):
             if first < 1 or end < first:
                 raise common.SetupError('Invalid case range: ' + part)
             wanted.update(f'case_{number:03d}' for number in range(first, end + 1))
-        missing = wanted - {path.parent.name for path in files}
+        missing = wanted - set(case_ids)
         if missing:
             raise common.SetupError('Cases not found: ' + ', '.join(sorted(missing)))
-        selected = [path for path in files if path.parent.name in wanted]
+        selected = [case_id for case_id in case_ids if case_id in wanted]
     else:
-        if len(files) < size:
-            raise common.SetupError(f'Requested {size} cases but cases_root contains only {len(files)}')
-        selected = files[-last:] if last is not None else files[:count]
-    for path in selected:
-        description = contracts.load_case_description(path)
-        if description['id'] != path.parent.name:
-            raise common.SetupError('case.json ID must match directory name: ' + str(path))
+        if len(case_ids) < size:
+            raise common.SetupError(f'Requested {size} cases but {cases_file.name} contains only {len(case_ids)}')
+        selected = case_ids[-last:] if last is not None else case_ids[:count]
+    for case_id in selected:
+        if not (reference_dir / case_id).is_dir():
+            raise common.SetupError('Missing reference directory for ' + case_id + ': ' + str(reference_dir / case_id))
     return selected
 
 
@@ -191,11 +176,11 @@ def run(args):
     costs_path = output / f'{model_name}_{args.mode}_costs.csv'
     jobs = []
     for mode in modes:
-        for case_file in cases:
+        for case_id in cases:
             job = copy.copy(args)
-            job.mode, job.case = mode, case_file
+            job.mode, job.case = mode, case_id
             jobs.append(job)
-    rows = [summary_row(job, job.case.parent.name, {'status': 'not_run'}) for job in jobs]
+    rows = [summary_row(job, job.case, {'status': 'not_run'}) for job in jobs]
 
     def write_outputs():
         _write_summary(summary, rows)
@@ -208,7 +193,7 @@ def run(args):
     exit_code = 0
     with tempfile.TemporaryDirectory(prefix='widebrowse-batch-') as temporary:
         for index, current in enumerate(jobs):
-            case_id = current.case.parent.name
+            case_id = current.case
             work = Path(temporary) / current.mode / case_id
             work.mkdir(parents=True)
             print(f'[{index + 1}/{len(jobs)}] {case_id} ({current.mode})', flush=True)

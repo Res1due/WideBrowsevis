@@ -10,7 +10,8 @@ import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 CASE_ID = 'case_002'
-CASE = ROOT / 'cases' / CASE_ID
+CASES_FILE = ROOT / 'datasets' / 'cases_zh.json'
+CASE = ROOT / 'reference' / 'zh' / CASE_ID
 API_TIMEOUT = 900
 RENDER_TIMEOUT = 120
 JUDGE_MODEL = 'gpt-6.2-sol'

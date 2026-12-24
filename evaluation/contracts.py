@@ -2,23 +2,59 @@
 from __future__ import annotations
 import ast
 import json
+from pathlib import Path
+import re
 from . import common
 
 
-def load_case_description(path=None):
-    description = common.strict_json((path or common.CASE / 'case.json').read_text(encoding='utf-8'))
+CASE_ID_PATTERN = re.compile(r'case_\d{3}')
+
+
+def validate_case_description(description, *, source='cases.json'):
     if not isinstance(description, dict) or set(description) != {'id', 'query', 'language', 'attributes'}:
-        raise common.SetupError('case.json must contain id, query, language, attributes only')
-    if not isinstance(description['id'], str) or not description['id'].strip():
-        raise common.SetupError('case.json id must be a nonempty string')
+        raise common.SetupError(f'{source} entries must contain id, query, language, attributes only')
+    case_id = description['id']
+    if not isinstance(case_id, str) or not CASE_ID_PATTERN.fullmatch(case_id):
+        raise common.SetupError(f'{source} id must use case_NNN: {case_id!r}')
     query = description.get('query')
     if not isinstance(query, str) or not query.strip():
-        raise common.SetupError('case.json query must be a nonempty string')
+        raise common.SetupError(f'{source} query must be a nonempty string: {case_id}')
     if not isinstance(description['language'], str) or not description['language'].strip():
-        raise common.SetupError('case.json language must be a nonempty string')
+        raise common.SetupError(f'{source} language must be a nonempty string: {case_id}')
     validate_attributes(description['attributes'])
     # The adapted generation template uses id/query/attributes; language labels the instance.
     return description
+
+
+def load_cases(cases_file=None):
+    path = Path(cases_file) if cases_file is not None else common.CASES_FILE
+    if not path.is_file():
+        raise common.SetupError('Missing cases file: ' + str(path))
+    try:
+        items = common.strict_json(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError) as exc:
+        raise common.SetupError(f'Invalid cases file ({path}): {exc}') from exc
+    if not isinstance(items, list) or not items:
+        raise common.SetupError('cases file must be a nonempty JSON array: ' + str(path))
+    catalog = {}
+    for entry in items:
+        description = validate_case_description(entry, source=str(path))
+        case_id = description['id']
+        if case_id in catalog:
+            raise common.SetupError(f'Duplicate case ID in {path}: {case_id}')
+        catalog[case_id] = description
+    return dict(sorted(catalog.items()))
+
+
+def load_case_description(case_id=None, *, cases_file=None):
+    target_id = common.CASE_ID if case_id is None else str(case_id)
+    if not CASE_ID_PATTERN.fullmatch(target_id):
+        raise common.SetupError('Case ID must use case_NNN: ' + target_id)
+    path = Path(cases_file) if cases_file is not None else common.CASES_FILE
+    catalog = load_cases(path)
+    if target_id not in catalog:
+        raise common.SetupError(f'Case not found in {path}: {target_id}')
+    return catalog[target_id]
 
 
 def validate_attributes(attributes):
