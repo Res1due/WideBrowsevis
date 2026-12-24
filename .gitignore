@@ -9,7 +9,6 @@ __pycache__/
 *.pyc
 
 # Ignored project directories and docs
-cases/
 output/
 outputs/
 paper/
@@ -22,4 +21,4 @@ tests/
 tmp/
 AGENTS.md
 README-bv.md
-cases_en/
+reference/
