@@ -11,7 +11,10 @@ def build_parser():
                                      formatter_class=argparse.ArgumentDefaultsHelpFormatter, allow_abbrev=False)
     parser.add_argument('--run-mode', choices=['single', 'batch'], default='single',
                         help='Run one --case or a batch from configured cases_root; separate from generation --mode')
-    parser.add_argument('--batch', type=int, help='Number of cases to run; required with --run-mode batch')
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument('--batch', type=int, help='Run the first N cases')
+    selection.add_argument('--last', type=int, help='Run the last N cases')
+    selection.add_argument('--cases', help='Case IDs or inclusive ranges, e.g. case_003,case_139-case_148')
     parser.add_argument('--case', type=Path, default=common.CASE / 'case.json',
                         help='Path to case.json; evaluation references are read from gold/ beside it')
     parser.add_argument('--submission', type=Path, help='Evaluate an existing Appendix F JSON submission instead of generating one')
@@ -33,7 +36,7 @@ def main(argv=None):
     supplied = sys.argv[1:] if argv is None else argv
     args = parser.parse_args(supplied)
     if args.reevaluate_l2:
-        if any(arg.split('=',1)[0] in {'--submission','--provider','--model','--mode','--agent-max-steps','--agent-timeout','--run-mode','--batch'} for arg in supplied):
+        if any(arg.split('=',1)[0] in {'--submission','--provider','--model','--mode','--agent-max-steps','--agent-timeout','--run-mode','--batch','--last','--cases'} for arg in supplied):
             parser.error('--reevaluate-l2 only accepts an optional --case override')
         override = args.case if any(arg.split('=',1)[0] == '--case' for arg in supplied) else None
         return pipeline.reevaluate_l2(args.reevaluate_l2, override)
@@ -46,12 +49,14 @@ def main(argv=None):
     if args.mode == 'all' and args.run_mode != 'batch':
         parser.error('--mode all requires --run-mode batch')
     if args.run_mode == 'batch':
-        if args.batch is None or args.batch <= 0:
-            parser.error('--run-mode batch requires --batch with a positive case count')
+        if all(value is None for value in (args.batch, args.last, args.cases)):
+            parser.error('--run-mode batch requires --batch, --last or --cases')
+        if any(value is not None and value <= 0 for value in (args.batch, args.last)):
+            parser.error('Batch case count must be positive')
         if args.submission or any(arg.split('=', 1)[0] == '--case' for arg in supplied):
             parser.error('Batch mode uses cases_root and cannot be combined with --case or --submission')
         from . import batch
         return batch.run(args)
-    if args.batch is not None:
-        parser.error('--batch requires --run-mode batch')
+    if any(value is not None for value in (args.batch, args.last, args.cases)):
+        parser.error('--batch, --last and --cases require --run-mode batch')
     return pipeline.run(args)

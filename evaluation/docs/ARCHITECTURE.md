@@ -67,7 +67,7 @@ flowchart TD
 
 pipeline持有参考表、参考图代码、L1 policy和白名单。生成端只获得公开的id/query/language/attributes及运行配置；不获得gold、证据或参考评分反馈。
 
-三种模式最终交付相同的`viz_code/data_table/extraction_log`对象，接入同一渲染与评分链路。API调用发生在宿主机的模型/搜索模块；模型生成的Python只在禁网容器中执行。
+三种模式最终交付相同的`chart_code/data_table/sources`对象，接入同一渲染与评分链路。API调用发生在宿主机的模型/搜索模块；模型生成的Python只在禁网容器中执行。
 
 L2 由 `scoring/l2.py` 组织完整提交图表规范及绘图数据、表摘要、计算样本、运行画像、观察性扰动与一次固定评审裁决；发送前统一估算整份输入tokens并检查预算。`l2_evidence.py` 完成全数据统计、摘要字符预算与程序内全量状态差分；`execution/l2_worker.py` 和 `chart_probe.js` 在禁网 Docker 运行 Vega。无需逐实例规则或字段对齐缓存。L1 仍使用 policy 的作者口径；L3 保持双图评价。流程、产物及证据边界详见 [L2 说明](L2_L3_PLAN.md)。
 
@@ -108,6 +108,6 @@ docker build -f Dockerfile.agent -t widevis-agent:local .
 BV_DOCKER_TESTS=1 python -m unittest tests.test_agent.AgentDocker tests.test_bv.DockerChecks
 ```
 
-测试中的模型响应使用模拟值，不调用付费API。Docker构建复制所需Python文件，.dockerignore排除说明、密钥、实例和运行记录。已移除未使用的评估器代码指纹函数；本轮不新增哈希、缓存或版本管理机制。
+测试中的模型响应使用模拟值，不调用付费API。Docker构建复制所需Python文件，.dockerignore排除说明、密钥、实例和运行记录。已移除未使用的评估器代码指纹函数；本轮不新增哈希或缓存。
 
 Agent与直接生成共同使用`generation.native.public_prompts`构建公开提示词；模型请求只在实际SDK调用前保存一次完整请求日志。历史运行文件保持原样。

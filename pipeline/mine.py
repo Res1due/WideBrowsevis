@@ -74,7 +74,8 @@ def entity_field(entries):
     return min(common) if common else (None, None, None)
 
 
-def _proposal(domain, family, entries, k, category, chart, analysis, measures, group_by, attributes):
+def _proposal(domain, family, entries, k, category, chart, analysis, measures, group_by, attributes,
+              last_year=2024):
     entity, entity_type, label = entity_field(entries)
     ranked = category == "ranking"
     attrs = {"edition_year": "出版年度", **({entity: label} if entity else {}), **attributes}
@@ -95,7 +96,8 @@ def _proposal(domain, family, entries, k, category, chart, analysis, measures, g
               "years": [y for y, _ in entries], "grain": "每个年度每个实体一行",
               "row_key": ["edition_year", entity] if entity else [], "entity_field": entity,
               "entity_type": entity_type, "measures": measures, "top_k": k if ranked else None,
-              "order_by": measures if ranked else [], "group_by": group_by, "selection": selection},
+              "order_by": measures if ranked else [], "group_by": group_by, "selection": selection,
+              "time_end": f"{last_year}-12-31"},
         "A": attrs, "f": analysis, "χ": chart, "c_p": category,
         "w_p": {"status": "unchecked", "information": None,
                 "source_breadth": len({s["data_url"] for _, s in entries}),
@@ -103,6 +105,7 @@ def _proposal(domain, family, entries, k, category, chart, analysis, measures, g
                 "given_fields": ["edition_year"], "required_fields": [f for f in attrs if f != "edition_year"],
                 "source_basis": "计划使用的不同年度资源 URL", "editions": []},
         "verification_needed": ["核对实体标识含义、统计期、指标单位和缺失码",
+                                f"确认年度统计期不晚于 {last_year} 年，跨年度来源仅保留符合时间要求的记录",
                                 "核实可覆盖多个年度的汇总资源及其字段口径"]
                                + (["确认指标可加、非负且年度合计大于零"] if category == "composition" and measures else []),
     }
@@ -185,7 +188,7 @@ def mine(registry, config):
                 last = span[-1][1]
                 attrs = {a: last["columns"][a]["label"], b: last["columns"][b]["label"]}
                 specs.append(_proposal(domain, family, span, k, "correlation", "分面散点图",
-                                       f"逐年比较同一实体的 {a} 与 {b} 之间的关联。", [a, b], None, attrs))
+                                       f"逐年比较同一实体的 {a} 与 {b} 之间的关联。", [a, b], None, attrs, end))
         for measure, records in sorted(singles.items()):
             for span in _spans(records, minimum, (measure,)):
                 last = span[-1][1]
@@ -197,7 +200,7 @@ def mine(registry, config):
                 ):
                     if category != "trend" or len(span) >= 3:
                         specs.append(_proposal(domain, family, span, k, category, chart, operation,
-                                               [measure], None, attrs))
+                                               [measure], None, attrs, end))
         for (dim, measure), records in sorted(grouped.items()):
             for span in _spans(records, minimum, (dim, measure)):
                 last = span[-1][1]
@@ -206,16 +209,16 @@ def mine(registry, config):
                 if additive_candidate(last, measure):
                     specs.append(_proposal(domain, family, span, k, "composition", "堆叠条形图",
                                            f"逐年按 {dim} 分组汇总入选记录的 {measure}，以该年全部入选记录的合计为分母计算占比，画 100% 堆叠条形图。",
-                                           [measure], dim, attrs))
+                                           [measure], dim, attrs, end))
                 specs.append(_proposal(domain, family, span, k, "comparison", "分组条形图",
-                                       f"按 {dim} 分组，比较各版本入选记录的 {measure} 中位数，画分组条形图。",
-                                       [measure], dim, attrs))
+                                       f"按 {dim} 分组，比较各年度入选记录的 {measure} 中位数，画分组条形图。",
+                                       [measure], dim, attrs, end))
         for dim, records in sorted(categorical.items()):
             for span in _spans(records, minimum, (dim,)):
                 attrs = {dim: span[-1][1]["dimensions"][dim]["label"]}
                 task = _proposal(domain, family, span, k, "composition", "堆叠条形图",
                                  f"逐年按 {dim} 统计入选记录数，以该年所有入选记录为分母比较各组占比。",
-                                 [], dim, attrs)
+                                 [], dim, attrs, end)
                 task["Ω"]["grain"] = "每个年度的每条有业务标识的来源记录一行"
                 specs.append(task)
         screening.append({"domain": domain, "series": family, "portal": host, "editions": editions,

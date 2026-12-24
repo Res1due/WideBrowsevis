@@ -47,7 +47,7 @@ def worker():
     exec(compile(code, '/input/code.py', 'exec'), scope)
     chart = scope.get('chart')
     if not isinstance(chart, alt.TopLevelMixin):
-        raise common.SubmissionError('viz_code must assign an Altair chart to chart')
+        raise common.SubmissionError('chart_code must assign an Altair chart to chart')
     spec = chart.to_dict(validate=True)
     no_external_data(spec)
     out = Path('/output')

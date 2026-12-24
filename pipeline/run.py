@@ -14,6 +14,7 @@ from expand import MIN_SLOTS, expand_specs, expansion_report
 from mine import mine, screen
 from report import report, summary
 from web_spec import draft_web_specs, import_web_drafts
+from web_plan import review_order
 from width import check_widths
 
 ROOT = Path(__file__).resolve().parent
@@ -63,28 +64,36 @@ def save_specs(folder, data):
 def collect_drafts(registry, index, domains, settings, budget, supplement, web_drafts):
     drafts = catalog_drafts(registry, domains, settings["mining"])
     start = {d: len({scope_key(s) for s in drafts if s["domain"] == d}) for d in domains}
-    searches, rejected = [], []
-    if supplement:
+    searches = []
+    if supplement and settings["catalog"].get("enabled", True):
         for domain in domains:
             if start[domain] < budget:
-                terms = settings.get("supplement_queries", {}).get(domain, [domain])
+                # Socrata checks all words against titles. Reuse short catalog topics,
+                # not full localized search strings with dates and institution names.
+                direct = set(index.get("web_queries", {}).get(domain, {}).values())
+                terms = [t for t in index.get("websites", {}).get(domain, {})
+                         if t not in direct and t.isascii()][:3] or [domain]
                 searches.extend(supplement_catalog(registry, domain, terms, settings["catalog"]))
         drafts = catalog_drafts(registry, domains, settings["mining"])
     if web_drafts:
-        for domain in domains:
-            if len({scope_key(s) for s in drafts if s["domain"] == domain}) >= budget:
-                continue
-            try:
-                web = draft_web_specs([domain], settings, index.get("websites", {}))
-            except (OSError, ValueError) as exc:
-                rejected.append({"domain": domain, "screen_reason": str(exc)})
-                continue
-            drafts.extend(web["specifications"])
-            rejected.extend(web["screened_out"])
-    chosen = prioritize(drafts, domains, budget)
+        web = draft_web_specs(domains, settings, index.get("websites", {}), index.get("web_queries"))
+    else:
+        web = {}
+    return assemble_drafts(drafts, web, domains, budget, start, searches, registry)
+
+
+def assemble_drafts(drafts, web, domains, budget, start, searches, registry):
+    drafts = [*drafts, *web.get("specifications", [])]
+    rejected = web.get("screened_out", [])
+    previews = web.get("web_previews", {})
+    if previews:
+        # Let websites compete for the same review budget as catalog variants.
+        chosen = [s for d in domains for s in review_order([v for v in drafts if v["domain"] == d], budget)]
+    else:
+        chosen = prioritize(drafts, domains, budget)
     for i, spec in enumerate(chosen + rejected, 1):
         spec["id"] = f"spec_{i:03d}"
-    return {"specifications": chosen, "screened_out": rejected, "requested_domains": domains,
+    return {"web_previews": previews, "specifications": chosen, "screened_out": rejected, "requested_domains": domains,
             "quota_per_domain": budget, "initial_scopes": start, "supplement_searches": searches,
             "discovery_errors": registry.get("catalog_errors", []) + registry.get("web_errors", []),
             "review_notes": ["所有规范待人工核验，生成预算用于组织首阅。",
@@ -93,7 +102,8 @@ def collect_drafts(registry, index, domains, settings, budget, supplement, web_d
 
 def save_expansion(bundle, settings):
     template = (ROOT / "expand_spec_prompt.md").read_text(encoding="utf-8")
-    result = expand_specs(bundle["specifications"], settings["llm"], template)
+    last_year = settings.get("mining", {}).get("last_year", 2024)
+    result = expand_specs(bundle["specifications"], settings["llm"], template, last_year)
     data = {"specs_run_id": bundle["run_id"], "model": settings["llm"]["model"], **result}
     preview = expansion_report(data)
     path = save("instance_drafts", data)
@@ -109,32 +119,44 @@ def save_expansion(bundle, settings):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action")
-    live = commands.add_parser("run", help="discover sources and mine draft specifications")
-    commands.add_parser("registry", help="only discover sources")
+    live = commands.add_parser("run", help="discover, mine, estimate and expand instance drafts")
+    stop = live.add_mutually_exclusive_group()
+    stop.add_argument("--specs-only", dest="expand", action="store_false",
+                      help="stop after saving task specs and width estimates")
+    stop.add_argument("--registry-only", action="store_true", help="stop after saving registry and metadata")
+    registry_parser = commands.add_parser("registry", help="only discover sources")
+    registry_parser.add_argument("--web-only", action="store_true", help="run independent web queries without the catalog")
     specs = commands.add_parser("specs", help="mine from a saved registry")
     specs.add_argument("registry", type=Path)
     specs.add_argument("--check-width", action="store_true", help="run the annual-series feasibility workflow")
     expansion = commands.add_parser("expand", help="expand all specs from a saved run into candidate instances")
     expansion.add_argument("specs", type=Path)
     for command in (live, specs):
-        command.add_argument("--expand", action="store_true", help="expand mined specs into instance drafts with an LLM")
         command.add_argument("--domain", action="append", help="limit mining to a named domain; repeatable")
         command.add_argument("--per-domain", type=int, help="candidate budget per domain")
-        command.add_argument("--supplement", action="store_true", help="search the catalog for topics with few scopes")
-        command.add_argument("--web-drafts", action="store_true", help="draft from saved website leads with an LLM")
-        command.add_argument("--estimate-rows", action="store_true", help="count selected catalog resources once")
+    specs.add_argument("--expand", action="store_true", help="expand mined specs into instance drafts with an LLM")
+    specs.add_argument("--supplement", action="store_true", help="search the catalog for topics with few scopes")
+    specs.add_argument("--web-drafts", action="store_true", help="draft from saved website leads with an LLM")
+    specs.add_argument("--estimate-rows", action="store_true", help="count selected catalog resources once")
+    live.set_defaults(supplement=True, web_drafts=True, estimate_rows=True, expand=True)
     web = commands.add_parser("webspecs", help="LLM-drafted task specs from website leads (not final queries)")
     inputs = web.add_mutually_exclusive_group()
     inputs.add_argument("--from-drafts", type=Path, help="normalize historical web drafts offline")
     inputs.add_argument("--registry", type=Path, help="reuse saved website leads instead of searching again")
-    args = parser.parse_args(argv)
+    argv = sys.argv[1:] if argv is None else argv
+    args = parser.parse_args(argv or ["run"])
+    if args.action == "run" and args.registry_only:
+        if args.domain or args.per_domain is not None:
+            parser.error("--domain and --per-domain apply to mining, not --registry-only")
+        args.action = "registry"
     settings = read(ROOT / "config/settings.json")
     if args.action == "expand":
         save_expansion(read(args.specs), settings)
         return
     if args.action == "webspecs":
         if args.from_drafts:
-            save_specs("web_specs", import_web_drafts(read(args.from_drafts)))
+            last_year = settings.get("mining", {}).get("last_year", 2024)
+            save_specs("web_specs", import_web_drafts(read(args.from_drafts), last_year))
             return
         websites, provenance = None, {}
         if args.registry:
@@ -145,7 +167,7 @@ def main(argv=None):
         else:
             domains = read(ROOT / "config/domains.json")
             names = [d["name"] if isinstance(d, dict) else d for d in domains]
-        result = draft_web_specs(names, settings, websites)
+        result = draft_web_specs(names, settings, websites, index.get("web_queries") if args.registry else None)
         save_specs("web_specs", {"domains": names, "llm_model": settings["llm"]["model"],
                                  **provenance, **result})
         if not result["specifications"]:
@@ -155,6 +177,10 @@ def main(argv=None):
         path = args.registry
     else:
         domains = read(ROOT / "config/domains.json")
+        if getattr(args, "web_only", False):
+            if not settings["web_search"]["enabled"] or not settings["web_search"].get("languages"):
+                parser.error("--web-only requires enabled web_search and configured languages")
+            settings["catalog"]["enabled"] = False
         index, data = discover(domains, settings)
         metadata = save("metadata", data)
         path = save("registry", index, metadata.stem)
@@ -174,11 +200,13 @@ def main(argv=None):
         if budget < 1:
             parser.error("--per-domain must be positive")
         result = collect_drafts(registry, read(path), domains, settings, budget,
-                                getattr(args, "supplement", False), getattr(args, "web_drafts", False))
-        if getattr(args, "estimate_rows", False):
+                                args.supplement, args.web_drafts)
+        if args.web_drafts:
+            result["llm_model"] = settings["llm"]["model"]
+        if args.estimate_rows:
             estimate_resource_rows(result["specifications"])
         saved = save_specs("specs", {"registry_run_id": registry["run_id"], "registry_file": path.name, **result})
-        if getattr(args, "expand", False):
+        if args.expand:
             save_expansion(read(saved), settings)
         return
     if args.domain or args.per_domain is not None or args.supplement or args.web_drafts or args.estimate_rows or args.expand:

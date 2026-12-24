@@ -13,9 +13,11 @@ cases/
 output/
 outputs/
 paper/
+/pipeline/result/
 runs/
 skills/
 tests/
 tmp/
 AGENTS.md
 README-bv.md
+cases_en/

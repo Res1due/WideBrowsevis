@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import copy
 import time
-from .. import common, config as configuration
+from .. import common, config as configuration, usage as accounting
 from ..common import BudgetExceeded, ServiceFailure
 from . import conversation, client
 from .client import serializable
@@ -34,13 +34,17 @@ def create_model(ws, provider, model_name, max_steps):
             payload = client.request(effective, route, conversation.responses_input(messages),
                 tools=[{'type': 'function', **schema['function'], 'strict': False} for schema in schemas])
             payload['include'] = ['reasoning.encrypted_content']
+            if self.calls == max_steps:
+                payload['tool_choice'] = 'required'
             record = {'model': model_name, 'provider': provider, 'api_mode': settings['api_mode'],
                       'litellm_model': self.model_id, 'api_base': settings['api_base'],
                       'model_params': settings['model_params'], 'messages': serializable(messages),
                       'tools': [tool.name for tool in tools], 'provider_native_search': False,
                       'protocol_request': {k: v for k, v in payload.items() if k != 'api_key'}}
             common.save_json(ws.root / (prefix + '_request.json'), record)
-            response = client.invoke(payload, library=self.client)
+            with accounting.request('generation', settings.get('provider', provider), model_name) as call:
+                response = client.invoke(payload, library=self.client)
+                call['body'] = response
             return conversation.responses_message(response)
 
         def generate(self, messages, **kwargs):
@@ -48,6 +52,38 @@ def create_model(ws, provider, model_name, max_steps):
                 raise BudgetExceeded('Step budget exhausted; extra fallback model calls are forbidden')
             ws.remaining()
             self.calls += 1
+            remaining = max_steps - self.calls + 1
+            tools = kwargs['tools_to_call_from']
+            if remaining <= 15:
+                tools = [tool for tool in tools if tool.name not in {'search', 'fetch'}]
+            if remaining == 1:
+                tools = [tool for tool in tools if tool.name == 'final_answer']
+                notice = ('Final step. Call final_answer exactly once now. Use existing valid file paths '
+                          'or submit data_table, chart_code and sources inline. Submit partial coverage '
+                          'using only collected rows. Never invent missing observations or URLs.')
+            elif remaining <= 15:
+                notice = (f'{remaining} steps left including this one. The last step is reserved for submission. '
+                          'Save collected rows to /work/data_table.json, runnable Altair code to '
+                          '/work/chart_code.py and URLs to /work/sources.json. Partial coverage is allowed. '
+                          'Use null for unknown values and keep all requested fields. '
+                          + 'Stop collecting now and finish the files.')
+            elif self.calls % 20 == 0:
+                notice = ('Save a checkpoint now: write the collected and normalized rows to '
+                          '/work/data_table.json, actual source URLs to /work/sources.json, '
+                          'and preserve intermediate files needed to complete the chart. '
+                          'Keep previously collected valid rows. Use null for unknown fields. '
+                          'After saving, continue collecting within the remaining budget.')
+            else:
+                notice = None
+            if remaining <= 15:
+                diagnostics = ws.delivery_check()
+                notice += '\nCurrent delivery files: ' + str(diagnostics)
+                if remaining > 1:
+                    notice += ' Use run_python to create or repair the files, then render_chart to verify them. Do not submit paths that do not exist.'
+            if notice:
+                from smolagents.models import ChatMessage, MessageRole
+                messages = [*messages, ChatMessage(role=MessageRole.USER, content=notice)]
+                ws.event('step_notice', remaining=remaining)
             prefix = f'model_{self.calls:04d}'
             kwargs.pop('stop_sequences', None)
             attempts = []
@@ -57,7 +93,7 @@ def create_model(ws, provider, model_name, max_steps):
                     # smolagents gives constructor kwargs priority; refresh this
                     # field so retries also respect the remaining run budget.
                     self.kwargs['timeout'] = ws.remaining(ws.limits['model_timeout_seconds'])
-                    message = self.invoke(messages, kwargs['tools_to_call_from'], prefix)
+                    message = self.invoke(messages, tools, prefix)
                     attempts.append({'attempt': attempt + 1, 'ok': True})
                     common.save_json(ws.root / (prefix + '_response.json'), serializable(message))
                     usage = message.token_usage

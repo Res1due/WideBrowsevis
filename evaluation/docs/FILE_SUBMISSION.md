@@ -5,7 +5,7 @@
 ## 操作流程
 
 1. Agent调用run_python，在禁网Docker中处理下载文件，将完整表保存为`/work/data_table.json`。该文件是行对象组成的JSON数组，包含公开attributes中的全部字段。
-2. 将使用注入df、最终赋值chart的代码保存为`/work/chart.py`，将包含source_urls的对象保存为`/work/extraction_log.json`。
+2. 将使用注入df、最终赋值chart的代码保存为`/work/chart_code.py`，将来源URL数组保存为`/work/sources.json`。
 3. 可以用render_chart试绘；修图时编辑代码并保留完整表。每次Python容器的变量独立，work文件跨调用保留。
 4. Agent结束时调用：
 
@@ -14,7 +14,7 @@
   "answer": {
     "table_path": "work/data_table.json",
     "code_path": "work/chart.py",
-    "log_path": "work/extraction_log.json"
+    "sources_path": "work/sources.json"
   }
 }
 ```
@@ -23,9 +23,9 @@
 
 ```json
 {
-  "viz_code": "实际代码",
+  "chart_code": "实际代码",
   "data_table": [{"字段": "实际值"}],
-  "extraction_log": {"source_urls": []}
+  "sources": []
 }
 ```
 
@@ -44,7 +44,7 @@ Python工具的stdout最多展示8000字节。超过时返回stdout_truncated=tr
   "answer": {
     "table_path": "work/data_table.json",
     "code_path": "work/chart.py",
-    "log_path": "work/extraction_log.json",
+    "sources_path": "work/sources.json",
     "row_reduction_reason": "修正了错误的年份范围，删除范围外条目。"
   }
 }

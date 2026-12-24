@@ -7,6 +7,7 @@ import re
 
 from candidates import scope_key
 from web_spec import CATEGORIES
+from web_plan import review_order
 
 
 def summary(result):
@@ -26,7 +27,9 @@ def summary(result):
         chosen_domains[rep["domain"]] += 1
         representatives.append({"representative": rep["id"], "alternatives": [s["id"] for s in variants if s != rep],
                                 "source_urls": key[1], "domain": rep["domain"]})
+    queue = review_order(specs) if result.get("web_previews") else []
     return {
+        "review_queue": [s["id"] for s in queue],
         "source_groups": representatives,
         "candidates": len(specs), "screened_out": len(result.get("screened_out", [])),
         "by_status": dict(Counter(s["screen_status"] for s in specs)),
@@ -43,6 +46,11 @@ def width_text(w):
     if "information_upper_bound" in w:
         return (f"（信息量上限 {w['information_upper_bound']}，计划资源 {w['source_breadth']}）"
                 f" 按拟议的最多 {w['planned_rows']} 行 × {w['columns']} 个待查属性计算")
+    if w.get("status") == "planned_sources":
+        return f"信息量待核实，计划文档 {w['source_breadth']}"
+    if w.get("status") == "conditional":
+        return (f"条件估算 {w['information']}，计划文档 {w['source_breadth']} "
+                f"（{w['planned_rows']} 行 × {w['columns']} 列 − {w['given']} 个给定槽位）")
     if w.get("source_breadth") is None:
         return "待核实（信息量与计划资源数均未知）"
     planned = w["source_breadth"]
@@ -60,9 +68,18 @@ def report(bundle):
              f"候选 {stats['candidates']} · 筛除/生成异常 {stats['screened_out']}", "",
              "| 分析类别 | 候选数 |", "|---|---:|"]
     lines += [f"| {c} | {n} |" for c, n in stats["by_category"].items()]
-    lines += ["", "领域覆盖：" + "；".join(f"{cell(d)} ({n})" for d, n in stats["by_domain"].items()), ""]
+    lines += ["", "来源线索领域（待核验） " + "、".join(f"{cell(d)} ({n})" for d, n in stats["by_domain"].items()), ""]
     lines += [f"- {cell(n)}" for n in bundle.get("review_notes", [])]
     groups = stats["source_groups"]
+    if bundle.get("web_previews"):
+        docs = bundle["web_previews"]
+        samples = sum(r["status"] == "preview" for r in docs.values())
+        widths = [s["w_p"] for s in bundle["specifications"] if s["route"] == "web"]
+        lines += ["", f"网页与附件可读 {samples}/{len(docs)}。网页候选 {len(widths)} 条，"
+                  f"其中 {sum(w['information'] is not None for w in widths)} 条有条件信息量估算，"
+                  f"{sum(w['source_breadth'] is not None for w in widths)} 条列明计划文档数。"
+                  "计划文档仍需核实内容、等价格式和来源复用。"]
+
     if "requested_domains" in bundle:
         lines += ["", "| 领域 | 旧库拟议范围 | 候选 / 预算 | 首阅范围 | 资源组 | 有数值宽度依据 |",
                   "|---|---:|---:|---:|---:|---:|"]
@@ -74,8 +91,11 @@ def report(bundle):
                          f"{bundle['quota_per_domain']} | {len(scopes)} | "
                          f"{len({g['source_urls'] for g in scopes})} | {estimated} / {len(widths)} |")
         lines += ["", "每个拟议的收集范围展示一个首阅候选。", ""]
-    else:
+    elif not bundle.get("web_previews"):
         lines += ["", f"通过范围与宽度初筛的候选使用 {len(groups)} 组不同的计划资源。", ""]
+    if stats.get("review_queue"):
+        lines += ["", "### 优先审阅", "", "按分析类别、领域与主机覆盖排序，同等条件优先考虑大范围和互补来源。下列顺序不改变候选池。", "",
+                  " · ".join(stats["review_queue"]), "", "### 全部范围", ""]
     for g in groups:
         lines += [f"- 首阅 {g['representative']}，同范围备选 {', '.join(g['alternatives']) or '无'}"]
     lines += ["", "| 候选 | 类别 | 初筛状态 | 信息量与计划资源数 |", "|---|---|---|---|"]
@@ -90,6 +110,19 @@ def report(bundle):
                   "| 来源 | 地址 | 拟议作用 |", "|---|---|---|"]
         lines += [f"| {cell(s.get('title', s['source_id']))} | {cell(s['url'])} | {cell(s.get('role', '候选来源'))} |"
                   for s in spec["S"]]
+        if spec.get("source_support") == "discovery_lead_only":
+            lines += ["", "仅依据标题与网址起草，原文待搜集。"]
+        elif spec.get("source_support") == "document_preview":
+            lines += ["", "已取得部分预览，字段和覆盖仍待核。"]
+        if w.get("resources"):
+            lines += ["", "计划文档按规范化地址去重，发布页与附件不可叠加。"]
+            for r in w["resources"]:
+                lines.append(f"- {cell(r['id'])} · {cell(r['format'])} · {cell(r['url'])}")
+        if w.get("axes"):
+            lines += ["", "拟议行维度（模型假设）"]
+            for a in w["axes"]:
+                lines.append(f"- {cell(a['field'])} × {a['count']} · {cell(a['basis'])}")
+            lines.append("扣除给定列 " + cell(", ".join(w["given_fields"]) or "无"))
         if w.get("editions"):
             lines += ["", "| 年度 | 有效行 | 不同实体 | 纳入行 | 计数依据 |", "|---|---:|---:|---:|---|"]
             for e in w["editions"]:

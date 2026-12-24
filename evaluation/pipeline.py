@@ -126,11 +126,11 @@ def run_once(args, run, case_file, *, attempt):
                                                             output=scratch, config=config, mode=args.mode)
             contracts.validate_submission(submission)
             common.save_json(run / 'data_table.json', submission['data_table'])
-            (run / 'viz_code.py').write_text(common.redact(submission['viz_code']), encoding='utf-8')
-            common.save_json(run / 'extraction_log.json', submission['extraction_log'])
+            (run / 'chart_code.py').write_text(common.redact(submission['chart_code']), encoding='utf-8')
+            common.save_json(run / 'sources.json', submission['sources'])
             print('Rendering submitted code inside offline Docker...', flush=True)
             generated_dir = scratch / 'generated'
-            generated = rendering.render(submission['viz_code'], submission['data_table'], generated_dir, image=config['docker_image'])
+            generated = rendering.render(submission['chart_code'], submission['data_table'], generated_dir, image=config['docker_image'])
             for name in ('chart.html', 'chart.png'):
                 src = generated_dir / name
                 if src.is_file():
@@ -143,7 +143,7 @@ def run_once(args, run, case_file, *, attempt):
             phase = 'scoring'
             scores['L1'] = _compact_l1(scoring.score_l1(submission, gold, data_rules, accepted_sources))
             print('Scoring L2 from offline runtime evidence (one GPT judgment)...', flush=True)
-            scores['L2'] = scoring.score_l2(description, submission['data_table'], generated, code=submission['viz_code'], config=config)
+            scores['L2'] = scoring.score_l2(description, submission['data_table'], generated, code=submission['chart_code'], config=config)
             common.save_json(run / 'scores.json', scores)
             phase = 'judge'
             print('Comparing reference image and generated image with GPT...', flush=True)
@@ -171,6 +171,23 @@ def run_once(args, run, case_file, *, attempt):
                 metadata['retryable'] = False
             metadata['finished_at'] = datetime.now(timezone.utc).isoformat()
             metadata['phase'] = phase
+            agent_folder = scratch / 'agent'
+            if scores['status'] != 'complete' and agent_folder.is_dir():
+                diagnostics = run / 'agent_diagnostics'
+                diagnostics.mkdir(exist_ok=True)
+                for name in ('status.json', 'usage.json', 'events.jsonl'):
+                    source = agent_folder / name
+                    if source.is_file():
+                        if name == 'events.jsonl':
+                            from collections import deque
+                            with source.open() as stream:
+                                (diagnostics / name).write_text(''.join(deque(stream, maxlen=20)))
+                        else:
+                            shutil.copyfile(source, diagnostics / name)
+                for suffix in ('_request.json', '_response.json'):
+                    files = sorted(agent_folder.glob('model_*' + suffix))
+                    if files:
+                        shutil.copyfile(files[-1], diagnostics / ('last' + suffix))
             common.save_json(run / 'scores.json', scores)
     return scores, metadata
 
@@ -195,19 +212,19 @@ def reevaluate_l2(run, case_file=None):
         description = contracts.load_case_description(case_file.expanduser().resolve())
         submission = {
             'data_table': common.strict_json((run / 'data_table.json').read_text()),
-            'viz_code': (run / 'viz_code.py').read_text(encoding='utf-8'),
-            'extraction_log': common.strict_json((run / 'extraction_log.json').read_text()),
+            'chart_code': (run / 'chart_code.py').read_text(encoding='utf-8'),
+            'sources': common.strict_json((run / 'sources.json').read_text()),
         }
         contracts.validate_submission(submission)
         configuration.load_environment()
         config = configuration.load_config()
         rendering.check_docker(config['docker_image'])
         with tempfile.TemporaryDirectory(prefix='widevis-reval-') as temp:
-            spec = rendering.render(submission['viz_code'], submission['data_table'], Path(temp), image=config['docker_image'], spec_only=True)
+            spec = rendering.render(submission['chart_code'], submission['data_table'], Path(temp), image=config['docker_image'], spec_only=True)
         scores.update(L2={'status': 'incomplete', 'score': None}, overall=None, status='evaluation_incomplete')
         common.save_json(scores_file, scores)
         print('Re-evaluating L2 from saved submission:', run, flush=True)
-        result = scoring.score_l2(description, submission['data_table'], spec, code=submission['viz_code'], config=config)
+        result = scoring.score_l2(description, submission['data_table'], spec, code=submission['chart_code'], config=config)
         scores['L2'] = result
         if all(isinstance(scores.get(k), dict) and scores[k].get('score') is not None for k in ('L1', 'L2', 'L3')):
             scores.update(status='complete', overall=sum(scores[k]['score'] for k in ('L1', 'L2', 'L3')) / 3)

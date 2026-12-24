@@ -140,7 +140,7 @@ def score_l2(description, table, spec, *, code, config, output=None):
                 'query': description['query'],
                 'attributes': description['attributes'],
                 'rubric': RUBRIC,
-                'viz_code': {'text': code, 'total_chars': len(code), 'shown_chars': len(code), 'truncated': False},
+                'chart_code': {'text': code, 'total_chars': len(code), 'shown_chars': len(code), 'truncated': False},
             },
             'table': summary,
             'chart': chart,

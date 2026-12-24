@@ -6,7 +6,8 @@ from unittest.mock import patch
 
 from candidates import catalog_drafts, estimate_resource_rows, prioritize, scope_key, supplement_catalog
 from check_candidate import check
-from discover import catalog_hits, discover, probe
+from discover import catalog_hits, discover, generate_topics, mentions_domain, probe, search_web
+from domain_coverage import coverage, matrix
 from mine import edition, mine, screen
 from width import check_widths
 from run import main, read_registry
@@ -40,6 +41,137 @@ def web_draft(sid="lead_001", **overrides):
 
 
 class PipelineTest(unittest.TestCase):
+    def test_direct_registry_without_catalog(self):
+        query = "港口货物吞吐量 月报"
+        settings = {"catalog": {"enabled": False}, "web_search": {
+            "enabled": True, "languages": ["zh"],
+            "url": "https://example.org", "api_key_env": "TEST_SEARCH", "results_per_topic": 5}}
+        settings.update(llm={"model": "test"}, mining={"last_year": 2025})
+        results = [{"title": "港口月报", "url": "https://www.mot.gov.cn/shuju/"},
+                   {"title": "另一月", "url": "https://mot.gov.cn/other"}]
+        with patch.dict("os.environ", TEST_SEARCH="test"), patch("discover.catalog_hits") as catalog, \
+                patch("discover.chat", return_value=json.dumps({"Transportation": {"zh": query}})), \
+                patch("discover.request_json", return_value={"results": results}) as request:
+            registry, metadata = discover(["Transportation"], settings)
+        catalog.assert_not_called()
+        self.assertEqual(request.call_args.kwargs["payload"]["query"], query)
+        self.assertEqual(registry["websites"]["Transportation"][query], results[:1])
+        self.assertEqual(metadata["sources"], [])
+
+        self.assertEqual(registry["web_queries"], {"Transportation": {"zh": query}})
+
+    def test_plan_is_bounded_by_requested_domains_and_languages(self):
+        plan = {"Art": {"zh": "  参观   年报 ", "en": "Museum surveys", "fr": "extra"}, "Other": {}}
+        with patch("discover.chat", return_value=json.dumps(plan)) as model:
+            result = generate_topics(["Art"], ["en", "zh"], {}, 2025)
+        model.assert_called_once()
+        self.assertEqual(result, {"Art": {"en": "Museum surveys", "zh": "参观 年报"}})
+
+    def test_bad_plan_cannot_initiate_direct_search(self):
+        for plan in [{}, [], {"Art": {"zh": "展览", "en": "展览"}},
+                     {"Art": {"zh": "展览", "en": "https://example.org"}}]:
+            with self.subTest(plan=plan), patch("discover.chat", return_value=json.dumps(plan)):
+                with self.assertRaises(ValueError):
+                    generate_topics(["Art"], ["zh", "en"], {}, 2025)
+
+    def test_model_failure_preserves_catalog_but_fails_web_only(self):
+        settings = {"web_search": {"enabled": True, "languages": ["zh"]}, "llm": {},
+                    "catalog": {"subtopics_per_domain": 1}, "mining": {"last_year": 2025}}
+        with patch("discover.chat", side_effect=ValueError("bad plan")), \
+                patch("discover.catalog_hits", return_value=[]), patch("discover.search_web", return_value=[]):
+            index, _ = discover(["Art"], settings)
+            self.assertEqual(index["web_errors"][0]["stage"], "topic_generation")
+            settings["catalog"]["enabled"] = False
+            with self.assertRaisesRegex(ValueError, "bad plan"):
+                discover(["Art"], settings)
+
+    def test_registry_only_stops_before_mining(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "config").mkdir()
+            (root / "config/settings.json").write_text("{}")
+            (root / "config/domains.json").write_text('["Energy"]')
+            with (patch("run.ROOT", root),
+                  patch("run.discover", return_value=({"websites": {}}, {"sources": []})),
+                  patch("run.collect_drafts") as mine_drafts):
+                main(["run", "--registry-only"])
+            mine_drafts.assert_not_called()
+            result = root / "result"
+            self.assertEqual({p.name for p in result.iterdir()}, {"metadata", "registry"})
+            index = next((result / "registry").glob("*.json"))
+            self.assertEqual(read_registry(index)["sources"], [])
+
+    def test_run_expansion_modes(self):
+        for argv in ([], ["run"], ["run", "--specs-only"]):
+            with self.subTest(argv=argv), TemporaryDirectory() as folder:
+                root = Path(folder)
+                (root / "config").mkdir()
+                settings = {"mining": {"first_year": 2000, "last_year": 2024, "records_per_edition": 5},
+                            "catalog": {"enabled": True},
+                            "llm": {"model": "offline-test"}}
+                (root / "config/settings.json").write_text(json.dumps(settings))
+                (root / "config/domains.json").write_text('["Energy"]')
+                index = {"websites": {"Energy": {}}}
+                metadata = {"domains": {"Energy": {}}, "sources": []}
+                with (patch("run.ROOT", root),
+                      patch("run.discover", return_value=(index, metadata)),
+                      patch("run.supplement_catalog", return_value=[]) as supplement,
+                      patch("run.draft_web_specs", return_value={}) as web,
+                      patch("run.estimate_resource_rows") as estimate,
+                      patch("run.save_expansion") as expand):
+                    main(argv)
+                supplement.assert_called_once()
+                web.assert_called_once()
+                estimate.assert_called_once()
+                stored = json.loads(next((root / "result/specs").glob("*.json")).read_text())
+                if "--specs-only" in argv:
+                    expand.assert_not_called()
+                    self.assertTrue(list((root / "result/specs").glob("*.md")))
+                else:
+                    expand.assert_called_once()
+                    self.assertEqual(expand.call_args.args[0], stored)
+
+    def test_domain_matches_words_not_substrings(self):
+        self.assertFalse(mentions_domain("Agriculture and spare parts", "Arts & Culture"))
+        self.assertFalse(mentions_domain("Healthcare payments", "Health & Medicine"))
+        self.assertTrue(mentions_domain("Modern ART-gallery", "Arts & Culture"))
+        self.assertTrue(mentions_domain("renewable_resource_use", "Energy & Resources"))
+        # An actual word match is still only a lead for semantic review.
+        self.assertTrue(mentions_domain("Food safety culture", "Arts & Culture"))
+
+    def test_web_topic_must_match_a_whole_word(self):
+        results = [{"title": "Energy research", "url": "https://example.org/parts"},
+                   {"title": "Energy and arts", "url": "https://example.org/arts"}]
+        config = {"api_key_env": "SEARCH_KEY", "url": "https://example.org/", "results_per_topic": 2}
+        with patch.dict("os.environ", SEARCH_KEY="offline"), patch("discover.request_json", return_value={"results": results}):
+            self.assertEqual(search_web("Energy", "arts", config), [(results[1]["url"], results[1]["title"])])
+
+    def test_domain_coverage_counts_once_and_rejects_bad_labels(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "case_001"
+            (folder / "gold").mkdir(parents=True)
+            public = folder / "case.json"
+            public.write_text(json.dumps({"id": folder.name}))
+            policy = folder / "gold/policy.json"
+            domains = ["Education", "Sports"]
+            def write(primary, secondary):
+                policy.write_text(json.dumps({"domain": {"primary": primary, "secondary": secondary},
+                                              "category": {"primary": "trend", "secondary": ["ranking"]}}))
+            write("Education", ["Sports"])
+            counts = coverage(root, domains)
+            self.assertEqual(counts, {"Education": {"trend": 1}, "Sports": {}})
+            self.assertTrue(list(matrix(counts))[-1].endswith("| 1 |"))
+            for primary, secondary in [("Unknown", []), ("Education", ["Unknown"]), ("Education", ["Education"]),
+                                       ("Education", ["Sports", "Sports"]), ("Education", "Sports")]:
+                write(primary, secondary)
+                with self.assertRaisesRegex(ValueError, "case_001"):
+                    coverage(root, domains)
+            write("Education", [])
+            public.write_text(json.dumps({"id": folder.name, "domain": "Education"}))
+            with self.assertRaisesRegex(ValueError, "gold/policy"):
+                coverage(root, domains)
+
     def test_web_only_domain_still_gets_a_short_registry(self):
         with patch("discover.catalog_hits", return_value=[]), patch("discover.search_web", return_value=[
                 ("https://www.organisation.org/awards", "Awards archive"),

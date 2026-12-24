@@ -8,6 +8,7 @@ from urllib.parse import urlencode
 
 from discover import catalog_hits, request_json, source_record
 from mine import IDENTIFIER_TOKENS, edition, entity_field, mine
+from time_scope import review as review_time_scope
 
 NON_MEASURES = IDENTIFIER_TOKENS | {
     "address", "coordinate", "coordinates", "district", "identifier", "postal", "zipcode",
@@ -17,8 +18,12 @@ GROUP_TERMS = {"borough", "category", "city", "class", "country", "district", "g
                "region", "sector", "state", "status", "type"}
 
 
-def resource_drafts(source, domain, top_k):
+def resource_drafts(source, domain, top_k, last_year=2024):
     """Keep variants small and derive attributes directly from the catalog schema."""
+    title = source["title"]
+    family = edition(title)
+    if family and family[1] > last_year:
+        return
     measures = [(k, v["label"]) for k, v in source["columns"].items()
                 if not NON_MEASURES.intersection(k.casefold().split("_"))
                 and not re.search(r"\b(?:zip ?code|postal code|house number|council district|[xy] coordinate)\b",
@@ -30,13 +35,24 @@ def resource_drafts(source, domain, top_k):
     dates = list(source.get("temporal_fields", {}))
     entity, _, label = entity_field([(None, source)])
     identity = {entity: label} if entity else {}
-    title = source["title"]
     year_mentions = re.findall(r"\b(?:19|20)\d{2}\b", title)
+    time_field = next((field for field in dates
+                       if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", field)), None)
+    cutoff = f"{last_year}-12-31"
+    selection = "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则"
+    if time_field:
+        selection = (f"仅保留 {source['temporal_fields'][time_field]}（{time_field}）不晚于 {cutoff} 的记录，"
+                     "其余按来源记录估计，人工确认适用的过滤与缺失规则")
     scope = {"scope": f"《{title}》所覆盖的来源记录",
              "grain": "每条来源记录一行，具体记录单位待核实",
-             "selection": "暂按来源中的全部记录估计，人工确认适用的过滤与缺失规则",
+             "selection": selection,
              "time_hint": dates or year_mentions,
+             "time_field": time_field,
+             "time_end": cutoff if time_field else None,
              "key_hint": [entity] if entity else []}
+    temporal = review_time_scope(" ".join([title, scope["scope"], scope["selection"]]), last_year)
+    if temporal["status"] == "exceed":
+        return
     variants = []
     if categories:
         group, group_label = categories[0]
@@ -80,6 +96,9 @@ def resource_drafts(source, domain, top_k):
             "Ω": proposed, "A": attrs, "attribute_basis": "catalog_label", "f": analysis,
             "χ": chart, "c_p": category, "w_p": width,
             "verification_needed": ["确认记录单位、范围及实际统计期", "核对字段定义、缺失规则与数据覆盖"]
+                                   + (["核对动态来源的时间字段与截至 %s 的有效记录筛选" % cutoff]
+                                      if time_field else ["确认来源实际数据覆盖时间是否不晚于 %s" % cutoff])
+                                   + (["时间范围待核验：" + temporal["reason"]] if temporal["status"] == "pending" else [])
                                    + (["标题标记资源已停用或被替代，查看现行资源"] if source_warning else []),
             "source_warning": source_warning,
         }
@@ -97,7 +116,8 @@ def catalog_drafts(registry, domains, config):
     annual = mine(registry, config)["specifications"]
     for s in registry["sources"]:
         for domain in sorted(set(s["domains"]).intersection(domains)):
-            output.extend(resource_drafts(s, domain, config["records_per_edition"]))
+            output.extend(resource_drafts(s, domain, config["records_per_edition"],
+                                          config.get("last_year", 2024)))
     for spec in annual:
         if spec["domain"] in domains:
             spec.update(screen_status="needs_review", attribute_basis="catalog_label",
@@ -187,23 +207,39 @@ def supplement_catalog(registry, domain, terms, config):
 def estimate_resource_rows(specs):
     """Count each selected catalog resource once, retaining a provisional scope estimate."""
     eligible = [s for s in specs if s.get("record_basis") == "catalog_rows"]
-    urls = list(dict.fromkeys(s["S"][0]["url"] for s in eligible))
 
-    def count(url):
-        query = url + "?" + urlencode({"$select": "count(*) AS rows"})
+    def time_filter(spec):
+        scope = spec["Ω"]
+        field, end = scope.get("time_field"), scope.get("time_end")
+        if not (isinstance(field, str) and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", field)
+                and isinstance(end, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", end)):
+            return None
+        return field, end
+
+    keys = list(dict.fromkeys((s["S"][0]["url"], *(time_filter(s) or (None, None))) for s in eligible))
+
+    def count(key):
+        url, field, end = key
+        params = {"$select": "count(*) AS rows"}
+        if field:
+            params["$where"] = f"{field} <= '{end}T23:59:59'"
+        query = url + "?" + urlencode(params)
         try:
             response = request_json(query)
             value = str(response[0]["rows"])
             if not value.isdecimal():
                 raise ValueError("expected a non-negative row count")
-            return {"url": query, "source_rows": int(value)}
+            result = {"url": query, "source_rows": int(value)}
+            if field:
+                result["time_filter"] = {"field": field, "end": end}
+            return result
         except (OSError, ValueError, IndexError, KeyError, TypeError) as exc:
             return {"url": query, "error": str(exc)}
 
     with ThreadPoolExecutor(max_workers=4) as pool:
-        results = dict(zip(urls, pool.map(count, urls)))
+        results = dict(zip(keys, pool.map(count, keys)))
     for spec in eligible:
-        evidence = results[spec["S"][0]["url"]]
+        evidence = results[(spec["S"][0]["url"], *(time_filter(spec) or (None, None)))]
         width = spec["w_p"]
         width["row_estimate_basis"] = evidence
         limit = spec["Ω"].get("top_k")
@@ -221,3 +257,5 @@ def estimate_resource_rows(specs):
         columns = len(spec["A"])
         width.update(status="estimated", information=rows * columns, planned_rows=rows, columns=columns,
                      given=0, note="按来源原始行数与拟议范围估算，主键、过滤与缺失情况待核实。")
+        if evidence.get("time_filter"):
+            width["note"] = "按截至截止日的时间筛选后的来源行数与拟议范围估算，主键、过滤与缺失情况待核实。"

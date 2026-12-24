@@ -1,4 +1,4 @@
-"""Sequential batches with submitted artifacts and score CSVs as the only deliverables."""
+"""Sequential batch evaluation with score and usage CSVs."""
 from __future__ import annotations
 
 import contextlib
@@ -12,7 +12,7 @@ import shutil
 import sys
 import tempfile
 
-from . import common, config as configuration, contracts, pipeline
+from . import common, config as configuration, contracts, pipeline, usage
 
 
 SUMMARY_COLUMNS = [
@@ -28,9 +28,12 @@ MEAN_COLUMNS = ['overall', 'L1', 'L1_entity_match', 'L1_value_accuracy', 'L1_sou
 MEANS_HEADER = ['provider', 'model', 'mode', 'cases', 'scored', 'completion_rate', *MEAN_COLUMNS]
 
 
-def discover_cases(config, count):
-    """Select exactly count cases, in case ID order, before any paid requests."""
-    if type(count) is not int or count <= 0:
+def discover_cases(config, count=None, *, last=None, cases=None):
+    """Select requested cases in case ID order before any paid requests."""
+    if sum(value is not None for value in (count, last, cases)) != 1:
+        raise common.SetupError('Select exactly one of --batch, --last or --cases')
+    size = count if count is not None else last
+    if size is not None and (type(size) is not int or size <= 0):
         raise common.SetupError('Batch case count must be a positive integer')
     value = config.get('cases_root', 'cases')
     if not isinstance(value, str) or not value.strip() or value != value.strip():
@@ -49,9 +52,25 @@ def discover_cases(config, count):
         if not path.is_file():
             raise common.SetupError('Missing case.json: ' + str(folder))
         files.append(path)
-    if len(files) < count:
-        raise common.SetupError(f'Requested {count} cases but cases_root contains only {len(files)}')
-    selected = files[:count]
+    if cases is not None:
+        wanted = set()
+        for part in cases.split(','):
+            match = re.fullmatch(r'(?:case_)?(\d{1,3})(?:-(?:case_)?(\d{1,3}))?', part.strip())
+            if not match:
+                raise common.SetupError('Invalid case selector: ' + part)
+            first = int(match.group(1))
+            end = int(match.group(2) or first)
+            if first < 1 or end < first:
+                raise common.SetupError('Invalid case range: ' + part)
+            wanted.update(f'case_{number:03d}' for number in range(first, end + 1))
+        missing = wanted - {path.parent.name for path in files}
+        if missing:
+            raise common.SetupError('Cases not found: ' + ', '.join(sorted(missing)))
+        selected = [path for path in files if path.parent.name in wanted]
+    else:
+        if len(files) < size:
+            raise common.SetupError(f'Requested {size} cases but cases_root contains only {len(files)}')
+        selected = files[-last:] if last is not None else files[:count]
     for path in selected:
         description = contracts.load_case_description(path)
         if description['id'] != path.parent.name:
@@ -127,7 +146,7 @@ def _write_summary(path, rows, columns=SUMMARY_COLUMNS):
 def _export_artifacts(work, destination):
     """Export only the essential submitted outputs, rendered charts, and concise scores."""
     destination.mkdir(parents=True, exist_ok=True)
-    for name in ('data_table.json', 'viz_code.py', 'extraction_log.json', 'chart.html', 'chart.png', 'scores.json', 'error.json'):
+    for name in ('data_table.json', 'chart_code.py', 'sources.json', 'chart.html', 'chart.png', 'scores.json', 'error.json'):
         source = work / name
         if source.is_file():
             shutil.copyfile(source, destination / name)
@@ -158,7 +177,7 @@ def run(args):
         config = configuration.load_config()
         for mode in modes:
             configuration.resolve_models(args.provider, args.model, mode, config=config)
-        cases = discover_cases(config, args.batch)
+        cases = discover_cases(config, args.batch, last=args.last, cases=args.cases)
     except (common.SetupError, OSError, ValueError) as exc:
         print(common.redact(str(exc)), file=sys.stderr, flush=True)
         return 2
@@ -167,6 +186,9 @@ def run(args):
     model_name = re.sub(r'[^A-Za-z0-9._-]+', '_', args.model).strip('._-') or 'model'
     summary = output / f'{model_name}_{args.mode}_scores.csv'
     means = output / f'{model_name}_all_summary.csv' if args.mode == 'all' else None
+    usage_rows = []
+    usage_path = output / f'{model_name}_{args.mode}_usage.csv'
+    costs_path = output / f'{model_name}_{args.mode}_costs.csv'
     jobs = []
     for mode in modes:
         for case_file in cases:
@@ -177,6 +199,8 @@ def run(args):
 
     def write_outputs():
         _write_summary(summary, rows)
+        _write_summary(usage_path, usage_rows, ['case_id', 'mode', 'stage', 'provider', 'model', *usage.FIELDS])
+        _write_summary(costs_path, usage.summarize(usage_rows), ['mode', 'stage', *usage.FIELDS])
         if means:
             _write_summary(means, mode_means(rows), MEANS_HEADER)
 
@@ -192,7 +216,8 @@ def run(args):
             error = ''
             interrupted = False
             try:
-                with _quiet():
+                journal = work.with_suffix('.jsonl')
+                with usage.track(journal), _quiet():
                     scores, metadata = pipeline.run_case(current, work)
                 error_file = work / 'error.json'
                 if error_file.is_file():
@@ -210,8 +235,11 @@ def run(args):
                 error = str(exc)
                 if common.is_billing_error(exc):
                     metadata['stop_reason'] = 'billing_exhausted'
+            usage_rows.extend(usage.case_rows(journal, case_id, current.mode))
             if means is None:
                 try:
+                    if interrupted:
+                        common.save_json(work / 'scores.json', scores)
                     _export_artifacts(work, output / case_id)
                 except (OSError, ValueError, KeyError) as exc:
                     error = (error + '; ' if error else '') + 'Could not export generated artifacts: ' + str(exc)

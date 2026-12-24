@@ -133,6 +133,29 @@ class AgentWorkspace:
         return {'downloaded_resources': len(self.manifest), 'files': files,
                 'self_reported_progress_excerpt': progress, 'last_submission_check': self.last_submission_check}
 
+    def delivery_check(self):
+        """Inspect only the agent's public workspace, without changing submission state."""
+        result = {}
+        for name in ('data_table.json', 'chart_code.py', 'sources.json'):
+            try:
+                path = self.work_path('work/' + name)
+                value = common.strict_json(path.read_text()) if name.endswith('.json') else path.read_text()
+                if name == 'data_table.json':
+                    if not isinstance(value, list) or not value or not all(isinstance(row, dict) for row in value):
+                        raise ValueError('Expected a nonempty array of row objects')
+                    missing = sorted({field for row in value for field in self.public_attributes if field not in row})
+                    result[name] = {'rows': len(value), 'missing_fields': missing}
+                elif name == 'sources.json':
+                    if not isinstance(value, list) or not all(isinstance(url, str) for url in value):
+                        raise ValueError('Expected an array of source URL strings')
+                    result[name] = {'urls': len(value)}
+                else:
+                    compile(value, name, 'exec')
+                    result[name] = 'Python syntax valid'
+            except (ValueError, OSError, SyntaxError) as exc:
+                result[name] = str(exc)
+        return result
+
     def prepare_submission(self, answer):
         """Resolve transport-only file references into the unchanged submission contract."""
         if not isinstance(answer, dict):
@@ -142,7 +165,7 @@ class AgentWorkspace:
         if not isinstance(reason, str):
             raise common.SubmissionError('row_reduction_reason must be a string')
         paths, hashes = {}, {}
-        if set(values) == {'table_path', 'code_path', 'log_path'}:
+        if set(values) == {'table_path', 'code_path', 'sources_path'}:
             contents = {}
             for key, path in values.items():
                 source = self.work_path(path)
@@ -151,8 +174,8 @@ class AgentWorkspace:
                 paths[key] = str(source.relative_to(self.root))
                 hashes[key] = hashlib.sha256(raw).hexdigest()
             submission = {'data_table': common.strict_json(contents['table_path']),
-                          'viz_code': contents['code_path'],
-                          'extraction_log': common.strict_json(contents['log_path'])}
+                          'chart_code': contents['code_path'],
+                          'sources': common.strict_json(contents['sources_path'])}
             mode = 'files'
         else:
             submission, mode = values, 'inline'
@@ -195,7 +218,7 @@ class AgentWorkspace:
         try:
             table = common.strict_json(self.work_path(table_path).read_text())
             code = self.work_path(code_path).read_text()
-            contracts.validate_submission({'data_table': table, 'viz_code': code, 'extraction_log': {'source_urls': []}})
+            contracts.validate_submission({'data_table': table, 'chart_code': code, 'sources': []})
             destination = self.root / 'trials' / uuid.uuid4().hex[:10]
             rendering.render(code, table, destination, self.config['docker_image'], timeout=self.remaining(),
                              agent_token=self.token, temp_parent=self.tmp)
@@ -214,7 +237,7 @@ class AgentWorkspace:
         submission = common.strict_json(json.dumps(answer, ensure_ascii=False, allow_nan=False))
         destination = self.root / 'trials' / ('final-' + uuid.uuid4().hex[:10])
         try:
-            rendering.render(submission['viz_code'], submission['data_table'], destination,
+            rendering.render(submission['chart_code'], submission['data_table'], destination,
                              self.config['docker_image'], timeout=self.remaining(), agent_token=self.token, temp_parent=self.tmp)
         except common.SetupError as exc:
             raise InfrastructureFailure(str(exc)) from exc

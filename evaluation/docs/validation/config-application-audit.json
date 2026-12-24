@@ -2,12 +2,6 @@
   "checked_at": "2026-11-03T06:19:19.622021+00:00",
   "scope": "Real factory and installed LiteLLM adapters, mocked only at httpx.Client.send; no model API calls in these records.",
   "config_sha256": "7faa06f2e6005037620cd84756cbff7896d693e9b95d3d9dc4d9a6e9a3c3f269",
-  "versions": {
-    "smolagents": "1.26.0",
-    "litellm": "1.80.0",
-    "openai": "2.54.0",
-    "httpx": "0.28.1"
-  },
   "tests": {
     "run": 6,
     "failures": 0,

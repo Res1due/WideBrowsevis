@@ -34,22 +34,22 @@ def validate_attributes(attributes):
 
 
 def validate_submission(value):
-    if not isinstance(value, dict) or set(value) != {'viz_code', 'data_table', 'extraction_log'}:
-        raise common.SubmissionError('Expected exactly viz_code, data_table, extraction_log')
-    if not isinstance(value['viz_code'], str) or not value['viz_code'].strip():
-        raise common.SubmissionError('viz_code must be a nonempty string')
+    if not isinstance(value, dict) or set(value) != {'chart_code', 'data_table', 'sources'}:
+        raise common.SubmissionError('Expected exactly chart_code, data_table, sources')
+    if not isinstance(value['chart_code'], str) or not value['chart_code'].strip():
+        raise common.SubmissionError('chart_code must be a nonempty string')
     rows = value['data_table']
     if not isinstance(rows, list) or not rows or not all(isinstance(r, dict) and r for r in rows):
         raise common.SubmissionError('data_table must be a nonempty list of nonempty row objects')
     if not all(isinstance(k, str) and (v is None or type(v) in (str, int, float, bool))
                for r in rows for k, v in r.items()):
         raise common.SubmissionError('Table cells must be JSON scalar values')
-    log = value['extraction_log']
-    if not isinstance(log, dict) or not isinstance(log.get('source_urls'), list) or not all(isinstance(u, str) for u in log['source_urls']):
-        raise common.SubmissionError('extraction_log.source_urls must be a list of strings')
+    sources = value['sources']
+    if not isinstance(sources, list) or not all(isinstance(u, str) for u in sources):
+        raise common.SubmissionError('sources must be a list of strings')
     try:
         json.dumps(value, allow_nan=False)
-        tree = ast.parse(value['viz_code'])
+        tree = ast.parse(value['chart_code'])
     except (ValueError, SyntaxError) as exc:
         raise common.SubmissionError('Non-finite table values or Python syntax error: ' + str(exc)) from exc
     # A contract check, not the security boundary. Docker provides isolation.
@@ -57,9 +57,9 @@ def validate_submission(value):
     for node in ast.walk(tree):
         modules = [a.name for a in node.names] if isinstance(node, ast.Import) else ([node.module or ''] if isinstance(node, ast.ImportFrom) else [])
         if any(m.split('.')[0] in network for m in modules):
-            raise common.SubmissionError('viz_code imports a network library')
+            raise common.SubmissionError('chart_code imports a network library')
     if not any(isinstance(n, ast.Name) and n.id == 'df' and isinstance(n.ctx, ast.Load) for n in ast.walk(tree)):
-        raise common.SubmissionError('viz_code must use injected df')
+        raise common.SubmissionError('chart_code must use injected df')
     return value
 
 

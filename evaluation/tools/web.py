@@ -11,7 +11,7 @@ import socket
 import ssl
 import time
 import urllib.parse
-from .. import common
+from .. import common, usage as accounting
 from ..common import InfrastructureFailure
 
 
@@ -125,11 +125,13 @@ def search(workspace, query):
     max_retries = workspace.limits['search_max_retries']
     for attempt in range(max_retries + 1):
         try:
-            raw, _, _ = public_request(settings['search_url'],
-                payload={'query': query, 'count': 5, 'need_content': False},
-                token=os.environ[settings['search_api_key_env']],
-                timeout=workspace.remaining(workspace.limits['http_timeout_seconds']), max_bytes=2 * 1024 * 1024)
-            response = common.strict_json(raw.decode())
+            with accounting.request('search', 'deepseek', 'text_search') as call:
+                raw, _, _ = public_request(settings['search_url'],
+                    payload={'query': query, 'count': 5, 'need_content': False},
+                    token=os.environ[settings['search_api_key_env']],
+                    timeout=workspace.remaining(workspace.limits['http_timeout_seconds']), max_bytes=2 * 1024 * 1024)
+                response = common.strict_json(raw.decode())
+                call['body'] = response
             common.save_json(workspace.root / f'search_{workspace.sequence:04d}.json', response)
             if not isinstance(response, dict):
                 raise ValueError('DeepSeek search response must be an object')

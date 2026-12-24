@@ -3,18 +3,27 @@
     "enabled": true,
     "url": "https://api.deepseek.com/v1/tools/search",
     "api_key_env": "DEEPSEEK_API_KEY",
-    "results_per_topic": 8
+    "results_per_topic": 8,
+    "languages": [
+      "zh",
+      "en",
+      "ja",
+      "es"
+    ],
+    "preview_documents": true,
+    "explore_joins": true
   },
   "catalog": {
     "url": "https://api.us.socrata.com/api/catalog/v1",
     "subtopics_per_domain": 4,
     "portals_per_subtopic": 3,
     "sites_per_subtopic": 8,
-    "results_per_query": 80
+    "results_per_query": 80,
+    "enabled": true
   },
   "mining": {
     "first_year": 1979,
-    "last_year": 2025,
+    "last_year": 2024,
     "records_per_edition": 200,
     "min_editions": 3,
     "quota_per_domain": 30
@@ -27,22 +36,5 @@
     "base_url": "https://api.deepseek.com",
     "model": "deepseek-v4-flash",
     "api_key_env": "DEEPSEEK_API_KEY"
-  },
-  "supplement_queries": {
-    "Arts & Culture": [
-      "public art inventory",
-      "museums",
-      "cultural venues"
-    ],
-    "Sports": [
-      "athletic facilities",
-      "sports fields",
-      "sport venues"
-    ],
-    "Earth & Environment": [
-      "air quality",
-      "water quality",
-      "weather stations"
-    ]
   }
 }

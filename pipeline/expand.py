@@ -5,7 +5,9 @@ import json
 import os
 import re
 
-from web_spec import CATEGORIES, _parse, chat
+from discover import chat
+from time_scope import check as check_time_scope
+from web_spec import CATEGORIES, _parse
 
 MIN_SLOTS = 1200
 NON_BUSINESS_FIELDS = {"source", "source_url", "source_link", "source_id", "source_dataset", "rank",
@@ -16,7 +18,7 @@ def text_field(value):
     return isinstance(value, str) and bool(value.strip())
 
 
-def validate(item, mode, inputs):
+def validate(item, mode, inputs, last_year=2024):
     if not isinstance(item, dict):
         raise ValueError("expected a draft object")
     ids = item.get("spec_ids")
@@ -39,6 +41,9 @@ def validate(item, mode, inputs):
     notes = item.get("verification_needed")
     if not isinstance(notes, list) or not notes or not all(text_field(n) for n in notes):
         raise ValueError("missing verification notes")
+    temporal = check_time_scope(scope, last_year)
+    if temporal["status"] == "exceed":
+        raise ValueError("temporal scope exceeds cutoff: " + temporal["reason"])
 
     linked = [{s["url"] for s in inputs[i]["S"]} for i in ids]
     allowed = set().union(*linked)
@@ -70,9 +75,11 @@ def validate(item, mode, inputs):
     slots = w["rows"] * len(attrs) - w["given"]
     if slots < MIN_SLOTS:
         raise ValueError(f"recomputed width {slots} is below {MIN_SLOTS}")
-    return {k: item[k] for k in ("spec_ids", "scope", "attributes", "query", "category", "sources",
-                                 "verification_needed")} | {
-        "route": mode, "review_status": "pending",
+    notes = list(notes)
+    if temporal["status"] == "pending":
+        notes.append("时间范围待核验：" + temporal["reason"])
+    return {k: item[k] for k in ("spec_ids", "scope", "attributes", "query", "category", "sources")} | {
+        "verification_needed": notes, "route": mode, "review_status": "pending", "time_scope": temporal,
         "domains": list(dict.fromkeys(inputs[i]["domain"] for i in ids)),
         "width_estimate": {"rows": w["rows"], "columns": len(attrs), "given": w["given"], "slots": slots,
                            "assumptions": w["assumptions"], "linked_resources": len(urls),
@@ -80,13 +87,14 @@ def validate(item, mode, inputs):
     }
 
 
-def expand_specs(specs, llm, template):
+def expand_specs(specs, llm, template, last_year=2024):
     if specs and not os.environ.get(llm["api_key_env"]):
         raise ValueError(f"Set {llm['api_key_env']} before expanding task specs.")
     candidates, rejected, seen = [], [], set()
     inputs = {s["id"]: s for s in specs}
     if specs:
-        prompt = template.replace("{{SPEC_JSON}}", json.dumps(specs, ensure_ascii=False, separators=(",", ":")))
+        prompt = (template.replace("{{LAST_YEAR}}", str(last_year))
+                  .replace("{{SPEC_JSON}}", json.dumps(specs, ensure_ascii=False, separators=(",", ":"))))
         try:
             proposals = _parse(chat([{"role": "user", "content": prompt}], llm, timeout=160))
         except (ValueError, OSError) as exc:
@@ -96,7 +104,7 @@ def expand_specs(specs, llm, template):
             ids = item.get("spec_ids") if isinstance(item, dict) else None
             mode = "combined" if isinstance(ids, list) and len(ids) > 1 else "single"
             try:
-                draft = validate(item, mode, inputs)
+                draft = validate(item, mode, inputs, last_year)
             except ValueError as exc:
                 rejected.append({"route": mode, "reason": str(exc), "draft": item})
                 continue

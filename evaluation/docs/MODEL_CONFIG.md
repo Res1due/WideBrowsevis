@@ -107,9 +107,9 @@ search.default_params 只声明一份 tools=[{type:web_search}]。在 search.pro
 
 | 厂商 | 保留的搜索例外 |
 |---|---|
-| DeepSeek | supported_models 仅 deepseek-v4-pro；启用 JSON 输出格式 |
+| DeepSeek | supported_models 仅 deepseek-v4-pro；原生搜索使用普通文本输出，若只有 commentary 则恢复服务器搜索上下文并请求 JSON 最终提交 |
 | Kimi | 请求返回 web_search_call.action.sources |
-| Qwen | 使用 extra_body.enable_search=true，不提供通用 web_search 工具 |
+| Qwen | 使用 extra_body.enable_search=true，不提供通用 web_search 工具；JSON 对象格式由直接生成入口统一设置 |
 | GLM | 通过 extra_body.tools 传原生 web_search，search_engine=search_pro、search_result=true |
 
 OpenAI、Claude、Gemini 不再保存原生搜索协议、路径或工具名称，由 LiteLLM 转换。其他厂商可继承公共工具声明；若 SDK 无对应映射则需显式搜索例外或扩展适配，不能承诺任意 API 都无配置接入。
@@ -134,7 +134,7 @@ API 返回未解决的客户端函数调用、要求续接的 pause_turn，或�
 
 ## SDK 与依赖
 
-本次将 LiteLLM 从 1.80.0 固定升级到 1.106.6，使用已修复的 Responses 桥接推理回传。新增 mcp==2.2.0 是该版本 Responses 导入路径需要的 Python 依赖，不启用 MCP 服务。smolagents 保持 1.26.0。
+LiteLLM 的 Responses 接口需要 mcp 作为 Python 依赖，不启用 MCP 服务。依赖清单见 `evaluation/requirements.txt`。
 
 框架统一选择 SDK 的 HTTP transport，设置 EXPERIMENTAL_OPENAI_BASE_LLM_HTTP_HANDLER=true，以避免其旧 OpenAI-client 路径在兼容厂商上产生不受框架控制的隐藏重试。七家 HTTP 边界测试验证了实际请求次数；重试仍由现有监督逻辑管理。
 
@@ -146,9 +146,9 @@ API 返回未解决的客户端函数调用、要求续接的 pause_turn，或�
 
 ```json
 "limits": {
-  "max_steps": 300,
+  "max_steps": 150,
   "run_max_retries": 3,
-  "timeout_seconds": 1800,
+  "timeout_seconds": 1200,
   "model_timeout_seconds": 120,
   "model_max_retries": 2,
   "tool_timeout_seconds": 120,
@@ -180,9 +180,7 @@ python run_bv.py --case cases/case_004/case.json \
 
 单实例运行将实际生效限制保存在run.json和agent/settings.json，并保留原始配置快照。更大的history_steps会增加输入长度，更多步骤和重试可能增加调用次数，均不能保证模型完成任务。最近实际失败原因见 [FAILURE_REVIEW.md](FAILURE_REVIEW.md)。
 
-`pipeline.run()`按`run_max_retries`监督整个Agent测试。提交无效、预算耗尽、渲染失败、生成或评分服务异常会触发从头重试；流程完成但分数低不会触发重试，缺少密钥或Docker等启动配置错误也不重试。每次尝试重新创建Agent，沿用同一执行ID；上一尝试的Agent工作区、下载、响应、图表、评分和错误文件全部清空，不续接旧文件，也不把失败诊断反馈给模型。原生search/no_browse和--submission不启用此重试。
-
-每次Agent生成阶段分别享有max_steps和timeout_seconds预算。当前最多4次×300步，生成阶段最多约4×30分钟，后续评分时间另计。run.json的retry记录最后的attempt、retries_used、max_retries与max_attempts。按覆盖要求，磁盘只保留最后一次的轨迹和用量，usage_scope标记为last_attempt_only；它不是多次尝试累计账单。对比实验应同时报告重试配置与实际次数。全部失败后保留最后错误，完成失败退出码为1，服务/评估故障退出码为2；服务故障仍记evaluation_incomplete、overall=null。
+每次 Agent 尝试使用独立的步数和时间预算。最后一步保留给已有结果的提交，收尾提醒和强制提交都计入预算。未能有效提交时仍按 run_max_retries 控制整题重试。详见 [Agent 停止机制](AGENT_GUIDE.md#9-覆盖上下文和停止机制)。
 
 
 
@@ -208,3 +206,20 @@ BV_DOCKER_TESTS=1 LITELLM_LOCAL_MODEL_COST_MAP=True python -m unittest discover 
 Agent 统一调用 DeepSeek 独立搜索接口，与生成模型厂商无关；不要求主模型为 DeepSeek。`agent.search_url` 为 `https://api.deepseek.com/v1/tools/search`，`agent.search_api_key_env` 为 `DEEPSEEK_API_KEY`。地址可配置，但请求/返回格式固定为 DeepSeek Search API，不能只换 URL 就接入其他协议。`search` 模式的原生搜索配置不受影响。原来的 Tavily 密钥不再使用；无需删除用户全局环境变量。
 
 固定请求 `count=5, need_content=false`，对话摘要上限800字符，原始结果保存在本轮 `agent/search_*.json`。HTTP 402 立即停止；408、429、5xx 与网络错误按 search_max_retries 重试。普通文件下载仍直接获取原始字节，不使用厂商 Markdown 抓取替代 CSV/XLSX/API 响应。
+
+
+## 直接生成的 JSON 输出
+
+No Browse 与 Search 共用 JSON Object 默认策略，LiteLLM 将 Responses `text.format` 映射到原生参数。Agent 仍通过最终提交工具提交，API 级格式不应用于 Agent。所有模式维持原有提交校验。
+
+| 厂商 | No Browse | Search | 依据 |
+|---|---|---|---|
+| OpenAI | JSON Object | JSON Object | [JSON mode](https://developers.openai.com/api/docs/guides/structured-outputs)，[Web search](https://developers.openai.com/api/docs/guides/tools-web-search)。组合的真实 API 回归待验证。 |
+| Gemini | JSON MIME | JSON MIME（Gemini 3/4） | [Structured outputs with tools](https://aistudio.google.com/docs/structured-output#tools) 明确支持 Gemini 3/4 与搜索组合，仍为预览功能，当前 SDK 映射经离线检查。 |
+| Qwen | JSON Object | JSON Object | [结构化输出](https://help.aliyun.com/zh/model-studio/qwen-structured-output)，3.8 Flash 已实际验证 JSON 与 enable_search 可同时发送并生成合法提交，搜索命中另行评估。 |
+| DeepSeek | JSON Object | 普通文本；必要时恢复搜索结果并请求 JSON 最终提交 | [JSON mode](https://api-docs.deepseek.com/guides/json_mode/) 描述空格替换行为，项目已复现搜索中间正文被屏蔽。 |
+| Claude | 普通文本 | 普通文本 | [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) 提供 JSON Schema，引用与 JSON Schema 不兼容。统一采用 JSON Object 时保留现有路径。 |
+| Kimi | 普通文本 | 普通文本 | [Responses API](https://platform.kimi.com/docs/api/responses) 说明文本配置与原生搜索，但未确认当前型号的 JSON Object 具体支持及组合兼容性。 |
+| GLM | 普通文本 | 普通文本 | 当前固定 LiteLLM zai 适配器对 glm-5.3 明确拒绝 response_format；[智谱模型文档](https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash) 提及结构化输出，不能据此确认当前接入路径。 |
+
+上表为请求策略而非全部服务端实测结论。旧实验保留原配置和结果。所有直接生成兼容单层 Markdown JSON 围栏，拒绝多对象、非有限数值及其他不合法 JSON。未确认的组合应在真实小样本回归后再用于全量实验。

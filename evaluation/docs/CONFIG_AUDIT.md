@@ -2,7 +2,7 @@
 
 > 本文保留统一low时期的历史审计。当前已取消固定强度，推理开关、例外与新验收见[THINKING.md](THINKING.md)。
 
-> 历史审计：以下结果针对统一配置重构前的版本。当前三个模式共用顶层 providers，旧 agent.providers 和 api_urls 已迁移，现行结构见 [MODEL_CONFIG.md](MODEL_CONFIG.md)。
+> 历史审计：以下结果针对统一配置重构前的实现。当前三个模式共用顶层 providers，旧 agent.providers 和 api_urls 已迁移，现行结构见 [MODEL_CONFIG.md](MODEL_CONFIG.md)。
 
 检查日期：2026-11-03。配置及生产代码保持原样；新增了可复用的配置检查测试、审计记录和本说明。
 

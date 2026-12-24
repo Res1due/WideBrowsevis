@@ -7,7 +7,7 @@ import time
 import urllib.error
 import urllib.request
 
-from .. import common, config as configuration
+from .. import common, config as configuration, usage as accounting
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -35,15 +35,17 @@ def api_post(provider, payload, output, stage, *, model=None, config=None, setti
         req = urllib.request.Request(url, data=json.dumps(payload, allow_nan=False).encode('utf-8'),
                                      headers={**auth, 'Content-Type': 'application/json'})
         try:
-            with urllib.request.build_opener(NoRedirect).open(req, timeout=common.API_TIMEOUT) as response:
-                raw = response.read().decode('utf-8')
-            (output / f'{stage}_raw_response.json').write_text(common.redact(raw), encoding='utf-8')
-            try:
-                body = common.strict_json(raw)
-            except ValueError as exc:
-                raise common.APIError('Provider returned an invalid JSON response envelope') from exc
-            if not isinstance(body, dict):
-                raise common.APIError('Provider response envelope must be a JSON object')
+            with accounting.request('L2' if stage == 'l2_judge' else 'L3', provider, model) as call:
+                with urllib.request.build_opener(NoRedirect).open(req, timeout=common.API_TIMEOUT) as response:
+                    raw = response.read().decode('utf-8')
+                (output / f'{stage}_raw_response.json').write_text(common.redact(raw), encoding='utf-8')
+                try:
+                    body = common.strict_json(raw)
+                except ValueError as exc:
+                    raise common.APIError('Provider returned an invalid JSON response envelope') from exc
+                if not isinstance(body, dict):
+                    raise common.APIError('Provider response envelope must be a JSON object')
+                call['body'] = body
             attempts.append({'attempt': attempt + 1, 'http': 200})
             status = body.get('status')
             common.save_json(output / f'{stage}_api.json', {'provider': provider, 'requested_model': model, 'request_url': url, 'protocol': protocol,

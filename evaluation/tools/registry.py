@@ -59,23 +59,21 @@ def final_answer_tool(workspace):
     class FinalSubmissionTool(Tool):
         name = 'final_answer'
         description = ('Finish the task. Prefer reading complete artifacts from work/ files. '
-                       'The tool returns the actual viz_code/data_table/extraction_log object to evaluation, '
+                       'The tool returns the actual chart_code/data_table/sources object to evaluation, '
                        'without requiring you to repeat all rows. Call this tool alone.')
         inputs = {'answer': {
             'type': 'object',
-            'description': ('Use exactly table_path, code_path, log_path (recommended), OR exactly '
-                            'viz_code, data_table, extraction_log (inline). Optionally add '
+            'description': ('Use exactly table_path, code_path, sources_path (recommended), OR exactly '
+                            'chart_code, data_table, sources (inline). Optionally add '
                             'row_reduction_reason only to explain a deliberate decrease since a previous submission. '
                             'Do not mix file and inline fields.'),
             'properties': {
                 'table_path': {'type': 'string', 'description': 'Complete table JSON array, e.g. work/data_table.json.'},
-                'code_path': {'type': 'string', 'description': 'Python/Altair source file, e.g. work/chart.py.'},
-                'log_path': {'type': 'string', 'description': 'Source log JSON object, e.g. work/extraction_log.json.'},
-                'viz_code': {'type': 'string'},
+                'code_path': {'type': 'string', 'description': 'Python/Altair source file, e.g. work/chart_code.py.'},
+                'sources_path': {'type': 'string', 'description': 'Source URLs JSON array, e.g. work/sources.json.'},
+                'chart_code': {'type': 'string'},
                 'data_table': {'type': 'array', 'items': {'type': 'object'}},
-                'extraction_log': {'type': 'object', 'properties': {
-                    'source_urls': {'type': 'array', 'items': {'type': 'string'}}},
-                    'required': ['source_urls']},
+                'sources': {'type': 'array', 'items': {'type': 'string'}},
                 'row_reduction_reason': {'type': 'string'}},
             # Enforce the two complete forms at runtime; keep the schema simple
             # for Gemini/Anthropic as well as OpenAI-compatible tool adapters.

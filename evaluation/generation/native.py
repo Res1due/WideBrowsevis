@@ -1,9 +1,9 @@
 """One final submission from direct generation or the separate native-search runner."""
 from __future__ import annotations
 import json
-import importlib.metadata
+import re
 import time
-from .. import common, config as configuration, contracts
+from .. import common, config as configuration, usage as accounting, contracts
 from . import client, search, native_api as providers
 
 
@@ -25,7 +25,6 @@ def generation_request(model, query, provider='deepseek', *, attributes, case_id
         raise common.SetupError('Unsupported generation mode: ' + str(mode))
     current = config if config is not None else configuration.load_config()
     settings = configuration.resolve_model_config(current, provider, model)
-    luna_offline = mode == 'no_browse' and settings['provider'] == 'openai' and model == 'gpt-6-luna'
     system, user = public_prompts(query, attributes, case_id)
     items = [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}]
     route = {'model': settings['prefix'] + '/' + model, 'api_base': settings['api_base'],
@@ -34,8 +33,18 @@ def generation_request(model, query, provider='deepseek', *, attributes, case_id
         payload = search.request(current, settings, model, items, route)
     else:
         payload = client.request(settings, route, items)
-        if luna_offline:
-            payload.setdefault('text', {'format': {'type': 'json_object'}})
+    # JSON Object is the direct-generation default. Claude exposes JSON Schema,
+    # and Kimi's current Responses documentation does not specify JSON Object.
+    # DeepSeek search has a verified commentary-only failure with JSON enabled.
+    # The pinned GLM (zai) adapter rejects response_format for glm-5.3.
+    canonical = settings['provider']
+    json_object = canonical not in {'claude', 'kimi', 'glm'}
+    if mode == 'search':
+        json_object = json_object and canonical != 'deepseek'
+        if canonical == 'gemini':
+            json_object = json_object and model.startswith(('gemini-3', 'gemini-4'))
+    if json_object:
+        payload.setdefault('text', {}).setdefault('format', {'type': 'json_object'})
     payload.setdefault('max_output_tokens', 65536)
     return payload
 
@@ -50,7 +59,12 @@ def _direct(settings, model, payload, output, provider):
     attempts = []
     for attempt in range(3):
         try:
-            body = serializable(client.invoke(wire))
+            with accounting.request('generation', settings.get('provider', provider), model,
+                                    native_search=bool(wire.get('tools') or wire.get('web_search_options') is not None
+                                                       or wire.get('extra_body', {}).get('enable_search')
+                                                       or wire.get('extra_body', {}).get('tools'))) as call:
+                body = serializable(client.invoke(wire))
+                call['body'] = body
             common.save_json(output / 'generation_raw_response.json', body)
             attempts.append({'attempt': attempt + 1, 'ok': True})
             if not isinstance(body, dict):
@@ -58,7 +72,6 @@ def _direct(settings, model, payload, output, provider):
             common.save_json(output / 'generation_api.json', {
                 'provider': provider, 'requested_model': model, 'actual_model': body.get('model'),
                 'api_base': settings['api_base'], 'api_mode': settings['api_mode'],
-                'litellm_version': importlib.metadata.version('litellm'),
                 'usage': body.get('usage'), 'response_id': body.get('id'),
                 'status': body.get('status') or (body.get('choices') or [{}])[0].get('finish_reason'),
                 'attempts': attempts, 'elapsed_seconds': round(time.monotonic() - started, 2),
@@ -80,6 +93,23 @@ def _direct(settings, model, payload, output, provider):
                 raise common.APIError('Model API failed: ' + str(exc)) from exc
             time.sleep(2 ** (attempt + 1))
     raise AssertionError('unreachable')
+
+
+def finish_deepseek_search(settings, model, payload, body, output):
+    """Restore server-side search results and request one final structured response."""
+    final_dir = output / 'search_final'
+    final_dir.mkdir(exist_ok=True)
+    final_payload = dict(payload)
+    final_payload.pop('tools', None)
+    final_payload.pop('tool_choice', None)
+    final_payload['text'] = {'format': {'type': 'json_object'}}
+    final_payload['input'] = [*payload['input'], *body['output'], {
+        'role': 'user', 'content': 'Using the search results already collected, finish the original task now. '
+        'Return one JSON object with data_table, chart_code and sources. '
+        'Do not claim values or sources that have not been established.'
+    }]
+    common.save_json(final_dir / 'generation_request.json', final_payload)
+    return _direct(settings, model, final_payload, final_dir, 'deepseek')
 
 
 def generate_submission(description, *, provider, model, output, config=None, mode='search'):
@@ -108,9 +138,25 @@ def generate_submission(description, *, provider, model, output, config=None, mo
             details = item.get('content') if isinstance(item, dict) else None
             if isinstance(item, dict) and item.get('type') == 'web_search_tool_result' and isinstance(details, dict) and details.get('type') == 'web_search_tool_result_error':
                 raise common.APIError('Native search failed: ' + str(details.get('error_code')))
+    if mode == 'search' and settings['provider'] == 'deepseek' and body.get('status') == 'completed':
+        messages = [item for item in body.get('output', []) if item.get('type') == 'message']
+        if messages and all(item.get('phase') == 'commentary' for item in messages):
+            body = finish_deepseek_search(settings, model, payload, body, output)
+    if settings['provider'] == 'deepseek':
+        # Keep original response artifacts; filter explicit commentary only for DeepSeek.
+        messages = [item for item in body.get('output', [])
+                    if item.get('type') == 'message' and item.get('role') == 'assistant']
+        if body.get('status') == 'completed' and messages and all(
+                item.get('phase') == 'commentary' for item in messages):
+            raise common.SubmissionError('Response contains only intermediate commentary; no final answer')
+        body = {**body, 'output': [item for item in body.get('output', [])
+                                   if item.get('type') != 'message' or item.get('phase') != 'commentary']}
     text = providers.response_text(body, common.SubmissionError, protocol=protocol)
     (output / 'submission_input.txt').write_text(common.redact(text), encoding='utf-8')
     try:
+        fenced = re.fullmatch(r"\s*```(?:json)?[ \t]*\r?\n(.*?)\r?\n```\s*", text, flags=re.DOTALL | re.IGNORECASE)
+        if fenced:
+            text = fenced.group(1)
         return common.strict_json(text)
     except ValueError as exc:
         raise common.SubmissionError('Generated text is not a single valid JSON object') from exc

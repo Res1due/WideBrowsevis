@@ -50,7 +50,7 @@
 
 Agent发给模型的工具全部是普通 `function`：search、fetch、read_resource、run_python、render_chart，以及结束用的final_answer。不注册厂商 `web_search`，也不让DeepSeek Search API额外生成一个答案。真实序列化请求的工具类型有自动检查。
 
-统一搜索服务有利于控制工具条件，但不能消除网页更新、模型提问方式及运行顺序带来的差异。模型生成同一个搜索问题还是不同问题，本身就是待比较的能力。请求、响应和下载版本都需要保留。
+统一搜索服务有利于控制工具条件，但不能消除网页更新、模型提问方式及运行顺序带来的差异。模型生成同一个搜索问题还是不同问题，本身就是待比较的能力。请求、响应和下载原件都需要保留。
 
 ## 4. 如何准备环境和运行
 
@@ -62,9 +62,9 @@ python -m pip install -r evaluation/requirements.txt
 open -a Docker
 ```
 
-当前固定为 smolagents 1.26.0、LiteLLM 1.106.6，补齐 mcp==2.2.0 供 SDK 导入使用；不启用 MCP 服务。旧版曾因缺少该依赖而退回 LiteLLM 1.80.0，本次统一入口已经重新验证并更新固定版本。
+smolagents 和 LiteLLM 的运行依赖统一在 `evaluation/requirements.txt` 声明。mcp 仅供 SDK 导入，不启用 MCP 服务。
 
-`evaluation/requirements.txt`同时用于宿主环境安装和`Dockerfile.agent`构建，按注释区分调度与文件解析依赖。容器会额外安装Agent SDK，换取单文件维护；实际模型调用仍在宿主进程执行，工具容器仍禁网且不传API密钥。pandas、Altair及渲染器的版本继续由`Dockerfile.bv`固定，Agent镜像继承该基础环境。
+`evaluation/requirements.txt`同时用于宿主环境安装和`Dockerfile.agent`构建，按注释区分调度与文件解析依赖。容器会额外安装Agent SDK，换取单文件维护；实际模型调用仍在宿主进程执行，工具容器仍禁网且不传API密钥。pandas、Altair及渲染器继续由`Dockerfile.bv`固定，Agent镜像继承该基础环境。
 
 首次构建或修改容器内部程序、依赖后构建镜像；先构建渲染环境，再构建处理环境：
 
@@ -92,7 +92,7 @@ python run_bv.py \
   --provider openai --model gpt-5 --mode agent
 ```
 
-默认从bv_config.json的agent.limits读取（当前300步、1800秒），可由命令行显式覆盖：
+默认从bv_config.json的agent.limits读取（当前150步、1200秒），可由命令行显式覆盖：
 
 ```sh
 python run_bv.py --case cases/case_006/case.json \
@@ -100,7 +100,7 @@ python run_bv.py --case cases/case_006/case.json \
   --agent-max-steps 300 --agent-timeout 1800
 ```
 
-预算参数只在agent模式使用。30分钟指Agent搜集与交付阶段，之后独立的正式渲染和评分不包含在这30分钟中。一次决策可能含多个工具调用，因此300步不等于100次网页访问；API网络重试另记。
+预算参数只在agent模式使用。20分钟指Agent搜集与交付阶段，之后独立的正式渲染和评分不包含在这20分钟中。一次决策可能含多个工具调用，因此步数不等于网页访问次数；API网络重试另记。
 
 重评已保存最终提交仍使用原命令，不会重新搜索：
 
@@ -150,7 +150,7 @@ API也只是HTTP资源。工具不会自动猜测所有网站的分页约定，�
 ```text
 runs/<运行ID>/
 ├── run.json / scores.json / error.json
-├── submission.json / data_table.json / viz_code.py   # 有有效最终交付时产生
+├── submission.json / data_table.json / chart_code.py   # 有有效最终交付时产生
 ├── generated/ / reference/                          # 正式渲染后产生
 └── agent/
     ├── settings.json / public_input.json / instructions.md / task.txt
@@ -182,16 +182,16 @@ Agent直接读取prompts/system.md和prompts/user.md，与原生生成共用任�
 Agent优先通过final_answer工具的answer参数提供工作区文件：
 
 ```json
-{"answer":{"table_path":"work/data_table.json","code_path":"work/chart.py","log_path":"work/extraction_log.json"}}
+{"answer":{"table_path":"work/data_table.json","code_path":"work/chart_code.py","sources_path":"work/sources.json"}}
 ```
 
 工具读取三个文件，将它们组装为下面的完整对象，再交给原有校验、渲染和评估；也保留直接提交此对象的方式：
 
 ```json
 {
-  "viz_code": "完整Python/Altair代码",
+  "chart_code": "完整Python/Altair代码",
   "data_table": [{"字段名": "实际值"}],
-  "extraction_log": {"source_urls": ["实际证据URL"]}
+  "sources": ["实际证据URL"]
 }
 ```
 
@@ -205,9 +205,11 @@ progress.json现在是模型可自行使用的中间文件，精简prompt不再�
 
 每次模型请求保留原始任务、当前文件摘要与最近history_steps组完整行动/观察（配置默认12组），完整历史在磁盘。这样减少增长，但不承诺固定token窗口或绝不超上下文；大量同轮调用仍可能很长。旧细节需要回读文件，截断后记忆遗漏也是要观察的Agent能力。
 
-正常结束必须有通过检查的三字段最终对象。smolagents用尽步骤后自动产生的兜底文字不算有效提交，也不允许额外预算外模型调用。格式或代码错误可以由模型继续修；超时/预算耗尽保留中间结果并记完成失败。模型或DeepSeek Search API服务故障导致终止记评估未完成，不当成模型零分。模型请求的网络/429/5xx额外重试次数由model_max_retries控制（默认2），DeepSeek Search API由search_max_retries控制（默认2）；两者均区分服务错误与正常空结果。
+剩余步数包含当前步。剩 10 步时提醒保存数据、代码和来源，剩 3 步和 2 步时要求停止搜集并完成文件。若总预算少于 10 步，从首步开始提醒。最后一步专用于提交，计入原有步数预算。
 
-在单次请求重试之外，runner还读取run_max_retries（默认3，允许0–3）控制整次测试重试。首次运行失败后最多再试3次，总计最多4次；每次重新分配300步/1800秒生成预算，从搜集到评分重新运行。生成、提交、渲染或评分失败可重试；低分完成和启动配置错误不重试。相同执行ID下，下一次开始前删除上次所有文件，包括下载、工作区和评分，只保留最后一次；不续跑，也不把诊断反馈给模型。run.json的retry保留实际尝试次数和配置。全部失败才输出最终错误及非零退出码。原生模式和--submission维持单次行为。
+最后一步先尝试读取 work/data_table.json、work/chart_code.py 和 work/sources.json。通过提交格式检查后直接进入原有渲染校验，无需再请求模型。若文件缺失或格式检查失败，最后一次模型请求仅开放 final_answer，要求一次性提交其他有效文件路径或内联内容。覆盖不全的有效表格仍进入正常评测。框架不代填数据，也不会在超出步数后追加模型调用。若先触发时间上限，进程可能在收尾前终止。
+
+请求级重试仍由 model_max_retries 和 search_max_retries 控制。未能有效提交时仍按 run_max_retries 从头重试，默认最多额外 3 次。每次尝试独立计时、计步。成功完成但得分低、余额耗尽、启动配置错误或提交后的评审服务故障均不会触发整题重跑。
 
 在Agent完全结束后，若工作区存在可解析的data_table.json，可另存diagnostics/l1_data_only.json辅助理解搜集质量。它不进入正式总分，不反馈给Agent，也不会改变失败状态。
 
@@ -260,7 +262,7 @@ python run_bv.py --case cases/case_004/case.json --provider deepseek --model dee
 
 最近几次实际运行的停止原因见 [FAILURE_REVIEW.md](FAILURE_REVIEW.md)。运行限制现集中在agent.limits，当前80项回归测试全部通过，包含另行启用的6项真实Docker检查；本次分层重构未新增付费模型测试。
 
-Agent提示词复用system.md/user.md，agent.md补充执行说明。2026-11-03新增优先从文件提交：工具读取文件后产出统一的viz_code/data_table/extraction_log对象，旧的直接对象输入继续兼容。历史运行日志保持原样。
+Agent提示词复用system.md/user.md，agent.md补充执行说明。2026-11-03新增优先从文件提交：工具读取文件后产出统一的chart_code/data_table/sources对象，旧的直接对象输入继续兼容。历史运行日志保持原样。
 
 
 ## 2026-11-25：搜索后端迁移验证

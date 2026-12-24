@@ -1,5 +1,5 @@
 {
-  "cases_root": "/Users/resii/Desktop/widebrowse-vis/cases",
+  "cases_root": "cases_en",
   "providers": {
     "openai": {
       "prefix": "openai",
@@ -31,7 +31,7 @@
     },
     "qwen": {
       "prefix": "dashscope",
-      "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "api_base": "https://ws-ke0iwtt15udm2vxf.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
       "api_key_env": "DASHSCOPE_API_KEY"
     },
     "glm": {
@@ -75,6 +75,9 @@
     "claude/claude-opus-4-7": {"thinking": {"type": "disabled"}},
     "claude/claude-opus-4-8": {"thinking": {"type": "disabled"}},
     "claude/claude-sonnet-4-6": {"thinking": {"type": "disabled"}},
+    "qwen/qwen3.5-flash": {"extra_body": {"enable_thinking": false}},
+    "qwen/qwen3.6-flash": {"extra_body": {"enable_thinking": false}},
+    "qwen/qwen3.7-flash": {"extra_body": {"enable_thinking": false}},
     "qwen/qwen3.8-flash": {"extra_body": {"enable_thinking": false}}
   },
   "search": {
@@ -94,14 +97,7 @@
       "deepseek": {
         "supported_models": [
           "deepseek-v4-pro"
-        ],
-        "params": {
-          "text": {
-            "format": {
-              "type": "json_object"
-            }
-          }
-        }
+        ]
       },
       "kimi": {
         "params": {
@@ -142,9 +138,9 @@
     "search_api_key_env": "DEEPSEEK_API_KEY",
     "worker_image": "widevis-agent:local",
     "limits": {
-      "max_steps": 300,
-      "run_max_retries": 3,
-      "timeout_seconds": 1800,
+      "max_steps": 100,
+      "run_max_retries": 2,
+      "timeout_seconds": 1200,
       "model_timeout_seconds": 120,
       "model_max_retries": 2,
       "tool_timeout_seconds": 120,

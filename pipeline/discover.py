@@ -44,13 +44,80 @@ def request_json(url, *, payload=None, key=None, timeout=25):
             time.sleep(1)
 
 
+def chat(messages, llm, *, timeout=25):
+    key = os.environ.get(llm["api_key_env"])
+    if not key:
+        raise ValueError(f"Set {llm['api_key_env']} to generate search topics or web drafts.")
+    body = request_json(f"{llm['base_url'].rstrip('/')}/chat/completions", key=key, payload={
+        "model": llm["model"], "messages": messages, "temperature": 0.2,
+    }, timeout=timeout)
+    try:
+        return body["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError):
+        raise ValueError("Unexpected LLM response: missing message content.") from None
+
+
+def generate_topics(domains, languages, llm, last_year):
+    """One bounded multilingual plan for the whole registry, before any search."""
+    if (not isinstance(languages, list) or not languages or
+            not all(isinstance(lang, str) and re.fullmatch("[a-z]{2,3}", lang) for lang in languages)
+            or len(set(languages)) != len(languages)):
+        raise ValueError("web_search.languages must contain distinct lowercase language codes")
+    prompt = (
+        "Return only a JSON object keyed by the exact supplied domain names. Each value is "
+        "an object keyed by every requested language code, with one concise native-language "
+        "search query string per code. Choose DIFFERENT concrete subjects and local institutions "
+        "across languages, not translations. Target China for zh and diverse countries elsewhere. "
+        "Seek primary public archives with comparable annual or monthly tables across many entities, "
+        "stable historical statistics, official reports or structured downloads. Prefer non-US sources. "
+        "No URLs, commentary, search operators or invented figures. Keep each query under 100 characters. "
+        f"Prioritize authoritative historical datasets with observations through {last_year}. "
+        f"Do not propose observations, events, or membership criteria after December 31, {last_year}. "
+        "Later publications reporting eligible historical data are allowed. Keep continuously updated "
+        "databases with long historical records discoverable; do not exclude a source from its title "
+        "or latest update date alone."
+    )
+    content = chat([{"role": "system", "content": prompt},
+                    {"role": "user", "content": json.dumps({"domains": domains, "languages": languages},
+                                                          ensure_ascii=False)}], llm, timeout=120)
+    if not isinstance(content, str):
+        raise ValueError("Missing topic plan")
+    plan = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", content.strip(), flags=re.I))
+    if not isinstance(plan, dict):
+        raise ValueError("Expected a topic plan keyed by domain")
+    output = {}
+    for domain in domains:
+        group = plan.get(domain)
+        output[domain] = {}
+        for lang in languages:
+            value = group.get(lang) if isinstance(group, dict) else None
+            query = " ".join(value.split()) if isinstance(value, str) else ""
+            if not 2 <= len(query) <= 128 or "://" in query or query.casefold() in {
+                    q.casefold() for q in output[domain].values()}:
+                raise ValueError(f"Missing, duplicate or invalid search query for {domain} ({lang})")
+            output[domain][lang] = query
+    return output
+
+
+def words(text):
+    # Catalog field names and URL paths often use underscores between words.
+    return set(re.findall(r"[^\W_]+", text.casefold()))
+
+
 def mentions_domain(text, domain):
-    words = [w for w in re.findall(r"\w+", domain.casefold()) if w not in {"and", "of", "the"}]
-    return any((w[:-1] if len(w) > 4 and w.endswith("s") else w) in text.casefold() for w in words)
+    tokens = words(text)
+    for word in words(domain) - {"and", "of", "the"}:
+        if word in tokens or (word.endswith("s") and word[:-1] in tokens):
+            return True
+    return False
 
 
-def search_web(domain, topic, config):
-    query = " ".join(dict.fromkeys((domain, topic, "official statistics datasets archives")))[:128]
+def contains_topic(text, topic):
+    return re.search(rf"\b{re.escape(topic.casefold())}\b", text.casefold().replace("_", " ")) is not None
+
+
+def search_web(domain, topic, config, *, direct=False):
+    query = topic if direct else " ".join(dict.fromkeys((domain, topic, "official statistics datasets archives")))[:128]
     key = os.environ.get(config["api_key_env"])
     if not key:
         raise ValueError(f"Set {config['api_key_env']} or disable web_search in config/settings.json.")
@@ -59,11 +126,11 @@ def search_web(domain, topic, config):
     })
     if not isinstance(body.get("results"), list) or body.get("error"):
         raise ValueError("DeepSeek Search did not return a results list.")
-    terms = [t for t in re.findall(r"\w+", topic.casefold()) if len(t) > 2 and t not in {"the", "and", "for"}]
+    terms = {t for t in words(topic) if len(t) > 2} - {"the", "and", "for"}
     links = []
     for hit in body["results"]:
         context = " ".join(str(hit.get(k) or "") for k in ("url", "title", "summary", "snippet")).casefold()
-        if all(t in context for t in terms) and mentions_domain(context, domain):
+        if direct or (terms <= words(context) and mentions_domain(context, domain)):
             links.append((hit.get("url"), hit.get("title")))
     return links
 
@@ -94,11 +161,11 @@ def related_topics(seed, hits):
         for tag in dict.fromkeys(t.strip().casefold() for t in tags if isinstance(t, str)):
             if (not 4 <= len(tag) <= 48 or len(tag.split()) > 5 or not tag.replace(" ", "").isalpha()
                     or labels.intersection(tag.split()) or not set(tag.split()) - excluded
-                    or tag not in hit["resource"]["name"].casefold()):
+                    or not contains_topic(hit["resource"]["name"], tag)):
                 continue
             hosts[tag].add(hit["metadata"]["domain"])
             occurrences[tag] += 1
-    return sorted(hosts, key=lambda t: (not mentions_domain(t, seed), " " not in t, -len(hosts[t]), -sum(t in title for title in titles),
+    return sorted(hosts, key=lambda t: (not mentions_domain(t, seed), " " not in t, -len(hosts[t]), -sum(contains_topic(title, t) for title in titles),
                                          -occurrences[t], t))
 
 
@@ -160,6 +227,18 @@ def discover(domains, settings):
     websites, sources, pages = {}, {}, {}
     catalog_errors, web_errors = [], []
 
+    plan = {}
+    if search["enabled"] and search.get("languages") is not None:
+        names = [entry["name"] for entry in entries]
+        logging.getLogger(__name__).info("Planning multilingual queries for %d domains", len(names))
+        try:
+            plan = generate_topics(names, search["languages"], settings["llm"], settings["mining"]["last_year"])
+        except (OSError, ValueError) as exc:
+            if not catalog.get("enabled", True):
+                raise
+            logging.getLogger(__name__).warning("Topic generation failed: %s", exc)
+            web_errors.append({"stage": "topic_generation", "error": str(exc)})
+
     def hits(term):
         if term not in pages:
             try:
@@ -172,6 +251,21 @@ def discover(domains, settings):
     for entry in entries:
         domain = entry["name"]
         logging.getLogger(__name__).info("Discovering sources for %s", domain)
+        # Independent queries can be in any language. Keep hits as leads, never as probed datasets.
+        websites[domain] = {}
+        if search["enabled"]:
+            for query in plan.get(domain, {}).values():
+                sites = {}
+                try:
+                    for url, title in search_web(domain, query, search, direct=True):
+                        add_site(sites, url, title)
+                        if len(sites) >= catalog.get("sites_per_subtopic", 5):
+                            break
+                except (OSError, ValueError) as exc:
+                    web_errors.append({"domain": domain, "topic": query, "error": str(exc)})
+                websites[domain][query] = list(sites.values())
+        if not catalog.get("enabled", True):
+            continue
         seeds = [s.strip() for s in re.split(r"\s*&\s*|\s+and\s+|[/、]", domain, flags=re.I) if s.strip()] or [domain]
         rankings = [[(t, seed) for t in related_topics(seed, hits(seed))] for seed in seeds]
         topics = {}
@@ -182,9 +276,8 @@ def discover(domains, settings):
                     topics[pair[0]] = pair[1]
             if len(topics) >= catalog["subtopics_per_domain"]:
                 break
-        websites[domain] = {}
         for topic, seed in list(topics.items())[:catalog["subtopics_per_domain"]] or [(domain, domain)]:
-            term = topic if seed.casefold() in topic.casefold() else f"{seed} {topic}"
+            term = topic if contains_topic(topic, seed) else f"{seed} {topic}"
             found = []
             for h in hits(term) + hits(f"{topic} {settings['mining']['last_year']}") + hits(seed):
                 tags = h.get("classification", {}).get("domain_tags", [])
@@ -192,7 +285,7 @@ def discover(domains, settings):
                 context = " ".join(str(v or "") for v in [*labels, h["resource"].get("description"),
                                    h.get("classification", {}).get("domain_category")])
                 if mentions_domain(context, seed) and (topic == domain or
-                       any(topic.casefold() in label.casefold() for label in labels if label)):
+                       any(contains_topic(label, topic) for label in labels if label)):
                     found.append(h)
             # Expand independent annual families across portals within the existing discovery budget.
             families = defaultdict(dict)
@@ -222,6 +315,8 @@ def discover(domains, settings):
             def dated_count(host):
                 return len({h["resource"]["id"] for h in portals[host] if edition(h["resource"]["name"])})
             sites = {}
+            for lead in websites[domain].get(topic, []):
+                add_site(sites, lead["url"], lead["title"])
             for host in sorted(portals, key=dated_count, reverse=True)[:catalog.get("portals_per_subtopic", 2)]:
                 first = portals[host][0]
                 add_site(sites, first["permalink"], first["resource"]["name"])
@@ -251,6 +346,9 @@ def discover(domains, settings):
     measures = {e["name"]: e["measures"] for e in entries}
     domains = {name: ({"preferred_measures": measures[name]} if measures[name] else {}) for name in websites}
     index, metadata = {"websites": websites}, {"domains": domains, "sources": ordered}
+    if plan:
+        index["web_queries"] = plan
+        index["topic_model"] = settings["llm"]["model"]
     if catalog_errors:
         index["catalog_errors"] = metadata["catalog_errors"] = catalog_errors
     if web_errors:

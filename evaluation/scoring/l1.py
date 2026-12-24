@@ -138,7 +138,7 @@ def score_l1(submission, gold, policy, accepted_sources):
                 if keys == ['iso3']:
                     diff['iso3'] = row['iso3']
                 differences.append(diff)
-    hits = [u for u in submission['extraction_log']['source_urls'] if canonical_url(u) in allowed]
+    hits = [u for u in submission['sources'] if canonical_url(u) in allowed]
     accuracy = 'value_accuracy' if text or boolean else 'numeric_accuracy'
     dimensions = {'entity_match': multiset_f1(expected_entities, predicted_entities),
                   accuracy: matched / total if total else 0.0,
